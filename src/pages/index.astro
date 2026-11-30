@@ -1,23 +1,615 @@
 ---
-import AppLayout from '../layouts/AppLayout.astro';
-import { ScreenHost } from '../app/ScreenHost';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import HeroIllustration from '../site/sections/HeroIllustration.astro';
+import { StatsStrip } from '../site/sections/StatsStrip';
+import CtaBand from '../site/sections/CtaBand.astro';
+import { HomeUserHero } from '../site/components/HomeUserHero';
+import { SeriesCard } from '../site/components/SeriesCard';
+import FeatureCard from '../site/components/FeatureCard.astro';
+import {
+  ArrowRight,
+  BookOpenCheck,
+  CalendarCheck2,
+  ChevronRight,
+  GraduationCap,
+  Languages,
+  RotateCcw,
+  ShieldCheck,
+  Timer,
+  TrendingUp,
+  WifiOff,
+  BarChart3,
+} from 'lucide-react';
+import fs from 'node:fs';
+import path from 'node:path';
+
+let totalQuestions = 4568;
+let sscQuestions = 1974;
+let jpscQuestions = 2594;
+
+try {
+  const manifestPath = path.resolve('./public/data/manifest.json');
+  if (fs.existsSync(manifestPath)) {
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+    if (manifest.totalQuestions) totalQuestions = manifest.totalQuestions;
+  }
+} catch {
+  // Use static constants
+}
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://ssc-cgl.in/#website',
+      'url': 'https://ssc-cgl.in/',
+      'name': 'SSC CGL Practice',
+      'description': 'Free bilingual SSC CGL and JPSC mock tests, question practice and spaced revision.',
+      'inLanguage': ['en-IN', 'hi-IN'],
+    },
+    {
+      '@type': 'EducationalOrganization',
+      '@id': 'https://ssc-cgl.in/#organization',
+      'name': 'SSC CGL Practice',
+      'url': 'https://ssc-cgl.in/',
+      'logo': 'https://ssc-cgl.in/icon-512.png',
+      'description': 'Open educational practice platform for Indian civil and graduate government examinations.',
+    },
+  ],
+};
 ---
 
-<AppLayout
-  title="SSC CGL & JPSC Practice | Bilingual Mock Tests & Smart Revision"
-  description="Free bilingual SSC CGL (Tier 1 & Tier 2) and JPSC Prelims practice app with 4,500+ questions, timed mock tests, spaced repetition revision, and smart daily study plans."
+<SiteLayout
+  title="SSC CGL & JPSC Practice — Free Mock Tests & Bilingual Questions"
+  description="Master SSC CGL (Tier I & II) and JPSC Prelims with 4,568 bilingual questions, real-exam timed CBT mock tests, spaced repetition revision, and daily study plans. 100% free, works offline."
+  activePage="home"
+  preloadHierarchy={true}
 >
-  <ScreenHost screen="Splash" client:only="react" />
-  <noscript>
-    <section style="padding: 24px; color: #cbd5e1; font-family: sans-serif;">
-      <h1>SSC CGL &amp; JPSC Practice Engine</h1>
-      <p>Tier 1 &amp; Tier 2 Practice Engine — 4,500+ bilingual questions with instant explanations.</p>
-      <ul>
-        <li>Topic-wise practice across Quant, Reasoning, English, General Awareness, and JPSC GS-I &amp; GS-II</li>
-        <li>Full-length timed mock tests with official +2 / -0.5 and +2 / 0 scoring</li>
-        <li>Spaced repetition revision queue and daily smart study plan</li>
-      </ul>
-      <p>Please enable JavaScript to launch the interactive practice app, or go to <a href="/home" style="color: #818cf8;">Home</a>.</p>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
+  <main id="main-content">
+    {/* 1. HERO SECTION */}
+    <div class="container pt-8 md:pt-12">
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="font-display text-4xl sm:text-5xl font-extrabold tracking-tight text-[var(--text)] leading-[1.15]">
+            Your complete prep for <strong class="text-[var(--brand)]">SSC CGL &amp; JPSC</strong>
+          </h1>
+          <div class="mt-4 flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--brand)]">
+            <span>Practise</span>
+            <span class="text-xs text-[var(--text-3)]">▸</span>
+            <span>Test</span>
+            <span class="text-xs text-[var(--text-3)]">▸</span>
+            <span>Revise</span>
+            <span class="text-xs text-[var(--text-3)]">▸</span>
+            <span class="text-[var(--cta)]">Succeed</span>
+          </div>
+
+          <div class="mt-6">
+            <HomeUserHero client:only="react" />
+          </div>
+
+          <div class="mt-8 flex flex-wrap items-center gap-6 text-xs text-[var(--text-3)] font-medium">
+            <span class="inline-flex items-center gap-1.5">
+              <Languages className="size-4 text-[var(--brand)]" />
+              English + हिन्दी
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <WifiOff className="size-4 text-emerald-600" />
+              Works offline
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <ShieldCheck className="size-4 text-blue-600" />
+              No account needed
+            </span>
+          </div>
+        </div>
+
+        <div class="w-full max-w-[520px] mx-auto">
+          <HeroIllustration />
+        </div>
+      </section>
+
+      {/* 2. STATS STRIP */}
+      <div class="mt-12 sm:mt-16">
+        <StatsStrip
+          questionsCount={totalQuestions}
+          papersCount={3}
+          modulesCount={59}
+        />
+      </div>
+    </div>
+
+    {/* 3. POPULAR EXAMS */}
+    <section class="py-16 md:py-20" id="exams">
+      <div class="container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
+              Popular exams
+            </h2>
+            <p class="mt-2 text-sm text-[var(--text-2)]">
+              Pick your exam — subjects, mock tests and your study plan adapt to it.
+            </p>
+          </div>
+        </div>
+
+        {/* Filter Pills */}
+        <div class="flex flex-wrap gap-2 mb-8" id="exam-pills">
+          <button class="exam-pill active px-4 py-2 rounded-full text-xs font-semibold bg-[var(--brand)] text-white shadow-xs transition-all" data-category="all">
+            All Exams
+          </button>
+          <button class="exam-pill px-4 py-2 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-2)] hover:bg-[var(--surface-3)] transition-all" data-category="ssc">
+            SSC Exams
+          </button>
+          <button class="exam-pill px-4 py-2 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-2)] hover:bg-[var(--surface-3)] transition-all" data-category="psc">
+            State PSC Exams
+          </button>
+          <button class="exam-pill px-4 py-2 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-3)] cursor-not-allowed opacity-75" disabled>
+            Banking <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-slate-200 dark:bg-slate-700">Soon</span>
+          </button>
+          <button class="exam-pill px-4 py-2 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-3)] cursor-not-allowed opacity-75" disabled>
+            Railways <span class="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-slate-200 dark:bg-slate-700">Soon</span>
+          </button>
+        </div>
+
+        {/* 3-Column Exam Grid */}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="exam-grid">
+          {/* Active: SSC CGL */}
+          <a
+            href="/exam/ssc-cgl/"
+            class="exam-grid-item group flex items-center justify-between gap-4 rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)] hover:border-[var(--brand-200)]"
+            data-category="ssc"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="grid size-12 place-items-center rounded-2xl bg-blue-50 text-2xl shadow-xs group-hover:scale-105 transition-transform duration-200">
+                🏆
+              </span>
+              <div>
+                <h3 class="font-display text-base font-bold text-[var(--text)] group-hover:text-[var(--brand)] transition-colors">
+                  SSC CGL
+                </h3>
+                <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
+                  Tier I &amp; II · {sscQuestions.toLocaleString('en-IN')} questions
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="size-5 text-[var(--text-3)] group-hover:text-[var(--brand)] group-hover:translate-x-0.5 transition-all" />
+          </a>
+
+          {/* Active: JPSC */}
+          <a
+            href="/exam/jpsc/"
+            class="exam-grid-item group flex items-center justify-between gap-4 rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)] hover:border-emerald-300"
+            data-category="psc"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="grid size-12 place-items-center rounded-2xl bg-emerald-50 text-2xl shadow-xs group-hover:scale-105 transition-transform duration-200">
+                🏛️
+              </span>
+              <div>
+                <h3 class="font-display text-base font-bold text-[var(--text)] group-hover:text-emerald-600 transition-colors">
+                  JPSC Civil Services
+                </h3>
+                <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
+                  Prelims I &amp; II · {jpscQuestions.toLocaleString('en-IN')} questions
+                </p>
+              </div>
+            </div>
+            <ChevronRight className="size-5 text-[var(--text-3)] group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
+          </a>
+
+          {/* Coming Soon: SSC CHSL */}
+          <div
+            class="exam-grid-item flex items-center justify-between gap-4 rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--surface)]/60 p-5 opacity-70"
+            data-category="ssc"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="grid size-12 place-items-center rounded-2xl bg-slate-100 dark:bg-slate-800 text-2xl">
+                📘
+              </span>
+              <div>
+                <h3 class="font-display text-base font-bold text-[var(--text)]">
+                  SSC CHSL
+                </h3>
+                <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
+                  Coming soon
+                </p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-200 dark:bg-slate-700 text-[var(--text-3)]">
+              Soon
+            </span>
+          </div>
+
+          {/* Coming Soon: JSSC CGL */}
+          <div
+            class="exam-grid-item flex items-center justify-between gap-4 rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--surface)]/60 p-5 opacity-70"
+            data-category="psc"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="grid size-12 place-items-center rounded-2xl bg-slate-100 dark:bg-slate-800 text-2xl">
+                📗
+              </span>
+              <div>
+                <h3 class="font-display text-base font-bold text-[var(--text)]">
+                  JSSC CGL
+                </h3>
+                <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
+                  Coming soon
+                </p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-200 dark:bg-slate-700 text-[var(--text-3)]">
+              Soon
+            </span>
+          </div>
+
+          {/* Coming Soon: BPSC */}
+          <div
+            class="exam-grid-item flex items-center justify-between gap-4 rounded-[18px] border border-dashed border-[var(--border)] bg-[var(--surface)]/60 p-5 opacity-70"
+            data-category="psc"
+          >
+            <div class="flex items-center gap-3.5">
+              <span class="grid size-12 place-items-center rounded-2xl bg-slate-100 dark:bg-slate-800 text-2xl">
+                📙
+              </span>
+              <div>
+                <h3 class="font-display text-base font-bold text-[var(--text)]">
+                  BPSC
+                </h3>
+                <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
+                  Coming soon
+                </p>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-slate-200 dark:bg-slate-700 text-[var(--text-3)]">
+              Soon
+            </span>
+          </div>
+
+          {/* Explore all */}
+          <a
+            href="/exams"
+            class="exam-grid-item flex items-center justify-center gap-2 rounded-[18px] border border-[var(--border)] bg-[var(--brand-50)]/50 p-5 font-semibold text-sm text-[var(--brand)] hover:bg-[var(--brand-50)] transition-all"
+            data-category="all"
+          >
+            Explore all exams
+            <ArrowRight className="size-4" />
+          </a>
+        </div>
+      </div>
     </section>
-  </noscript>
-</AppLayout>
+
+    {/* 4. FULL-LENGTH MOCK TESTS */}
+    <section class="py-16 md:py-20 bg-[var(--surface-2)]/50 border-y border-[var(--border)]">
+      <div class="container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
+              Full-length mock tests
+            </h2>
+            <p class="mt-2 text-sm text-[var(--text-2)]">
+              Computer-based test interface, sectional timers and instant analysis — exactly like exam day.
+            </p>
+          </div>
+          <a href="/mock" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand)] hover:underline">
+            All mock tests
+            <ArrowRight className="size-3.5" />
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <SeriesCard
+            logo="🏆"
+            bgLight="#eff6ff"
+            title="SSC CGL Tier-I Full Mock"
+            meta="100 Questions · 200 Marks · 60 Minutes"
+            badges={[
+              { text: 'English, Hindi', variant: 'neutral' },
+              { text: '-0.50 negative', variant: 'danger' },
+            ]}
+            bullets={[
+              '4 sectional timers (15 min each)',
+              'Reasoning, GA, Quant, English',
+              'Unlimited attempts, fresh questions',
+            ]}
+            href="/mock?examSlug=ssc-cgl&paperSlug=tier-1"
+          />
+
+          <SeriesCard
+            logo="🏛️"
+            bgLight="#ecfdf5"
+            title="JPSC Prelims Paper I — General Studies"
+            meta="100 Questions · 200 Marks · 120 Minutes"
+            badges={[
+              { text: 'English, Hindi', variant: 'neutral' },
+              { text: 'No negative', variant: 'success' },
+            ]}
+            bullets={[
+              '8 GS subjects with official quotas',
+              'Single continuous timer',
+              'Bilingual solutions',
+            ]}
+            href="/mock?examSlug=jpsc&paperSlug=paper-1"
+          />
+
+          <SeriesCard
+            logo="🌳"
+            bgLight="#f5f3ff"
+            title="JPSC Prelims Paper II — Jharkhand Special"
+            meta="100 Questions · 200 Marks · 120 Minutes"
+            badges={[
+              { text: 'English, Hindi', variant: 'neutral' },
+              { text: 'No negative', variant: 'success' },
+            ]}
+            bullets={[
+              'History, movement, land laws, schemes',
+              'Quotas balanced to the question bank',
+              'Instant scorecard',
+            ]}
+            href="/mock?examSlug=jpsc&paperSlug=paper-2"
+          />
+        </div>
+      </div>
+    </section>
+
+    {/* 5. PRACTISE BY SUBJECT */}
+    <section class="py-16 md:py-20">
+      <div class="container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
+              Practise by subject
+            </h2>
+            <p class="mt-2 text-sm text-[var(--text-2)]">
+              Topic-wise questions — unseen first, then your past mistakes.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <a
+            href="/topics?examSlug=ssc-cgl&subjectId=quantitative-aptitude"
+            class="group rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--sh-card-hover)]"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <span class="grid size-11 place-items-center rounded-2xl bg-blue-50 text-xl shadow-xs">📐</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
+                High scoring
+              </span>
+            </div>
+            <h3 class="font-display text-base font-bold text-[var(--text)] group-hover:text-[var(--brand)] transition-colors">
+              Quantitative Aptitude
+            </h3>
+            <div class="mt-3 flex items-center gap-3 text-xs text-[var(--text-3)] font-medium">
+              <span><b>424</b> Qs</span>
+              <span>•</span>
+              <span><b>18</b> topics</span>
+            </div>
+          </a>
+
+          <a
+            href="/topics?examSlug=ssc-cgl&subjectId=general-intelligence-and-reasoning"
+            class="group rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--sh-card-hover)]"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <span class="grid size-11 place-items-center rounded-2xl bg-purple-50 text-xl shadow-xs">🧠</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-purple-50 text-purple-700 dark:bg-purple-950/40 dark:text-purple-300">
+                Speed &amp; logic
+              </span>
+            </div>
+            <h3 class="font-display text-base font-bold text-[var(--text)] group-hover:text-purple-600 transition-colors">
+              Reasoning
+            </h3>
+            <div class="mt-3 flex items-center gap-3 text-xs text-[var(--text-3)] font-medium">
+              <span><b>435</b> Qs</span>
+              <span>•</span>
+              <span><b>16</b> topics</span>
+            </div>
+          </a>
+
+          <a
+            href="/topics?examSlug=ssc-cgl&subjectId=english-comprehension"
+            class="group rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--sh-card-hover)]"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <span class="grid size-11 place-items-center rounded-2xl bg-emerald-50 text-xl shadow-xs">📖</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                Core verbal
+              </span>
+            </div>
+            <h3 class="font-display text-base font-bold text-[var(--text)] group-hover:text-emerald-600 transition-colors">
+              English Comprehension
+            </h3>
+            <div class="mt-3 flex items-center gap-3 text-xs text-[var(--text-3)] font-medium">
+              <span><b>445</b> Qs</span>
+              <span>•</span>
+              <span><b>14</b> topics</span>
+            </div>
+          </a>
+
+          <a
+            href="/topics?examSlug=ssc-cgl&subjectId=general-awareness"
+            class="group rounded-[18px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--sh-card-hover)]"
+          >
+            <div class="flex items-center justify-between mb-4">
+              <span class="grid size-11 place-items-center rounded-2xl bg-amber-50 text-xl shadow-xs">🌍</span>
+              <span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300">
+                Static + current
+              </span>
+            </div>
+            <h3 class="font-display text-base font-bold text-[var(--text)] group-hover:text-amber-600 transition-colors">
+              General Awareness
+            </h3>
+            <div class="mt-3 flex items-center gap-3 text-xs text-[var(--text-3)] font-medium">
+              <span><b>405</b> Qs</span>
+              <span>•</span>
+              <span><b>12</b> topics</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    {/* 6. WHY PREPARE WITH US */}
+    <section class="py-16 md:py-20 bg-[var(--surface-2)]/50 border-y border-[var(--border)]" id="why">
+      <div class="container grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-5">
+          <span class="grid size-14 place-items-center rounded-2xl bg-gradient-to-br from-[#2563eb] to-[#06b6d4] text-2xl shadow-sm text-white">
+            🎯
+          </span>
+          <h2 class="mt-5 font-display text-3xl font-extrabold tracking-tight text-[var(--text)] leading-tight">
+            Why prepare with us?
+          </h2>
+          <p class="mt-4 text-base text-[var(--text-2)] leading-relaxed">
+            Everything you need to go from first question to exam-ready — <strong class="text-[var(--text)]">free, bilingual and private</strong>. No account, no ads, no tracking.
+          </p>
+          <div class="mt-8">
+            <a href="/home" class="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-500 px-6 py-3.5 text-sm font-semibold text-white shadow-[var(--sh-green)] transition-all hover:brightness-105 active:scale-[0.98]">
+              Get started for free
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="space-y-4">
+            <FeatureCard
+              tone="green"
+              title="Topic-wise practice"
+              description="Instant answer check with detailed English &amp; Hindi step-by-step explanations."
+            >
+              <BookOpenCheck slot="icon" className="size-6" />
+            </FeatureCard>
+            <FeatureCard
+              tone="yellow"
+              title="Detailed analysis"
+              description="Accuracy by subject, topic and difficulty — know your weak spots before exam day."
+            >
+              <BarChart3 slot="icon" className="size-6" />
+            </FeatureCard>
+          </div>
+          <div class="space-y-4 sm:translate-y-6">
+            <FeatureCard
+              tone="pink"
+              offset={true}
+              title="Real exam experience"
+              description="CBT interface with sectional timers, palette and marking exactly like the actual exam."
+            >
+              <Timer slot="icon" className="size-6" />
+            </FeatureCard>
+            <FeatureCard
+              tone="violet"
+              offset={true}
+              title="Smart revision"
+              description="Every mistake automatically returns after 1, 3, 7, 14 and 30 days via Leitner SRS."
+            >
+              <RotateCcw slot="icon" className="size-6" />
+            </FeatureCard>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 7. HOW IT WORKS */}
+    <section class="py-16 md:py-20" id="how">
+      <div class="container">
+        <div class="text-center max-w-xl mx-auto mb-12">
+          <h2 class="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text)]">
+            How it works
+          </h2>
+          <p class="mt-2 text-sm text-[var(--text-2)]">
+            Four simple steps, every single day.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--sh-card)]">
+            <span class="grid size-12 place-items-center rounded-2xl bg-blue-50 text-blue-600 dark:bg-blue-950/40 dark:text-blue-300 mx-auto mb-4">
+              <GraduationCap className="size-6" />
+            </span>
+            <h3 class="font-display text-base font-bold text-[var(--text)]">
+              1. Choose your exam
+            </h3>
+            <p class="mt-2 text-xs text-[var(--text-3)] leading-relaxed">
+              SSC CGL or JPSC — switch any time with one click.
+            </p>
+          </div>
+
+          <div class="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--sh-card)]">
+            <span class="grid size-12 place-items-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-300 mx-auto mb-4">
+              <CalendarCheck2 className="size-6" />
+            </span>
+            <h3 class="font-display text-base font-bold text-[var(--text)]">
+              2. Follow today's plan
+            </h3>
+            <p class="mt-2 text-xs text-[var(--text-3)] leading-relaxed">
+              20, 35 or 50 questions personalized to your weak areas.
+            </p>
+          </div>
+
+          <div class="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--sh-card)]">
+            <span class="grid size-12 place-items-center rounded-2xl bg-rose-50 text-rose-600 dark:bg-rose-950/40 dark:text-rose-300 mx-auto mb-4">
+              <Timer className="size-6" />
+            </span>
+            <h3 class="font-display text-base font-bold text-[var(--text)]">
+              3. Take mock tests
+            </h3>
+            <p class="mt-2 text-xs text-[var(--text-3)] leading-relaxed">
+              Full official simulation with strict section timing.
+            </p>
+          </div>
+
+          <div class="rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 text-center shadow-[var(--sh-card)]">
+            <span class="grid size-12 place-items-center rounded-2xl bg-purple-50 text-purple-600 dark:bg-purple-950/40 dark:text-purple-300 mx-auto mb-4">
+              <TrendingUp className="size-6" />
+            </span>
+            <h3 class="font-display text-base font-bold text-[var(--text)]">
+              4. Revise &amp; improve
+            </h3>
+            <p class="mt-2 text-xs text-[var(--text-3)] leading-relaxed">
+              Clear your revision queue, master concepts, keep your streak.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* 8. CTA BAND */}
+    <section class="pb-16 md:pb-20">
+      <div class="container">
+        <CtaBand />
+      </div>
+    </section>
+  </main>
+
+  {/* Client script for exam filter pills */}
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const pills = document.querySelectorAll('#exam-pills .exam-pill:not([disabled])');
+      const items = document.querySelectorAll('#exam-grid .exam-grid-item');
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          pills.forEach((p) => {
+            p.classList.remove('active', 'bg-[var(--brand)]', 'text-white');
+            p.classList.add('bg-[var(--surface-2)]', 'text-[var(--text-2)]');
+          });
+          pill.classList.add('active', 'bg-[var(--brand)]', 'text-white');
+          pill.classList.remove('bg-[var(--surface-2)]', 'text-[var(--text-2)]');
+
+          const category = pill.getAttribute('data-category');
+          items.forEach((item) => {
+            const itemCat = item.getAttribute('data-category');
+            if (category === 'all' || itemCat === 'all' || itemCat === category) {
+              item.style.display = 'flex';
+            } else {
+              item.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</SiteLayout>

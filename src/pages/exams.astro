@@ -1,11 +1,34 @@
 ---
-import AppLayout from '../layouts/AppLayout.astro';
-import { ScreenHost } from '../app/ScreenHost';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { Breadcrumb } from '../site/components/Breadcrumb';
+import { AllExamsView } from '../site/components/AllExamsView';
 ---
 
-<AppLayout
-  title="Select Exam | SSC CGL & JPSC Practice"
-  description="Choose between SSC CGL (Tier I & II) and JPSC Combined Civil Services (Prelims GS-I & GS-II)."
+<SiteLayout
+  title="All Exams — Choose Your Exam Target | SSC CGL Practice"
+  description="Select your target exam: SSC CGL (Tier I & II) or JPSC Combined Civil Services. View syllabus, modules, and full-length mock tests."
+  activePage="exams"
+  preloadHierarchy={true}
 >
-  <ScreenHost screen="ExamSelection" client:only="react" />
-</AppLayout>
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container space-y-8">
+      <div>
+        <Breadcrumb
+          items={[
+            { label: 'Exams' },
+          ]}
+        />
+        <div class="mt-4">
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text)]">
+            All exams
+          </h1>
+          <p class="mt-2 text-sm text-[var(--text-2)] max-w-xl">
+            Choose your target exam. Your daily study plan, mock test simulations, and topic practice will customize to your selection.
+          </p>
+        </div>
+      </div>
+
+      <AllExamsView client:only="react" />
+    </div>
+  </main>
+</SiteLayout>

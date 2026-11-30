@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Clock, HelpCircle, Layers } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-interface TestRowProps {
-  id: string;
+export interface TestRowProps {
+  id?: string;
   examLogo: string;
   examBgLight?: string;
   title: string;
@@ -13,7 +13,8 @@ interface TestRowProps {
   note?: string;
   lastScore?: string;
   isYourExam?: boolean;
-  onStart: () => void;
+  startHref?: string;
+  onStart?: () => void;
   accentBorderColor?: string;
   className?: string;
 }
@@ -27,10 +28,19 @@ export function TestRow({
   note,
   lastScore,
   isYourExam = false,
+  startHref,
   onStart,
   accentBorderColor = '#2563eb',
   className = '',
 }: TestRowProps) {
+  const handleStart = () => {
+    if (onStart) {
+      onStart();
+    } else if (startHref) {
+      window.location.href = startHref;
+    }
+  };
+
   return (
     <div
       style={{ borderLeftColor: accentBorderColor }}
@@ -69,15 +79,28 @@ export function TestRow({
             <span className="font-display text-sm font-bold text-[var(--text)]">{lastScore}</span>
           </div>
         )}
-        <Button
-          variant={isYourExam ? 'default' : 'outline-brand'}
-          size="default"
-          onClick={onStart}
-          className="font-semibold"
-        >
-          <span>Start Now</span>
-          <ArrowRight className="size-4" />
-        </Button>
+        {startHref ? (
+          <a href={startHref}>
+            <Button
+              variant={isYourExam ? 'default' : 'outline-brand'}
+              size="default"
+              className="font-semibold gap-1.5 shadow-xs"
+            >
+              <span>Start Now</span>
+              <ArrowRight className="size-4" />
+            </Button>
+          </a>
+        ) : (
+          <Button
+            variant={isYourExam ? 'default' : 'outline-brand'}
+            size="default"
+            onClick={handleStart}
+            className="font-semibold gap-1.5 shadow-xs"
+          >
+            <span>Start Now</span>
+            <ArrowRight className="size-4" />
+          </Button>
+        )}
       </div>
     </div>
   );
