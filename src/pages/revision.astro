@@ -1,11 +1,17 @@
 ---
-import AppLayout from '../layouts/AppLayout.astro';
-import { ScreenHost } from '../app/ScreenHost';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { RevisionIsland } from '../site/components/RevisionIsland';
 ---
 
-<AppLayout
-  title="Spaced Revision | SSC CGL & JPSC Practice"
-  description="Review past mistakes using spaced repetition intervals to build long-term mastery."
+<SiteLayout
+  title="Spaced Repetition Revision — Master Past Mistakes | SSC CGL Practice"
+  description="Master every mistake using Leitner spaced repetition: 1 → 3 → 7 → 14 → 30 day intervals."
+  activePage="revision"
+  preloadHierarchy={true}
 >
-  <ScreenHost screen="Revision" client:only="react" />
-</AppLayout>
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <RevisionIsland client:only="react" />
+    </div>
+  </main>
+</SiteLayout>

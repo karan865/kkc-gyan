@@ -1,12 +1,18 @@
 ---
-import AppLayout from '../layouts/AppLayout.astro';
-import { ScreenHost } from '../app/ScreenHost';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { PracticeIsland } from '../site/components/PracticeIsland';
 ---
 
-<AppLayout
-  title="Practice Test | SSC CGL & JPSC Practice"
-  description="Interactive bilingual practice test with instant solutions and bookmarking."
+<SiteLayout
+  title="Practice Test — Topic Questions | SSC CGL Practice"
+  description="Interactive bilingual practice test with instant explanations, revision queue integration, and bookmarking."
+  activePage="exams"
   noindex={true}
+  preloadHierarchy={true}
 >
-  <ScreenHost screen="Practice" client:only="react" />
-</AppLayout>
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <PracticeIsland client:only="react" />
+    </div>
+  </main>
+</SiteLayout>

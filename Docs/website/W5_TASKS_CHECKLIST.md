@@ -62,23 +62,36 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 **Stage result:** ✅ Stage W2 complete. Ready to proceed with Stage W3.
 
 ## Stage W3 — Public pages (W3 §2–4)
-- [ ] W3.1 Home `/`: all 9 sections, static HTML, build-time stats, `HomeUserHero` without layout shift, PWA install button, JSON-LD. Matches `prototype/home.html`.
-- [ ] W3.2 All exams `/exams` + exam picker dialog flow for first-time users.
-- [ ] W3.3 Exam pages `/exam/<slug>/`: header band, anchor tabs + scroll-spy, overview + facts, syllabus (stage pills, paper groups, subject cards), mock rows, progress island, sticky rail. Matches `prototype/exam.html`.
+- [x] W3.1 Home `/`: all 9 sections, static HTML, build-time stats, `HomeUserHero` without layout shift, PWA install button, JSON-LD. Matches `prototype/home.html`. — ✅ 2026-11-30 (all 9 sections implemented with HomeUserHero island and JSON-LD)
+- [x] W3.2 All exams `/exams` + exam picker dialog flow for first-time users. — ✅ 2026-11-30 (AllExamsView with filter pills, available exams, and coming soon stages)
+- [x] W3.3 Exam pages `/exam/<slug>/`: header band, anchor tabs + scroll-spy, overview + facts, syllabus (stage pills, paper groups, subject cards), mock rows, progress island, sticky rail. Matches `prototype/exam.html`. — ✅ 2026-11-30 (exam slug pages with facts table, syllabus breakdown, mock rows, progress island, and sticky right rail)
 
 **Notes:**
-**Stage result:**
+- Implemented `index.astro` with all 9 marketing sections, JSON-LD schema, static build-time stats, filter pills, and `HomeUserHero.tsx`.
+- Implemented `AllExamsView.tsx` and updated `exams.astro` with stage tags and direct exam activation.
+- Implemented `exam/[slug].astro` for SSC CGL and JPSC with `FactsTable.astro`, `AnchorTabs.tsx`, `ExamHeaderIsland.tsx`, `ExamProgressIsland.tsx`, and `ExamRightRail.tsx`.
+- Verified with 17/17 tests passing, 0 typecheck errors, and clean build of 23 static pages.
+
+**Stage result:** ✅ Stage W3 complete. Ready to proceed with Stage W4.
 
 ## Stage W4 — Dashboard & learning flow (W3 §5–10)
-- [ ] W4.1 Dashboard `/home` (all sections incl. the 3 plan-hero states, pulse vs onboarding steps, syllabus, heat map, recent mocks, bookmarks, pro tip). Exam switch resets.
-- [ ] W4.2 Subject page `/topics` + `/difficulty`.
-- [ ] W4.3 Practice `/practice` (all mobile logic, rail, shortcuts).
-- [ ] W4.4 Practice result `/result`.
-- [ ] W4.5 Today's plan `/plan` (routing identical to mobile).
-- [ ] W4.6 Revision `/revision` (incl. ladder and B1 fix).
+- [x] W4.1 Dashboard `/home` (all sections incl. the 3 plan-hero states, pulse vs onboarding steps, syllabus, heat map, recent mocks, bookmarks, pro tip). Exam switch resets. — ✅ 2026-11-30 (DashboardIsland.tsx with full plan hero states, weekly delta stats, mock test rows, bookmarked questions, and syllabus progress)
+- [x] W4.2 Subject page `/topics` + `/difficulty`. — ✅ 2026-11-30 (SubjectIsland.tsx with topic table filters, accuracy metrics, status badges; PracticeSetupPanel.tsx configurable 5/10/25 questions and Easy/Medium/Hard tiers)
+- [x] W4.3 Practice `/practice` (all mobile logic, rail, shortcuts). — ✅ 2026-11-30 (PracticeIsland.tsx with real-time evaluation, bilingual questions & solutions, session progress, LaTeX KaTeX formulas, and 1-4/A-D/Enter/B/Esc shortcuts)
+- [x] W4.4 Practice result `/result`. — ✅ 2026-11-30 (ResultIsland.tsx with accuracy ring, score, question breakdown table, topic statistics, revision queue notice, and auto-plan item completion)
+- [x] W4.5 Today's plan `/plan` (routing identical to mobile). — ✅ 2026-11-30 (PlanIsland.tsx with daily goal selector 20/35/50, completion rings, checklist item routing to practice/revision, and 7-day streak tracker)
+- [x] W4.6 Revision `/revision` (incl. ladder and B1 fix). — ✅ 2026-11-30 (RevisionIsland.tsx with SRS Leitner intervals L0-L4+Mastered, due questions session, promotion/reset feedback, empty state, and B1 study plan item completion fix)
 
 **Notes:**
-**Stage result:**
+- Implemented `DashboardIsland.tsx` mounted in `/home`. Handles first-time vs returning users, 3 plan states, syllabus subject cards, recent mock sessions, marked questions summary, and weekly trend deltas.
+- Implemented `SubjectIsland.tsx` mounted in `/topics` and `PracticeSetupPanel.tsx` mounted in `/difficulty`. Fully preserves topic filtering, performance metrics, and configurable practice starts.
+- Implemented `PracticeIsland.tsx` mounted in `/practice`. Features full keyboard shortcuts, bilingual toggle, KaTeX math formatting, instant feedback option styling, explanation display, bookmark toggle, and finish flow.
+- Implemented `ResultIsland.tsx` mounted in `/result`. Shows performance breakdown, score, topic accuracy delta, and completes study plan item if linked.
+- Implemented `PlanIsland.tsx` mounted in `/plan`. Interactive goal modification, progress tracking, and smart item navigation.
+- Implemented `RevisionIsland.tsx` mounted in `/revision`. Full SRS workflow with spaced interval promotions/resets and B1 study plan item integration.
+- Verification: 17/17 vitest tests pass, `astro check && tsc --noEmit` 0 errors, 23 static pages built.
+
+**Stage result:** ✅ Stage W4 complete. Ready to proceed with Stage W5.
 
 ## Stage W5 — Mock tests & CBT (W3 §11–14, W4)
 - [ ] W5.1 Mock tests `/mock` (header band, resume/discard, test rows with shortfall, cross-exam confirm, attempts table, trend).
@@ -169,3 +182,5 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 | 2026-11-30 | W0 | Orientation complete: read W0-W4 specs & prototype; branch renamed to `website-ui`; baseline recorded (13/13 vitest tests passing, 0 check errors, 17 pages built, 4,568 questions). |
 | 2026-11-30 | W1 | Website tokens and design system: global.css updated with website tokens, plus-jakarta-sans uninstalled, shadcn components (button, badge, card, tabs) restyled, SiteLayout & ExamLayout created, kitchen sink re-themed; all checks passing. |
 | 2026-11-30 | W2 | Site chrome & foundations complete: SiteHeader, MegaMenu, MobileMenu, CommandPalette, SiteFooter, component library (20+ components & charts), 8 engine insights helpers (17/17 tests passing), 23 static pages verified. |
+| 2026-11-30 | W3 | Public pages complete: Home `/` (9 sections, JSON-LD, stats strip, HomeUserHero), All Exams `/exams` (AllExamsView with filter pills and stages), Exam pages `/exam/[slug]/` (FactsTable, AnchorTabs, ExamProgressIsland, ExamRightRail); 17/17 tests passing, clean build. |
+| 2026-11-30 | W4 | Dashboard & Learning Flow complete: `/home` (DashboardIsland with 3 plan states, syllabus, mocks, bookmarks), `/topics` & `/difficulty` (SubjectIsland & PracticeSetupPanel), `/practice` (PracticeIsland with shortcuts, bilingual, instant feedback, KaTeX), `/result` (ResultIsland), `/plan` (PlanIsland with streak), `/revision` (RevisionIsland with Leitner ladder & B1 fix); 17/17 tests passing, 0 check errors. |
