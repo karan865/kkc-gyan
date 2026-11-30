@@ -6,6 +6,7 @@
     "jsx": "react-jsx",
     "jsxImportSource": "react",
     "paths": {
+      "@/*": ["./src/*"],
       "react-native": ["./src/shims/react-native.d.ts"],
       "@react-native-async-storage/async-storage": ["./src/shims/async-storage.ts"],
       "react-native-safe-area-context": ["./src/shims/safe-area.tsx"]

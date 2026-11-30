@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +25,7 @@ export default defineConfig({
         !page.includes('/mock/test') &&
         !page.includes('/mock/result') &&
         !page.includes('/mock/review') &&
+        !page.includes('/dev') &&
         !page.includes('/404'),
     }),
     AstroPWA({
@@ -73,8 +75,10 @@ export default defineConfig({
     }),
   ],
   vite: {
+    plugins: [tailwindcss()],
     resolve: {
       alias: {
+        '@': path.resolve(__dirname, 'src'),
         'react-native': 'react-native-web',
         '@react-native-async-storage/async-storage': path.resolve(
           __dirname,

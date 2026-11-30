@@ -22,16 +22,18 @@ Verification standard for every UI task: `npm run check` + `npm run build` pass,
 **Stage result:** ✅ Complete (2026-11-30)
 
 ## Stage D1 — Tooling & design tokens (D2 §2–3, D1)
-- [ ] D1.1 Install Tailwind v4 + `@tailwindcss/vite`; add the plugin and the `@` alias to `astro.config.mjs` (keep the RN aliases for now).
-- [ ] D1.2 Initialise shadcn/ui (`components.json`, `src/lib/utils.ts`) and add the component list from D2 §2. Record the method used (CLI or manual).
-- [ ] D1.3 Install lucide-react, motion, recharts, canvas-confetti and the 4 Fontsource packages. Pin exact versions and record them in the Decisions log.
-- [ ] D1.4 Rewrite `src/styles/global.css` with all light and dark tokens (copied from `prototype/styles.css`), the shadcn variable mapping, `@theme inline`, the dark custom variant, base styles (body bg/text, focus ring, selection colour, scrollbar styling) and `.hi` / `.num` utilities.
-- [ ] D1.5 Rewrite `AppLayout.astro`: fonts import, theme-boot inline script (no flash), meta/OG as before, no 520 px column, `noindex` prop, skip-to-content link.
-- [ ] D1.6 Customise shadcn variants to D1 §6 (button: default/secondary/ghost/outline/destructive/white/glass/success + sizes; badge tones; card radius 16).
-- [ ] D1.7 Build a temporary `/dev/kitchen-sink` page (excluded from the sitemap, removed in D8) showing every component in both themes. Screenshot it.
+- [x] D1.1 Install Tailwind v4 + `@tailwindcss/vite`; add the plugin and the `@` alias to `astro.config.mjs` (keep the RN aliases for now). — ✅ 2026-11-30 (`tailwindcss@4.3.5`, `@tailwindcss/vite@4.3.5`, `@` alias in `astro.config.mjs` + `tsconfig.json` without `baseUrl`)
+- [x] D1.2 Initialise shadcn/ui (`components.json`, `src/lib/utils.ts`) and add the component list from D2 §2. Record the method used (CLI or manual). — ✅ 2026-11-30 (Added `components.json` + `src/lib/utils.ts` and installed all 22 requested shadcn primitives/25 files via `npx shadcn@4.23.1 add ...`; patched `sonner.tsx` to observe `[data-theme]` cleanly and removed `next-themes`)
+- [x] D1.3 Install lucide-react, motion, recharts, canvas-confetti and the 4 Fontsource packages. Pin exact versions and record them in the Decisions log. — ✅ 2026-11-30 (All pinned without `^` in `package.json` & logged as `DD4`)
+- [x] D1.4 Rewrite `src/styles/global.css` with all light and dark tokens (copied from `prototype/styles.css`), the shadcn variable mapping, `@theme inline`, the dark custom variant, base styles (body bg/text, focus ring, selection colour, scrollbar styling) and `.hi` / `.num` utilities. — ✅ 2026-11-30 (Tokens, `@theme inline`, `@custom-variant dark`, focus ring, scrollbar, `.hi`/`.num`/`.mono`)
+- [x] D1.5 Rewrite `AppLayout.astro`: fonts import, theme-boot inline script (no flash), meta/OG as before, no 520 px column, `noindex` prop, skip-to-content link. — ✅ 2026-11-30 (Self-hosted 4 Fontsource packages, inline `pref:theme` boot script, skip-to-content link, dropped `.app-shell` 520px column)
+- [x] D1.6 Customise shadcn variants to D1 §6 (button: default/secondary/ghost/outline/destructive/white/glass/success + sizes; badge tones; card radius 16). — ✅ 2026-11-30 (Customized `button.tsx`, `badge.tsx`, `card.tsx`, `sonner.tsx`)
+- [x] D1.7 Build a temporary `/dev/kitchen-sink` page (excluded from the sitemap, removed in D8) showing every component in both themes. Screenshot it. — ✅ 2026-11-30 (`check` 0 errors, `test` 13/13, `build` 17 pages, `/dev` excluded from `sitemap-0.xml`; Playwright 1440×900, 1280×800 & 390×844 in light + dark 0 overflow, 0 errors; visually verified screenshots `kitchen-light.png` & `kitchen-dark.png`)
 
 **Notes:**
-**Stage result:**
+- `npx shadcn@latest add` (`shadcn@4.23.1`) generated `cn` package imports and a `next-themes` import in `sonner.tsx`; we created `src/lib/utils.ts`, rewrote `sonner.tsx` to observe `document.documentElement.dataset.theme` via `MutationObserver`, and uninstalled `next-themes`.
+- Note Vite reported a `> 500 kB` chunk warning when bundling the kitchen-sink (which imports Recharts + Motion + all 25 components eagerly); production screens will lazy-load Recharts and KaTeX per `D2 §9`.
+**Stage result:** ✅ Complete (2026-11-30)
 
 ## Stage D2 — App foundation (D2 §4–7)
 - [ ] D2.1 `DesktopApp.tsx` with providers (Exam, Language, Theme, Prefs, Confirm, Tooltip, Toaster), bootstrap (storage + hierarchy in parallel, storage-mode warning), layout switch, lazy screen loading, and the `{ navigation, route }` contract.
@@ -150,6 +152,7 @@ Verification standard for every UI task: `npm run check` + `npm run build` pass,
 | DD1 | Desktop UI rebuilt with Tailwind v4 + shadcn/ui; engine, data and API layer kept unchanged | Owner wants a premium desktop UI with the same features; the engine is already tested | 2026-11-30 |
 | DD2 | Mock answers default to strict "real exam" saving (Save & Next), auto-save available as a setting | Owner asked for a real-exam feel; mobile behaviour kept as an option | 2026-11-30 |
 | DD3 | Marked questions moved from a Home tab to `/bookmarks`; Topics + Difficulty merged into `/topics` with a setup panel | Desktop master–detail layouts; old routes kept for deep links | 2026-11-30 |
+| DD4 | Pinned D1 UI dependencies: `tailwindcss@4.3.5`, `@tailwindcss/vite@4.3.5`, `lucide-react@1.84.0`, `motion@14.14.0`, `recharts@3.8.0`, `canvas-confetti@1.9.4`, `@types/canvas-confetti@1.9.0`, `@fontsource-variable/{inter,plus-jakarta-sans,noto-sans-devanagari,jetbrains-mono}@5.3.0`, `cmdk@1.1.1`, `cn@0.5.2`, `radix-ui@1.8.1`, `sonner@2.0.8`, `class-variance-authority@0.7.1`; removed `next-themes` | Satisfies D0 rule 5 (exact pinned versions), avoids Next.js-specific `next-themes` in Astro, and matches shadcn CLI (`4.23.1`) generated component primitives | 2026-11-30 |
 
 ## Progress Log
 
@@ -157,3 +160,4 @@ Verification standard for every UI task: `npm run check` + `npm run build` pass,
 |---|---|---|
 | 2026-11-30 | Docs | Desktop redesign docs D0–D6 + 17-page HTML prototype created by Claude Code. |
 | 2026-11-30 | Stage D0 | Read D0–D4 & 01_APP_ANALYSIS, captured 18 prototype HTML views at 1440×900, verified baseline (13 tests, 16 pages, 4,568 Qs), created branch `desktop-ui`. |
+| 2026-11-30 | Stage D1 | Installed & pinned Tailwind v4, shadcn/ui (25 files), Fontsource fonts, Lucide, Motion, Recharts, Canvas Confetti; rewrote `global.css` + `AppLayout.astro`; verified `/dev/kitchen-sink` across 1440/1280/390 in light & dark themes. |
