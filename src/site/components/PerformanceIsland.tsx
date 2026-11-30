@@ -464,12 +464,11 @@ function PerformanceInner() {
                   <text
                     x={x + barWidth / 2}
                     y="185"
-                    fontSize="12"
+                    fontSize="11"
                     fill="var(--text-2)"
                     textAnchor="middle"
-                    className="truncate"
                   >
-                    {sub.subjectName}
+                    {sub.subjectName.length > 15 ? sub.subjectName.slice(0, 13) + '…' : sub.subjectName}
                   </text>
                 </g>
               );
@@ -510,7 +509,7 @@ function PerformanceInner() {
                       : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-[var(--surface-2)]'
                   }`}
                 >
-                  {s.subjectName.split(' ')[0]}
+                  {s.subjectName.length > 18 ? s.subjectName.slice(0, 16) + '…' : s.subjectName}
                 </button>
               ))}
             </div>

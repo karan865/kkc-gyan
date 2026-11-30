@@ -21,19 +21,20 @@ interface BarBySubjectProps {
   height?: number;
 }
 
-export function BarBySubject({ data, height = 240 }: BarBySubjectProps) {
+export function BarBySubject({ data, height = 260 }: BarBySubjectProps) {
   return (
     <div className="w-full" style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 25 }}>
+        <BarChart data={data} margin={{ top: 10, right: 10, left: -20, bottom: 50 }}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="var(--border)" />
           <XAxis
             dataKey="subjectName"
             interval={0}
-            angle={-20}
+            angle={-30}
             textAnchor="end"
             tickLine={false}
             axisLine={false}
+            tickFormatter={(val: string) => (val.length > 15 ? val.slice(0, 13) + '…' : val)}
             tick={{ fontSize: 10.5, fill: 'var(--text-3)' }}
           />
           <YAxis

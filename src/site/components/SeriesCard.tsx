@@ -30,10 +30,10 @@ export function SeriesCard({
 }: SeriesCardProps) {
   const buttonGradient =
     accentVariant === 'green'
-      ? 'bg-[linear-gradient(135deg,#059669,#22c55e)] hover:brightness-105'
+      ? 'bg-gradient-to-r from-emerald-600 to-green-500 hover:brightness-105 text-white'
       : accentVariant === 'violet'
-        ? 'bg-[linear-gradient(135deg,#7c3aed,#ec4899)] hover:brightness-105'
-        : 'bg-[linear-gradient(135deg,#2563eb,#06b6d4)] hover:brightness-105';
+        ? 'bg-gradient-to-r from-purple-600 to-pink-500 hover:brightness-105 text-white'
+        : 'bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-105 text-white';
 
   return (
     <div

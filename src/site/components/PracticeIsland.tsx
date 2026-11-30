@@ -62,11 +62,11 @@ function PracticeInner() {
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const topId = params.get('topicId') || 'mixed';
+    const topId = params.get('topicId') || '';
     const diff = (params.get('difficulty') as any) || 'Medium';
     const count = parseInt(params.get('count') || '5', 10);
     const planItem = params.get('studyPlanItemId');
-    const subId = params.get('subjectId') || 'mini-mock';
+    const subId = params.get('subjectId') || '';
 
     setTopicId(topId);
     setDifficulty(diff);
@@ -76,8 +76,8 @@ function PracticeInner() {
     // Start practice test
     practiceApi
       .startPractice({
-        topicId: topId,
-        subjectId: subId,
+        topicId: topId || 'mixed',
+        subjectId: subId || 'quantitative-aptitude',
         difficulty: diff,
         count,
         examId: activeExam.slug,
@@ -90,6 +90,9 @@ function PracticeInner() {
         }
         setQuestions(res.questions);
         setSelectionInfo(res.selectionInfo || null);
+        if ((res.questions[0] as any)?.topicName) {
+          setTopicName((res.questions[0] as any).topicName);
+        }
 
         // Check bookmarks
         mockTestApi
@@ -124,7 +127,7 @@ function PracticeInner() {
   }, [loading, error, questions.length]);
 
   const currentQ = questions[currentIndex];
-  const isCurrentMarked = currentQ ? !!markedIds[currentQ._id] : false;
+  const isCurrentMarked = currentQ ? !!markedIds[currentQ._id || (currentQ as any).id] : false;
 
   const handleSelectOption = async (choice: OptionChoice) => {
     if (selectedOption || submitting || !currentQ) return;
@@ -132,7 +135,7 @@ function PracticeInner() {
     setSubmitting(true);
 
     try {
-      const qId = currentQ._id;
+      const qId = currentQ._id || (currentQ as any).id;
       const res = await practiceApi.answerQuestion({
         questionId: qId,
         selectedAnswer: choice,
@@ -152,20 +155,22 @@ function PracticeInner() {
           question: currentQ,
           selectedOption: choice,
           isCorrect: isCorr,
-          marksAwarded: res.marks ?? (isCorr ? 2 : 0),
+          marksAwarded: (res as any).marksAwarded ?? res.marks ?? (isCorr ? 2 : 0),
         },
       ]);
     } catch {
       // Offline fallback evaluation
-      const isCorr = false;
-      setWrongCount((w) => w + 1);
+      const isCorr = choice === (currentQ as any).correctAnswer;
+      if (isCorr) setCorrectCount((c) => c + 1);
+      else setWrongCount((w) => w + 1);
 
       setAnswerResult({
-        isCorrect: false,
+        isCorrect: isCorr,
         selectedAnswer: choice,
-        correctAnswer: 'A',
-        explanation: 'Evaluated offline.',
-        marks: 0,
+        correctAnswer: (currentQ as any).correctAnswer || choice,
+        explanation: (currentQ as any).explanation || '',
+        explanation_hi: (currentQ as any).explanation_hi,
+        marks: isCorr ? 2 : 0,
       });
 
       setBreakdown((prev) => [
@@ -173,8 +178,8 @@ function PracticeInner() {
         {
           question: currentQ,
           selectedOption: choice,
-          isCorrect: false,
-          marksAwarded: 0,
+          isCorrect: isCorr,
+          marksAwarded: isCorr ? 2 : 0,
         },
       ]);
     } finally {
@@ -342,7 +347,7 @@ function PracticeInner() {
               >
                 {difficulty}
               </Badge>
-              {selectionInfo && selectionInfo.unseenCount > 0 && (
+              {Boolean(selectionInfo && selectionInfo.unseenCount > 0) && (
                 <Badge variant="info" className="text-xs">✨ Fresh questions</Badge>
               )}
             </div>
@@ -394,12 +399,12 @@ function PracticeInner() {
             <div className="space-y-3">
               {(!isHindi || isBoth) && (
                 <div className="font-display text-base sm:text-lg font-semibold text-[var(--text)] leading-relaxed">
-                  <RichText text={currentQ.questionText} />
+                  <RichText text={currentQ.questionText || (currentQ as any).textEn || ''} />
                 </div>
               )}
-              {(isHindi || isBoth) && currentQ.questionText_hi && (
+              {(isHindi || isBoth) && (currentQ.questionText_hi || (currentQ as any).textHi) && (
                 <div className="text-base text-[var(--text-2)] leading-relaxed font-hindi">
-                  <RichText text={currentQ.questionText_hi} />
+                  <RichText text={currentQ.questionText_hi || (currentQ as any).textHi || ''} />
                 </div>
               )}
             </div>
@@ -408,8 +413,8 @@ function PracticeInner() {
           {/* Options */}
           <div className="space-y-3">
             {(['A', 'B', 'C', 'D'] as OptionChoice[]).map((optKey, idx) => {
-              const optTextEn = (currentQ as any)[`option${optKey}`] || '';
-              const optTextHi = (currentQ as any)[`option${optKey}_hi`] || '';
+              const optTextEn = (currentQ as any)[`option${optKey}`] ?? (currentQ as any).options?.[optKey] ?? '';
+              const optTextHi = (currentQ as any)[`option${optKey}_hi`] ?? (currentQ as any).optionsHi?.[optKey] ?? '';
 
               const isPicked = selectedOption === optKey;
               const isCorrectAnswer = answerResult?.correctAnswer === optKey;
@@ -491,14 +496,14 @@ function PracticeInner() {
                 <Lightbulb className="size-4" />
                 Explanation
               </div>
-              {answerResult.explanation && (
+              {(answerResult.explanation || (answerResult as any).explanationEn) && (
                 <div className="text-sm text-[var(--text)] leading-relaxed">
-                  <RichText text={answerResult.explanation} />
+                  <RichText text={answerResult.explanation || (answerResult as any).explanationEn} />
                 </div>
               )}
-              {answerResult.explanation_hi && (
+              {(answerResult.explanation_hi || (answerResult as any).explanationHi) && (
                 <div className="text-xs text-[var(--text-2)] leading-relaxed font-hindi pt-1 border-t border-[var(--border)]">
-                  <RichText text={answerResult.explanation_hi} />
+                  <RichText text={answerResult.explanation_hi || (answerResult as any).explanationHi} />
                 </div>
               )}
             </div>
@@ -614,3 +619,4 @@ export function PracticeIsland() {
     </SiteProviders>
   );
 }
+

@@ -1,12 +1,15 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteLayout from "../layouts/SiteLayout.astro";
 import { BookmarksIsland } from '../site/components/BookmarksIsland';
 ---
 
 <SiteLayout
-  title="Bookmarks & Saved Questions | SSC CGL Practice"
-  description="Review all bookmarked questions from practice sessions and marked mock test solutions."
+  title="Bookmarks & Marked Questions | SSC CGL Practice"
+  description="Review all bookmarked questions and marked mock test solutions."
+  noindex={true}
   activePage="more"
 >
-  <BookmarksIsland client:only="react" />
+  <main id="main-content" class="min-h-screen">
+    <BookmarksIsland client:only="react" />
+  </main>
 </SiteLayout>

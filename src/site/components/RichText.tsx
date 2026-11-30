@@ -3,7 +3,8 @@ import katex from 'katex';
 import 'katex/dist/katex.min.css';
 
 interface RichTextProps {
-  text: string;
+  text?: string;
+  content?: string;
   className?: string;
   lang?: string;
   inline?: boolean;
@@ -38,21 +39,22 @@ function tokenizeMath(input: string): Token[] {
   return tokens;
 }
 
-export function RichText({ text, className = '', lang, inline = false }: RichTextProps) {
-  if (!text) return null;
+export function RichText({ text, content, className = '', lang, inline = false }: RichTextProps) {
+  const raw = text ?? content ?? '';
+  if (!raw) return null;
 
-  const hasMath = text.includes('$');
+  const hasMath = raw.includes('$');
   const Comp = inline ? 'span' : 'div';
 
   if (!hasMath) {
     return (
       <Comp className={className} lang={lang}>
-        {text}
+        {raw}
       </Comp>
     );
   }
 
-  const tokens = tokenizeMath(text);
+  const tokens = tokenizeMath(raw);
 
   return (
     <Comp className={className} lang={lang}>

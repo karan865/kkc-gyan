@@ -12,10 +12,10 @@ interface StatCardProps {
 }
 
 const TONE_STRIPS = {
-  blue: 'before:bg-[linear-gradient(90deg,#2563eb,#06b6d4)] bg-[linear-gradient(160deg,#eff6ff,#fff_65%)] dark:bg-[var(--surface)]',
-  green: 'before:bg-[linear-gradient(90deg,#16a34a,#84cc16)] bg-[linear-gradient(160deg,#ecfdf5,#fff_65%)] dark:bg-[var(--surface)]',
-  orange: 'before:bg-[linear-gradient(90deg,#ea580c,#f59e0b)] bg-[linear-gradient(160deg,#fff7ed,#fff_65%)] dark:bg-[var(--surface)]',
-  violet: 'before:bg-[linear-gradient(90deg,#7c3aed,#ec4899)] bg-[linear-gradient(160deg,#f5f3ff,#fff_65%)] dark:bg-[var(--surface)]',
+  blue: 'before:bg-gradient-to-r before:from-blue-600 before:to-cyan-500 bg-gradient-to-br from-blue-50/80 via-white to-white dark:bg-[var(--surface)]',
+  green: 'before:bg-gradient-to-r before:from-emerald-600 before:to-lime-500 bg-gradient-to-br from-emerald-50/80 via-white to-white dark:bg-[var(--surface)]',
+  orange: 'before:bg-gradient-to-r before:from-orange-600 before:to-amber-500 bg-gradient-to-br from-orange-50/80 via-white to-white dark:bg-[var(--surface)]',
+  violet: 'before:bg-gradient-to-r before:from-purple-600 before:to-pink-500 bg-gradient-to-br from-purple-50/80 via-white to-white dark:bg-[var(--surface)]',
 };
 
 export function StatCard({

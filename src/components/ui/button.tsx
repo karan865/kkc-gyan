@@ -9,9 +9,9 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-[var(--grad-cta)] text-white shadow-[var(--sh-green)] hover:bg-[linear-gradient(135deg,#16a34a,#15803d)] hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-12px_rgba(22,163,74,0.6)] after:content-[''] after:absolute after:top-0 after:-left-[60%] after:w-[40%] after:h-full after:bg-[linear-gradient(100deg,transparent,rgba(255,255,255,0.45),transparent)] after:skew-x-[-20deg] hover:after:left-[130%] after:transition-[left] after:duration-600",
+          "bg-emerald-600 bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-[var(--sh-green)] hover:from-emerald-600 hover:to-green-700 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-12px_rgba(22,163,74,0.6)] after:content-[''] after:absolute after:top-0 after:-left-[60%] after:w-[40%] after:h-full after:bg-[linear-gradient(100deg,transparent,rgba(255,255,255,0.45),transparent)] after:skew-x-[-20deg] hover:after:left-[130%] after:transition-[left] after:duration-600",
         primary:
-          "bg-[var(--grad-cta)] text-white shadow-[var(--sh-green)] hover:bg-[linear-gradient(135deg,#16a34a,#15803d)] hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-12px_rgba(22,163,74,0.6)] after:content-[''] after:absolute after:top-0 after:-left-[60%] after:w-[40%] after:h-full after:bg-[linear-gradient(100deg,transparent,rgba(255,255,255,0.45),transparent)] after:skew-x-[-20deg] hover:after:left-[130%] after:transition-[left] after:duration-600",
+          "bg-emerald-600 bg-gradient-to-r from-emerald-500 to-green-600 text-white shadow-[var(--sh-green)] hover:from-emerald-600 hover:to-green-700 hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-12px_rgba(22,163,74,0.6)] after:content-[''] after:absolute after:top-0 after:-left-[60%] after:w-[40%] after:h-full after:bg-[linear-gradient(100deg,transparent,rgba(255,255,255,0.45),transparent)] after:skew-x-[-20deg] hover:after:left-[130%] after:transition-[left] after:duration-600",
         outline:
           "border border-[1.5px] border-[var(--brand)] bg-transparent text-[var(--brand)] shadow-[var(--sh-xs)] hover:bg-[var(--brand-50)] hover:text-[var(--brand-hover)] hover:-translate-y-0.5 hover:shadow-[var(--sh-card)]",
         "outline-brand":

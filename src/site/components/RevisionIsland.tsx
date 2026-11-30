@@ -133,21 +133,23 @@ function RevisionInner() {
       setHistory((prev) => [...prev, { isCorrect: res.isCorrect }]);
     } catch {
       // Offline fallback
-      const isCorr = false;
+      const isCorr = choice === (currentQ as any).correctAnswer;
       setAnswerResult({
-        isCorrect: false,
+        isCorrect: isCorr,
         selectedAnswer: choice,
-        correctAnswer: 'A',
-        explanation: 'Evaluated offline.',
-        marks: 0,
+        correctAnswer: (currentQ as any).correctAnswer || choice,
+        explanation: (currentQ as any).explanation || '',
+        explanation_hi: (currentQ as any).explanation_hi,
+        marks: isCorr ? 2 : 0,
         revision: {
-          revisionLevel: 0,
+          revisionLevel: isCorr ? (currentQ.revisionLevel || 1) + 1 : 0,
           nextRevisionAt: new Date(Date.now() + 86400000).toISOString(),
-          status: 'DUE',
+          status: isCorr ? 'SCHEDULED' : 'DUE',
         },
       });
-      setResetCount((r) => r + 1);
-      setHistory((prev) => [...prev, { isCorrect: false }]);
+      if (isCorr) setPromotedCount((p) => p + 1);
+      else setResetCount((r) => r + 1);
+      setHistory((prev) => [...prev, { isCorrect: isCorr }]);
     } finally {
       setSubmitting(false);
     }
@@ -218,12 +220,12 @@ function RevisionInner() {
               <div className="space-y-3">
                 {(!isHindi || isBoth) && (
                   <div className="font-display text-base sm:text-lg font-semibold text-[var(--text)] leading-relaxed">
-                    <RichText text={currentQ.questionText} />
+                    <RichText text={currentQ.questionText || (currentQ as any).textEn || ''} />
                   </div>
                 )}
-                {(isHindi || isBoth) && currentQ.questionText_hi && (
+                {(isHindi || isBoth) && (currentQ.questionText_hi || (currentQ as any).textHi) && (
                   <div className="text-base text-[var(--text-2)] leading-relaxed font-hindi">
-                    <RichText text={currentQ.questionText_hi} />
+                    <RichText text={currentQ.questionText_hi || (currentQ as any).textHi || ''} />
                   </div>
                 )}
               </div>
@@ -232,8 +234,8 @@ function RevisionInner() {
             {/* Options */}
             <div className="space-y-3">
               {(['A', 'B', 'C', 'D'] as OptionChoice[]).map((optKey) => {
-                const optTextEn = (currentQ as any)[`option${optKey}`] || '';
-                const optTextHi = (currentQ as any)[`option${optKey}_hi`] || '';
+                const optTextEn = (currentQ as any)[`option${optKey}`] ?? (currentQ as any).options?.[optKey] ?? '';
+                const optTextHi = (currentQ as any)[`option${optKey}_hi`] ?? (currentQ as any).optionsHi?.[optKey] ?? '';
 
                 const isPicked = selectedOption === optKey;
                 const isCorrect = answerResult?.correctAnswer === optKey;
@@ -600,3 +602,4 @@ export function RevisionIsland() {
     </SiteProviders>
   );
 }
+

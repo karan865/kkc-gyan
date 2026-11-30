@@ -1,5 +1,5 @@
 ---
-import ExamLayout from '../../layouts/ExamLayout.astro';
+import ExamLayout from "../../layouts/ExamLayout.astro";
 import { CbtInstructions } from '../../site/components/CbtInstructions';
 ---
 
@@ -8,5 +8,7 @@ import { CbtInstructions } from '../../site/components/CbtInstructions';
   description="Computer-based test simulation instructions for candidates."
   noindex={true}
 >
-  <CbtInstructions client:only="react" />
+  <main id="main-content" class="min-h-screen bg-[#f3f5f9]">
+    <CbtInstructions client:only="react" />
+  </main>
 </ExamLayout>

@@ -36,15 +36,13 @@ export function PracticeSetupPanel({
     } else if (isCritical) {
       setDifficulty('Easy');
     }
-  }, [initialDifficulty, isCritical, topic?._id]);
+  }, [initialDifficulty, isCritical, topic?._id, topic?.slug]);
 
   const handleStart = () => {
     if (!topic) return;
+    const tId = topic._id || topic.slug;
     const params = new URLSearchParams();
-    params.set('topicId', topic.slug);
-    if (topic.subjectId) {
-      params.set('subjectId', topic.subjectId);
-    }
+    params.set('topicId', tId);
     params.set('difficulty', difficulty);
     params.set('count', testSize.toString());
     if (studyPlanItemId) {
@@ -219,3 +217,4 @@ export function PracticeSetupPanel({
     </aside>
   );
 }
+

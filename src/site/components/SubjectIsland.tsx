@@ -44,7 +44,7 @@ function SubjectInner() {
       setPerf(perfSummary);
 
       if (targetTopicId) {
-        const foundTopic = topList.find((t) => t._id === targetTopicId);
+        const foundTopic = topList.find((t) => (t._id || t.slug) === targetTopicId);
         if (foundTopic) {
           setSelectedTopic(foundTopic);
         } else if (topList.length > 0) {
@@ -73,7 +73,8 @@ function SubjectInner() {
 
   // Filter topics
   const filteredTopics = topics.filter((t) => {
-    const tMetric = perf?.topics?.find((m) => m.topicId === t._id);
+    const tId = t._id || t.slug;
+    const tMetric = perf?.topics?.find((m) => m.topicId === tId);
     if (filter === 'all') return true;
     if (filter === 'weak') {
       return tMetric?.status === 'CRITICAL' || tMetric?.status === 'NEEDS_PRACTICE';
@@ -85,7 +86,7 @@ function SubjectInner() {
   });
 
   const selectedMetric = selectedTopic
-    ? perf?.topics?.find((m) => m.topicId === selectedTopic._id) || null
+    ? perf?.topics?.find((m) => m.topicId === (selectedTopic._id || selectedTopic.slug)) || null
     : null;
 
   return (
@@ -220,8 +221,9 @@ function SubjectInner() {
               </thead>
               <tbody className="divide-y divide-[var(--border)]">
                 {filteredTopics.map((t, idx) => {
-                  const isSelected = selectedTopic?._id === t._id;
-                  const tMetric = perf?.topics?.find((m) => m.topicId === t._id);
+                  const topicId = t._id || t.slug;
+                  const isSelected = (selectedTopic?._id || selectedTopic?.slug) === topicId;
+                  const tMetric = perf?.topics?.find((m) => m.topicId === topicId);
                   const accuracy = tMetric?.attempted ? Math.round(tMetric.accuracy) : null;
                   const isCritical = tMetric?.status === 'CRITICAL';
                   const isWeak = tMetric?.status === 'NEEDS_PRACTICE';
@@ -230,7 +232,7 @@ function SubjectInner() {
 
                   return (
                     <tr
-                      key={t._id}
+                      key={topicId}
                       onClick={() => setSelectedTopic(t)}
                       className={`cursor-pointer transition-colors ${
                         isSelected
@@ -297,11 +299,15 @@ function SubjectInner() {
                         ) : (
                           <Button
                             size="sm"
-                            variant="ghost"
+                            variant="outline"
                             disabled={!hasQuestions}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedTopic(t);
+                            }}
                             className="text-xs"
                           >
-                            Practice
+                            Select
                           </Button>
                         )}
                       </td>
@@ -334,3 +340,4 @@ export function SubjectIsland() {
     </SiteProviders>
   );
 }
+

@@ -1,12 +1,15 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
+import SiteLayout from "../layouts/SiteLayout.astro";
 import { SettingsIsland } from '../site/components/SettingsIsland';
 ---
 
 <SiteLayout
-  title="Settings & Local Data | SSC CGL Practice"
-  description="Manage active examination, theme, bilingual preferences, answer saving mode, and backup/restore progress."
+  title="Settings & Data | SSC CGL Practice"
+  description="Manage theme, language, answer mode, and backup/restore progress."
+  noindex={true}
   activePage="more"
 >
-  <SettingsIsland client:only="react" />
+  <main id="main-content" class="min-h-screen">
+    <SettingsIsland client:only="react" />
+  </main>
 </SiteLayout>
