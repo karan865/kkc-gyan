@@ -1,12 +1,12 @@
 ---
-import AppLayout from '../../layouts/AppLayout.astro';
-import { ScreenHost } from '../../app/ScreenHost';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { MockReviewIsland } from '../../site/components/MockReviewIsland';
 ---
 
-<AppLayout
-  title="Mock Test Review | SSC CGL & JPSC Practice"
-  description="Detailed solutions and filterable review of your mock test attempt."
+<SiteLayout
+  title="Mock Solutions & Explanations | SSC CGL & JPSC Practice"
+  description="Step-by-step bilingual solutions, formulas, and explanations for every question in your mock test."
   noindex={true}
 >
-  <ScreenHost screen="MockReview" client:only="react" />
-</AppLayout>
+  <MockReviewIsland client:only="react" />
+</SiteLayout>

@@ -1,12 +1,12 @@
 ---
-import AppLayout from '../../layouts/AppLayout.astro';
-import { ScreenHost } from '../../app/ScreenHost';
+import ExamLayout from '../../layouts/ExamLayout.astro';
+import { CbtExamIsland } from '../../site/components/CbtExamIsland';
 ---
 
-<AppLayout
-  title="Mock Test Arena | SSC CGL & JPSC Practice"
-  description="Live timed 100-question mock test simulator."
+<ExamLayout
+  title="CBT Mock Exam Arena | Practice Simulation"
+  description="Computer-based timed mock test interface with sectional timers and question palette."
   noindex={true}
 >
-  <ScreenHost screen="MockTest" client:only="react" />
-</AppLayout>
+  <CbtExamIsland client:only="react" />
+</ExamLayout>
