@@ -43,17 +43,23 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 **Stage result:** ✅ Stage W1 complete. Ready to proceed with Stage W2.
 
 ## Stage W2 — Site chrome & foundation (W1 §4–6, W2)
-- [ ] W2.1 `SiteHeader` (logo, nav with active state + badges, Exams mega menu with hover/keyboard, More menu with the dark-mode toggle, search trigger, language menu, My Dashboard button, mobile hamburger `Sheet`).
-- [ ] W2.2 `CommandPalette` (Ctrl/⌘ K and `/`) + global shortcuts + shortcuts dialog (`?`).
-- [ ] W2.3 `SiteFooter.astro` (5 columns, bottom bar with live question count from the manifest at build time).
-- [ ] W2.4 `SiteProviders` (Exam, Language, Theme, Prefs, Confirm, Tooltip, Toaster), the cross-island event bus, `bootstrap.ts`, the storage-mode banner, `ExamPickerDialog`.
-- [ ] W2.5 Section/components library: Hero, HeroIllustration (from the prototype SVG), StatsStrip, SectionHead, PillTabs, ExamCard, SeriesCard, TestRow, FeatureCard, ExamHeaderBand, AnchorTabs (scroll-spy), FactsTable, Breadcrumb, CtaBand, StatCard, ProgressRing, Bar, SubjectCard, StatusBadge, EmptyState, ErrorState, RichText (lazy KaTeX), QuestionCard, OptionRow, ExplanationBox, charts.
-- [ ] W2.6 `subjectMeta.ts`, `format.ts`, `search.ts`.
-- [ ] W2.7 `src/engine/insights.ts` + `insightsApi.ts` + `tests/insights.test.ts` (all 8 helpers). Existing tests unchanged and green.
-- [ ] W2.8 Routes: extend `routes.ts`; create every `.astro` page from W2 §4 (with `/exam/ssc-cgl/` and `/exam/jpsc/` static pages); titles, descriptions and noindex; `_redirects`; sitemap filter.
+- [x] W2.1 `SiteHeader` (logo, nav with active state + badges, Exams mega menu with hover/keyboard, More menu with the dark-mode toggle, search trigger, language menu, My Dashboard button, mobile hamburger `Sheet`). — ✅ 2026-11-30 (SiteHeader, MegaMenu, MobileMenu implemented with responsive nav, badges, theme & language switches)
+- [x] W2.2 `CommandPalette` (Ctrl/⌘ K and `/`) + global shortcuts + shortcuts dialog (`?`). — ✅ 2026-11-30 (CommandPalette with hotkeys, static actions, and hierarchy search)
+- [x] W2.3 `SiteFooter.astro` (5 columns, bottom bar with live question count from the manifest at build time). — ✅ 2026-11-30 (navy footer with 5 columns, disclaimer, live manifest question counts)
+- [x] W2.4 `SiteProviders` (Exam, Language, Theme, Prefs, Confirm, Tooltip, Toaster), the cross-island event bus, `bootstrap.ts`, the storage-mode banner, `ExamPickerDialog`. — ✅ 2026-11-30 (all providers, storage banner, exam picker dialog and memoized bootstrap created)
+- [x] W2.5 Section/components library: Hero, HeroIllustration (from the prototype SVG), StatsStrip, SectionHead, PillTabs, ExamCard, SeriesCard, TestRow, FeatureCard, ExamHeaderBand, AnchorTabs (scroll-spy), FactsTable, Breadcrumb, CtaBand, StatCard, ProgressRing, Bar, SubjectCard, StatusBadge, EmptyState, ErrorState, RichText (lazy KaTeX), QuestionCard, OptionRow, ExplanationBox, charts. — ✅ 2026-11-30 (full component & section library built)
+- [x] W2.6 `subjectMeta.ts`, `format.ts`, `search.ts`. — ✅ 2026-11-30 (created in src/site/lib/)
+- [x] W2.7 `src/engine/insights.ts` + `insightsApi.ts` + `tests/insights.test.ts` (all 8 helpers). Existing tests unchanged and green. — ✅ 2026-11-30 (all 8 helpers implemented and verified with 4 new tests; 17/17 vitest tests green)
+- [x] W2.8 Routes: extend `routes.ts`; create every `.astro` page from W2 §4 (with `/exam/ssc-cgl/` and `/exam/jpsc/` static pages); titles, descriptions and noindex; `_redirects`; sitemap filter. — ✅ 2026-11-30 (extended routes.ts, updated sitemap filter and _redirects, built 23 static pages)
 
 **Notes:**
-**Stage result:**
+- Implemented `insights.ts` with all 8 helpers and `insightsApi.ts`. Tested in `tests/insights.test.ts` (17/17 tests passing).
+- Built site chrome (`SiteHeader`, `MegaMenu`, `MobileMenu`, `CommandPalette`, `SiteFooter`).
+- Created section & component library (`HeroIllustration`, `StatsStrip`, `ExamHeaderBand`, `AnchorTabs`, `FactsTable`, `CtaBand`, `SectionHead`, `PillTabs`, `ExamCard`, `SeriesCard`, `TestRow`, `FeatureCard`, `Breadcrumb`, `StatCard`, `ProgressRing`, `Bar`, `SubjectCard`, `StatusBadge`, `EmptyState`, `ErrorState`, `RichText`, `QuestionCard`, `OptionRow`, `ExplanationBox`, and charts).
+- Added static routes for `/exam/[slug]`, `/bookmarks`, `/settings`, `/mock/instructions`, `/exam`.
+- All checks clean: 0 errors in `astro check && tsc --noEmit`, 23 static pages built.
+
+**Stage result:** ✅ Stage W2 complete. Ready to proceed with Stage W3.
 
 ## Stage W3 — Public pages (W3 §2–4)
 - [ ] W3.1 Home `/`: all 9 sections, static HTML, build-time stats, `HomeUserHero` without layout shift, PWA install button, JSON-LD. Matches `prototype/home.html`.
@@ -162,3 +168,4 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 | 2026-11-30 | Docs | Website redesign docs W0–W6 + 16-page HTML prototype created by Claude Code; `Docs/desktop` removed. |
 | 2026-11-30 | W0 | Orientation complete: read W0-W4 specs & prototype; branch renamed to `website-ui`; baseline recorded (13/13 vitest tests passing, 0 check errors, 17 pages built, 4,568 questions). |
 | 2026-11-30 | W1 | Website tokens and design system: global.css updated with website tokens, plus-jakarta-sans uninstalled, shadcn components (button, badge, card, tabs) restyled, SiteLayout & ExamLayout created, kitchen sink re-themed; all checks passing. |
+| 2026-11-30 | W2 | Site chrome & foundations complete: SiteHeader, MegaMenu, MobileMenu, CommandPalette, SiteFooter, component library (20+ components & charts), 8 engine insights helpers (17/17 tests passing), 23 static pages verified. |

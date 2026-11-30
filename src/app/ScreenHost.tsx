@@ -190,6 +190,16 @@ async function loadScreenModule(screen: ScreenName): Promise<React.ComponentType
     Revision: () => import('../mobile/screens/RevisionScreen').then((m) => m.RevisionScreen),
     DailyStudyPlan: () =>
       import('../mobile/screens/DailyStudyPlanScreen').then((m) => m.DailyStudyPlanScreen),
+    Home: () => import('../mobile/screens/SplashScreen').then((m) => m.SplashScreen),
+    Exams: () =>
+      import('../mobile/screens/ExamSelectionScreen').then((m) => m.ExamSelectionScreen),
+    Exam: () =>
+      import('../mobile/screens/ExamSelectionScreen').then((m) => m.ExamSelectionScreen),
+    Dashboard: () => import('../mobile/screens/SubjectsScreen').then((m) => m.SubjectsScreen),
+    MockExamInstructions: () =>
+      import('../mobile/screens/MockInstructionsScreen').then((m) => m.MockInstructionsScreen),
+    Bookmarks: () => import('../mobile/screens/SubjectsScreen').then((m) => m.SubjectsScreen),
+    Settings: () => import('../mobile/screens/SubjectsScreen').then((m) => m.SubjectsScreen),
   };
 
   try {

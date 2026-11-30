@@ -4,20 +4,27 @@ export type ScreenName = keyof RootStackParamList;
 
 export const SCREEN_PATHS: Record<ScreenName, string> = {
   Splash: '/',
+  Home: '/',
   Onboarding: '/onboarding',
   ExamSelection: '/exams',
+  Exams: '/exams',
+  Exam: '/exam',
   Subjects: '/home',
+  Dashboard: '/home',
   Topics: '/topics',
   Difficulty: '/difficulty',
   Practice: '/practice',
   Result: '/result',
   MockInstructions: '/mock',
+  MockExamInstructions: '/mock/instructions',
   MockTest: '/mock/test',
   MockResult: '/mock/result',
   MockReview: '/mock/review',
   Performance: '/performance',
   Revision: '/revision',
   DailyStudyPlan: '/plan',
+  Bookmarks: '/bookmarks',
+  Settings: '/settings',
 };
 
 const NUMBER_FIELDS: Partial<Record<ScreenName, Set<string>>> = {
@@ -85,11 +92,16 @@ export function parseParams<T extends ScreenName>(
 
   if (
     screen === 'Splash' ||
+    screen === 'Home' ||
     screen === 'Onboarding' ||
     screen === 'ExamSelection' ||
+    screen === 'Exams' ||
     screen === 'Subjects' ||
+    screen === 'Dashboard' ||
     screen === 'Performance' ||
-    screen === 'DailyStudyPlan'
+    screen === 'DailyStudyPlan' ||
+    screen === 'Bookmarks' ||
+    screen === 'Settings'
   ) {
     return Object.keys(out).length > 0 ? out : undefined;
   }

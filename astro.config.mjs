@@ -20,13 +20,15 @@ export default defineConfig({
     react(),
     sitemap({
       filter: (page) =>
-        !page.includes('/practice') &&
-        !page.includes('/result') &&
-        !page.includes('/mock/test') &&
-        !page.includes('/mock/result') &&
-        !page.includes('/mock/review') &&
-        !page.includes('/dev') &&
-        !page.includes('/404'),
+        page.endsWith('/') &&
+        (page.endsWith('.in/') ||
+          page.includes('/exams/') ||
+          page.includes('/exam/') ||
+          (page.includes('/mock/') &&
+            !page.includes('/mock/test/') &&
+            !page.includes('/mock/result/') &&
+            !page.includes('/mock/review/') &&
+            !page.includes('/mock/instructions/'))),
     }),
     AstroPWA({
       registerType: 'autoUpdate',

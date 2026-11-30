@@ -1,0 +1,19 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Bookmarks & Marked Questions | SSC CGL Practice"
+  description="Review all bookmarked questions and marked mock test solutions."
+  noindex={true}
+  activePage="more"
+>
+  <main id="main-content" class="min-h-screen">
+    <div id="bookmarks-island">
+      <!-- Will be hydrated with BookmarksIsland in Stage W6 -->
+      <div class="container py-12 text-center text-xs text-[var(--text-3)]">
+        Loading bookmarks...
+      </div>
+    </div>
+  </main>
+</SiteLayout>

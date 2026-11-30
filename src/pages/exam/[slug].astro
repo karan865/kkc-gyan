@@ -1,0 +1,29 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { AVAILABLE_EXAMS } from '../../mobile/types/exam';
+
+export function getStaticPaths() {
+  return AVAILABLE_EXAMS.map((exam) => ({
+    params: { slug: exam.slug },
+    props: { exam },
+  }));
+}
+
+const { exam } = Astro.props;
+---
+
+<SiteLayout
+  title={`${exam.name} — Syllabus, Practice & Mock Tests | SSC CGL Practice`}
+  description={`Complete preparation for ${exam.name}: ${exam.tagline}. Full syllabus, topic practice, and real-exam mock tests.`}
+  activePage="exams"
+  preloadHierarchy={true}
+>
+  <main id="main-content" class="min-h-screen">
+    <div id="exam-island-mount" data-slug={exam.slug}>
+      <!-- Will be hydrated with ExamPage in Stage W3 -->
+      <div class="container py-12 text-center text-xs text-[var(--text-3)]">
+        Loading {exam.name} preparation portal...
+      </div>
+    </div>
+  </main>
+</SiteLayout>

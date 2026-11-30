@@ -1,0 +1,96 @@
+import { loadHierarchy } from '../../engine/data';
+
+export interface SearchResultItem {
+  id: string;
+  type: 'exam' | 'subject' | 'topic' | 'page' | 'action';
+  title: string;
+  subtitle: string;
+  url: string;
+  badge?: string;
+  icon?: string;
+}
+
+const STATIC_PAGES: SearchResultItem[] = [
+  { id: 'p-home', type: 'page', title: 'Home', subtitle: 'Marketing & overview', url: '/', icon: 'home' },
+  { id: 'p-dash', type: 'page', title: 'My Dashboard', subtitle: 'Daily goal, streak & overview', url: '/home', icon: 'layout-dashboard' },
+  { id: 'p-mock', type: 'page', title: 'Mock Tests', subtitle: 'Full-length CBT mock tests', url: '/mock', icon: 'timer' },
+  { id: 'p-plan', type: 'page', title: "Today's Study Plan", subtitle: 'Targeted daily checklist', url: '/plan', icon: 'calendar-check-2' },
+  { id: 'p-rev', type: 'page', title: 'Revision Queue', subtitle: 'Spaced repetition mistakes', url: '/revision', icon: 'rotate-ccw' },
+  { id: 'p-perf', type: 'page', title: 'Performance Analytics', subtitle: 'Topic mastery & accuracy', url: '/performance', icon: 'chart-column' },
+  { id: 'p-bm', type: 'page', title: 'Bookmarks & Marked Questions', subtitle: 'Saved question notebook', url: '/bookmarks', icon: 'bookmark' },
+  { id: 'p-set', type: 'page', title: 'Settings', subtitle: 'Theme, language & backups', url: '/settings', icon: 'settings' },
+];
+
+const STATIC_ACTIONS: SearchResultItem[] = [
+  { id: 'a-plan', type: 'action', title: "Start today's plan", subtitle: 'Resume or generate daily goal', url: '/plan', icon: 'play' },
+  { id: 'a-rev', type: 'action', title: 'Start revision session', subtitle: 'Review due mistakes', url: '/revision', icon: 'rotate-ccw' },
+  { id: 'a-mock', type: 'action', title: 'Take a mock test', subtitle: 'Launch real CBT test interface', url: '/mock', icon: 'timer' },
+  { id: 'a-sw-ssc', type: 'action', title: 'Switch to SSC CGL', subtitle: 'Set active exam', url: '/exam/ssc-cgl/', icon: 'award' },
+  { id: 'a-sw-jpsc', type: 'action', title: 'Switch to JPSC CCE', subtitle: 'Set active exam', url: '/exam/jpsc/', icon: 'landmark' },
+];
+
+export async function searchContent(query: string): Promise<SearchResultItem[]> {
+  const q = query.trim().toLowerCase();
+  if (!q) {
+    return [...STATIC_PAGES.slice(0, 4), ...STATIC_ACTIONS.slice(0, 3)];
+  }
+
+  const results: SearchResultItem[] = [];
+
+  // 1. Pages & Actions
+  for (const item of [...STATIC_PAGES, ...STATIC_ACTIONS]) {
+    if (item.title.toLowerCase().includes(q) || item.subtitle.toLowerCase().includes(q)) {
+      results.push(item);
+    }
+  }
+
+  // 2. Hierarchy (Exams, Subjects, Topics)
+  try {
+    const hierarchy = await loadHierarchy();
+
+    for (const exam of hierarchy.exams) {
+      if (exam.name.toLowerCase().includes(q) || exam.slug.toLowerCase().includes(q)) {
+        results.push({
+          id: `exam-${exam.slug}`,
+          type: 'exam',
+          title: exam.name,
+          subtitle: 'Exam syllabus & mock tests',
+          url: `/exam/${exam.slug}/`,
+          icon: exam.icon || 'award',
+        });
+      }
+    }
+
+    for (const sub of hierarchy.subjects) {
+      if (!sub.isActive) continue;
+      if (sub.name.toLowerCase().includes(q) || sub.slug.toLowerCase().includes(q)) {
+        results.push({
+          id: `sub-${sub.slug}`,
+          type: 'subject',
+          title: sub.name,
+          subtitle: `Subject (${typeof sub.examId === 'string' ? sub.examId : sub.examId?.slug || ''})`,
+          url: `/topics?subjectId=${encodeURIComponent(sub.slug)}&subjectName=${encodeURIComponent(sub.name)}`,
+          icon: 'book-open',
+        });
+      }
+    }
+
+    for (const top of hierarchy.topics) {
+      if (!top.isActive) continue;
+      if (top.name.toLowerCase().includes(q) || top.slug.toLowerCase().includes(q)) {
+        results.push({
+          id: `topic-${top.slug}`,
+          type: 'topic',
+          title: top.name,
+          subtitle: `Topic in ${top.subjectId}`,
+          url: `/topics?subjectId=${encodeURIComponent(top.subjectId)}&subjectName=${encodeURIComponent(top.subjectId)}&topicId=${encodeURIComponent(top.slug)}`,
+          icon: 'list-checks',
+        });
+      }
+    }
+  } catch {
+    // If hierarchy isn't loaded yet, return matching static items
+  }
+
+  return results.slice(0, 15);
+}

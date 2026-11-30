@@ -3,12 +3,16 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-devanagari';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import { SiteHeader } from '../site/layout/SiteHeader';
+import SiteFooter from '../site/layout/SiteFooter.astro';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
   preloadHierarchy?: boolean;
+  activePage?: string;
+  hideChrome?: boolean;
 }
 
 const {
@@ -16,6 +20,8 @@ const {
   description = 'Practice 4,568+ bilingual questions with explanations, full-length real-exam mock tests and a smart daily plan. Free, no sign-up — your progress stays on your device.',
   noindex = false,
   preloadHierarchy = true,
+  activePage = '',
+  hideChrome = false,
 } = Astro.props;
 
 const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
@@ -71,13 +77,20 @@ const ogImageUrl = Astro.site ? new URL('/og-image.png', Astro.site).toString() 
       })();
     </script>
   </head>
-  <body class="site">
+  <body class="site min-h-screen flex flex-col">
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-[var(--brand)] focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
     >
       Skip to content
     </a>
-    <slot />
+
+    {!hideChrome && <SiteHeader client:only="react" activePage={activePage} />}
+
+    <div class="flex-1">
+      <slot />
+    </div>
+
+    {!hideChrome && <SiteFooter />}
   </body>
 </html>

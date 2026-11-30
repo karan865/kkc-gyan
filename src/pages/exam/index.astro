@@ -1,0 +1,19 @@
+---
+// Client redirect for /exam?slug=...
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Redirecting to Exam...</title>
+    <script is:inline>
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get('slug') || 'ssc-cgl';
+      window.location.replace(`/exam/${slug}/`);
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="/exam/ssc-cgl/">SSC CGL</a>...</p>
+  </body>
+</html>

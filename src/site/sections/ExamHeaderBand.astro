@@ -1,0 +1,86 @@
+---
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Breadcrumb } from '../components/Breadcrumb';
+import { ArrowRight, Check, Play, Timer } from 'lucide-react';
+
+interface Props {
+  examSlug: string;
+  name: string;
+  icon: string;
+  description: string;
+  questionCount: number;
+  stagesCount: number;
+  mockCount: number;
+  markingTag?: string;
+  isCurrentExam?: boolean;
+}
+
+const {
+  examSlug,
+  name,
+  icon,
+  description,
+  questionCount,
+  stagesCount,
+  mockCount,
+  markingTag = '+2 / -0.50 marking',
+  isCurrentExam = true,
+} = Astro.props;
+
+const defaultPaperSlug = examSlug === 'ssc-cgl' ? 'tier-1' : 'paper-1';
+---
+
+<div class="border-b border-[var(--border)] bg-gradient-to-b from-[var(--brand-50)]/50 via-white to-white dark:from-[#0d1627] dark:via-[var(--bg)] dark:to-[var(--bg)] pt-6 pb-8">
+  <div class="container">
+    <Breadcrumb
+      items={[
+        { label: 'Exams', href: '/exams' },
+        { label: name },
+      ]}
+    />
+
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mt-3">
+      <div class="flex items-start gap-4">
+        <span class="grid size-16 shrink-0 place-items-center rounded-2xl text-3xl shadow-sm bg-white dark:bg-slate-800 border border-[var(--border)]">
+          {icon}
+        </span>
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            {isCurrentExam ? (
+              <Badge variant="brand" className="font-semibold text-xs">
+                <Check className="mr-1 size-3" /> Your Active Exam
+              </Badge>
+            ) : (
+              <Badge variant="neutral" className="text-xs">Available Exam</Badge>
+            )}
+            <Badge variant="neutral" className="text-xs">English + हिन्दी</Badge>
+            <Badge variant="neutral" className="text-xs">{markingTag}</Badge>
+          </div>
+
+          <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight">
+            {name}
+          </h1>
+          <p class="mt-1 text-xs sm:text-sm text-[var(--text-2)] max-w-2xl leading-relaxed">
+            {stagesCount} Stages Covered &middot; {questionCount.toLocaleString('en-IN')} Bilingual Questions &middot; {mockCount} Full Mock Papers
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href={`/mock/instructions?examSlug=${examSlug}&paperSlug=${defaultPaperSlug}`}>
+          <Button variant="default" size="lg" className="font-semibold gap-2 shadow-[var(--sh-green)]">
+            <Timer className="size-4" />
+            <span>Start Full Mock Test</span>
+          </Button>
+        </a>
+        <a href="/plan">
+          <Button variant="outline-brand" size="lg" className="font-semibold gap-2">
+            <Play className="size-4" />
+            <span>Today&apos;s Study Plan</span>
+          </Button>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

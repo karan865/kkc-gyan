@@ -4,12 +4,17 @@ import type { AppNavigation } from '../../app/navigation';
 
 export type RootStackParamList = {
   Splash: undefined;
+  Home: undefined;
   Onboarding: undefined;
   ExamSelection: undefined;
+  Exams: undefined;
+  Exam: { slug?: string } | undefined;
   Subjects: undefined;
+  Dashboard: undefined;
   Topics: {
     subjectId: string;
     subjectName: string;
+    topicId?: string;
   };
   Difficulty: {
     subjectId: string;
@@ -29,6 +34,7 @@ export type RootStackParamList = {
   };
   Result: TestResultData;
   MockInstructions: { examSlug?: string; paperSlug?: string } | undefined;
+  MockExamInstructions: { examSlug?: string; paperSlug?: string } | undefined;
   MockTest: {
     initialData: MockStartResponse;
     savedAnswers?: Record<string, { selectedAnswer: MockOptionChoice | null; isMarkedForReview: boolean }>;
@@ -45,6 +51,8 @@ export type RootStackParamList = {
   Performance: undefined;
   Revision: undefined | { initialLimit?: number; studyPlanItemId?: string };
   DailyStudyPlan: undefined;
+  Bookmarks: undefined;
+  Settings: undefined;
 };
 
 export interface NativeStackScreenProps<
