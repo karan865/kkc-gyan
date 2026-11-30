@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Tests — Desktop Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="mock" data-crumb="<b>Mock Tests</b>">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><div class="eyebrow">Real exam simulation</div><h1 class="mt-4">Mock Tests</h1><p>Full-length, timed, computer-based tests with official marking and instant solutions.</p></div>
+      </div>
+
+      <!-- Resume banner (only when an IN_PROGRESS session exists) -->
+      <div class="card card-pad row" style="border-color:var(--warning-border);background:var(--warning-bg)">
+        <span class="tile" style="background:#fff;color:var(--warning)"><i data-lucide="hourglass"></i></span>
+        <div class="grow"><b>You have an unfinished mock</b><div class="muted" style="font-size:13px">SSC CGL Tier-I · started today 18:04 · Section 3 · 31:19 left</div></div>
+        <button class="btn btn-ghost btn-sm">Discard</button>
+        <a class="btn btn-primary btn-sm" href="exam.html">Resume test</a>
+      </div>
+
+      <!-- Paper cards -->
+      <div class="grid cols-3 mt-24">
+        <div class="card" style="overflow:hidden;border:2px solid var(--brand)">
+          <div class="hero hero-mock" style="border-radius:0;padding:22px;box-shadow:none">
+            <div class="row between"><span class="badge b-glass">🏆 SSC CGL · Tier-I</span><span class="badge" style="background:rgba(239,68,68,.2);color:#fecaca;border-color:rgba(239,68,68,.4)">−0.5 negative</span></div>
+            <h2 style="color:#fff;margin-top:14px">SSC CGL Tier-I Simulation</h2>
+            <p class="muted mt-4" style="font-size:13px">Timed 4-section test mirroring the official pattern.</p>
+          </div>
+          <div class="card-body">
+            <div class="grid cols-3 g-8" style="text-align:center">
+              <div><b style="font-size:18px">100</b><div class="subtle" style="font-size:11.5px">Questions</div></div>
+              <div><b style="font-size:18px">60m</b><div class="subtle" style="font-size:11.5px">4 × 15 min</div></div>
+              <div><b style="font-size:18px">200</b><div class="subtle" style="font-size:11.5px">Marks</div></div>
+            </div>
+            <div class="divider mt-16"></div>
+            <div class="col mt-12" style="gap:6px;font-size:12.5px">
+              <div class="row between"><span class="muted">1 · General Intelligence & Reasoning</span><b>25 Qs</b></div>
+              <div class="row between"><span class="muted">2 · General Awareness</span><b>25 Qs</b></div>
+              <div class="row between"><span class="muted">3 · Quantitative Aptitude</span><b>25 Qs</b></div>
+              <div class="row between"><span class="muted">4 · English Comprehension</span><b>25 Qs</b></div>
+            </div>
+            <a class="btn btn-primary btn-block mt-16" href="exam-instructions.html">View instructions & start</a>
+          </div>
+        </div>
+        <div class="card" style="overflow:hidden;opacity:.92">
+          <div class="hero" style="border-radius:0;padding:22px;box-shadow:none;background:linear-gradient(135deg,#052e2b,#065f46 60%,#059669)">
+            <div class="row between"><span class="badge b-glass">🏛️ JPSC · Paper I</span><span class="badge b-glass">No negative</span></div>
+            <h2 style="color:#fff;margin-top:14px">Paper I — General Studies</h2>
+            <p class="muted mt-4" style="font-size:13px">Complete GS syllabus, single continuous timer.</p>
+          </div>
+          <div class="card-body">
+            <div class="grid cols-3 g-8" style="text-align:center">
+              <div><b style="font-size:18px">100</b><div class="subtle" style="font-size:11.5px">Questions</div></div>
+              <div><b style="font-size:18px">120m</b><div class="subtle" style="font-size:11.5px">Continuous</div></div>
+              <div><b style="font-size:18px">200</b><div class="subtle" style="font-size:11.5px">Marks</div></div>
+            </div>
+            <p class="subtle mt-16" style="font-size:12.5px">8 GS subjects with fixed quotas · Hindi + English.</p>
+            <a class="btn btn-secondary btn-block mt-16" href="exam-instructions.html">View instructions</a>
+          </div>
+        </div>
+        <div class="card" style="overflow:hidden;opacity:.92">
+          <div class="hero" style="border-radius:0;padding:22px;box-shadow:none;background:linear-gradient(135deg,#2e1065,#5b21b6 60%,#7c3aed)">
+            <div class="row between"><span class="badge b-glass">🏛️ JPSC · Paper II</span><span class="badge b-glass">No negative</span></div>
+            <h2 style="color:#fff;margin-top:14px">Paper II — Jharkhand Special</h2>
+            <p class="muted mt-4" style="font-size:13px">Statehood, tribal governance, CNT/SPT land laws.</p>
+          </div>
+          <div class="card-body">
+            <div class="row-sm" style="padding:10px 12px;border-radius:10px;background:var(--warning-bg);border:1px solid var(--warning-border);font-size:12.5px"><i data-lucide="triangle-alert" class="i-16" style="color:var(--warning)"></i>Question bank has 103 Qs — quotas are redistributed.</div>
+            <a class="btn btn-secondary btn-block mt-16" href="exam-instructions.html">View instructions</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- History + trend -->
+      <div class="grid cols-main-side mt-24">
+        <div class="card" style="overflow:hidden">
+          <div class="card-head"><h3><i data-lucide="history" class="i-16"></i>Attempt history</h3><div class="seg"><button class="on">All</button><button>Tier-I</button></div></div>
+          <table class="table">
+            <thead><tr><th>Date</th><th>Paper</th><th>Score</th><th>Accuracy</th><th>Correct / Wrong / Skipped</th><th></th></tr></thead>
+            <tbody>
+              <tr><td>28 Nov 2026<div class="subtle" style="font-size:12px">58 min</div></td><td><b>SSC CGL Tier-I</b></td><td><b class="num">142</b><span class="subtle">/200</span> <span class="badge b-success">Best</span></td><td class="num">80.3%</td><td class="num"><span class="up">77</span> / <span class="down">19</span> / 4</td><td style="text-align:right;white-space:nowrap"><a class="btn btn-ghost btn-sm" href="mock-result.html">Scorecard</a><a class="btn btn-secondary btn-sm" href="mock-review.html">Solutions</a></td></tr>
+              <tr><td>24 Nov 2026<div class="subtle" style="font-size:12px">60 min</div></td><td><b>SSC CGL Tier-I</b></td><td><b class="num">128</b><span class="subtle">/200</span></td><td class="num">74.4%</td><td class="num"><span class="up">70</span> / <span class="down">24</span> / 6</td><td style="text-align:right;white-space:nowrap"><a class="btn btn-ghost btn-sm" href="mock-result.html">Scorecard</a><a class="btn btn-secondary btn-sm" href="mock-review.html">Solutions</a></td></tr>
+              <tr><td>19 Nov 2026<div class="subtle" style="font-size:12px">60 min</div></td><td><b>SSC CGL Tier-I</b></td><td><b class="num">117</b><span class="subtle">/200</span></td><td class="num">70.2%</td><td class="num"><span class="up">66</span> / <span class="down">28</span> / 6</td><td style="text-align:right;white-space:nowrap"><a class="btn btn-ghost btn-sm" href="mock-result.html">Scorecard</a><a class="btn btn-secondary btn-sm" href="mock-review.html">Solutions</a></td></tr>
+              <tr><td>12 Nov 2026<div class="subtle" style="font-size:12px">60 min</div></td><td><b>SSC CGL Tier-I</b></td><td><b class="num">96</b><span class="subtle">/200</span></td><td class="num">63.0%</td><td class="num"><span class="up">58</span> / <span class="down">34</span> / 8</td><td style="text-align:right;white-space:nowrap"><a class="btn btn-ghost btn-sm" href="mock-result.html">Scorecard</a><a class="btn btn-secondary btn-sm" href="mock-review.html">Solutions</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Score trend</h3><span class="badge b-success">+46 since first</span></div>
+          <div class="card-body">
+            <svg viewBox="0 0 320 180" width="100%" height="200">
+              <g stroke="var(--border)" stroke-dasharray="4 4"><line x1="30" x2="320" y1="20" y2="20"/><line x1="30" x2="320" y1="70" y2="70"/><line x1="30" x2="320" y1="120" y2="120"/></g>
+              <g font-size="10" fill="var(--text-3)"><text x="0" y="24">200</text><text x="0" y="74">150</text><text x="0" y="124">100</text><text x="0" y="168">50</text></g>
+              <g fill="#6366f1"><rect x="55" y="124" width="34" height="46" rx="6" opacity=".45"/><rect x="125" y="103" width="34" height="67" rx="6" opacity=".6"/><rect x="195" y="92" width="34" height="78" rx="6" opacity=".8"/><rect x="265" y="78" width="34" height="92" rx="6"/></g>
+              <g font-size="11" font-weight="700" fill="var(--text)" text-anchor="middle"><text x="72" y="118">96</text><text x="142" y="97">117</text><text x="212" y="86">128</text><text x="282" y="72">142</text></g>
+            </svg>
+            <div class="grid cols-2 g-8 mt-8" style="font-size:12.5px">
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2)"><div class="subtle">Average</div><b>120.8</b></div>
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2)"><div class="subtle">Strongest section</div><b>Reasoning</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

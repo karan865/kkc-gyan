@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Performance — Desktop Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="performance" data-crumb="<b>Performance</b>">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><div class="eyebrow">SSC CGL · Tier-1 Exam Ready</div><h1 class="mt-4">Performance analytics</h1><p>Everything is calculated from your attempts on this device.</p></div>
+        <div class="seg"><button>7 days</button><button class="on">30 days</button><button>All time</button></div>
+      </div>
+
+      <!-- Overall hero + difficulty -->
+      <div class="grid" style="grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)">
+        <div class="card card-pad-lg row" style="gap:28px">
+          <div class="ring" style="width:150px;height:150px">
+            <svg width="150" height="150" viewBox="0 0 150 150"><circle cx="75" cy="75" r="62" fill="none" stroke="var(--surface-3)" stroke-width="14"/><circle cx="75" cy="75" r="62" fill="none" stroke="url(#pg)" stroke-width="14" stroke-linecap="round" stroke-dasharray="389.6" stroke-dashoffset="107.5"/><defs><linearGradient id="pg"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs></svg>
+            <div class="center"><b style="font-size:30px">72.4%</b><span class="subtle" style="font-size:11px">overall accuracy</span></div>
+          </div>
+          <div class="grow">
+            <div class="row-sm"><span class="badge b-warning">⚡ Moderate</span><span class="subtle" style="font-size:12.5px">Target 85% for exam-ready</span></div>
+            <div class="grid cols-2 g-12 mt-16">
+              <div style="padding:12px;border-radius:12px;background:var(--surface-2)"><div class="subtle" style="font-size:12px">Attempted</div><b class="num" style="font-size:20px">1,248</b></div>
+              <div style="padding:12px;border-radius:12px;background:var(--surface-2)"><div class="subtle" style="font-size:12px">Net marks</div><b class="num" style="font-size:20px">1,636</b></div>
+              <div style="padding:12px;border-radius:12px;background:var(--success-bg)"><div class="subtle" style="font-size:12px">Correct</div><b class="num up" style="font-size:20px">904</b></div>
+              <div style="padding:12px;border-radius:12px;background:var(--danger-bg)"><div class="subtle" style="font-size:12px">Wrong</div><b class="num down" style="font-size:20px">344</b></div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Difficulty breakdown</h3></div>
+          <div class="card-body col" style="gap:16px">
+            <div><div class="row between" style="font-size:13px"><span class="row-sm"><span class="dot" style="background:#10b981"></span>Easy · 402 attempted</span><b>86%</b></div><div class="bar mt-8"><i style="width:86%;background:#10b981"></i></div></div>
+            <div><div class="row between" style="font-size:13px"><span class="row-sm"><span class="dot" style="background:#f59e0b"></span>Medium · 611 attempted</span><b>70%</b></div><div class="bar mt-8"><i style="width:70%;background:#f59e0b"></i></div></div>
+            <div><div class="row between" style="font-size:13px"><span class="row-sm"><span class="dot" style="background:#ef4444"></span>Hard · 235 attempted</span><b>55%</b></div><div class="bar mt-8"><i style="width:55%;background:#ef4444"></i></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Streak / plan / revision -->
+      <div class="grid cols-3 mt-24">
+        <div class="card card-pad" style="background:linear-gradient(160deg,#fff7ed,var(--surface) 70%)"><div class="row between"><span class="eyebrow">Study streak</span>🔥</div><b style="font-size:30px;font-family:var(--font-display)">12 days</b><p class="muted" style="font-size:13px">Longest 21 · 58 completed days</p></div>
+        <div class="card card-pad"><div class="row between"><span class="eyebrow">Today's plan</span><span class="badge b-brand">In progress</span></div><b style="font-size:30px;font-family:var(--font-display)">14 / 35</b><div class="bar mt-8"><i style="width:40%"></i></div></div>
+        <div class="card card-pad"><div class="row between"><span class="eyebrow">Revision progress</span><span class="badge b-danger">18 due</span></div>
+          <div class="grid cols-3 g-8 mt-8" style="font-size:12px"><div><div class="subtle">Mastered</div><b style="font-size:20px">41</b></div><div><div class="subtle">In revision</div><b style="font-size:20px">96</b></div><div><div class="subtle">Mistakes</div><b style="font-size:20px">344</b></div></div></div>
+      </div>
+
+      <!-- Subject-wise -->
+      <div class="card mt-24">
+        <div class="card-head"><h3>Subject-wise performance</h3></div>
+        <div class="card-body">
+          <svg viewBox="0 0 900 200" width="100%" height="220">
+            <g stroke="var(--border)" stroke-dasharray="4 4"><line x1="40" x2="900" y1="20" y2="20"/><line x1="40" x2="900" y1="70" y2="70"/><line x1="40" x2="900" y1="120" y2="120"/></g>
+            <line x1="40" x2="900" y1="47" y2="47" stroke="#10b981" stroke-width="1.5" stroke-dasharray="6 4"/><text x="900" y="42" text-anchor="end" font-size="11" fill="#10b981">85% target</text>
+            <g font-size="11" fill="var(--text-3)"><text x="0" y="24">100%</text><text x="6" y="74">75%</text><text x="6" y="124">50%</text></g>
+            <g><rect x="110" y="98" width="90" height="72" rx="8" fill="#1d4ed8"/><rect x="310" y="64" width="90" height="106" rx="8" fill="#6d28d9"/><rect x="510" y="78" width="90" height="92" rx="8" fill="#047857"/><rect x="710" y="104" width="90" height="66" rx="8" fill="#92400e"/></g>
+            <g font-size="12" font-weight="700" fill="var(--text)" text-anchor="middle"><text x="155" y="92">64%</text><text x="355" y="58">78%</text><text x="555" y="72">71%</text><text x="755" y="98">58%</text></g>
+            <g font-size="12" fill="var(--text-2)" text-anchor="middle"><text x="155" y="192">Quantitative Aptitude</text><text x="355" y="192">Reasoning</text><text x="555" y="192">English</text><text x="755" y="192">General Awareness</text></g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Topic mastery -->
+      <div class="card mt-24" style="overflow:hidden">
+        <div class="card-head">
+          <h3>Topic mastery</h3>
+          <div class="row-sm"><button class="chip on">All</button><button class="chip">Quant</button><button class="chip">Reasoning</button><button class="chip">English</button><button class="chip">GA</button><span class="vr" style="margin:0 6px"></span><label class="row-sm" style="font-size:12.5px"><span class="switch"></span>Only weak</label></div>
+        </div>
+        <table class="table">
+          <thead><tr><th style="width:30%">Topic</th><th>Subject</th><th>Attempts</th><th style="width:22%">Accuracy</th><th>Status</th><th>Priority</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Time & Work</b></td><td class="muted">Quant</td><td class="num">21</td><td><div class="row-sm"><div class="bar grow"><i style="width:38%;background:var(--danger)"></i></div><b class="num">38%</b></div></td><td><span class="badge b-danger">Critical</span></td><td class="num">82.6</td><td style="text-align:right"><a class="btn btn-primary btn-sm" href="practice.html">Practice</a></td></tr>
+            <tr><td><b>Syllogism</b></td><td class="muted">Reasoning</td><td class="num">13</td><td><div class="row-sm"><div class="bar grow"><i style="width:54%;background:var(--warning)"></i></div><b class="num">54%</b></div></td><td><span class="badge b-warning">Needs practice</span></td><td class="num">52.4</td><td style="text-align:right"><a class="btn btn-secondary btn-sm" href="practice.html">Practice</a></td></tr>
+            <tr><td><b>Idioms & Phrases</b></td><td class="muted">English</td><td class="num">18</td><td><div class="row-sm"><div class="bar grow"><i style="width:61%;background:var(--warning)"></i></div><b class="num">61%</b></div></td><td><span class="badge b-warning">Needs practice</span></td><td class="num">49.9</td><td style="text-align:right"><a class="btn btn-secondary btn-sm" href="practice.html">Practice</a></td></tr>
+            <tr><td><b>Percentage</b></td><td class="muted">Quant</td><td class="num">29</td><td><div class="row-sm"><div class="bar grow"><i style="width:79%;background:var(--info)"></i></div><b class="num">79%</b></div></td><td><span class="badge b-info">Good</span></td><td class="num">31.0</td><td style="text-align:right"><a class="btn btn-secondary btn-sm" href="practice.html">Practice</a></td></tr>
+            <tr><td><b>Profit & Loss</b></td><td class="muted">Quant</td><td class="num">33</td><td><div class="row-sm"><div class="bar grow"><i style="width:91%;background:var(--success)"></i></div><b class="num">91%</b></div></td><td><span class="badge b-success">Strong</span></td><td class="num">13.8</td><td style="text-align:right"><a class="btn btn-secondary btn-sm" href="practice.html">Practice</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

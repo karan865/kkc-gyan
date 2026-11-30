@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bookmarks — Desktop Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="bookmarks" data-crumb="<b>Bookmarks</b>">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="content">
+      <div class="page-head">
+        <div><h1>Bookmarked & marked questions</h1><p>Questions you marked in practice plus "marked for review" from your latest mock.</p></div>
+        <div class="row-sm"><button class="chip on">All 24</button><button class="chip">Practice 18</button><button class="chip">Mock 6</button><span class="vr"></span><button class="chip">Wrong</button><button class="chip">Unanswered</button></div>
+      </div>
+
+      <div class="grid" style="grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)">
+        <!-- List (master) -->
+        <div class="card" style="overflow:hidden;align-self:start">
+          <div class="list-item" style="background:var(--brand-50);border-left:3px solid var(--brand)">
+            <span class="tile tile-sm" style="background:#eff6ff;font-size:16px">📐</span>
+            <div class="grow"><div class="row-sm"><b style="font-size:12px" class="subtle">#1 · Quant · Mock</b><span class="badge b-danger">Wrong</span></div><div style="font-size:13.5px;margin-top:2px">A and B together can complete a piece of work in 12 days. B and C together…</div></div>
+          </div>
+          <div class="list-item"><span class="tile tile-sm" style="background:#ecfdf5;font-size:16px">📖</span><div class="grow"><div class="row-sm"><b style="font-size:12px" class="subtle">#2 · English · Practice</b><span class="badge b-warning">Marked</span></div><div style="font-size:13.5px;margin-top:2px">Choose the word opposite in meaning to "Candid"</div></div></div>
+          <div class="list-item"><span class="tile tile-sm" style="background:#fffbeb;font-size:16px">🌍</span><div class="grow"><div class="row-sm"><b style="font-size:12px" class="subtle">#3 · GA · Practice</b><span class="badge b-success">Correct</span></div><div style="font-size:13.5px;margin-top:2px">Article 21A was inserted by which constitutional amendment?</div></div></div>
+          <div class="list-item"><span class="tile tile-sm" style="background:#f5f3ff;font-size:16px">🧠</span><div class="grow"><div class="row-sm"><b style="font-size:12px" class="subtle">#4 · Reasoning · Mock</b><span class="badge b-neutral">Unanswered</span></div><div style="font-size:13.5px;margin-top:2px">In a certain code language, MONKEY is written as XDJMNL…</div></div></div>
+          <div class="list-item"><span class="tile tile-sm" style="background:#eff6ff;font-size:16px">📐</span><div class="grow"><div class="row-sm"><b style="font-size:12px" class="subtle">#5 · Quant · Practice</b><span class="badge b-danger">Wrong</span></div><div style="font-size:13.5px;margin-top:2px">The ratio of the ages of A and B is 3:5. After 6 years…</div></div></div>
+        </div>
+
+        <!-- Detail (replaces mobile solution modal) -->
+        <div class="card card-pad-lg" style="position:sticky;top:88px;align-self:start">
+          <div class="row between"><div class="row-sm"><span class="badge b-neutral">Quantitative Aptitude</span><span class="badge b-neutral">From mock · 28 Nov</span></div><button class="btn btn-secondary btn-sm"><i data-lucide="bookmark-minus" class="i-14"></i>Unmark</button></div>
+          <p class="q-text mt-16">A and B together can complete a piece of work in 12 days. B and C together can do it in 15 days, and C and A in 20 days. In how many days can A alone complete the work?</p>
+          <div class="col mt-16" style="gap:10px">
+            <div class="option dim"><span class="key">A</span><span class="txt">24 days</span></div>
+            <div class="option correct"><span class="key">B</span><span class="txt">30 days</span><span class="sc"><span class="badge b-success">Correct</span></span></div>
+            <div class="option wrong"><span class="key">C</span><span class="txt">40 days</span><span class="sc"><span class="badge b-danger">Your choice</span></span></div>
+            <div class="option dim"><span class="key">D</span><span class="txt">60 days</span></div>
+          </div>
+          <div class="explain mt-16"><h4><i data-lucide="lightbulb" class="i-16"></i>Explanation</h4><p class="mt-8" style="line-height:1.7">Total work 60 units → A+B+C = 6/day, B+C = 4/day ⇒ A = 2/day ⇒ 30 days.</p></div>
+          <div class="row between mt-16"><a class="link" href="mock-review.html">Open in mock solutions <i data-lucide="arrow-up-right" class="i-14"></i></a><a class="btn btn-primary btn-sm" href="practice.html">Practise this topic</a></div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

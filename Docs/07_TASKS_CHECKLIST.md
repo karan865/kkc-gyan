@@ -6,6 +6,7 @@
 - 👤 = needs the owner (browser login / decision). Ask the owner, then tick when they confirm.
 - Finish every task of a stage before starting the next. At the end of each stage fill *Stage result* and add a line to the **Progress Log** at the bottom.
 - Never delete tasks. You may add sub-tasks.
+- **🆕 Phase 2:** the remaining Stage 9 and 10 tasks are done as part of the desktop redesign. See `desktop/D5_DESKTOP_TASKS_CHECKLIST.md` (Stage D9 and D10). Mark them here when D9.9 says so.
 
 Legend of doc references: `01` = 01_APP_ANALYSIS.md, `02` = 02_DATA_MIGRATION.md, `03` = 03_ARCHITECTURE.md, `04` = 04_LOCAL_ENGINE_SPEC.md, `05` = 05_SCREENS_UI_SPEC.md, `06` = 06_DEPLOYMENT_CLOUDFLARE.md.
 

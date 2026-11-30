@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam Instructions — Desktop Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<!-- Exam-mode layout (no sidebar). Two steps: 1 General instructions → 2 Paper instructions & declaration -->
+<div style="min-height:100vh;display:grid;grid-template-rows:auto 1fr auto;background:#f3f5f9">
+  <header class="cbt-top">
+    <div class="brand-mark" style="width:32px;height:32px;font-size:15px">🎯</div>
+    <div><div class="title">SSC CGL Tier-I — Full Mock Test</div><div class="sub">Instructions · please read carefully</div></div>
+    <div class="row-sm" style="margin-left:auto;font-size:12.5px;color:#cbd5e1">
+      <span class="badge b-glass">1 General</span><i data-lucide="chevron-right" class="i-14"></i><span class="badge" style="background:#fff;color:#0b1220">2 Paper & declaration</span>
+    </div>
+  </header>
+
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;min-height:0">
+    <main style="overflow:auto;padding:32px 40px;background:#fff;border-right:1px solid var(--border)">
+      <div class="row between">
+        <h2>Paper-specific instructions</h2>
+        <div class="row-sm"><span class="subtle" style="font-size:12.5px">Default language</span><div class="seg"><button>English</button><button class="hi">हिन्दी</button><button class="on">Both</button></div></div>
+      </div>
+
+      <div class="grid cols-4 g-12 mt-24">
+        <div class="card card-pad" style="text-align:center"><div class="subtle" style="font-size:12px">Questions</div><b style="font-size:24px">100</b></div>
+        <div class="card card-pad" style="text-align:center"><div class="subtle" style="font-size:12px">Duration</div><b style="font-size:24px">60 min</b><div class="subtle" style="font-size:11.5px">4 sections × 15 min</div></div>
+        <div class="card card-pad" style="text-align:center;border-color:var(--success-border);background:var(--success-bg)"><div class="subtle" style="font-size:12px">Correct</div><b class="up" style="font-size:24px">+2.00</b></div>
+        <div class="card card-pad" style="text-align:center;border-color:var(--danger-border);background:var(--danger-bg)"><div class="subtle" style="font-size:12px">Wrong</div><b class="down" style="font-size:24px">−0.50</b><div class="subtle" style="font-size:11.5px">Unanswered 0.00</div></div>
+      </div>
+
+      <h3 class="mt-32">Section structure</h3>
+      <table class="table mt-12" style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <thead><tr><th>#</th><th>Section</th><th>Questions</th><th>Marks</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td><b>General Intelligence & Reasoning</b></td><td>25</td><td>50</td><td>15 min</td></tr>
+          <tr><td>2</td><td><b>General Awareness</b></td><td>25</td><td>50</td><td>15 min</td></tr>
+          <tr><td>3</td><td><b>Quantitative Aptitude</b></td><td>25</td><td>50</td><td>15 min</td></tr>
+          <tr><td>4</td><td><b>English Comprehension</b></td><td>25</td><td>50</td><td>15 min</td></tr>
+        </tbody>
+      </table>
+
+      <h3 class="mt-32">Rules</h3>
+      <ol class="muted" style="line-height:1.9;padding-left:20px;margin-top:8px">
+        <li>Sections open one after another. When a section's 15 minutes end, it is locked and the next section opens automatically.</li>
+        <li>You may submit a section early; you cannot return to a submitted section.</li>
+        <li>An answer is recorded only when you press <b>Save &amp; Next</b> or <b>Mark for Review &amp; Next</b>.</li>
+        <li>Questions that are "Answered &amp; Marked for Review" are evaluated.</li>
+        <li>The test is submitted automatically when the last section's time ends.</li>
+        <li>Your progress is saved on this device — you can resume after an accidental reload.</li>
+      </ol>
+
+      <h3 class="mt-32">Question palette</h3>
+      <div class="row wrap mt-12" style="gap:18px;font-size:13px">
+        <span class="row-sm"><span class="lg-shape pq nv" style="height:26px;color:#334155">1</span>Not visited</span>
+        <span class="row-sm"><span class="lg-shape pq na" style="height:26px">2</span>Not answered</span>
+        <span class="row-sm"><span class="lg-shape pq an" style="height:26px">3</span>Answered</span>
+        <span class="row-sm"><span class="lg-shape pq mk" style="width:26px;height:26px">4</span>Marked for review</span>
+        <span class="row-sm"><span class="lg-shape pq am" style="width:26px;height:26px">5</span>Answered &amp; marked</span>
+      </div>
+
+      <div class="card card-pad mt-32" style="background:var(--surface-2)">
+        <div class="row-sm"><span class="tile tile-sm" style="background:var(--brand-50);color:var(--brand)"><i data-lucide="settings-2" class="i-16"></i></span><b>Answer saving mode</b></div>
+        <div class="grid cols-2 g-12 mt-12">
+          <label class="row" style="padding:12px;border:1.5px solid var(--brand);border-radius:12px;background:#fff"><span class="radio on"></span><div><b>Real exam (recommended)</b><div class="subtle" style="font-size:12px">Saved only on Save &amp; Next — exactly like the CBT.</div></div></label>
+          <label class="row" style="padding:12px;border:1.5px solid var(--border);border-radius:12px;background:#fff"><span class="radio"></span><div><b>Auto-save</b><div class="subtle" style="font-size:12px">Every click is saved instantly (mobile app behaviour).</div></div></label>
+        </div>
+      </div>
+
+      <label class="row mt-24" style="align-items:flex-start;padding:16px;border:1px solid var(--border);border-radius:12px">
+        <span class="check done" style="margin-top:2px"><i data-lucide="check" class="i-14"></i></span>
+        <span class="muted" style="font-size:13.5px">I have read and understood the instructions. I agree that this is a practice simulation and my answers are stored only on this device.</span>
+      </label>
+    </main>
+
+    <aside style="padding:24px;background:#f8fafc;display:flex;flex-direction:column;gap:16px">
+      <div class="cand" style="padding:0;border:0"><div class="cand-photo"><i data-lucide="user-round" class="i-24"></i></div><div><div class="subtle" style="font-size:11px">Candidate</div><b>Aspirant</b><div class="subtle" style="font-size:11.5px">Mock #5 · SSC CGL</div></div></div>
+      <div class="card card-pad">
+        <div class="eyebrow">Before you begin</div>
+        <div class="col mt-12" style="gap:10px;font-size:13px">
+          <div class="row-sm"><i data-lucide="maximize-2" class="i-16" style="color:var(--brand)"></i>Full-screen mode starts with the test</div>
+          <div class="row-sm"><i data-lucide="keyboard" class="i-16" style="color:var(--brand)"></i>Keyboard: 1–4, Enter, M, C, ←/→</div>
+          <div class="row-sm"><i data-lucide="clock" class="i-16" style="color:var(--brand)"></i>Timer keeps running in background tabs</div>
+          <div class="row-sm"><i data-lucide="shield-check" class="i-16" style="color:var(--brand)"></i>Back / close is guarded</div>
+        </div>
+      </div>
+      <div style="margin-top:auto" class="col">
+        <a class="btn btn-secondary btn-block" href="mock-hub.html"><i data-lucide="chevron-left" class="i-16"></i>Previous</a>
+        <a class="btn btn-cbt-save btn-lg btn-block" href="exam.html">I am ready to begin<i data-lucide="arrow-right" class="i-16"></i></a>
+      </div>
+    </aside>
+  </div>
+  <footer class="cbt-foot"><span>Practice simulation — not affiliated with SSC or JPSC</span></footer>
+</div>
+<div class="note-proto">Design prototype · <a href="index.html">All screens</a></div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

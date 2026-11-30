@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Settings — Desktop Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="settings" data-crumb="<b>Settings</b>">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="content" style="max-width:980px">
+      <div class="page-head"><div><h1>Settings</h1><p>Everything is stored only in this browser. No account needed.</p></div></div>
+
+      <div class="card">
+        <div class="card-head"><h3><i data-lucide="graduation-cap" class="i-16"></i>Exam</h3></div>
+        <div class="list-item"><div class="grow"><b>Active exam</b><div class="subtle" style="font-size:12.5px">Subjects, plan, mocks and analytics are scoped to this exam.</div></div><div class="seg"><button class="on">🏆 SSC CGL</button><button>🏛️ JPSC</button></div></div>
+      </div>
+
+      <div class="card mt-24">
+        <div class="card-head"><h3><i data-lucide="palette" class="i-16"></i>Appearance & language</h3></div>
+        <div class="list-item"><div class="grow"><b>Theme</b><div class="subtle" style="font-size:12.5px">Follows your system by default.</div></div><div class="seg"><button><i data-lucide="sun" class="i-14"></i>Light</button><button><i data-lucide="moon" class="i-14"></i>Dark</button><button class="on"><i data-lucide="monitor" class="i-14"></i>System</button></div></div>
+        <div class="list-item"><div class="grow"><b>Question language</b><div class="subtle" style="font-size:12.5px">Bilingual questions show English, Hindi or both.</div></div><div class="seg"><button class="on">Both</button><button>English</button><button class="hi">हिन्दी</button></div></div>
+        <div class="list-item"><div class="grow"><b>Question text size</b></div><div class="seg"><button>A−</button><button class="on">A</button><button>A+</button></div></div>
+      </div>
+
+      <div class="card mt-24">
+        <div class="card-head"><h3><i data-lucide="timer" class="i-16"></i>Mock test</h3></div>
+        <div class="list-item"><div class="grow"><b>Answer saving mode</b><div class="subtle" style="font-size:12.5px">Real exam: saved only on Save &amp; Next. Auto-save: every click is saved.</div></div><div class="seg"><button class="on">Real exam</button><button>Auto-save</button></div></div>
+        <div class="list-item"><div class="grow"><b>Enter full screen when a test starts</b></div><span class="switch on"></span></div>
+        <div class="list-item"><div class="grow"><b>Warn at 5 min and 1 min left</b></div><span class="switch on"></span></div>
+      </div>
+
+      <div class="card mt-24">
+        <div class="card-head"><h3><i data-lucide="database" class="i-16"></i>Your data</h3><span class="badge b-success"><i data-lucide="shield-check" class="i-14"></i>Saved on this device</span></div>
+        <div class="list-item"><div class="grow"><b>Backup progress</b><div class="subtle" style="font-size:12.5px">Download a JSON file with attempts, revision, bookmarks, mocks, plans & streak.</div></div><button class="btn btn-secondary btn-sm"><i data-lucide="download" class="i-14"></i>Export</button></div>
+        <div class="list-item"><div class="grow"><b>Restore progress</b><div class="subtle" style="font-size:12.5px">Import a backup file (replaces current progress).</div></div><button class="btn btn-secondary btn-sm"><i data-lucide="upload" class="i-14"></i>Import</button></div>
+        <div class="list-item"><div class="grow"><b style="color:var(--danger)">Reset all progress</b><div class="subtle" style="font-size:12.5px">Deletes everything stored in this browser. Cannot be undone.</div></div><button class="btn btn-sm" style="border:1px solid var(--danger-border);color:var(--danger);background:var(--danger-bg)"><i data-lucide="trash-2" class="i-14"></i>Reset</button></div>
+      </div>
+
+      <div class="card mt-24">
+        <div class="card-head"><h3><i data-lucide="keyboard" class="i-16"></i>Keyboard shortcuts</h3></div>
+        <div class="card-body grid cols-2" style="gap:10px 32px;font-size:13px">
+          <div class="row between"><span class="muted">Command palette</span><span class="kbd">Ctrl K</span></div>
+          <div class="row between"><span class="muted">Shortcut help</span><span class="kbd">?</span></div>
+          <div class="row between"><span class="muted">Go to dashboard</span><span><span class="kbd">G</span> <span class="kbd">D</span></span></div>
+          <div class="row between"><span class="muted">Go to mock tests</span><span><span class="kbd">G</span> <span class="kbd">M</span></span></div>
+          <div class="row between"><span class="muted">Select option</span><span><span class="kbd">1</span>–<span class="kbd">4</span></span></div>
+          <div class="row between"><span class="muted">Save & next / next</span><span class="kbd">Enter</span></div>
+        </div>
+      </div>
+      <p class="subtle mt-24" style="font-size:12.5px;text-align:center">SSC CGL Practice · 4,568 questions · data version 15333c1127f4 · Practice platform, not affiliated with SSC or JPSC.</p>
+    </main>
+  </div>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

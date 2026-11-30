@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Solutions — Desktop Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body data-page="mock" data-crumb="Mock Tests <i data-lucide='chevron-right' class='i-14'></i> Scorecard <i data-lucide='chevron-right' class='i-14'></i> <b>Solutions</b>">
+<div class="app">
+  <aside id="sidebar"></aside>
+  <div class="main">
+    <header id="topbar"></header>
+    <main class="content">
+      <div class="page-head" style="margin-bottom:16px">
+        <div><h1>Solutions</h1><p>SSC CGL Tier-I · Mock #4 · 142 / 200</p></div>
+        <div class="row-sm"><a class="btn btn-secondary" href="mock-result.html"><i data-lucide="chevron-left" class="i-16"></i>Scorecard</a></div>
+      </div>
+
+      <div class="row between">
+        <div class="tabs" style="border:0">
+          <a class="on">All <span class="count">100</span></a><a>Correct <span class="count">77</span></a><a>Wrong <span class="count">19</span></a><a>Unanswered <span class="count">4</span></a><a>Marked <span class="count">6</span></a>
+        </div>
+        <div class="row-sm"><button class="chip">All sections</button><button class="chip">Reasoning</button><button class="chip">GA</button><button class="chip on">Quant</button><button class="chip">English</button></div>
+      </div>
+
+      <div class="grid mt-16" style="grid-template-columns:280px minmax(0,1fr)">
+        <!-- Question navigator -->
+        <aside class="card" style="align-self:start;position:sticky;top:88px">
+          <div class="card-head"><h3>Quantitative Aptitude</h3><span class="subtle" style="font-size:12px">25 Qs</span></div>
+          <div class="card-body">
+            <div class="pal">
+              <div class="pq an">51</div><div class="pq an">52</div><div class="pq na">53</div><div class="pq an">54</div><div class="pq an">55</div>
+              <div class="pq an">56</div><div class="pq an">57</div><div class="pq na cur">58</div><div class="pq an">59</div><div class="pq na">60</div>
+              <div class="pq an">61</div><div class="pq nv">62</div><div class="pq an">63</div><div class="pq an">64</div><div class="pq an">65</div>
+              <div class="pq an">66</div><div class="pq na">67</div><div class="pq an">68</div><div class="pq an">69</div><div class="pq nv">70</div>
+              <div class="pq an">71</div><div class="pq an">72</div><div class="pq na">73</div><div class="pq an">74</div><div class="pq an">75</div>
+            </div>
+            <div class="col mt-16" style="gap:6px;font-size:12px">
+              <div class="row-sm"><span class="lg-shape pq an" style="height:20px;width:22px"></span>Correct</div>
+              <div class="row-sm"><span class="lg-shape pq na" style="height:20px;width:22px"></span>Wrong</div>
+              <div class="row-sm"><span class="lg-shape pq nv" style="height:20px;width:22px"></span>Unanswered</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Solution card -->
+        <div class="col" style="gap:16px">
+          <div class="card card-pad-lg">
+            <div class="row between">
+              <div class="row-sm"><span class="badge b-neutral">Q58</span><span class="badge b-neutral">Time & Work</span><span class="badge b-warning">Medium</span><span class="badge" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">★ Marked</span></div>
+              <span class="badge b-danger" style="height:26px;font-size:12.5px">−0.50 marks</span>
+            </div>
+            <p class="q-text mt-16">A and B together can complete a piece of work in 12 days. B and C together can do it in 15 days, and C and A in 20 days. In how many days can A alone complete the work?</p>
+            <p class="q-text-hi">A और B मिलकर किसी काम को 12 दिनों में पूरा कर सकते हैं। B और C मिलकर इसे 15 दिनों में, तथा C और A मिलकर 20 दिनों में कर सकते हैं। A अकेला उस काम को कितने दिनों में पूरा कर सकता है?</p>
+            <div class="col mt-16" style="gap:10px">
+              <div class="option dim"><span class="key">A</span><span class="txt">24 days</span></div>
+              <div class="option correct"><span class="key">B</span><span class="txt">30 days</span><span class="sc"><span class="badge b-success">Correct answer</span></span></div>
+              <div class="option wrong"><span class="key">C</span><span class="txt">40 days</span><span class="sc"><span class="badge b-danger">Your answer</span></span></div>
+              <div class="option dim"><span class="key">D</span><span class="txt">60 days</span></div>
+            </div>
+          </div>
+          <div class="explain">
+            <h4><i data-lucide="lightbulb" class="i-16"></i>Solution</h4>
+            <p class="mt-8" style="font-size:14.5px;line-height:1.75">Let total work = LCM(12, 15, 20) = 60 units. (A+B) = 5, (B+C) = 4, (C+A) = 3 units/day. So 2(A+B+C) = 12 → A+B+C = 6. A = 6 − (B+C) = 2 units/day. Time for A alone = 60 ÷ 2 = <b>30 days</b>.</p>
+            <p class="hi muted mt-8" style="line-height:1.8">कुल कार्य = 60 इकाई। A = 2 इकाई/दिन, अतः A अकेला 30 दिनों में कार्य पूरा करेगा।</p>
+          </div>
+          <div class="row between">
+            <button class="btn btn-secondary"><i data-lucide="chevron-left" class="i-16"></i>Previous <span class="kbd">←</span></button>
+            <button class="btn btn-ghost"><i data-lucide="bookmark" class="i-16"></i>Bookmark</button>
+            <button class="btn btn-primary">Next <span class="kbd" style="background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.2);box-shadow:none">→</span></button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

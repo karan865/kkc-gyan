@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Exam (CBT) — Desktop Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+<!-- Full-screen exam surface: NO app sidebar / topbar. -->
+<div class="cbt">
+
+  <!-- 1. Exam top bar -->
+  <header class="cbt-top">
+    <div class="brand-mark" style="width:32px;height:32px;font-size:15px">🎯</div>
+    <div>
+      <div class="title">SSC CGL Tier-I — Full Mock Test</div>
+      <div class="sub">Combined Graduate Level · Computer Based Test · Mock #5</div>
+    </div>
+    <span class="badge" style="background:rgba(239,68,68,.15);color:#fca5a5;border-color:rgba(239,68,68,.35);margin-left:16px">−0.50 negative marking</span>
+    <div class="cbt-timer warn">
+      <div><div class="lbl">Section 3 time left</div><div class="lbl" style="color:#cbd5e1">Total: 28:41 / 60:00</div></div>
+      <div class="t">04:52</div>
+    </div>
+    <div class="row-sm" style="margin-left:8px">
+      <button class="icon-btn" style="background:transparent;border-color:rgba(255,255,255,.15);color:#cbd5e1" title="Full screen (F)"><i data-lucide="maximize-2" class="i-16"></i></button>
+      <button class="icon-btn" style="background:transparent;border-color:rgba(255,255,255,.15);color:#cbd5e1" title="Instructions"><i data-lucide="info" class="i-16"></i></button>
+    </div>
+  </header>
+
+  <!-- 2. Section tabs (SSC: sequential, locked after time) -->
+  <nav class="cbt-sections">
+    <div class="cbt-sec locked"><i data-lucide="lock" class="i-14"></i>General Intelligence & Reasoning <span class="tag">Submitted</span></div>
+    <div class="cbt-sec locked"><i data-lucide="lock" class="i-14"></i>General Awareness <span class="tag">Submitted</span></div>
+    <div class="cbt-sec on"><i data-lucide="circle-dot" class="i-14"></i>Quantitative Aptitude <span class="tag" style="background:#dbeafe;color:#1d4ed8">Q 51–75</span></div>
+    <div class="cbt-sec locked"><i data-lucide="lock" class="i-14"></i>English Comprehension <span class="tag">Opens next</span></div>
+    <div class="row-sm" style="margin-left:auto">
+      <span class="subtle" style="font-size:12px">View in</span>
+      <div class="seg"><button>English</button><button class="hi">हिन्दी</button><button class="on">Both</button></div>
+    </div>
+  </nav>
+
+  <!-- 3. Body: question pane + palette panel -->
+  <div class="cbt-body">
+    <section class="cbt-q">
+      <div class="cbt-qbar">
+        <span class="qn">Question 58</span>
+        <span class="subtle">· 8 of 25 in section</span>
+        <span class="badge b-neutral">Time & Work</span>
+        <span class="badge b-warning">Medium</span>
+        <span style="margin-left:auto" class="row-sm">
+          <span class="badge b-success">+2.00</span><span class="badge b-danger">−0.50</span>
+          <button class="btn btn-ghost btn-sm" title="Report an issue"><i data-lucide="flag" class="i-14"></i></button>
+        </span>
+      </div>
+
+      <div class="cbt-scroll">
+        <p class="q-text">A and B together can complete a piece of work in 12 days. B and C together can do it in 15 days, and C and A in 20 days. In how many days can A alone complete the work?</p>
+        <p class="q-text-hi">A और B मिलकर किसी काम को 12 दिनों में पूरा कर सकते हैं। B और C मिलकर इसे 15 दिनों में, तथा C और A मिलकर 20 दिनों में कर सकते हैं। A अकेला उस काम को कितने दिनों में पूरा कर सकता है?</p>
+
+        <div class="mt-24" style="max-width:820px">
+          <label class="cbt-opt"><span class="rd"></span><span class="k">A.</span><span>24 days <span class="hi subtle" style="margin-left:8px">24 दिन</span></span></label>
+          <label class="cbt-opt sel"><span class="rd"></span><span class="k">B.</span><span>30 days <span class="hi subtle" style="margin-left:8px">30 दिन</span></span></label>
+          <label class="cbt-opt"><span class="rd"></span><span class="k">C.</span><span>40 days <span class="hi subtle" style="margin-left:8px">40 दिन</span></span></label>
+          <label class="cbt-opt"><span class="rd"></span><span class="k">D.</span><span>60 days <span class="hi subtle" style="margin-left:8px">60 दिन</span></span></label>
+        </div>
+        <div class="row-sm mt-16 subtle" style="font-size:12px"><i data-lucide="info" class="i-14"></i>Selection not saved yet — press <b style="color:var(--text)">Save & Next</b> to record your answer. Shortcuts: <span class="kbd">1</span>–<span class="kbd">4</span> select · <span class="kbd">Enter</span> save & next · <span class="kbd">M</span> mark · <span class="kbd">C</span> clear</div>
+      </div>
+
+      <div class="cbt-actions">
+        <button class="btn btn-cbt-mark" style="border:1px solid #ddd6fe"><i data-lucide="bookmark-check" class="i-16"></i>Mark for Review & Next</button>
+        <button class="btn btn-cbt-clear" style="border:1px solid #cbd5e1"><i data-lucide="eraser" class="i-16"></i>Clear Response</button>
+        <span style="margin-left:auto"></span>
+        <button class="btn btn-secondary"><i data-lucide="chevron-left" class="i-16"></i>Previous</button>
+        <button class="btn btn-cbt-save btn-lg">Save & Next<i data-lucide="chevron-right" class="i-16"></i></button>
+      </div>
+    </section>
+
+    <aside class="cbt-side">
+      <div class="cand">
+        <div class="cand-photo"><i data-lucide="user-round" class="i-24"></i></div>
+        <div class="grow">
+          <div class="subtle" style="font-size:11px">Candidate</div>
+          <b>Aspirant</b>
+          <div class="subtle" style="font-size:11.5px">Local profile · Mock #5</div>
+        </div>
+      </div>
+
+      <div class="legend">
+        <div><span class="lg-shape pq an" style="height:24px">9</span>Answered</div>
+        <div><span class="lg-shape pq na" style="height:24px">3</span>Not Answered</div>
+        <div><span class="lg-shape pq nv" style="height:24px;color:#334155">10</span>Not Visited</div>
+        <div><span class="lg-shape pq mk" style="width:24px;height:24px">2</span>Marked for Review</div>
+        <div style="grid-column:span 2"><span class="lg-shape pq am" style="width:24px;height:24px">1</span>Answered &amp; Marked for Review (evaluated)</div>
+      </div>
+
+      <div class="pal-scroll">
+        <div class="pal-title"><span>Quantitative Aptitude</span><span class="subtle" style="font-weight:500">Section 3 of 4</span></div>
+        <div class="pal">
+          <div class="pq an">51</div><div class="pq an">52</div><div class="pq na">53</div><div class="pq an">54</div><div class="pq mk">55</div>
+          <div class="pq an">56</div><div class="pq am">57</div><div class="pq na cur">58</div><div class="pq an">59</div><div class="pq na">60</div>
+          <div class="pq an">61</div><div class="pq mk">62</div><div class="pq an">63</div><div class="pq an">64</div><div class="pq an">65</div>
+          <div class="pq nv">66</div><div class="pq nv">67</div><div class="pq nv">68</div><div class="pq nv">69</div><div class="pq nv">70</div>
+          <div class="pq nv">71</div><div class="pq nv">72</div><div class="pq nv">73</div><div class="pq nv">74</div><div class="pq nv">75</div>
+        </div>
+        <div class="divider mt-16"></div>
+        <div class="mt-12" style="font-size:12px">
+          <div class="row between"><span class="subtle">Section 1 · Reasoning</span><b class="num">22 / 25 answered</b></div>
+          <div class="row between mt-4"><span class="subtle">Section 2 · General Awareness</span><b class="num">19 / 25 answered</b></div>
+        </div>
+      </div>
+
+      <div class="cbt-side-foot">
+        <div class="row-sm" style="font-size:12px"><button class="btn btn-secondary btn-sm grow"><i data-lucide="file-text" class="i-14"></i>Question Paper</button><button class="btn btn-secondary btn-sm grow"><i data-lucide="info" class="i-14"></i>Instructions</button></div>
+        <button class="btn btn-primary btn-block"><i data-lucide="send" class="i-16"></i>Submit Section</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer class="cbt-foot">
+    <span class="row-xs"><i data-lucide="shield-check" class="i-14"></i>Answers auto-saved on this device</span>
+    <span>Back / refresh is guarded during the test</span>
+    <span style="margin-left:auto">Version 2.0 · Practice simulation — not affiliated with SSC</span>
+  </footer>
+</div>
+
+<!-- Submit-confirmation modal (shown as a static example; remove 'hidden' to preview) -->
+<div class="scrim" id="submitModal" hidden>
+  <div class="modal">
+    <div class="modal-head"><h2>Submit Quantitative Aptitude?</h2><p class="muted mt-4" style="font-size:13px">After submitting you cannot return to this section. The next section opens immediately.</p></div>
+    <div class="modal-body">
+      <table class="table" style="border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <thead><tr><th>Section</th><th>Answered</th><th>Not answered</th><th>Marked</th><th>Not visited</th></tr></thead>
+        <tbody><tr><td><b>Quantitative Aptitude</b></td><td class="num up">10</td><td class="num down">3</td><td class="num">3</td><td class="num">9</td></tr></tbody>
+      </table>
+    </div>
+    <div class="modal-foot"><button class="btn btn-secondary">Back to test</button><button class="btn btn-primary">Yes, submit section</button></div>
+  </div>
+</div>
+<div class="note-proto">Design prototype — <a href="#" onclick="document.getElementById('submitModal').hidden=false;return false">preview submit modal</a> · <a href="index.html">All screens</a></div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Landing (/) — Desktop Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+  .lp { background: var(--navy); color: #fff; min-height: 100vh; }
+  .lp-nav { max-width: 1240px; margin: 0 auto; display: flex; align-items: center; gap: 28px; padding: 20px 32px; }
+  .lp-nav a.nl { color: #a7b0c4; font-weight: 500; font-size: 14px; }
+  .lp-hero { position: relative; overflow: hidden; }
+  .lp-hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(900px 500px at 75% 10%, rgba(124, 58, 237, .45), transparent 60%), radial-gradient(700px 400px at 10% 90%, rgba(37, 99, 235, .35), transparent 60%); }
+  .lp-hero::after { content: ""; position: absolute; inset: 0; opacity: .5; background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(ellipse at 60% 30%, #000 20%, transparent 70%); }
+  .lp-inner { position: relative; z-index: 1; max-width: 1240px; margin: 0 auto; padding: 56px 32px 72px; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .lp h1 { color: #fff; font-size: 54px; line-height: 1.08; letter-spacing: -.035em; }
+  .grad { background: linear-gradient(90deg, #a5b4fc, #f0abfc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .shot { border-radius: 18px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.04); padding: 10px; box-shadow: 0 40px 80px -20px rgba(0,0,0,.6); transform: perspective(1400px) rotateY(-8deg) rotateX(4deg); }
+  .shot-inner { border-radius: 12px; background: var(--bg); color: var(--text); padding: 16px; }
+  .feat { background: #0f172a; border: 1px solid rgba(255,255,255,.08); border-radius: 18px; padding: 22px; }
+  .feat h3 { color: #fff; margin-top: 14px; }
+  .feat p { color: #94a3b8; font-size: 13.5px; margin-top: 6px; }
+</style>
+</head>
+<body>
+<div class="lp">
+  <nav class="lp-nav">
+    <div class="brand"><div class="brand-mark">🎯</div><div class="brand-name">SSC CGL Practice</div></div>
+    <a class="nl" href="#features">Features</a><a class="nl" href="#exams">Exams</a><a class="nl" href="#how">How it works</a>
+    <span style="margin-left:auto"></span>
+    <a class="btn btn-glass" href="dashboard.html">Open app</a>
+    <a class="btn btn-white" href="exam-select.html">Start free <i data-lucide="arrow-right" class="i-16"></i></a>
+  </nav>
+
+  <section class="lp-hero">
+    <div class="lp-inner">
+      <div>
+        <span class="badge b-glass">📚 4,568 bilingual questions · 100% free · no sign-up</span>
+        <h1 class="mt-16">Crack <span class="grad">SSC CGL</span> &amp; <span class="grad">JPSC</span> with real exam practice.</h1>
+        <p class="mt-16" style="color:#b6bdd0;font-size:17px;max-width:540px">Topic-wise practice, full-length computer-based mock tests, spaced revision of every mistake and a smart daily plan — all in your browser.</p>
+        <div class="row mt-32">
+          <a class="btn btn-white btn-lg" href="exam-select.html"><i data-lucide="rocket" class="i-16"></i>Get started</a>
+          <a class="btn btn-glass btn-lg" href="exam-instructions.html"><i data-lucide="timer" class="i-16"></i>Try a mock test</a>
+        </div>
+        <div class="row mt-32" style="gap:28px;color:#94a3b8;font-size:13px">
+          <span class="row-sm"><i data-lucide="languages" class="i-16"></i>English + हिन्दी</span>
+          <span class="row-sm"><i data-lucide="wifi-off" class="i-16"></i>Works offline</span>
+          <span class="row-sm"><i data-lucide="shield-check" class="i-16"></i>Progress stays on your device</span>
+        </div>
+      </div>
+      <div class="shot">
+        <div class="shot-inner">
+          <div class="row between"><b style="font-family:var(--font-display)">Today's plan</b><span class="badge b-brand">40%</span></div>
+          <div class="bar mt-8"><i style="width:40%"></i></div>
+          <div class="grid cols-2 g-8 mt-12">
+            <div class="card" style="padding:12px"><div class="subtle" style="font-size:11px">Accuracy</div><b style="font-size:20px">72.4%</b></div>
+            <div class="card" style="padding:12px"><div class="subtle" style="font-size:11px">Streak</div><b style="font-size:20px">🔥 12</b></div>
+          </div>
+          <div class="card mt-12" style="padding:12px">
+            <div class="subtle" style="font-size:11px">Question 58 · Quant</div>
+            <div style="font-weight:600;font-size:13px;margin-top:4px">A and B together can complete a work in 12 days…</div>
+            <div class="option selected mt-8" style="padding:8px 10px"><span class="key" style="width:24px;height:24px">B</span><span class="txt" style="padding-top:2px;font-size:13px">30 days</span></div>
+          </div>
+          <div class="pal mt-12" style="grid-template-columns:repeat(10,1fr);gap:5px">
+            <div class="pq an" style="height:22px;font-size:10px">1</div><div class="pq an" style="height:22px;font-size:10px">2</div><div class="pq na" style="height:22px;font-size:10px">3</div><div class="pq an" style="height:22px;font-size:10px">4</div><div class="pq mk" style="height:22px;width:22px;font-size:10px">5</div><div class="pq an" style="height:22px;font-size:10px">6</div><div class="pq nv" style="height:22px;font-size:10px">7</div><div class="pq nv" style="height:22px;font-size:10px">8</div><div class="pq nv" style="height:22px;font-size:10px">9</div><div class="pq nv" style="height:22px;font-size:10px">10</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" style="max-width:1240px;margin:0 auto;padding:24px 32px 72px">
+    <div class="grid cols-4 g-16">
+      <div class="feat"><span class="tile" style="background:rgba(59,130,246,.18);color:#93c5fd"><i data-lucide="library-big"></i></span><h3>Premium question bank</h3><p>Quant, Reasoning, English, GS and Jharkhand-specific GK — bilingual with explanations.</p></div>
+      <div class="feat"><span class="tile" style="background:rgba(245,158,11,.18);color:#fcd34d"><i data-lucide="timer"></i></span><h3>Real exam simulator</h3><p>Sectional timers, question palette, mark for review, negative marking and instant scorecard.</p></div>
+      <div class="feat"><span class="tile" style="background:rgba(16,185,129,.18);color:#6ee7b7"><i data-lucide="target"></i></span><h3>Weakness tracker</h3><p>Topic accuracy, priority scores and one-click practice for your weakest areas.</p></div>
+      <div class="feat"><span class="tile" style="background:rgba(192,132,252,.18);color:#d8b4fe"><i data-lucide="calendar-check-2"></i></span><h3>Daily plan & streaks</h3><p>A fresh plan every day from revision, weak topics and balanced practice.</p></div>
+    </div>
+
+    <div id="exams" class="grid cols-2 mt-32">
+      <a class="feat row" href="exam-select.html" style="gap:18px"><span style="font-size:36px">🏆</span><div class="grow"><h3 style="margin:0">SSC CGL</h3><p>Tier I & II · 100 Qs · 60 min · +2 / −0.50</p></div><i data-lucide="arrow-right" style="color:#94a3b8"></i></a>
+      <a class="feat row" href="exam-select.html" style="gap:18px"><span style="font-size:36px">🏛️</span><div class="grow"><h3 style="margin:0">JPSC Combined Civil Services</h3><p>Prelims Paper I & II · 100 Qs · 120 min · no negative</p></div><i data-lucide="arrow-right" style="color:#94a3b8"></i></a>
+    </div>
+    <p style="color:#64748b;font-size:12px;text-align:center;margin-top:40px">Independent practice platform. Not affiliated with the Staff Selection Commission or the Jharkhand Public Service Commission.</p>
+  </section>
+</div>
+<div class="note-proto">Design prototype · <a href="index.html">All screens</a></div>
+<script>lucide.createIcons();</script>
+</body>
+</html>

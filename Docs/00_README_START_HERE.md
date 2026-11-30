@@ -2,6 +2,8 @@
 
 > **Read this file first.** It explains what is being built, where everything lives, and in which order the other docs must be read.
 
+> **🆕 Phase 2 — Desktop redesign (2026-11-30):** phase 1 (docs 00–08) is implemented through Stage 8. The UI is now being rebuilt as a premium desktop web app. Start with [`desktop/D0_DESKTOP_README.md`](desktop/D0_DESKTOP_README.md). The design prototype is in `desktop/prototype/`, progress is tracked in `desktop/D5_DESKTOP_TASKS_CHECKLIST.md`, and the prompt is in `desktop/D6_ANTIGRAVITY_DESKTOP_PROMPT.md`. Docs 02, 04 and 06 still apply. 03 and 05 (react-native-web UI) are superseded by D2 and D3.
+
 ## 1. Goal (one paragraph)
 
 Convert the existing **React Native mobile app** (`../../mobile`) and its **Express + MongoDB backend** (`../../backend`) into a **100% static, frontend-only web app** built with **Astro + React (react-native-web)**, hosted **free on Cloudflare Pages** on the owner's **new `.in` domain**. There is **no backend** in the new app: all questions ship as static JSON files, and all user progress (attempts, revision queue, marked questions, mock sessions, study plan, streak) is stored in the **browser (IndexedDB/localStorage)**. The web app must keep the **same UI, same features, same questions** as the mobile app.
