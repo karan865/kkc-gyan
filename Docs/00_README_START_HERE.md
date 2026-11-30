@@ -2,7 +2,7 @@
 
 > **Read this file first.** It explains what is being built, where everything lives, and in which order the other docs must be read.
 
-> **🆕 Phase 2 — Desktop redesign (2026-11-30):** phase 1 (docs 00–08) is implemented through Stage 8. The UI is now being rebuilt as a premium desktop web app. Start with [`desktop/D0_DESKTOP_README.md`](desktop/D0_DESKTOP_README.md). The design prototype is in `desktop/prototype/`, progress is tracked in `desktop/D5_DESKTOP_TASKS_CHECKLIST.md`, and the prompt is in `desktop/D6_ANTIGRAVITY_DESKTOP_PROMPT.md`. Docs 02, 04 and 06 still apply. 03 and 05 (react-native-web UI) are superseded by D2 and D3.
+> **🆕 Phase 2 — Website redesign (2026-11-30):** phase 1 (docs 00–08) is implemented through Stage 8. The UI is now being rebuilt as a modern exam-preparation **website** (top navigation, sections, footer). Start with [`website/W0_README.md`](website/W0_README.md). The design prototype is in `website/prototype/`, progress is tracked in `website/W5_TASKS_CHECKLIST.md`, and the prompt is in `website/W6_ANTIGRAVITY_PROMPT.md`. Docs 02, 04 and 06 still apply. 03 and 05 are superseded. The earlier `desktop/` plan was cancelled and deleted.
 
 ## 1. Goal (one paragraph)
 

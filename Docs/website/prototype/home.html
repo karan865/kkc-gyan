@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home — Website Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body class="site" data-page="home">
+<header id="siteHeader"></header>
+
+<main>
+  <!-- HERO -->
+  <div class="container">
+    <section class="hero-site">
+      <div>
+        <h1>Your complete prep for<strong>SSC CGL &amp; JPSC</strong></h1>
+        <div class="steps-line">Practise <i class="tri"></i> Test <i class="tri"></i> Revise <i class="tri"></i> Succeed</div>
+        <p class="muted mt-24" style="font-size:16px;max-width:480px">4,568 bilingual questions with explanations, full-length real-exam mock tests and a smart daily plan. Free, no sign-up — your progress stays on your device.</p>
+        <div class="row mt-24">
+          <a class="btn btn-primary btn-lg" href="dashboard.html">Start preparing for free</a>
+          <a class="btn btn-outline-brand btn-lg" href="mock-tests.html"><i data-lucide="timer" class="i-16"></i>Try a mock test</a>
+        </div>
+        <div class="row mt-24 subtle" style="font-size:13px;gap:20px">
+          <span class="row-xs"><i data-lucide="languages" class="i-16"></i>English + हिन्दी</span>
+          <span class="row-xs"><i data-lucide="wifi-off" class="i-16"></i>Works offline</span>
+          <span class="row-xs"><i data-lucide="shield-check" class="i-16"></i>No account needed</span>
+        </div>
+      </div>
+      <!-- Original illustration (inline SVG) -->
+      <svg viewBox="0 0 520 400" width="100%" aria-hidden="true">
+        <ellipse cx="270" cy="360" rx="210" ry="26" fill="#bfdbfe" opacity=".55"/>
+        <rect x="120" y="70" width="300" height="230" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"/>
+        <rect x="120" y="70" width="300" height="38" rx="18" fill="#1e3a8a"/><rect x="120" y="92" width="300" height="16" fill="#1e3a8a"/>
+        <circle cx="142" cy="89" r="5" fill="#f87171"/><circle cx="160" cy="89" r="5" fill="#fbbf24"/><circle cx="178" cy="89" r="5" fill="#34d399"/>
+        <rect x="330" y="80" width="74" height="20" rx="6" fill="#0f1a33"/><text x="367" y="95" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#fde68a" text-anchor="middle">14:52</text>
+        <rect x="142" y="124" width="170" height="10" rx="5" fill="#cbd5e1"/><rect x="142" y="142" width="130" height="10" rx="5" fill="#e2e8f0"/>
+        <g><rect x="142" y="166" width="170" height="26" rx="8" fill="#f8fafc" stroke="#e2e8f0"/><circle cx="157" cy="179" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="170" y="175" width="90" height="8" rx="4" fill="#cbd5e1"/></g>
+        <g><rect x="142" y="198" width="170" height="26" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/><circle cx="157" cy="211" r="6" fill="#2563eb"/><rect x="170" y="207" width="110" height="8" rx="4" fill="#93c5fd"/></g>
+        <g><rect x="142" y="230" width="170" height="26" rx="8" fill="#f8fafc" stroke="#e2e8f0"/><circle cx="157" cy="243" r="6" fill="none" stroke="#94a3b8" stroke-width="2"/><rect x="170" y="239" width="70" height="8" rx="4" fill="#cbd5e1"/></g>
+        <g transform="translate(330 124)">
+          <rect width="74" height="150" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+          <g transform="translate(9 12)">
+            <rect width="14" height="14" rx="4" fill="#16a34a"/><rect x="20" width="14" height="14" rx="4" fill="#16a34a"/><rect x="40" width="14" height="14" rx="4" fill="#dc2626"/>
+            <rect y="20" width="14" height="14" rx="7" fill="#7c3aed"/><rect x="20" y="20" width="14" height="14" rx="4" fill="#16a34a"/><rect x="40" y="20" width="14" height="14" rx="4" fill="#e5e7eb"/>
+            <rect y="40" width="14" height="14" rx="4" fill="#16a34a"/><rect x="20" y="40" width="14" height="14" rx="4" fill="#e5e7eb"/><rect x="40" y="40" width="14" height="14" rx="4" fill="#e5e7eb"/>
+            <rect y="60" width="14" height="14" rx="4" fill="#e5e7eb"/><rect x="20" y="60" width="14" height="14" rx="4" fill="#e5e7eb"/><rect x="40" y="60" width="14" height="14" rx="4" fill="#e5e7eb"/>
+          </g>
+          <rect x="9" y="116" width="56" height="20" rx="6" fill="#16a34a"/>
+        </g>
+        <!-- floating cards -->
+        <g transform="translate(20 150)"><rect width="128" height="86" rx="14" fill="#fff" stroke="#e2e8f0"/><text x="14" y="26" font-family="Inter" font-size="11" fill="#64748b">Accuracy</text><text x="14" y="52" font-family="Inter" font-size="22" font-weight="800" fill="#0b1220">78%</text><rect x="14" y="64" width="100" height="7" rx="4" fill="#e2e8f0"/><rect x="14" y="64" width="78" height="7" rx="4" fill="#22c55e"/></g>
+        <g transform="translate(372 20)"><rect width="130" height="62" rx="14" fill="#fff" stroke="#e2e8f0"/><text x="44" y="27" font-family="Inter" font-size="11" fill="#64748b">Study streak</text><text x="44" y="47" font-family="Inter" font-size="16" font-weight="800" fill="#0b1220">12 days</text><circle cx="24" cy="31" r="14" fill="#fff7ed"/><text x="24" y="36" font-size="15" text-anchor="middle">🔥</text></g>
+        <g transform="translate(400 250)"><rect width="104" height="96" rx="14" fill="#fff" stroke="#e2e8f0"/><rect x="18" y="56" width="12" height="24" rx="3" fill="#bfdbfe"/><rect x="38" y="44" width="12" height="36" rx="3" fill="#93c5fd"/><rect x="58" y="32" width="12" height="48" rx="3" fill="#3b82f6"/><rect x="78" y="20" width="12" height="60" rx="3" fill="#1d4ed8"/><path d="M18 40 L44 30 L64 22 L92 10" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+        <g transform="translate(40 290)"><rect width="56" height="16" rx="3" fill="#f97316"/><rect x="6" y="-14" width="56" height="16" rx="3" fill="#2563eb"/><rect x="-2" y="-28" width="56" height="16" rx="3" fill="#16a34a"/></g>
+      </svg>
+    </section>
+
+    <!-- STATS STRIP -->
+    <section class="stats-strip">
+      <div class="s"><span class="tile" style="background:#22c55e;color:#fff"><i data-lucide="library-big"></i></span><div><b>4,568+</b><span>Bilingual questions</span></div></div>
+      <div class="s"><span class="tile" style="background:#fffbeb;color:#d97706"><i data-lucide="timer"></i></span><div><b>3 papers</b><span>Real-exam mock tests</span></div></div>
+      <div class="s"><span class="tile" style="background:#eff6ff;color:#2563eb"><i data-lucide="layers"></i></span><div><b>59 modules</b><span>Across 2 exams</span></div></div>
+      <div class="s"><span class="tile" style="background:#fff1f3;color:#e11d48"><i data-lucide="badge-indian-rupee"></i></span><div><b>100% free</b><span>No sign-up, no ads</span></div></div>
+    </section>
+  </div>
+
+  <!-- POPULAR EXAMS -->
+  <section class="section" id="exams">
+    <div class="container">
+      <div class="section-head"><div><h2>Popular exams</h2><p>Pick your exam — subjects, mock tests and your study plan adapt to it.</p></div></div>
+      <div class="pill-row"><button class="pill on">SSC Exams</button><button class="pill">State PSC Exams</button><button class="pill">Banking <span class="badge b-neutral">Soon</span></button><button class="pill">Railways <span class="badge b-neutral">Soon</span></button><button class="pill">Teaching <span class="badge b-neutral">Soon</span></button></div>
+      <div class="grid cols-3 g-16 mt-24">
+        <a class="exam-card" href="exam.html"><span class="exam-logo" style="background:#eff6ff">🏆</span><div><div>SSC CGL</div><div class="subtle" style="font-size:12.5px;font-weight:500">Tier I &amp; II · 1,974 questions</div></div><i data-lucide="chevron-right" class="chev"></i></a>
+        <a class="exam-card" href="exam.html"><span class="exam-logo" style="background:#ecfdf5">🏛️</span><div><div>JPSC Combined Civil Services</div><div class="subtle" style="font-size:12.5px;font-weight:500">Prelims I &amp; II · 2,594 questions</div></div><i data-lucide="chevron-right" class="chev"></i></a>
+        <div class="exam-card soon"><span class="exam-logo" style="background:#f1f5f9">📘</span><div><div>SSC CHSL</div><div class="subtle" style="font-size:12.5px;font-weight:500">Coming soon</div></div></div>
+        <div class="exam-card soon"><span class="exam-logo" style="background:#f1f5f9">📗</span><div><div>JSSC CGL</div><div class="subtle" style="font-size:12.5px;font-weight:500">Coming soon</div></div></div>
+        <div class="exam-card soon"><span class="exam-logo" style="background:#f1f5f9">📙</span><div><div>BPSC</div><div class="subtle" style="font-size:12.5px;font-weight:500">Coming soon</div></div></div>
+        <a class="exam-card" href="exam.html" style="justify-content:center;color:var(--brand)">Explore all exams <i data-lucide="arrow-right" class="i-16"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCK TEST SERIES -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-head"><div><h2>Full-length mock tests</h2><p>Computer-based test interface, sectional timers and instant analysis — exactly like exam day.</p></div><a class="link" href="mock-tests.html">All mock tests <i data-lucide="arrow-right" class="i-14"></i></a></div>
+      <div class="grid cols-3 g-16">
+        <div class="series-card">
+          <div class="top"><span class="exam-logo" style="background:#eff6ff">🏆</span><span class="badge tag-free">FREE</span></div>
+          <h3>SSC CGL Tier-I Full Mock</h3>
+          <div class="subtle" style="font-size:13px">100 Questions · 200 Marks · 60 Minutes</div>
+          <div class="row-sm"><span class="badge b-neutral">English, Hindi</span><span class="badge b-danger">−0.50 negative</span></div>
+          <ul><li>4 sectional timers (15 min each)</li><li>Reasoning, GA, Quant, English</li><li>Unlimited attempts, fresh questions</li></ul>
+          <a class="btn btn-outline-brand" href="mock-tests.html">View test</a>
+        </div>
+        <div class="series-card">
+          <div class="top"><span class="exam-logo" style="background:#ecfdf5">🏛️</span><span class="badge tag-free">FREE</span></div>
+          <h3>JPSC Prelims Paper I — General Studies</h3>
+          <div class="subtle" style="font-size:13px">100 Questions · 200 Marks · 120 Minutes</div>
+          <div class="row-sm"><span class="badge b-neutral">English, Hindi</span><span class="badge b-success">No negative</span></div>
+          <ul><li>8 GS subjects with official quotas</li><li>Single continuous timer</li><li>Bilingual solutions</li></ul>
+          <a class="btn btn-outline-brand" href="mock-tests.html">View test</a>
+        </div>
+        <div class="series-card">
+          <div class="top"><span class="exam-logo" style="background:#f5f3ff">🌳</span><span class="badge tag-free">FREE</span></div>
+          <h3>JPSC Prelims Paper II — Jharkhand Special</h3>
+          <div class="subtle" style="font-size:13px">100 Questions · 200 Marks · 120 Minutes</div>
+          <div class="row-sm"><span class="badge b-neutral">English, Hindi</span><span class="badge b-success">No negative</span></div>
+          <ul><li>History, movement, land laws, schemes</li><li>Quotas balanced to the question bank</li><li>Instant scorecard</li></ul>
+          <a class="btn btn-outline-brand" href="mock-tests.html">View test</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE BY SUBJECT -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><div><h2>Practise by subject</h2><p>Topic-wise questions — unseen first, then your past mistakes.</p></div><div class="row-sm"><button class="pill on">SSC CGL</button><button class="pill">JPSC</button></div></div>
+      <div class="grid cols-4 g-16">
+        <a class="card card-hover subject-card" style="--c:#1d4ed8" href="subject.html"><div class="row between"><span class="tile" style="background:#eff6ff;font-size:20px">📐</span><span class="badge b-info">High scoring</span></div><h3>Quantitative Aptitude</h3><div class="meta"><span><b>424</b> Qs</span><span><b>18</b> topics</span></div></a>
+        <a class="card card-hover subject-card" style="--c:#6d28d9" href="subject.html"><div class="row between"><span class="tile" style="background:#f5f3ff;font-size:20px">🧠</span><span class="badge" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">Speed &amp; logic</span></div><h3>Reasoning</h3><div class="meta"><span><b>435</b> Qs</span><span><b>16</b> topics</span></div></a>
+        <a class="card card-hover subject-card" style="--c:#047857" href="subject.html"><div class="row between"><span class="tile" style="background:#ecfdf5;font-size:20px">📖</span><span class="badge b-success">Core verbal</span></div><h3>English Comprehension</h3><div class="meta"><span><b>445</b> Qs</span><span><b>14</b> topics</span></div></a>
+        <a class="card card-hover subject-card" style="--c:#92400e" href="subject.html"><div class="row between"><span class="tile" style="background:#fffbeb;font-size:20px">🌍</span><span class="badge b-warning">Static + current</span></div><h3>General Awareness</h3><div class="meta"><span><b>405</b> Qs</span><span><b>12</b> topics</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section section-alt" id="why">
+    <div class="container grid" style="grid-template-columns:1fr 1.4fr;align-items:center;gap:48px">
+      <div>
+        <span class="logo-mark" style="width:52px;height:52px;font-size:24px;border-radius:14px">🎯</span>
+        <h2 class="mt-16" style="font-size:32px">Why prepare with us?</h2>
+        <p class="muted mt-12" style="font-size:16px;line-height:1.7">Everything you need to go from first question to exam-ready — <b style="color:var(--text)">free, bilingual and private</b>. No account, no ads, no tracking.</p>
+        <a class="btn btn-primary btn-lg mt-24" href="dashboard.html">Get started for free</a>
+      </div>
+      <div class="grid cols-2 g-16">
+        <div class="feature f-green"><span class="ic"><i data-lucide="book-open-check" class="i-24"></i></span><div><h3>Topic-wise practice</h3><p>Instant answer check with English &amp; Hindi explanations.</p></div></div>
+        <div class="feature f-pink" style="transform:translateY(24px)"><span class="ic"><i data-lucide="timer" class="i-24"></i></span><div><h3>Real exam experience</h3><p>CBT interface with sectional timers, palette and marking.</p></div></div>
+        <div class="feature f-yellow"><span class="ic"><i data-lucide="chart-column" class="i-24"></i></span><div><h3>Detailed analysis</h3><p>Accuracy by subject, topic and difficulty — know your weak spots.</p></div></div>
+        <div class="feature f-violet" style="transform:translateY(24px)"><span class="ic"><i data-lucide="rotate-ccw" class="i-24"></i></span><div><h3>Smart revision</h3><p>Every mistake returns after 1, 3, 7, 14 and 30 days.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="how">
+    <div class="container">
+      <div class="section-head" style="justify-content:center;text-align:center"><div><h2>How it works</h2><p>Four steps, every day.</p></div></div>
+      <div class="grid cols-4 g-16">
+        <div class="card card-pad" style="text-align:center"><span class="tile tile-lg" style="margin:0 auto;background:var(--brand-50);color:var(--brand)"><i data-lucide="graduation-cap" class="i-24"></i></span><h3 class="mt-12">1. Choose your exam</h3><p class="muted mt-4" style="font-size:13.5px">SSC CGL or JPSC — switch any time.</p></div>
+        <div class="card card-pad" style="text-align:center"><span class="tile tile-lg" style="margin:0 auto;background:#ecfdf3;color:#16a34a"><i data-lucide="calendar-check-2" class="i-24"></i></span><h3 class="mt-12">2. Follow today's plan</h3><p class="muted mt-4" style="font-size:13.5px">20, 35 or 50 questions picked for you.</p></div>
+        <div class="card card-pad" style="text-align:center"><span class="tile tile-lg" style="margin:0 auto;background:#fff1f3;color:#e11d48"><i data-lucide="timer" class="i-24"></i></span><h3 class="mt-12">3. Take mock tests</h3><p class="muted mt-4" style="font-size:13.5px">Full papers under real exam conditions.</p></div>
+        <div class="card card-pad" style="text-align:center"><span class="tile tile-lg" style="margin:0 auto;background:#f5f3ff;color:#7c3aed"><i data-lucide="trending-up" class="i-24"></i></span><h3 class="mt-12">4. Revise &amp; improve</h3><p class="muted mt-4" style="font-size:13.5px">Fix weak topics, keep your streak.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="section-sm">
+    <div class="container">
+      <div class="cta-band">
+        <div class="grow"><h2>Install the app — practise even without internet</h2><p style="color:#dbeafe;margin-top:6px">Add it to your home screen or desktop in one click. Already-loaded subjects work offline.</p></div>
+        <a class="btn btn-white btn-lg" href="dashboard.html"><i data-lucide="download" class="i-16"></i>Install app</a>
+        <a class="btn btn-glass btn-lg" href="dashboard.html">Open dashboard</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="siteFooter"></footer>
+<script src="site.js"></script>
+</body>
+</html>

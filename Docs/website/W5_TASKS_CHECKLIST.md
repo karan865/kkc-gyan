@@ -1,0 +1,156 @@
+# W5 — Website Redesign Task Checklist (Antigravity updates this file)
+
+**How to mark progress**
+- Done and verified: `- [x] W3.2 … — ✅ 2026-12-01 (evidence: build ok, compared with prototype/home.html at 1440 + 390)`
+- Blocked / deviation: `- [!] W3.2 … — ⚠️ <reason>` plus Notes
+- At the end of each stage fill in **Stage result** and add a **Progress Log** row. Record choices in the **Decisions log**.
+- 👤 = owner action needed.
+
+UI verification standard: `npm run check` + `npm run build` pass, and the page is checked in a browser at **1440×900, 1280×800, 390×844**, light + dark, against its `prototype/*.html`. `document.documentElement.scrollWidth === innerWidth` at every width.
+
+**History:** the cancelled `Docs/desktop` plan reached Stage D1 (tooling installed on branch `desktop-ui`: Tailwind 4.3.5, shadcn/ui 25 components, lucide-react 1.84.0, motion 14.14.0, recharts 3.8.0, sonner, cmdk, Fontsource 5.3.0 packages, rewritten `global.css` / `AppLayout.astro`, `/dev/kitchen-sink`). Baseline: 13 tests, 16 pages, 4,568 questions. Keep working on `desktop-ui` (or rename it to `website-ui`; record the choice).
+
+---
+
+## Stage W0 — Orientation
+- [x] W0.1 Read `W0`–`W4` fully. Open every page of `prototype/index.html` at 1440×900 and 390×844 (screenshots). Read `01_APP_ANALYSIS.md` §3–§6. — ✅ 2026-11-30 (all website specs W0-W4, app analysis §3-6, and prototype pages/scripts inspected)
+- [x] W0.2 Review the current code: `src/app/*`, `src/engine/*` exports, `src/mobile/services/api/*`, `src/mobile/types/*`, `src/mobile/context/*`, the logic of every `src/mobile/screens/*`, and the D1 tooling (`src/components/ui`, `global.css`, `AppLayout.astro`). — ✅ 2026-11-30 (codebase structure and UI primitives reviewed)
+- [x] W0.3 Baseline: `npm test`, `npm run check`, `npm run build` → record the counts in Notes. — ✅ 2026-11-30 (renamed branch to website-ui; 13/13 tests pass, check 0 errors, 17 pages built, 4,568 questions)
+
+**Notes:**
+- Switched/renamed branch from `desktop-ui` to `website-ui`.
+- Baseline test results: vitest 5 files, 13 passed (100%).
+- Baseline type check: `astro check && tsc --noEmit` passed with 0 errors, 0 warnings, 1 hint (`returnValue` deprecated in MockTestScreen).
+- Baseline data build: 4,568 questions built across 24 subjects.
+- Baseline build: 17 static pages built in 2.81s with PWA precache.
+
+**Stage result:** ✅ Stage W0 complete. Ready to proceed with Stage W1.
+
+## Stage W1 — Website tokens & base components (W1, W2 §3)
+- [ ] W1.1 Replace the tokens in `global.css` with the website tokens (light + dark, `--cta`, `--cyan`, pastel colours), map `--primary` → green CTA, add the brand-blue utilities, Inter + Noto Devanagari font stack. Uninstall `@fontsource-variable/plus-jakarta-sans`.
+- [ ] W1.2 Restyle the shadcn variants per W1 §7, §9 and §11 — gradient green primary with shine, coloured shadows, hover lifts (button primary green / outline blue / secondary / ghost / white / glass / destructive / success; badge tones incl. free; card radius and shadows; tabs underline + pill).
+- [ ] W1.3 `SiteLayout.astro` (theme boot, meta, fonts, skip link) and `ExamLayout.astro`. Retire or merge `AppLayout.astro`.
+- [ ] W1.4 Re-theme `/dev/kitchen-sink` to show all base components in light + dark (screenshot).
+
+**Notes:**
+**Stage result:**
+
+## Stage W2 — Site chrome & foundation (W1 §4–6, W2)
+- [ ] W2.1 `SiteHeader` (logo, nav with active state + badges, Exams mega menu with hover/keyboard, More menu with the dark-mode toggle, search trigger, language menu, My Dashboard button, mobile hamburger `Sheet`).
+- [ ] W2.2 `CommandPalette` (Ctrl/⌘ K and `/`) + global shortcuts + shortcuts dialog (`?`).
+- [ ] W2.3 `SiteFooter.astro` (5 columns, bottom bar with live question count from the manifest at build time).
+- [ ] W2.4 `SiteProviders` (Exam, Language, Theme, Prefs, Confirm, Tooltip, Toaster), the cross-island event bus, `bootstrap.ts`, the storage-mode banner, `ExamPickerDialog`.
+- [ ] W2.5 Section/components library: Hero, HeroIllustration (from the prototype SVG), StatsStrip, SectionHead, PillTabs, ExamCard, SeriesCard, TestRow, FeatureCard, ExamHeaderBand, AnchorTabs (scroll-spy), FactsTable, Breadcrumb, CtaBand, StatCard, ProgressRing, Bar, SubjectCard, StatusBadge, EmptyState, ErrorState, RichText (lazy KaTeX), QuestionCard, OptionRow, ExplanationBox, charts.
+- [ ] W2.6 `subjectMeta.ts`, `format.ts`, `search.ts`.
+- [ ] W2.7 `src/engine/insights.ts` + `insightsApi.ts` + `tests/insights.test.ts` (all 8 helpers). Existing tests unchanged and green.
+- [ ] W2.8 Routes: extend `routes.ts`; create every `.astro` page from W2 §4 (with `/exam/ssc-cgl/` and `/exam/jpsc/` static pages); titles, descriptions and noindex; `_redirects`; sitemap filter.
+
+**Notes:**
+**Stage result:**
+
+## Stage W3 — Public pages (W3 §2–4)
+- [ ] W3.1 Home `/`: all 9 sections, static HTML, build-time stats, `HomeUserHero` without layout shift, PWA install button, JSON-LD. Matches `prototype/home.html`.
+- [ ] W3.2 All exams `/exams` + exam picker dialog flow for first-time users.
+- [ ] W3.3 Exam pages `/exam/<slug>/`: header band, anchor tabs + scroll-spy, overview + facts, syllabus (stage pills, paper groups, subject cards), mock rows, progress island, sticky rail. Matches `prototype/exam.html`.
+
+**Notes:**
+**Stage result:**
+
+## Stage W4 — Dashboard & learning flow (W3 §5–10)
+- [ ] W4.1 Dashboard `/home` (all sections incl. the 3 plan-hero states, pulse vs onboarding steps, syllabus, heat map, recent mocks, bookmarks, pro tip). Exam switch resets.
+- [ ] W4.2 Subject page `/topics` + `/difficulty`.
+- [ ] W4.3 Practice `/practice` (all mobile logic, rail, shortcuts).
+- [ ] W4.4 Practice result `/result`.
+- [ ] W4.5 Today's plan `/plan` (routing identical to mobile).
+- [ ] W4.6 Revision `/revision` (incl. ladder and B1 fix).
+
+**Notes:**
+**Stage result:**
+
+## Stage W5 — Mock tests & CBT (W3 §11–14, W4)
+- [ ] W5.1 Mock tests `/mock` (header band, resume/discard, test rows with shortfall, cross-exam confirm, attempts table, trend).
+- [ ] W5.2 CBT instructions (2 steps, language, answer mode, declaration, unfinished-attempt dialog, start + fullscreen).
+- [ ] W5.3 CBT layout, timer, section tabs, question pane.
+- [ ] W5.4 Status model, palette, legend, visited/cursor persistence.
+- [ ] W5.5 Strict / auto-save actions (W4 §8) + keyboard (W4 §9).
+- [ ] W5.6 Question Paper / Instructions dialogs, submit summaries, time-over dialogs, auto-submit.
+- [ ] W5.7 Guards, fullscreen reminder, resume with expiry processing, multi-tab notice.
+- [ ] W5.8 Scorecard `/mock/result`.
+- [ ] W5.9 Solutions `/mock/review`.
+- [ ] W5.10 All 16 scenarios of W4 §12 pass (record each in Notes; Playwright in `tests/e2e/` recommended).
+
+**Notes:**
+**Stage result:**
+
+## Stage W6 — Analytics, bookmarks, settings (W3 §15–18)
+- [ ] W6.1 Analytics `/performance`.
+- [ ] W6.2 Bookmarks `/bookmarks`.
+- [ ] W6.3 Settings `/settings` (export / import / reset / prefs / about).
+- [ ] W6.4 404.
+
+**Notes:**
+**Stage result:**
+
+## Stage W7 — QA & polish
+- [ ] W7.1 Parity matrix W3 §1: 27/27 verified (copy into Notes with how each was checked).
+- [ ] W7.2 Visual comparison of every page vs its prototype at 1440×900 and 1280×800, light + dark, including colours, shadows, section tints and hover transitions (W1 §9, §11); list intentional differences.
+- [ ] W7.3 Mobile 390×844 and tablet 1024×768: hamburger menu, no horizontal scroll, CBT bottom-sheet palette.
+- [ ] W7.4 Keyboard-only pass (mega menu, palette, practice, CBT, review); visible focus.
+- [ ] W7.5 Accessibility audit (axe or Lighthouse a11y): 0 serious issues.
+- [ ] W7.6 Lighthouse desktop on `/`, `/exam/ssc-cgl/`, `/mock` ≥ 90 / 95 / 95 / 95; record the scores.
+- [ ] W7.7 Bundle sizes per route recorded vs W2 §9.
+- [ ] W7.8 Re-run the phase-1 journeys (07 Stage 7.3–7.7) on the new UI: plan → streak, fake-date revision, SSC + JPSC mocks, exam switch, persistence, memory mode.
+- [ ] W7.9 `npm test`, `npm run check`, `npm run build` clean.
+
+**Notes:**
+**Stage result:**
+
+## Stage W8 — Remove the RN UI (W2 §8)
+- [ ] W8.1 Delete the RN screens, components, ScreenHost/AlertHost/useFocusEffect, shims, kitchen sink and `src/desktop`.
+- [ ] W8.2 Remove the RN config; `npm uninstall react-native-web`; grep for `react-native` → 0.
+- [ ] W8.3 (Optional) rename `src/mobile` → `src/core`.
+- [ ] W8.4 Re-run W7.8–W7.9.
+- [ ] W8.5 Update `Astro-App/README.md` (stack, folders, commands, tokens, how to add a page or exam, deploy).
+
+**Notes:**
+**Stage result:**
+
+## Stage W9 — Deploy (`06_DEPLOYMENT_CLOUDFLARE.md`, = 07 Stage 9.2–9.9)
+- [ ] W9.1 Merge the branch into `main`.
+- [ ] W9.2 👤 Owner creates the private GitHub repo and pushes `main`.
+- [ ] W9.3 👤 Owner creates the Cloudflare Pages project (build `npm run build`, output `dist`, `NODE_VERSION=22`).
+- [ ] W9.4 Smoke test on `*.pages.dev` (all routes, one SSC + one JPSC mock, reload-resume).
+- [ ] W9.5 👤 Owner adds the `.in` domain to Cloudflare and changes the nameservers.
+- [ ] W9.6 👤 Owner adds the apex + `www` custom domains, the `www → apex` redirect and Always Use HTTPS.
+- [ ] W9.7 Set `site:` in `astro.config.mjs` and the `robots.txt` domain; push; redeploy.
+- [ ] W9.8 Post-deploy checks (`06 §7`).
+- [ ] W9.9 Mark 07 tasks 9.2–9.9 as done via W9.x.
+
+**Notes:**
+**Stage result:**
+
+## Stage W10 — Handover
+- [ ] W10.1 Final Progress Log summary here, and close 07 Stage 10.
+- [ ] W10.2 Owner guide in the README: change colours (tokens), add an exam, add questions, deploy.
+
+**Notes:**
+**Stage result:**
+
+---
+
+## Decisions log
+
+| # | Decision | Reason | Date |
+|---|---|---|---|
+| WD1 | UI redesigned as a website (top nav, sections, footer) instead of a sidebar desktop app; the `Docs/desktop` plan is deleted | Owner wants an exam-prep-website look (reference genre: testbook.com) | 2026-11-30 |
+| WD2 | Reuse the D1 tooling (Tailwind v4, shadcn/ui, lucide, motion, recharts, Fontsource); replace the tokens; drop Plus Jakarta Sans | Avoid redoing working setup | 2026-11-30 |
+| WD3 | Own brand and original SVG illustration; no copied assets, logos or text | Legal and brand safety | 2026-11-30 |
+| WD4 | Mock answers default to strict real-exam saving; auto-save stays as a setting | Real exam feel; mobile behaviour kept as an option | 2026-11-30 |
+| WD5 | Marketing and exam pages are static HTML (crawlable), user data in islands | SEO and speed for a public website | 2026-11-30 |
+
+## Progress Log
+
+| Date | Stage | Summary |
+|---|---|---|
+| 2026-11-30 | Docs | Website redesign docs W0–W6 + 16-page HTML prototype created by Claude Code; `Docs/desktop` removed. |
+| 2026-11-30 | W0 | Orientation complete: read W0-W4 specs & prototype; branch renamed to `website-ui`; baseline recorded (13/13 vitest tests passing, 0 check errors, 17 pages built, 4,568 questions). |

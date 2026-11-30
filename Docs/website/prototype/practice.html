@@ -2,22 +2,20 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Practice Session — Desktop Prototype</title>
+<title>Practice Session — Website Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
-<body data-page="syllabus" data-crumb="Syllabus <i data-lucide='chevron-right' class='i-14'></i> Jharkhand GS-II <i data-lucide='chevron-right' class='i-14'></i> <b>Practice session</b>">
-<div class="app">
-  <aside id="sidebar"></aside>
-  <div class="main">
-    <header id="topbar"></header>
-    <main class="content" style="max-width:1320px">
+<body class="site" data-page="practice">
+<header id="siteHeader"></header>
+<main class="container page">
+  <nav class="breadcrumb"><a href="home.html">Home</a> <i data-lucide="chevron-right" class="i-14"></i> Syllabus <i data-lucide="chevron-right" class="i-14"></i> Jharkhand GS-II <i data-lucide="chevron-right" class="i-14"></i> <b>Practice session</b></nav>
 
       <!-- Session header -->
       <div class="card card-pad row" style="gap:20px">
-        <a class="icon-btn" href="subject-detail.html" title="Exit session (Esc)"><i data-lucide="x" class="i-16"></i></a>
+        <a class="icon-btn" href="subject.html" title="Exit session (Esc)"><i data-lucide="x" class="i-16"></i></a>
         <div class="grow">
           <div class="row-sm"><span class="badge b-brand">Practice</span><span class="badge b-warning">Medium</span><span class="badge b-info">✨ Fresh questions</span></div>
           <h2 class="mt-4">Important Schemes and Sub-schemes of Jharkhand</h2>
@@ -96,8 +94,7 @@
         </aside>
       </div>
     </main>
-  </div>
-</div>
-<script src="shell.js"></script>
+<footer id="siteFooter"></footer>
+<script src="site.js"></script>
 </body>
 </html>

@@ -1,8 +1,8 @@
-# D4 — CBT Exam Interface (mock tests)
+# W4 — CBT Exam Interface (mock tests)
 
 The mock test must feel like the real computer-based test that SSC and JPSC candidates sit: a full-screen, distraction-free, light, high-contrast exam surface with section tabs, a countdown timer, a candidate panel, a status legend, a colour-and-shape question palette, and the standard action buttons. This is a **practice simulation**. Do not use official logos, emblems or names in a way that suggests affiliation. The footer says "Practice simulation — not affiliated with SSC/JPSC".
 
-Prototype: `prototype/exam-instructions.html` (before the test) and `prototype/exam.html` (the test, with the submit modal preview).
+Prototype: `prototype/cbt-instructions.html` (before the test) and `prototype/cbt.html` (the test, with the submit modal preview).
 
 Engine contract (unchanged, see `04 §7`): `startMockTest`, `getStartResponse(sessionId)`, `saveAnswer`, `advanceSection`, `submitMockTest`. SSC = 4 sequential sections × 15 min (`isContinuous = false`). JPSC P1/P2 = one 120-min continuous session (`isContinuous = true`). Scoring comes from `scoringConfig`.
 
@@ -11,7 +11,7 @@ Engine contract (unchanged, see `04 §7`): `startMockTest`, `getStartResponse(se
 ## 1. Flow
 
 ```
-/mock (hub) ──"View instructions & start"──► /mock/instructions?examSlug&paperSlug
+/mock (Mock tests page) ──"View instructions & start"──► /mock/instructions?examSlug&paperSlug
    Step 1 General instructions ─► Step 2 Paper instructions + declaration
    "I am ready to begin" ─► startMockTest(...) ─► requestFullscreen() (pref) ─► replace(/mock/test?session=<id>)
 /mock/test ──Submit (confirm) / time over──► submitMockTest ─► replace(/mock/result?session=<id>)
@@ -19,7 +19,7 @@ Engine contract (unchanged, see `04 §7`): `startMockTest`, `getStartResponse(se
 
 If an IN_PROGRESS session for the same paper exists when the user opens the instructions page, show a dialog: "You have an unfinished attempt (Section 3, 31:19 left). Resume / Start new". "Start new" asks for confirmation, then calls `discardMockSession` and continues.
 
-## 2. Layout (ExamLayout — no app shell)
+## 2. Layout (ExamLayout — no site header or footer)
 
 ```
 ┌ ExamHeader (navy, 60px): logo · exam title / subtitle · negative pill · TIMER · fullscreen · info ┐

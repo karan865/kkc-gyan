@@ -2,18 +2,16 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Settings — Desktop Prototype</title>
+<title>Settings — Website Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
-<body data-page="settings" data-crumb="<b>Settings</b>">
-<div class="app">
-  <aside id="sidebar"></aside>
-  <div class="main">
-    <header id="topbar"></header>
-    <main class="content" style="max-width:980px">
+<body class="site" data-page="more">
+<header id="siteHeader"></header>
+<main class="container page">
+  <nav class="breadcrumb"><a href="home.html">Home</a> <i data-lucide="chevron-right" class="i-14"></i> <b>Settings</b></nav>
       <div class="page-head"><div><h1>Settings</h1><p>Everything is stored only in this browser. No account needed.</p></div></div>
 
       <div class="card">
@@ -55,8 +53,7 @@
       </div>
       <p class="subtle mt-24" style="font-size:12.5px;text-align:center">SSC CGL Practice · 4,568 questions · data version 15333c1127f4 · Practice platform, not affiliated with SSC or JPSC.</p>
     </main>
-  </div>
-</div>
-<script src="shell.js"></script>
+<footer id="siteFooter"></footer>
+<script src="site.js"></script>
 </body>
 </html>

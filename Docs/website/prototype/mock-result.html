@@ -2,18 +2,16 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mock Scorecard — Desktop Prototype</title>
+<title>Mock Scorecard — Website Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
-<body data-page="mock" data-crumb="Mock Tests <i data-lucide='chevron-right' class='i-14'></i> <b>Scorecard</b>">
-<div class="app">
-  <aside id="sidebar"></aside>
-  <div class="main">
-    <header id="topbar"></header>
-    <main class="content">
+<body class="site" data-page="mock">
+<header id="siteHeader"></header>
+<main class="container page">
+  <nav class="breadcrumb"><a href="home.html">Home</a> <i data-lucide="chevron-right" class="i-14"></i> Mock Tests <i data-lucide="chevron-right" class="i-14"></i> <b>Scorecard</b></nav>
       <div class="hero hero-mock" style="padding:36px">
         <div class="row" style="gap:40px;align-items:center">
           <div>
@@ -31,7 +29,7 @@
         </div>
         <div class="row mt-24">
           <a class="btn btn-white btn-lg" href="mock-review.html"><i data-lucide="eye" class="i-16"></i>Review solutions</a>
-          <a class="btn btn-glass btn-lg" href="mock-hub.html"><i data-lucide="repeat" class="i-16"></i>Take another mock</a>
+          <a class="btn btn-glass btn-lg" href="mock-tests.html"><i data-lucide="repeat" class="i-16"></i>Take another mock</a>
           <a class="btn btn-glass btn-lg" href="dashboard.html">Dashboard</a>
         </div>
       </div>
@@ -77,8 +75,7 @@
         <a class="btn btn-secondary btn-sm" href="revision.html">Open revision</a>
       </div>
     </main>
-  </div>
-</div>
-<script src="shell.js"></script>
+<footer id="siteFooter"></footer>
+<script src="site.js"></script>
 </body>
 </html>

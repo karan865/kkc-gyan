@@ -2,18 +2,16 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bookmarks — Desktop Prototype</title>
+<title>Bookmarks — Website Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
-<body data-page="bookmarks" data-crumb="<b>Bookmarks</b>">
-<div class="app">
-  <aside id="sidebar"></aside>
-  <div class="main">
-    <header id="topbar"></header>
-    <main class="content">
+<body class="site" data-page="more">
+<header id="siteHeader"></header>
+<main class="container page">
+  <nav class="breadcrumb"><a href="home.html">Home</a> <i data-lucide="chevron-right" class="i-14"></i> <b>Bookmarks</b></nav>
       <div class="page-head">
         <div><h1>Bookmarked & marked questions</h1><p>Questions you marked in practice plus "marked for review" from your latest mock.</p></div>
         <div class="row-sm"><button class="chip on">All 24</button><button class="chip">Practice 18</button><button class="chip">Mock 6</button><span class="vr"></span><button class="chip">Wrong</button><button class="chip">Unanswered</button></div>
@@ -47,8 +45,7 @@
         </div>
       </div>
     </main>
-  </div>
-</div>
-<script src="shell.js"></script>
+<footer id="siteFooter"></footer>
+<script src="site.js"></script>
 </body>
 </html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Exam page (SSC CGL) — Website Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body class="site" data-page="exam">
+<header id="siteHeader"></header>
+
+<!-- Exam header band -->
+<section style="background:linear-gradient(120deg,#eff6ff,#ecfeff 60%,#fff);border-bottom:1px solid var(--border)">
+  <div class="container" style="padding-top:22px;padding-bottom:28px">
+    <nav class="breadcrumb"><a href="home.html">Home</a><i data-lucide="chevron-right" class="i-14"></i><a href="home.html#exams">Exams</a><i data-lucide="chevron-right" class="i-14"></i><b>SSC CGL</b></nav>
+    <div class="row" style="gap:20px;align-items:center">
+      <span class="exam-logo" style="width:72px;height:72px;font-size:36px;border-radius:18px;background:#fff;border:1px solid var(--border);box-shadow:var(--sh-sm)">🏆</span>
+      <div class="grow">
+        <h1 style="font-size:32px">SSC CGL — Combined Graduate Level</h1>
+        <p class="muted mt-4">Staff Selection Commission · Tier I &amp; II · 1,974 bilingual questions · 1 full mock paper</p>
+        <div class="row-sm mt-12"><span class="badge b-info">100 Qs · 60 min</span><span class="badge b-danger">+2 / −0.50</span><span class="badge b-neutral">English + हिन्दी</span><span class="badge b-success"><i data-lucide="check" class="i-14"></i>Your active exam</span></div>
+      </div>
+      <div class="col" style="gap:10px;min-width:230px">
+        <a class="btn btn-primary btn-lg" href="cbt-instructions.html"><i data-lucide="timer" class="i-16"></i>Start full mock test</a>
+        <a class="btn btn-outline-brand" href="plan.html"><i data-lucide="calendar-check-2" class="i-16"></i>Today's study plan</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Anchor tabs -->
+<nav class="anchor-tabs"><div class="container">
+  <a class="on" href="#overview">Overview</a><a href="#syllabus">Syllabus &amp; practice</a><a href="#mocks">Mock tests</a><a href="#progress">My progress</a>
+  <a class="btn btn-ghost btn-sm" style="margin-left:auto;align-self:center" href="home.html#exams"><i data-lucide="repeat" class="i-14"></i>Switch exam</a>
+</div></nav>
+
+<main class="container page">
+  <div class="grid" style="grid-template-columns:minmax(0,1fr) 340px">
+    <div class="col" style="gap:40px">
+
+      <!-- OVERVIEW -->
+      <section id="overview">
+        <h2>Exam overview</h2>
+        <p class="muted mt-8" style="line-height:1.7">Staff Selection Commission — Combined Graduate Level Examination (Tier I &amp; II). Practise every Tier-I subject topic-wise, take the full 100-question Tier-I simulation with sectional timing, and track your readiness for the <b style="color:var(--text)">Tier-1 Exam Ready</b> target (85% accuracy).</p>
+        <table class="facts mt-16">
+          <tr><td>Stages covered</td><td>Tier 1 – Prelims · Tier 2 – Mains (Paper I)</td></tr>
+          <tr><td>Tier-I pattern</td><td>100 questions · 200 marks · 4 sections × 25 questions</td></tr>
+          <tr><td>Time</td><td>60 minutes — 15 minutes per section, sections in fixed order</td></tr>
+          <tr><td>Marking</td><td>+2 for correct · −0.50 for wrong · 0 for unanswered</td></tr>
+          <tr><td>Language</td><td>English and Hindi (switch any time)</td></tr>
+          <tr><td>Questions available</td><td>1,974 (Quant 424 · Reasoning 435 · English 445 · GA 405 · Tier-2 Maths 265)</td></tr>
+        </table>
+        <div class="grid cols-4 g-12 mt-16">
+          <a class="card card-hover card-pad" href="#syllabus"><span class="tile tile-sm" style="background:var(--brand-50);color:var(--brand)"><i data-lucide="library-big" class="i-16"></i></span><b class="mt-8" style="display:block">Syllabus</b><span class="subtle" style="font-size:12.5px">9 modules</span></a>
+          <a class="card card-hover card-pad" href="#mocks"><span class="tile tile-sm" style="background:#fff1f3;color:#e11d48"><i data-lucide="timer" class="i-16"></i></span><b class="mt-8" style="display:block">Mock test</b><span class="subtle" style="font-size:12.5px">Tier-I full paper</span></a>
+          <a class="card card-hover card-pad" href="revision.html"><span class="tile tile-sm" style="background:#fff7ed;color:#ea580c"><i data-lucide="rotate-ccw" class="i-16"></i></span><b class="mt-8" style="display:block">Revision</b><span class="subtle" style="font-size:12.5px">18 due today</span></a>
+          <a class="card card-hover card-pad" href="performance.html"><span class="tile tile-sm" style="background:#ecfdf3;color:#16a34a"><i data-lucide="chart-column" class="i-16"></i></span><b class="mt-8" style="display:block">Analytics</b><span class="subtle" style="font-size:12.5px">72% accuracy</span></a>
+        </div>
+      </section>
+
+      <!-- SYLLABUS -->
+      <section id="syllabus">
+        <div class="section-head" style="margin-bottom:14px"><div><h2>Syllabus &amp; practice</h2><p>Official Tier 1 Prelims &amp; Tier 2 Mains modules. Click a subject to practise topic-wise.</p></div></div>
+        <div class="row-sm"><button class="pill on">All · 9</button><button class="pill">🏆 Tier 1 – Prelims · 4</button><button class="pill">🎯 Tier 2 – Mains · 5</button></div>
+
+        <div class="row-sm mt-24"><span class="badge" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0">🏆 TIER 1 • PRELIMS</span><span class="subtle" style="font-size:13px">Quant, Reasoning, English &amp; GA · 100 Qs · 200 marks</span></div>
+        <div class="grid cols-2 g-12 mt-12">
+          <a class="exam-card" href="subject.html"><span class="exam-logo" style="background:#eff6ff">📐</span><div class="grow"><div>Quantitative Aptitude</div><div class="subtle" style="font-size:12.5px;font-weight:500">424 Qs · 18 topics · 64% accuracy</div><div class="bar thin mt-8"><i style="width:64%;background:#1d4ed8"></i></div></div><i data-lucide="chevron-right" class="chev"></i></a>
+          <a class="exam-card" href="subject.html"><span class="exam-logo" style="background:#f5f3ff">🧠</span><div class="grow"><div>General Intelligence &amp; Reasoning</div><div class="subtle" style="font-size:12.5px;font-weight:500">435 Qs · 16 topics · 78% accuracy</div><div class="bar thin mt-8"><i style="width:78%;background:#6d28d9"></i></div></div><i data-lucide="chevron-right" class="chev"></i></a>
+          <a class="exam-card" href="subject.html"><span class="exam-logo" style="background:#ecfdf5">📖</span><div class="grow"><div>English Comprehension</div><div class="subtle" style="font-size:12.5px;font-weight:500">445 Qs · 14 topics · 71% accuracy</div><div class="bar thin mt-8"><i style="width:71%;background:#047857"></i></div></div><i data-lucide="chevron-right" class="chev"></i></a>
+          <a class="exam-card" href="subject.html"><span class="exam-logo" style="background:#fffbeb">🌍</span><div class="grow"><div>General Awareness</div><div class="subtle" style="font-size:12.5px;font-weight:500">405 Qs · 12 topics · 58% accuracy</div><div class="bar thin mt-8"><i style="width:58%;background:#92400e"></i></div></div><i data-lucide="chevron-right" class="chev"></i></a>
+        </div>
+
+        <div class="row-sm mt-24"><span class="badge" style="background:#f5f3ff;color:#5b21b6;border-color:#ddd6fe">🎯 TIER 2 • MAINS</span><span class="subtle" style="font-size:13px">Paper I modules</span></div>
+        <div class="grid cols-2 g-12 mt-12">
+          <a class="exam-card" href="subject.html"><span class="exam-logo" style="background:#eff6ff">📐</span><div class="grow"><div>Mathematical Abilities</div><div class="subtle" style="font-size:12.5px;font-weight:500">265 Qs · 9 topics · not started</div></div><i data-lucide="chevron-right" class="chev"></i></a>
+          <a class="exam-card soon" href="subject.html"><span class="exam-logo" style="background:#f5f3ff">🧠</span><div class="grow"><div>Reasoning &amp; Intelligence</div><div class="subtle" style="font-size:12.5px;font-weight:500">Questions coming soon</div></div><span class="badge b-neutral">Soon</span></a>
+          <a class="exam-card soon" href="subject.html"><span class="exam-logo" style="background:#ecfdf5">📖</span><div class="grow"><div>English Language &amp; Comprehension</div><div class="subtle" style="font-size:12.5px;font-weight:500">Questions coming soon</div></div><span class="badge b-neutral">Soon</span></a>
+          <a class="exam-card soon" href="subject.html"><span class="exam-logo" style="background:#e0f2fe">💻</span><div class="grow"><div>Computer Knowledge Module</div><div class="subtle" style="font-size:12.5px;font-weight:500">Questions coming soon</div></div><span class="badge b-neutral">Soon</span></a>
+        </div>
+      </section>
+
+      <!-- MOCKS -->
+      <section id="mocks">
+        <div class="section-head" style="margin-bottom:14px"><div><h2>Mock tests</h2><p>Fresh questions on every attempt. Real computer-based test interface.</p></div><a class="link" href="mock-tests.html">All mock tests <i data-lucide="arrow-right" class="i-14"></i></a></div>
+        <div class="test-row">
+          <span class="exam-logo" style="background:#eff6ff">🏆</span>
+          <div class="grow">
+            <div class="row-sm"><span class="badge tag-free">FREE</span><span class="badge b-brand">Full test</span></div>
+            <b style="display:block;margin-top:6px;font-size:15.5px">SSC CGL Tier-I Full Mock Test</b>
+            <div class="meta"><span><i data-lucide="file-text" class="i-14"></i>100 Questions</span><span><i data-lucide="award" class="i-14"></i>200 Marks</span><span><i data-lucide="clock" class="i-14"></i>60 Minutes</span><span><i data-lucide="languages" class="i-14"></i>English, Hindi</span></div>
+          </div>
+          <div style="text-align:right"><div class="subtle" style="font-size:12px">Best score</div><b>142 / 200</b></div>
+          <a class="btn btn-primary" href="cbt-instructions.html">Start now</a>
+        </div>
+      </section>
+
+      <!-- PROGRESS -->
+      <section id="progress">
+        <h2>My progress in SSC CGL</h2>
+        <div class="grid cols-4 g-12 mt-16">
+          <div class="card stat"><div class="label">Attempted</div><div class="value">1,248</div></div>
+          <div class="card stat"><div class="label">Accuracy</div><div class="value">72.4%</div></div>
+          <div class="card stat"><div class="label">Mocks taken</div><div class="value">4</div></div>
+          <div class="card stat"><div class="label">Streak</div><div class="value">🔥 12</div></div>
+        </div>
+        <a class="link mt-12" href="performance.html">Open full analytics <i data-lucide="arrow-right" class="i-14"></i></a>
+      </section>
+    </div>
+
+    <!-- Sticky right rail -->
+    <aside class="col" style="gap:16px;align-self:start;position:sticky;top:132px">
+      <div class="card card-pad" style="background:linear-gradient(160deg,var(--brand-50),var(--surface) 70%)">
+        <div class="eyebrow">Today's plan</div>
+        <h3 class="mt-8">14 of 35 questions done</h3>
+        <div class="bar mt-12"><i style="width:40%;background:var(--cta)"></i></div>
+        <p class="subtle mt-8" style="font-size:12.5px">Next: Weak topic · Time &amp; Work (1 left)</p>
+        <a class="btn btn-primary btn-block mt-12" href="practice.html">Continue plan</a>
+      </div>
+      <div class="card card-pad">
+        <div class="eyebrow">Weak topics</div>
+        <div class="col mt-12" style="gap:10px;font-size:13.5px">
+          <a class="row between" href="practice.html"><span>Time &amp; Work</span><span class="badge b-danger">38%</span></a>
+          <a class="row between" href="practice.html"><span>Syllogism</span><span class="badge b-warning">54%</span></a>
+          <a class="row between" href="practice.html"><span>Idioms &amp; Phrases</span><span class="badge b-warning">61%</span></a>
+        </div>
+      </div>
+      <div class="card card-pad"><div class="row between"><div><div class="eyebrow">Revision due</div><b style="font-size:22px">18</b></div><a class="btn btn-secondary btn-sm" href="revision.html">Revise</a></div></div>
+    </aside>
+  </div>
+</main>
+
+<footer id="siteFooter"></footer>
+<script src="site.js"></script>
+</body>
+</html>

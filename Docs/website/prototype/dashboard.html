@@ -2,18 +2,16 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard — Desktop Prototype</title>
+<title>Dashboard — Website Prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 </head>
-<body data-page="dashboard" data-crumb="<b>Dashboard</b>">
-<div class="app">
-  <aside id="sidebar"></aside>
-  <div class="main">
-    <header id="topbar"></header>
-    <main class="content">
+<body class="site" data-page="dashboard">
+<header id="siteHeader"></header>
+<main class="container page">
+  <nav class="breadcrumb"><a href="home.html">Home</a> <i data-lucide="chevron-right" class="i-14"></i> <b>Dashboard</b></nav>
 
       <!-- Greeting row -->
       <div class="page-head">
@@ -23,7 +21,7 @@
           <p>You're 21 questions away from today's goal. Keep the 12-day streak alive.</p>
         </div>
         <div class="row-sm">
-          <a class="btn btn-secondary" href="subjects.html"><i data-lucide="library-big" class="i-16"></i>Browse syllabus</a>
+          <a class="btn btn-secondary" href="exam.html#syllabus"><i data-lucide="library-big" class="i-16"></i>Browse syllabus</a>
           <a class="btn btn-primary" href="plan.html"><i data-lucide="play" class="i-16"></i>Continue today's plan</a>
         </div>
       </div>
@@ -71,8 +69,8 @@
             <div class="glass" style="padding:12px"><div style="font-size:11px;color:#c7cbe6">Max marks</div><b style="font-size:18px">200</b></div>
           </div>
           <div class="row mt-24">
-            <a class="btn btn-white" href="exam-instructions.html"><i data-lucide="timer" class="i-16"></i>Take 100-question mock</a>
-            <a class="link" style="color:#fde68a;white-space:nowrap" href="mock-hub.html">Last score 128/200 <i data-lucide="arrow-right" class="i-14"></i></a>
+            <a class="btn btn-white" href="cbt-instructions.html"><i data-lucide="timer" class="i-16"></i>Take 100-question mock</a>
+            <a class="link" style="color:#fde68a;white-space:nowrap" href="mock-tests.html">Last score 128/200 <i data-lucide="arrow-right" class="i-14"></i></a>
           </div>
         </div>
       </section>
@@ -151,31 +149,31 @@
             <button class="chip on">All <span class="n">9</span></button>
             <button class="chip">🏆 Tier 1 – Prelims <span class="n">4</span></button>
             <button class="chip">🎯 Tier 2 – Mains <span class="n">5</span></button>
-            <a class="link" href="subjects.html" style="margin-left:8px">Open library <i data-lucide="arrow-right" class="i-14"></i></a>
+            <a class="link" href="exam.html#syllabus" style="margin-left:8px">Open library <i data-lucide="arrow-right" class="i-14"></i></a>
           </div>
         </div>
         <div class="card-body">
           <div class="row-sm"><span class="badge" style="background:#ecfdf5;color:#065f46;border-color:#a7f3d0">🏆 TIER 1 • PRELIMS</span><span class="subtle" style="font-size:12.5px">Quant, Reasoning, English & GA · 100 Qs · 200 marks</span></div>
           <div class="grid cols-4 g-16 mt-12">
-            <a class="card card-hover subject-card" style="--c:#1d4ed8" href="subject-detail.html">
+            <a class="card card-hover subject-card" style="--c:#1d4ed8" href="subject.html">
               <div class="row between"><span class="tile" style="background:#eff6ff;font-size:20px">📐</span><span class="badge b-info">High Scoring</span></div>
               <div><h3>Quantitative Aptitude</h3><p class="subtle" style="font-size:12.5px;margin-top:4px">Arithmetic, Percentage, Profit & Loss, Geometry</p></div>
               <div class="bar thin"><i style="width:64%;background:#1d4ed8"></i></div>
               <div class="meta"><span><b>424</b> Qs</span><span><b>18</b> topics</span><span style="margin-left:auto"><b>64%</b> acc.</span></div>
             </a>
-            <a class="card card-hover subject-card" style="--c:#6d28d9" href="subject-detail.html">
+            <a class="card card-hover subject-card" style="--c:#6d28d9" href="subject.html">
               <div class="row between"><span class="tile" style="background:#f5f3ff;font-size:20px">🧠</span><span class="badge" style="background:#f5f3ff;color:#6d28d9;border-color:#ddd6fe">Speed & Logic</span></div>
               <div><h3>General Intelligence & Reasoning</h3><p class="subtle" style="font-size:12.5px;margin-top:4px">Analogy, Series, Syllogism & Coding-Decoding</p></div>
               <div class="bar thin"><i style="width:78%;background:#6d28d9"></i></div>
               <div class="meta"><span><b>435</b> Qs</span><span><b>16</b> topics</span><span style="margin-left:auto"><b>78%</b> acc.</span></div>
             </a>
-            <a class="card card-hover subject-card" style="--c:#047857" href="subject-detail.html">
+            <a class="card card-hover subject-card" style="--c:#047857" href="subject.html">
               <div class="row between"><span class="tile" style="background:#ecfdf5;font-size:20px">📖</span><span class="badge b-success">Core Verbal</span></div>
               <div><h3>English Comprehension</h3><p class="subtle" style="font-size:12.5px;margin-top:4px">Spotting Errors, Grammar, Vocab & Idioms</p></div>
               <div class="bar thin"><i style="width:71%;background:#047857"></i></div>
               <div class="meta"><span><b>445</b> Qs</span><span><b>14</b> topics</span><span style="margin-left:auto"><b>71%</b> acc.</span></div>
             </a>
-            <a class="card card-hover subject-card" style="--c:#92400e" href="subject-detail.html">
+            <a class="card card-hover subject-card" style="--c:#92400e" href="subject.html">
               <div class="row between"><span class="tile" style="background:#fffbeb;font-size:20px">🌍</span><span class="badge b-warning">Dynamic & Static</span></div>
               <div><h3>General Awareness</h3><p class="subtle" style="font-size:12.5px;margin-top:4px">Polity, Modern History, Science & Current Affairs</p></div>
               <div class="bar thin"><i style="width:58%;background:#92400e"></i></div>
@@ -185,22 +183,22 @@
 
           <div class="row-sm mt-24"><span class="badge" style="background:#f5f3ff;color:#5b21b6;border-color:#ddd6fe">🎯 TIER 2 • MAINS</span><span class="subtle" style="font-size:12.5px">Paper I · Mathematical Abilities, Reasoning, English, GA & Computer</span></div>
           <div class="grid cols-4 g-16 mt-12">
-            <a class="card card-hover subject-card" style="--c:#1d4ed8" href="subject-detail.html">
+            <a class="card card-hover subject-card" style="--c:#1d4ed8" href="subject.html">
               <div class="row between"><span class="tile" style="background:#eff6ff;font-size:20px">📐</span><span class="badge b-neutral">Tier 2 • Mod 1</span></div>
               <div><h3>Mathematical Abilities</h3><p class="subtle" style="font-size:12.5px;margin-top:4px">Advanced Math, Probability & Statistics · 30 Qs · 90 marks</p></div>
               <div class="meta"><span><b>265</b> Qs</span><span><b>9</b> topics</span><span style="margin-left:auto" class="subtle">Not started</span></div>
             </a>
-            <a class="card card-hover subject-card" style="--c:#6d28d9;opacity:.8" href="subject-detail.html">
+            <a class="card card-hover subject-card" style="--c:#6d28d9;opacity:.8" href="subject.html">
               <div class="row between"><span class="tile" style="background:#f5f3ff;font-size:20px">🧠</span><span class="badge b-neutral">Tier 2 • Mod 2</span></div>
               <div><h3>Reasoning & Intelligence</h3><p class="subtle" style="font-size:12.5px;margin-top:4px">High-level logical & analytical puzzles</p></div>
               <div class="meta"><span><b>0</b> Qs</span><span class="badge b-neutral" style="margin-left:auto">Coming soon</span></div>
             </a>
-            <a class="card card-hover subject-card" style="--c:#047857;opacity:.8" href="subject-detail.html">
+            <a class="card card-hover subject-card" style="--c:#047857;opacity:.8" href="subject.html">
               <div class="row between"><span class="tile" style="background:#ecfdf5;font-size:20px">📖</span><span class="badge b-neutral">Tier 2 • Mod 3</span></div>
               <div><h3>English Language & Comprehension</h3><p class="subtle" style="font-size:12.5px;margin-top:4px">Advanced reading comprehension & vocab</p></div>
               <div class="meta"><span><b>0</b> Qs</span><span class="badge b-neutral" style="margin-left:auto">Coming soon</span></div>
             </a>
-            <a class="card card-hover subject-card" style="--c:#0369a1;opacity:.8" href="subject-detail.html">
+            <a class="card card-hover subject-card" style="--c:#0369a1;opacity:.8" href="subject.html">
               <div class="row between"><span class="tile" style="background:#e0f2fe;font-size:20px">💻</span><span class="badge b-neutral">Tier 2 • Qualifying</span></div>
               <div><h3>Computer Knowledge Module</h3><p class="subtle" style="font-size:12.5px;margin-top:4px">Hardware, MS Office & Internet</p></div>
               <div class="meta"><span><b>0</b> Qs</span><span class="badge b-neutral" style="margin-left:auto">Coming soon</span></div>
@@ -219,7 +217,7 @@
           </div>
         </div>
         <div class="card">
-          <div class="card-head"><h3><i data-lucide="history" class="i-16"></i>Recent mock tests</h3><a class="link" href="mock-hub.html">All</a></div>
+          <div class="card-head"><h3><i data-lucide="history" class="i-16"></i>Recent mock tests</h3><a class="link" href="mock-tests.html">All</a></div>
           <div>
             <a class="list-item" href="mock-result.html"><span class="tile tile-sm" style="background:var(--success-bg);color:var(--success)"><i data-lucide="trophy" class="i-16"></i></span><div class="grow"><b style="font-size:13px">SSC CGL Tier-I</b><div class="subtle" style="font-size:12px">28 Nov · 58 min</div></div><b class="num">142<span class="subtle">/200</span></b></a>
             <a class="list-item" href="mock-result.html"><span class="tile tile-sm" style="background:var(--brand-50);color:var(--brand)"><i data-lucide="file-text" class="i-16"></i></span><div class="grow"><b style="font-size:13px">SSC CGL Tier-I</b><div class="subtle" style="font-size:12px">24 Nov · 60 min</div></div><b class="num">128<span class="subtle">/200</span></b></a>
@@ -240,22 +238,17 @@
       <section class="card card-pad mt-24 row" style="background:linear-gradient(90deg,var(--brand-50),var(--surface))">
         <span class="tile" style="background:var(--brand);color:#fff"><i data-lucide="lightbulb"></i></span>
         <div class="grow"><b>Pro tip</b><p class="muted" style="font-size:13px">Attempt one full mock every Sunday and revise its wrong answers on Monday — revision cards are created automatically.</p></div>
-        <a class="btn btn-secondary btn-sm" href="mock-hub.html">Schedule a mock</a>
+        <a class="btn btn-secondary btn-sm" href="mock-tests.html">Schedule a mock</a>
       </section>
-      <footer class="row between mt-24 subtle" style="font-size:12.5px">
-        <span>📦 4,568 questions • Progress saved on this device</span>
-        <span class="row"><a class="link" href="settings.html">Backup / restore progress</a><span>v2.0 desktop</span></span>
-      </footer>
 
     </main>
-  </div>
-</div>
+<footer id="siteFooter"></footer>
 <script>
   // fake heat-map data
   const h = document.getElementById('heat'); let s = '';
   for (let i = 0; i < 84; i++) { const r = (Math.sin(i * 1.7) + Math.cos(i * .6) + 2) / 4; const l = i > 80 ? 0 : r > .8 ? 4 : r > .6 ? 3 : r > .42 ? 2 : r > .28 ? 1 : 0; s += `<i class="${l ? 'l' + l : ''}"></i>`; }
   h.innerHTML = s;
 </script>
-<script src="shell.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

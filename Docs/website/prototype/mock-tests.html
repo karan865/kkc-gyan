@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mock Tests — Website Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+</head>
+<body class="site" data-page="mock">
+<header id="siteHeader"></header>
+
+<section style="background:linear-gradient(120deg,#eff6ff,#ecfeff 60%,#fff);border-bottom:1px solid var(--border)">
+  <div class="container" style="padding-top:22px;padding-bottom:28px">
+    <nav class="breadcrumb"><a href="home.html">Home</a><i data-lucide="chevron-right" class="i-14"></i><a href="exam.html">SSC CGL</a><i data-lucide="chevron-right" class="i-14"></i><b>Mock tests</b></nav>
+    <div class="row" style="gap:24px;align-items:flex-end">
+      <div class="grow">
+        <h1 style="font-size:32px">Mock Tests</h1>
+        <p class="muted mt-4">Full-length papers in a real computer-based test interface · fresh questions every attempt · instant scorecard &amp; solutions</p>
+        <div class="row-sm mt-12"><span class="badge tag-free">All tests FREE</span><span class="badge b-neutral">English, Hindi</span><span class="badge b-neutral">4 attempts so far</span></div>
+      </div>
+      <div class="grid cols-3 g-12" style="min-width:420px">
+        <div class="card card-pad" style="text-align:center"><div class="subtle" style="font-size:12px">Best</div><b style="font-size:22px">142</b></div>
+        <div class="card card-pad" style="text-align:center"><div class="subtle" style="font-size:12px">Average</div><b style="font-size:22px">120.8</b></div>
+        <div class="card card-pad" style="text-align:center"><div class="subtle" style="font-size:12px">Last</div><b style="font-size:22px">142</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="container page">
+  <!-- resume banner -->
+  <div class="card card-pad row" style="border-color:var(--warning-border);background:var(--warning-bg)">
+    <span class="tile" style="background:#fff;color:var(--warning)"><i data-lucide="hourglass"></i></span>
+    <div class="grow"><b>You have an unfinished mock test</b><div class="muted" style="font-size:13px">SSC CGL Tier-I · started today 18:04 · Section 3 · 31:19 left</div></div>
+    <button class="btn btn-ghost btn-sm">Discard</button>
+    <a class="btn btn-primary btn-sm" href="cbt.html">Resume test</a>
+  </div>
+
+  <div class="row between mt-24">
+    <div class="tabs" style="border:0"><a class="on">Full mock tests <span class="count">3</span></a><a>My attempts <span class="count">4</span></a></div>
+    <div class="row-sm"><button class="pill on">All exams</button><button class="pill">SSC CGL</button><button class="pill">JPSC</button></div>
+  </div>
+
+  <div class="grid mt-16" style="grid-template-columns:minmax(0,1fr) 340px">
+    <div>
+      <div class="test-row" style="border-color:var(--brand-200)">
+        <span class="exam-logo" style="background:#eff6ff">🏆</span>
+        <div class="grow">
+          <div class="row-sm"><span class="badge tag-free">FREE</span><span class="badge b-brand">Your exam</span><span class="badge b-danger">−0.50 negative</span></div>
+          <b style="display:block;margin-top:6px;font-size:15.5px">SSC CGL Tier-I Full Mock Test</b>
+          <div class="meta"><span><i data-lucide="file-text" class="i-14"></i>100 Questions</span><span><i data-lucide="award" class="i-14"></i>200 Marks</span><span><i data-lucide="clock" class="i-14"></i>60 Minutes (4 × 15)</span><span><i data-lucide="languages" class="i-14"></i>English, Hindi</span></div>
+          <div class="subtle mt-4" style="font-size:12.5px">Sections: Reasoning · General Awareness · Quantitative Aptitude · English</div>
+        </div>
+        <div class="col" style="gap:6px;align-items:flex-end"><a class="btn btn-primary" href="cbt-instructions.html">Start now</a><a class="link" href="mock-result.html">Last: 142/200 · Analysis</a></div>
+      </div>
+      <div class="test-row">
+        <span class="exam-logo" style="background:#ecfdf5">🏛️</span>
+        <div class="grow">
+          <div class="row-sm"><span class="badge tag-free">FREE</span><span class="badge b-success">No negative</span></div>
+          <b style="display:block;margin-top:6px;font-size:15.5px">JPSC Prelims Paper I — General Studies</b>
+          <div class="meta"><span><i data-lucide="file-text" class="i-14"></i>100 Questions</span><span><i data-lucide="award" class="i-14"></i>200 Marks</span><span><i data-lucide="clock" class="i-14"></i>120 Minutes</span><span><i data-lucide="languages" class="i-14"></i>English, Hindi</span></div>
+          <div class="subtle mt-4" style="font-size:12.5px">8 GS subjects with official quotas · continuous timer</div>
+        </div>
+        <a class="btn btn-outline-brand" href="cbt-instructions.html">Start now</a>
+      </div>
+      <div class="test-row">
+        <span class="exam-logo" style="background:#f5f3ff">🌳</span>
+        <div class="grow">
+          <div class="row-sm"><span class="badge tag-free">FREE</span><span class="badge b-success">No negative</span><span class="badge b-warning">Balanced quotas</span></div>
+          <b style="display:block;margin-top:6px;font-size:15.5px">JPSC Prelims Paper II — Jharkhand Special</b>
+          <div class="meta"><span><i data-lucide="file-text" class="i-14"></i>100 Questions</span><span><i data-lucide="award" class="i-14"></i>200 Marks</span><span><i data-lucide="clock" class="i-14"></i>120 Minutes</span><span><i data-lucide="languages" class="i-14"></i>English, Hindi</span></div>
+          <div class="subtle mt-4" style="font-size:12.5px">Question bank has 103 Qs — subject quotas are redistributed</div>
+        </div>
+        <a class="btn btn-outline-brand" href="cbt-instructions.html">Start now</a>
+      </div>
+
+      <h3 class="mt-32">My attempts</h3>
+      <div class="card mt-12" style="overflow:hidden">
+        <table class="table">
+          <thead><tr><th>Date</th><th>Test</th><th>Score</th><th>Accuracy</th><th>C / W / S</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>28 Nov 2026<div class="subtle" style="font-size:12px">58 min</div></td><td><b>SSC CGL Tier-I</b></td><td><b>142</b>/200 <span class="badge b-success">Best</span></td><td>80.3%</td><td><span class="up">77</span> / <span class="down">19</span> / 4</td><td style="text-align:right;white-space:nowrap"><a class="btn btn-ghost btn-sm" href="mock-result.html">Analysis</a><a class="btn btn-secondary btn-sm" href="mock-review.html">Solutions</a></td></tr>
+            <tr><td>24 Nov 2026<div class="subtle" style="font-size:12px">60 min</div></td><td><b>SSC CGL Tier-I</b></td><td><b>128</b>/200</td><td>74.4%</td><td><span class="up">70</span> / <span class="down">24</span> / 6</td><td style="text-align:right;white-space:nowrap"><a class="btn btn-ghost btn-sm" href="mock-result.html">Analysis</a><a class="btn btn-secondary btn-sm" href="mock-review.html">Solutions</a></td></tr>
+            <tr><td>19 Nov 2026<div class="subtle" style="font-size:12px">60 min</div></td><td><b>SSC CGL Tier-I</b></td><td><b>117</b>/200</td><td>70.2%</td><td><span class="up">66</span> / <span class="down">28</span> / 6</td><td style="text-align:right;white-space:nowrap"><a class="btn btn-ghost btn-sm" href="mock-result.html">Analysis</a><a class="btn btn-secondary btn-sm" href="mock-review.html">Solutions</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <aside class="col" style="gap:16px;align-self:start;position:sticky;top:88px">
+      <div class="card">
+        <div class="card-head"><h3>Score trend</h3><span class="badge b-success">+46</span></div>
+        <div class="card-body">
+          <svg viewBox="0 0 300 150" width="100%" height="160">
+            <g stroke="var(--border)" stroke-dasharray="4 4"><line x1="0" x2="300" y1="20" y2="20"/><line x1="0" x2="300" y1="70" y2="70"/><line x1="0" x2="300" y1="120" y2="120"/></g>
+            <g fill="#3b82f6"><rect x="25" y="96" width="36" height="44" rx="6" opacity=".45"/><rect x="95" y="77" width="36" height="63" rx="6" opacity=".6"/><rect x="165" y="67" width="36" height="73" rx="6" opacity=".8"/><rect x="235" y="54" width="36" height="86" rx="6"/></g>
+            <g font-size="11" font-weight="700" fill="var(--text)" text-anchor="middle"><text x="43" y="90">96</text><text x="113" y="71">117</text><text x="183" y="61">128</text><text x="253" y="48">142</text></g>
+          </svg>
+        </div>
+      </div>
+      <div class="feature f-pink" style="min-height:0"><span class="ic"><i data-lucide="timer" class="i-24"></i></span><div><h3>Real exam experience</h3><p>Sectional timers, colour-coded palette, Save &amp; Next and Mark for Review — exactly like the CBT.</p></div></div>
+    </aside>
+  </div>
+</main>
+
+<footer id="siteFooter"></footer>
+<script src="site.js"></script>
+</body>
+</html>
