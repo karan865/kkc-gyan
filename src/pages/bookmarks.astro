@@ -1,19 +1,12 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { BookmarksIsland } from '../site/components/BookmarksIsland';
 ---
 
 <SiteLayout
-  title="Bookmarks & Marked Questions | SSC CGL Practice"
-  description="Review all bookmarked questions and marked mock test solutions."
-  noindex={true}
+  title="Bookmarks & Saved Questions | SSC CGL Practice"
+  description="Review all bookmarked questions from practice sessions and marked mock test solutions."
   activePage="more"
 >
-  <main id="main-content" class="min-h-screen">
-    <div id="bookmarks-island">
-      <!-- Will be hydrated with BookmarksIsland in Stage W6 -->
-      <div class="container py-12 text-center text-xs text-[var(--text-3)]">
-        Loading bookmarks...
-      </div>
-    </div>
-  </main>
+  <BookmarksIsland client:only="react" />
 </SiteLayout>

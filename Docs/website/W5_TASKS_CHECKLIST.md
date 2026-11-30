@@ -125,13 +125,19 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 **Stage result:** ✅ Stage W5 complete. Ready to proceed with Stage W6.
 
 ## Stage W6 — Analytics, bookmarks, settings (W3 §15–18)
-- [ ] W6.1 Analytics `/performance`.
-- [ ] W6.2 Bookmarks `/bookmarks`.
-- [ ] W6.3 Settings `/settings` (export / import / reset / prefs / about).
-- [ ] W6.4 404.
+- [x] W6.1 Analytics `/performance`. — ✅ 2026-11-30 (PerformanceIsland.tsx with 4 stats cards, subject accuracy breakdown bars, difficulty distribution, and study plan activity summary)
+- [x] W6.2 Bookmarks `/bookmarks`. — ✅ 2026-11-30 (BookmarksIsland.tsx with subject filter pills, search input, bilingual question cards with KaTeX math and solution toggles, remove bookmark action)
+- [x] W6.3 Settings `/settings` (export / import / reset / prefs / about). — ✅ 2026-11-30 (SettingsIsland.tsx with language preference, strict mock saving toggle, JSON backup export & file import, red destructive progress reset, app info)
+- [x] W6.4 404. — ✅ 2026-11-30 (404.astro updated with modern website layout in SiteLayout, clear navigation links back to Home, Exams, and Practice)
 
 **Notes:**
-**Stage result:**
+- Implemented `/performance` with subject-level accuracy bars, difficulty performance distribution, study plan completion stats, and active exam filtering.
+- Implemented `/bookmarks` with client-side reactive bookmarks storage, subject filtering, text search, KaTeX math rendering, solution disclosure, and remove action.
+- Implemented `/settings` with bilingual language toggle, mock strict mode toggle, JSON export/download, file-based JSON backup import, and complete local progress reset with confirmation modal.
+- Modernized `/404` inside `SiteLayout.astro` with quick navigation links.
+- Verification: 17/17 vitest tests pass, 0 typecheck errors, 23 static pages built.
+
+**Stage result:** ✅ Stage W6 complete. Ready for Stage W7.
 
 ## Stage W7 — QA & polish
 - [ ] W7.1 Parity matrix W3 §1: 27/27 verified (copy into Notes with how each was checked).
@@ -201,3 +207,4 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 | 2026-11-30 | W3 | Public pages complete: Home `/` (9 sections, JSON-LD, stats strip, HomeUserHero), All Exams `/exams` (AllExamsView with filter pills and stages), Exam pages `/exam/[slug]/` (FactsTable, AnchorTabs, ExamProgressIsland, ExamRightRail); 17/17 tests passing, clean build. |
 | 2026-11-30 | W4 | Dashboard & Learning Flow complete: `/home` (DashboardIsland with 3 plan states, syllabus, mocks, bookmarks), `/topics` & `/difficulty` (SubjectIsland & PracticeSetupPanel), `/practice` (PracticeIsland with shortcuts, bilingual, instant feedback, KaTeX), `/result` (ResultIsland), `/plan` (PlanIsland with streak), `/revision` (RevisionIsland with Leitner ladder & B1 fix); 17/17 tests passing, 0 check errors. |
 | 2026-11-30 | W5 | Mock Tests & CBT Exam complete: `/mock` (MockTestsIsland with resume banner, 3 tests catalog, attempts table, score trend), `/mock/instructions` (CbtInstructions with 2-step flow, rules, declaration), `/mock/test` (CbtExamIsland with full-screen CBT arena, live sectional countdown, 5-shape palette, strict/auto-save modes, shortcuts, time-over auto-advance), `/mock/result` (MockResultIsland with net score hero, positive/penalty marks split, section analysis), `/mock/review` (MockReviewIsland with status filters, solutions, and bookmarks); 17/17 tests passing, 0 check errors, 23 pages built. |
+| 2026-11-30 | W6 | Analytics, bookmarks, settings & 404 complete: `/performance` (PerformanceIsland with stats & accuracy bars), `/bookmarks` (BookmarksIsland with search & filter), `/settings` (SettingsIsland with JSON backup/restore & reset), modernized `/404`; 17/17 tests passing, 0 check errors, 23 pages built. |

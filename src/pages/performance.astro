@@ -1,11 +1,12 @@
 ---
-import AppLayout from '../layouts/AppLayout.astro';
-import { ScreenHost } from '../app/ScreenHost';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { PerformanceIsland } from '../site/components/PerformanceIsland';
 ---
 
-<AppLayout
-  title="Performance Analytics | SSC CGL & JPSC Practice"
-  description="Track accuracy, weak topics, difficulty breakdown, and study streak."
+<SiteLayout
+  title="Performance Analytics & Readiness | SSC CGL Practice"
+  description="Track accuracy, weakness status, difficulty breakdown, study streak, and topic mastery."
+  activePage="performance"
 >
-  <ScreenHost screen="Performance" client:only="react" />
-</AppLayout>
+  <PerformanceIsland client:only="react" />
+</SiteLayout>

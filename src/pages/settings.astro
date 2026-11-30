@@ -1,19 +1,12 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { SettingsIsland } from '../site/components/SettingsIsland';
 ---
 
 <SiteLayout
-  title="Settings & Data | SSC CGL Practice"
-  description="Manage theme, language, answer mode, and backup/restore progress."
-  noindex={true}
+  title="Settings & Local Data | SSC CGL Practice"
+  description="Manage active examination, theme, bilingual preferences, answer saving mode, and backup/restore progress."
   activePage="more"
 >
-  <main id="main-content" class="min-h-screen">
-    <div id="settings-island">
-      <!-- Will be hydrated with SettingsIsland in Stage W6 -->
-      <div class="container py-12 text-center text-xs text-[var(--text-3)]">
-        Loading settings...
-      </div>
-    </div>
-  </main>
+  <SettingsIsland client:only="react" />
 </SiteLayout>
