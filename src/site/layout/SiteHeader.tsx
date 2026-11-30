@@ -60,7 +60,7 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
   };
 
   const navClass = (name: string) =>
-    `relative flex items-center px-3 py-2 text-[14px] font-semibold transition-colors duration-150 rounded-lg hover:bg-[var(--surface-2)] ${
+    `relative flex items-center px-1.5 xl:px-3 py-2 text-[13px] xl:text-[14px] font-semibold whitespace-nowrap transition-colors duration-150 rounded-lg hover:bg-[var(--surface-2)] ${
       activePage === name ? 'text-[var(--brand)]' : 'text-[var(--text-2)] hover:text-[var(--text)]'
     }`;
 
@@ -78,12 +78,12 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
       <header className="site-header sticky top-0 z-40 h-[68px] w-full border-b border-[var(--border)] bg-white/94 backdrop-blur-md dark:bg-[#0f1626]/94">
         <div className="container flex h-full items-center justify-between">
           {/* Left: Brand Logo */}
-          <div className="flex items-center gap-6">
-            <a href="/" className="logo group flex items-center gap-2.5">
+          <div className="flex items-center gap-3 xl:gap-6 shrink-0">
+            <a href="/" className="logo group flex items-center gap-2.5 shrink-0">
               <span className="grid size-9.5 place-items-center rounded-xl bg-gradient-to-br from-[#2563eb] to-[#06b6d4] text-lg text-white shadow-xs transition-transform duration-200 group-hover:rotate-[-8deg] group-hover:scale-105">
                 🎯
               </span>
-              <span className="font-display text-lg font-bold tracking-tight text-[var(--text)]">
+              <span className="font-display text-lg font-bold tracking-tight text-[var(--text)] whitespace-nowrap">
                 SSC CGL <span className="text-[var(--brand)]">Practice</span>
               </span>
             </a>
@@ -183,17 +183,29 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
           </div>
 
           {/* Right: Search, Language, Dashboard button & Mobile hamburger */}
-          <div className="flex items-center gap-3">
-            {/* Search Trigger */}
+          <div className="flex items-center gap-2 xl:gap-3 shrink-0">
+            {/* Tablet & Laptop (below xl) / Mobile search icon button */}
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
-              aria-label="Open search"
-              className="header-search flex h-9.5 items-center gap-2 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 text-xs text-[var(--text-3)] transition-colors hover:border-[var(--brand)] hover:text-[var(--text)] sm:w-56"
+              aria-label="Open search dialog"
+              className="flex xl:hidden size-9.5 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-3)] transition-colors hover:border-[var(--brand)] hover:text-[var(--text)] cursor-pointer"
             >
-              <Search className="size-4 text-[var(--text-3)]" />
-              <span className="hidden sm:inline">Search exams, topics...</span>
-              <kbd className="kbd ml-auto hidden rounded bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-semibold text-[var(--text-3)] border border-[var(--border)] sm:inline">
+              <Search className="size-4" />
+            </button>
+
+            {/* Desktop (xl: 1280px+) search bar with full text & shortcut */}
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open search dialog"
+              className="header-search hidden xl:flex h-9.5 w-[275px] items-center gap-2.5 rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3 text-left transition-all hover:border-[var(--brand)] hover:bg-[var(--surface)] hover:shadow-xs group cursor-pointer"
+            >
+              <Search className="size-4 shrink-0 text-[var(--text-3)] group-hover:text-[var(--brand)] transition-colors" />
+              <span className="flex-1 truncate text-left text-[13px] font-normal text-[var(--text-3)] group-hover:text-[var(--text)] whitespace-nowrap select-none">
+                Search exams, topics...
+              </span>
+              <kbd className="kbd ml-auto inline-flex items-center gap-0.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-1.5 py-0.5 text-[10.5px] font-semibold text-[var(--text-3)] whitespace-nowrap shrink-0 shadow-xs select-none">
                 Ctrl K
               </kbd>
             </button>
@@ -204,11 +216,11 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
                 <button
                   type="button"
                   aria-label="Change language"
-                  className="flex h-9.5 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:bg-[var(--surface-2)]"
+                  className="flex h-9.5 items-center gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-2.5 text-xs font-semibold text-[var(--text)] transition-colors hover:bg-[var(--surface-2)] shrink-0 cursor-pointer"
                 >
-                  <Languages className="size-4 text-[var(--brand)]" />
-                  <span className="hidden sm:inline">{langLabel}</span>
-                  <ChevronDown className="size-3 opacity-60" />
+                  <Languages className="size-4 text-[var(--brand)] shrink-0" />
+                  <span className="hidden sm:inline whitespace-nowrap">{langLabel}</span>
+                  <ChevronDown className="size-3 opacity-60 shrink-0" />
                 </button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-36 rounded-[14px]">
@@ -237,9 +249,9 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
             <a
               href="/home"
               onClick={handleDashboardClick}
-              className="btn-primary hidden sm:inline-flex"
+              className="btn-primary hidden sm:inline-flex shrink-0"
             >
-              <Button variant="default" size="sm" className="font-semibold shadow-[var(--sh-green)]">
+              <Button variant="default" size="sm" className="font-semibold shadow-[var(--sh-green)] whitespace-nowrap">
                 My Dashboard
               </Button>
             </a>
@@ -250,7 +262,7 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
               size="icon-sm"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden"
+              className="lg:hidden shrink-0"
             >
               <Menu className="size-5" />
             </Button>
