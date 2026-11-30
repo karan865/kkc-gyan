@@ -143,10 +143,10 @@ function MockTestsInner() {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="min-h-screen">
       {/* 1. Header Banner */}
-      <section className="-mx-4 sm:-mx-6 -mt-8 px-4 sm:px-6 py-8 border-b border-[var(--border)] bg-gradient-to-r from-blue-50 via-cyan-50/40 to-white dark:from-blue-950/20 dark:via-cyan-950/10 dark:to-transparent">
-        <div className="max-w-6xl mx-auto space-y-4">
+      <section className="border-b border-[var(--border)] bg-gradient-to-r from-blue-50 via-cyan-50/40 to-white dark:from-blue-950/20 dark:via-cyan-950/10 dark:to-transparent py-8">
+        <div className="container space-y-4">
           <Breadcrumb
             items={[
               { label: activeExam.name, href: `/exam/${activeExam.slug}/` },
@@ -194,8 +194,10 @@ function MockTestsInner() {
         </div>
       </section>
 
-      {/* 2. Unfinished Attempt Resume Banner */}
-      {activeSession && (
+      {/* Main Content Container */}
+      <div className="container py-8 space-y-8">
+        {/* 2. Unfinished Attempt Resume Banner */}
+        {activeSession && (
         <div className="rounded-2xl border-2 border-amber-300 dark:border-amber-700 bg-amber-50 dark:bg-amber-950/40 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm animate-pulse">
           <div className="flex items-center gap-3">
             <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-amber-100 dark:bg-amber-900 text-amber-700 dark:text-amber-300">
@@ -536,6 +538,7 @@ function MockTestsInner() {
             </p>
           </div>
         </aside>
+      </div>
       </div>
 
       {/* Cross Exam Switch Confirmation Modal */}

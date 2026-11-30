@@ -8,5 +8,9 @@ import { MockResultIsland } from '../../site/components/MockResultIsland';
   description="Comprehensive scorecard with net marks, negative penalties, section breakdowns and accuracy rings."
   noindex={true}
 >
-  <MockResultIsland client:only="react" />
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <MockResultIsland client:only="react" />
+    </div>
+  </main>
 </SiteLayout>

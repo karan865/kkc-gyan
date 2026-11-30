@@ -9,7 +9,9 @@ import { BookmarksIsland } from '../site/components/BookmarksIsland';
   noindex={true}
   activePage="more"
 >
-  <main id="main-content" class="min-h-screen">
-    <BookmarksIsland client:only="react" />
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <BookmarksIsland client:only="react" />
+    </div>
   </main>
 </SiteLayout>

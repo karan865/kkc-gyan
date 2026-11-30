@@ -9,7 +9,9 @@ import { SettingsIsland } from '../site/components/SettingsIsland';
   noindex={true}
   activePage="more"
 >
-  <main id="main-content" class="min-h-screen">
-    <SettingsIsland client:only="react" />
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <SettingsIsland client:only="react" />
+    </div>
   </main>
 </SiteLayout>

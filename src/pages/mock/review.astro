@@ -8,5 +8,9 @@ import { MockReviewIsland } from '../../site/components/MockReviewIsland';
   description="Step-by-step bilingual solutions, formulas, and explanations for every question in your mock test."
   noindex={true}
 >
-  <MockReviewIsland client:only="react" />
+  <main id="main-content" class="min-h-screen py-8">
+    <div class="container">
+      <MockReviewIsland client:only="react" />
+    </div>
+  </main>
 </SiteLayout>

@@ -8,5 +8,9 @@ import { PerformanceIsland } from '../site/components/PerformanceIsland';
   description="Track accuracy, weakness status, difficulty breakdown, study streak, and topic mastery."
   activePage="performance"
 >
-  <PerformanceIsland client:only="react" />
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <PerformanceIsland client:only="react" />
+    </div>
+  </main>
 </SiteLayout>
