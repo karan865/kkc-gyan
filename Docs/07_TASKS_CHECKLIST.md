@@ -159,7 +159,7 @@ Per-screen parity (360×800, 414×896, 1280×800 — all `overflowX: false`, 0 c
 **Stage result:** ✅ Complete (2026-11-30)
 
 ## Stage 9 — Deployment (`06`)
-- [ ] 9.1 `git init` in `Astro-App/`, first commit (no secrets, no `node_modules`, no `dist`).
+- [x] 9.1 `git init` in `Astro-App/`, first commit (no secrets, no `node_modules`, no `dist`). — ✅ 2026-11-30 (Committed 216 files on `main` in `Astro-App/.git`; verified no `.env`, `node_modules/`, or `dist/`)
 - [ ] 9.2 👤 Owner creates private GitHub repo; push `main`.
 - [ ] 9.3 👤 Owner creates Cloudflare Pages project with the build settings in `06 §3`; first deploy green on `*.pages.dev`.
 - [ ] 9.4 Smoke-test the `pages.dev` URL (all journeys of 7.3/7.4 briefly).
