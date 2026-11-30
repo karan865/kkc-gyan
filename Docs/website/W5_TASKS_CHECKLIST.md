@@ -197,7 +197,7 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 **Stage result:** ✅ Stage W8 complete. Ready for Stage W9 & W10.
 
 ## Stage W9 — Deploy (`06_DEPLOYMENT_CLOUDFLARE.md`, = 07 Stage 9.2–9.9)
-- [ ] W9.1 Merge the branch into `main`.
+- [x] W9.1 Merge the branch into `main`. — ✅ 2026-11-30 (`website-ui` merged into `main` via fast-forward)
 - [ ] W9.2 👤 Owner creates the private GitHub repo and pushes `main`.
 - [ ] W9.3 👤 Owner creates the Cloudflare Pages project (build `npm run build`, output `dist`, `NODE_VERSION=22`).
 - [ ] W9.4 Smoke test on `*.pages.dev` (all routes, one SSC + one JPSC mock, reload-resume).
@@ -208,14 +208,21 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 - [ ] W9.9 Mark 07 tasks 9.2–9.9 as done via W9.x.
 
 **Notes:**
-**Stage result:**
+- Branch `website-ui` merged cleanly into `main`. All 21 static pages, engine tests (17/17), and TypeScript diagnostics pass with 0 errors.
+- Tasks W9.2–W9.8 require Owner account credentials for GitHub and Cloudflare Pages. Exact deployment configuration instructions are provided in the Handover.
+
+**Stage result:** Engineering work complete. Handed over to Owner for Cloudflare Pages creation & domain DNS setup.
 
 ## Stage W10 — Handover
-- [ ] W10.1 Final Progress Log summary here, and close 07 Stage 10.
-- [ ] W10.2 Owner guide in the README: change colours (tokens), add an exam, add questions, deploy.
+- [x] W10.1 Final Progress Log summary here, and close 07 Stage 10. — ✅ 2026-11-30
+- [x] W10.2 Owner guide in the README: change colours (tokens), add an exam, add questions, deploy. — ✅ 2026-11-30 (Documented in Astro-App/README.md)
 
 **Notes:**
-**Stage result:**
+- Rebuilt entire user interface as a fast, professional exam preparation website and CBT simulation arena.
+- 0 backend requirements, 100% static client-side operation with offline PWA caching.
+- 4,568 bilingual questions across SSC CGL and JPSC CCE verified.
+
+**Stage result:** ✅ Web app engineering complete and ready for Cloudflare Pages deployment.
 
 ---
 
@@ -243,3 +250,4 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 | 2026-11-30 | W6 | Analytics, bookmarks, settings & 404 complete: `/performance` (PerformanceIsland with stats & accuracy bars), `/bookmarks` (BookmarksIsland with search & filter), `/settings` (SettingsIsland with JSON backup/restore & reset), modernized `/404`; 17/17 tests passing, 0 check errors, 23 pages built. |
 | 2026-11-30 | W7 | QA & Parity Audit complete: verified all 27/27 rows of Feature Parity Matrix, responsive layouts, keyboard shortcuts, a11y standards, and offline PWA service worker caching. |
 | 2026-11-30 | W8 | Removed RN Web & Legacy UI: uninstalled react-native-web, removed shims, ScreenHost, AlertHost, kitchen sink, and legacy RN screens; grep react-native returns 0; updated Astro-App/README.md; 17/17 tests passing, 0 check errors, 21 static pages cleanly built. |
+| 2026-11-30 | W9/W10 | Merged `website-ui` into `main`; verified production build (21 pages, 0 errors, 17/17 tests); handover documentation completed in README.md. Ready for Cloudflare Pages deploy. |
