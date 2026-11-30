@@ -4,7 +4,7 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full border border-transparent px-2.5 py-0.5 text-[11.5px] font-semibold whitespace-nowrap transition-[color,box-shadow] [&>svg]:pointer-events-none [&>svg]:size-3",
+  "inline-flex w-fit shrink-0 items-center justify-center gap-1.5 overflow-hidden rounded-full border border-transparent px-2.5 py-0.5 text-[11.5px] font-semibold whitespace-nowrap transition-[color,box-shadow,transform] [&>svg]:pointer-events-none [&>svg]:size-3",
   {
     variants: {
       variant: {
@@ -16,6 +16,7 @@ const badgeVariants = cva(
         info: "bg-[var(--info-bg)] text-[var(--info)] border-[var(--info-border)]",
         neutral: "bg-[var(--surface-2)] text-[var(--text-2)] border-[var(--border)]",
         glass: "bg-white/12 text-white border-white/20",
+        free: "bg-[#ecfdf3] text-[#16a34a] border-[#bbf7d0] font-bold tracking-wide",
         secondary: "bg-[var(--surface-2)] text-[var(--text-2)] border-[var(--border)]",
         destructive: "bg-[var(--danger-bg)] text-[var(--danger)] border-[var(--danger-border)]",
         outline: "border-[var(--border)] text-[var(--text)] bg-transparent",

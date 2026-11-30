@@ -27,13 +27,20 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 **Stage result:** ✅ Stage W0 complete. Ready to proceed with Stage W1.
 
 ## Stage W1 — Website tokens & base components (W1, W2 §3)
-- [ ] W1.1 Replace the tokens in `global.css` with the website tokens (light + dark, `--cta`, `--cyan`, pastel colours), map `--primary` → green CTA, add the brand-blue utilities, Inter + Noto Devanagari font stack. Uninstall `@fontsource-variable/plus-jakarta-sans`.
-- [ ] W1.2 Restyle the shadcn variants per W1 §7, §9 and §11 — gradient green primary with shine, coloured shadows, hover lifts (button primary green / outline blue / secondary / ghost / white / glass / destructive / success; badge tones incl. free; card radius and shadows; tabs underline + pill).
-- [ ] W1.3 `SiteLayout.astro` (theme boot, meta, fonts, skip link) and `ExamLayout.astro`. Retire or merge `AppLayout.astro`.
-- [ ] W1.4 Re-theme `/dev/kitchen-sink` to show all base components in light + dark (screenshot).
+- [x] W1.1 Replace the tokens in `global.css` with the website tokens (light + dark, `--cta`, `--cyan`, pastel colours), map `--primary` → green CTA, add the brand-blue utilities, Inter + Noto Devanagari font stack. Uninstall `@fontsource-variable/plus-jakarta-sans`. — ✅ 2026-11-30 (website tokens implemented in global.css, uninstalled plus-jakarta-sans, font stack configured)
+- [x] W1.2 Restyle the shadcn variants per W1 §7, §9 and §11 — gradient green primary with shine, coloured shadows, hover lifts (button primary green / outline blue / secondary / ghost / white / glass / destructive / success; badge tones incl. free; card radius and shadows; tabs underline + pill). — ✅ 2026-11-30 (button, badge, card, and tabs components restyled with website variants and motion)
+- [x] W1.3 `SiteLayout.astro` (theme boot, meta, fonts, skip link) and `ExamLayout.astro`. Retire or merge `AppLayout.astro`. — ✅ 2026-11-30 (created SiteLayout and ExamLayout; merged AppLayout as a wrapper around SiteLayout)
+- [x] W1.4 Re-theme `/dev/kitchen-sink` to show all base components in light + dark (screenshot). — ✅ 2026-11-30 (updated KitchenSink with website design system tokens, button variants, free badge, verified build)
 
 **Notes:**
-**Stage result:**
+- Replaced token block in `global.css` with website tokens (`--bg: #f7f9fc`, `--brand: #2563eb`, `--cta: #16a34a`, `--cyan: #06b6d4`, coloured shadow variants `--sh-green`, `--sh-violet`, `--sh-orange`, `--sh-pink`, `--sh-card`, `--sh-card-hover`).
+- Uninstalled `@fontsource-variable/plus-jakarta-sans` cleanly.
+- Updated `buttonVariants` (`default`/`primary` green CTA gradient with sweep shine animation, `outline-brand`, `white`, `glass`, `success`), `badgeVariants` (added `free` badge), `card` (website shadows), and `tabsListVariants` (line underline and pill styles).
+- Created `SiteLayout.astro` and `ExamLayout.astro`. `AppLayout.astro` forwards to `SiteLayout.astro`.
+- Re-themed `/dev/kitchen-sink`.
+- Tests (13/13), typecheck (0 errors, 0 warnings), and build (17 pages) verified clean.
+
+**Stage result:** ✅ Stage W1 complete. Ready to proceed with Stage W2.
 
 ## Stage W2 — Site chrome & foundation (W1 §4–6, W2)
 - [ ] W2.1 `SiteHeader` (logo, nav with active state + badges, Exams mega menu with hover/keyboard, More menu with the dark-mode toggle, search trigger, language menu, My Dashboard button, mobile hamburger `Sheet`).
@@ -154,3 +161,4 @@ UI verification standard: `npm run check` + `npm run build` pass, and the page i
 |---|---|---|
 | 2026-11-30 | Docs | Website redesign docs W0–W6 + 16-page HTML prototype created by Claude Code; `Docs/desktop` removed. |
 | 2026-11-30 | W0 | Orientation complete: read W0-W4 specs & prototype; branch renamed to `website-ui`; baseline recorded (13/13 vitest tests passing, 0 check errors, 17 pages built, 4,568 questions). |
+| 2026-11-30 | W1 | Website tokens and design system: global.css updated with website tokens, plus-jakarta-sans uninstalled, shadcn components (button, badge, card, tabs) restyled, SiteLayout & ExamLayout created, kitchen sink re-themed; all checks passing. |

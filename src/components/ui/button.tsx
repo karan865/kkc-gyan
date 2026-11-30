@@ -4,26 +4,30 @@ import { cn } from "cn"
 import { Slot } from "radix-ui"
 
 const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[10px] text-[13.5px] font-semibold whitespace-nowrap transition-[transform,box-shadow,background-color,border-color,color] duration-150 ease-[cubic-bezier(0.2,0.8,0.2,1)] outline-none active:translate-y-px focus-visible:outline-2 focus-visible:outline-[var(--brand)] focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "relative inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 overflow-hidden rounded-[10px] text-[13.5px] font-semibold whitespace-nowrap transition-[transform,box-shadow,background-color,border-color,color] duration-200 ease-[cubic-bezier(0.2,0.8,0.2,1)] outline-none active:translate-y-px focus-visible:outline-2 focus-visible:outline-[var(--brand)] focus-visible:outline-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         default:
-          "bg-[var(--brand)] text-white shadow-[var(--sh-brand)] hover:bg-[var(--brand-hover)]",
+          "bg-[var(--grad-cta)] text-white shadow-[var(--sh-green)] hover:bg-[linear-gradient(135deg,#16a34a,#15803d)] hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-12px_rgba(22,163,74,0.6)] after:content-[''] after:absolute after:top-0 after:-left-[60%] after:w-[40%] after:h-full after:bg-[linear-gradient(100deg,transparent,rgba(255,255,255,0.45),transparent)] after:skew-x-[-20deg] hover:after:left-[130%] after:transition-[left] after:duration-600",
+        primary:
+          "bg-[var(--grad-cta)] text-white shadow-[var(--sh-green)] hover:bg-[linear-gradient(135deg,#16a34a,#15803d)] hover:-translate-y-0.5 hover:shadow-[0_18px_32px_-12px_rgba(22,163,74,0.6)] after:content-[''] after:absolute after:top-0 after:-left-[60%] after:w-[40%] after:h-full after:bg-[linear-gradient(100deg,transparent,rgba(255,255,255,0.45),transparent)] after:skew-x-[-20deg] hover:after:left-[130%] after:transition-[left] after:duration-600",
+        outline:
+          "border border-[1.5px] border-[var(--brand)] bg-transparent text-[var(--brand)] shadow-[var(--sh-xs)] hover:bg-[var(--brand-50)] hover:text-[var(--brand-hover)] hover:-translate-y-0.5 hover:shadow-[var(--sh-card)]",
+        "outline-brand":
+          "border border-[1.5px] border-[var(--brand)] bg-transparent text-[var(--brand)] shadow-[var(--sh-xs)] hover:bg-[var(--brand-50)] hover:text-[var(--brand-hover)] hover:-translate-y-0.5 hover:shadow-[var(--sh-card)]",
         secondary:
-          "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--sh-xs)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)]",
+          "border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] shadow-[var(--sh-xs)] hover:border-[var(--border-strong)] hover:bg-[var(--surface-2)] hover:-translate-y-0.5 hover:shadow-[var(--sh-card)]",
         ghost:
           "bg-transparent text-[var(--text-2)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]",
-        outline:
-          "border border-[var(--border)] bg-transparent text-[var(--text)] hover:bg-[var(--surface-2)] hover:border-[var(--border-strong)]",
         destructive:
-          "bg-[var(--danger)] text-white hover:opacity-90",
+          "bg-[var(--danger)] text-white hover:opacity-90 hover:-translate-y-0.5 shadow-sm",
         white:
-          "bg-white text-[#1e1b4b] shadow-[0_10px_24px_-10px_rgba(0,0,0,0.45)] hover:bg-slate-50",
+          "bg-white text-[var(--navy)] shadow-md hover:bg-slate-50 hover:-translate-y-0.5",
         glass:
-          "border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20",
+          "border border-white/20 bg-white/10 text-white backdrop-blur-sm hover:bg-white/20 hover:-translate-y-0.5",
         success:
-          "bg-[#16a34a] text-white shadow-[0_8px_18px_-8px_rgba(22,163,74,0.7)] hover:bg-[#15803d]",
+          "bg-[#16a34a] text-white shadow-[var(--sh-green)] hover:bg-[#15803d] hover:-translate-y-0.5",
         link: "text-[var(--brand)] underline-offset-4 hover:underline",
       },
       size: {

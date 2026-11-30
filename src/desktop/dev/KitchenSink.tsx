@@ -155,10 +155,10 @@ export default function KitchenSink() {
               </div>
               <div>
                 <p className="text-[11px] font-bold tracking-[0.08em] text-[var(--text-3)] uppercase">
-                  Stage D1 · Design System
+                  Stage W1 · Website Design System
                 </p>
                 <h1 className="font-display text-2xl font-extrabold tracking-[-0.02em]">
-                  Desktop Component Kitchen Sink
+                  Website Component Kitchen Sink
                 </h1>
               </div>
             </div>
@@ -188,11 +188,11 @@ export default function KitchenSink() {
               <div>
                 <CardTitle>Typography, Bilingual Font Stack & Hero Surface</CardTitle>
                 <CardDescription>
-                  Inter Variable, Plus Jakarta Sans Variable, Noto Sans Devanagari Variable, JetBrains Mono
+                  Inter Variable, Noto Sans Devanagari Variable, JetBrains Mono Variable (no Plus Jakarta Sans)
                 </CardDescription>
               </div>
               <CardAction>
-                <Badge variant="brand">Tailwind v4 + Tokens</Badge>
+                <Badge variant="brand">Website Tokens</Badge>
               </CardAction>
             </CardHeader>
             <CardContent className="grid gap-6 lg:grid-cols-2">
@@ -255,12 +255,14 @@ export default function KitchenSink() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="flex flex-wrap gap-2.5">
-                  <Button>Primary</Button>
+                  <Button variant="default">Primary (Green CTA)</Button>
+                  <Button variant="outline-brand">Outline Brand</Button>
                   <Button variant="secondary">Secondary</Button>
                   <Button variant="ghost">Ghost</Button>
-                  <Button variant="outline">Outline</Button>
                   <Button variant="destructive">Destructive</Button>
                   <Button variant="success">Save & Next</Button>
+                  <Button variant="white">White</Button>
+                  <Button variant="glass">Glass</Button>
                 </div>
                 <Separator />
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -278,6 +280,7 @@ export default function KitchenSink() {
               <CardContent className="space-y-4">
                 <div className="flex flex-wrap gap-2">
                   <Badge variant="brand">Brand</Badge>
+                  <Badge variant="free">FREE</Badge>
                   <Badge variant="success">
                     <CheckCircle2 className="size-3" /> Strong
                   </Badge>
@@ -287,6 +290,7 @@ export default function KitchenSink() {
                   <Badge variant="warning">Needs Drill</Badge>
                   <Badge variant="info">Good</Badge>
                   <Badge variant="neutral">Neutral</Badge>
+                  <Badge variant="glass">Glass</Badge>
                 </div>
                 <Progress value={68} />
                 <div className="grid grid-cols-3 gap-3">
