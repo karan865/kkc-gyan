@@ -1,9 +1,26 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 
 export type SupportedLanguage = 'both' | 'en' | 'hi';
 
 const STORAGE_KEY = '@preferred_language';
+
+const getItem = (key: string): string | null => {
+  try {
+    return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+};
+
+const setItem = (key: string, value: string): void => {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(key, value);
+    }
+  } catch {
+    // Storage write failure is non-critical
+  }
+};
 
 interface LanguageContextValue {
   language: SupportedLanguage;
@@ -19,27 +36,21 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [language, setLanguageState] = useState<SupportedLanguage>('both');
 
   useEffect(() => {
-    (async () => {
-      try {
-        const stored = await AsyncStorage.getItem(STORAGE_KEY);
-        if (stored === 'both' || stored === 'en' || stored === 'hi') {
-          setLanguageState(stored as SupportedLanguage);
-        } else {
-          setLanguageState('both');
-        }
-      } catch {
+    try {
+      const stored = getItem(STORAGE_KEY);
+      if (stored === 'both' || stored === 'en' || stored === 'hi') {
+        setLanguageState(stored as SupportedLanguage);
+      } else {
         setLanguageState('both');
       }
-    })();
+    } catch {
+      setLanguageState('both');
+    }
   }, []);
 
   const setLanguage = useCallback(async (newLang: SupportedLanguage) => {
     setLanguageState(newLang);
-    try {
-      await AsyncStorage.setItem(STORAGE_KEY, newLang);
-    } catch {
-      // Storage error is non-fatal
-    }
+    setItem(STORAGE_KEY, newLang);
   }, []);
 
   const toggleLanguage = useCallback(async () => {

@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   type ExamInfo,
   AVAILABLE_EXAMS,
@@ -8,6 +7,24 @@ import {
 } from '../types/exam';
 
 const STORAGE_KEY = '@selected_exam_slug';
+
+const getItem = (key: string): string | null => {
+  try {
+    return typeof window !== 'undefined' ? window.localStorage.getItem(key) : null;
+  } catch {
+    return null;
+  }
+};
+
+const setItem = (key: string, value: string): void => {
+  try {
+    if (typeof window !== 'undefined') {
+      window.localStorage.setItem(key, value);
+    }
+  } catch {
+    // Storage write failure is non-critical
+  }
+};
 
 interface ExamContextValue {
   /** The currently active exam. Always defined after loading. */
@@ -18,7 +35,7 @@ interface ExamContextValue {
   isLoaded: boolean;
   /** Whether this is a first-time user who hasn't picked an exam yet */
   isFirstTime: boolean;
-  /** Change the active exam. Persists to AsyncStorage. */
+  /** Change the active exam. Persists to storage. */
   setActiveExam: (slug: string) => Promise<void>;
   /** All available exams for the picker UI */
   availableExams: ExamInfo[];
@@ -37,22 +54,20 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Load persisted exam choice on mount
   useEffect(() => {
-    (async () => {
-      try {
-        const stored = await AsyncStorage.getItem(STORAGE_KEY);
-        if (stored && getExamBySlug(stored)) {
-          setExamSlug(stored);
-          setIsFirstTime(false);
-        } else {
-          // No stored exam — first time user
-          setIsFirstTime(true);
-        }
-      } catch {
+    try {
+      const stored = getItem(STORAGE_KEY);
+      if (stored && getExamBySlug(stored)) {
+        setExamSlug(stored);
+        setIsFirstTime(false);
+      } else {
+        // No stored exam — first time user
         setIsFirstTime(true);
-      } finally {
-        setIsLoaded(true);
       }
-    })();
+    } catch {
+      setIsFirstTime(true);
+    } finally {
+      setIsLoaded(true);
+    }
   }, []);
 
   const setActiveExam = useCallback(async (slug: string) => {
@@ -61,11 +76,7 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     setExamSlug(slug);
     setIsFirstTime(false);
-    try {
-      await AsyncStorage.setItem(STORAGE_KEY, slug);
-    } catch {
-      // Storage write failure is non-critical
-    }
+    setItem(STORAGE_KEY, slug);
   }, []);
 
   const activeExam = getExamBySlug(examSlug) || AVAILABLE_EXAMS[0];

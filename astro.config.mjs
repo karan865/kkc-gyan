@@ -81,24 +81,7 @@ export default defineConfig({
     resolve: {
       alias: {
         '@': path.resolve(__dirname, 'src'),
-        'react-native': 'react-native-web',
-        '@react-native-async-storage/async-storage': path.resolve(
-          __dirname,
-          'src/shims/async-storage.ts'
-        ),
-        'react-native-safe-area-context': path.resolve(__dirname, 'src/shims/safe-area.tsx'),
       },
-      extensions: ['.web.tsx', '.web.ts', '.tsx', '.ts', '.web.js', '.js', '.jsx', '.json'],
-    },
-    define: {
-      __DEV__: JSON.stringify(process.env.NODE_ENV !== 'production'),
-      global: 'globalThis',
-    },
-    optimizeDeps: {
-      include: ['react-native-web'],
-    },
-    ssr: {
-      noExternal: ['react-native-web'],
     },
   },
 });
