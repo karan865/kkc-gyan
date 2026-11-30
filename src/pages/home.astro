@@ -1,0 +1,11 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="Home | SSC CGL & JPSC Practice"
+  description="Your daily smart study plan, full-length mock tests, performance pulse, revision queue, and exam syllabus modules."
+>
+  <ScreenHost screen="Subjects" client:only="react" />
+</AppLayout>

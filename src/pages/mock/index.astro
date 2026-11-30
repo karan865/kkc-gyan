@@ -1,0 +1,11 @@
+---
+import AppLayout from '../../layouts/AppLayout.astro';
+import { ScreenHost } from '../../app/ScreenHost';
+---
+
+<AppLayout
+  title="Mock Test Instructions | SSC CGL & JPSC Practice"
+  description="Review marking scheme, section timings, and exam rules before starting your full-length 100-question mock test."
+>
+  <ScreenHost screen="MockInstructions" client:only="react" />
+</AppLayout>

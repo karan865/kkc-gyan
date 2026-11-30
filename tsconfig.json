@@ -1,0 +1,14 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist", "Docs", "data-src"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "paths": {
+      "react-native": ["./src/shims/react-native.d.ts"],
+      "@react-native-async-storage/async-storage": ["./src/shims/async-storage.ts"],
+      "react-native-safe-area-context": ["./src/shims/safe-area.tsx"]
+    }
+  }
+}

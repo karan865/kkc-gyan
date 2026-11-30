@@ -1,0 +1,12 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="Test Summary | SSC CGL & JPSC Practice"
+  description="Practice test score summary, accuracy metrics, and study plan progress."
+  noindex={true}
+>
+  <ScreenHost screen="Result" client:only="react" />
+</AppLayout>

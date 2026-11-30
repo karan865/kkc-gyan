@@ -1,0 +1,11 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="Spaced Revision | SSC CGL & JPSC Practice"
+  description="Review past mistakes using spaced repetition intervals to build long-term mastery."
+>
+  <ScreenHost screen="Revision" client:only="react" />
+</AppLayout>

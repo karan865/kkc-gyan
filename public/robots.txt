@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /mock/test
+Disallow: /mock/result
+Disallow: /mock/review
+Disallow: /result
+Disallow: /practice
+Sitemap: https://YOUR-DOMAIN.in/sitemap-index.xml

@@ -1,0 +1,11 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="Daily Study Plan | SSC CGL & JPSC Practice"
+  description="Personalized daily study plan mixing spaced revision, weak topics, and mini mocks."
+>
+  <ScreenHost screen="DailyStudyPlan" client:only="react" />
+</AppLayout>

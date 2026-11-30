@@ -1,0 +1,11 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="Select Topic | SSC CGL & JPSC Practice"
+  description="Browse subject topics and question counts for focused practice."
+>
+  <ScreenHost screen="Topics" client:only="react" />
+</AppLayout>

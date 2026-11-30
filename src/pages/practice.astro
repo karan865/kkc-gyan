@@ -1,0 +1,12 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="Practice Test | SSC CGL & JPSC Practice"
+  description="Interactive bilingual practice test with instant solutions and bookmarking."
+  noindex={true}
+>
+  <ScreenHost screen="Practice" client:only="react" />
+</AppLayout>

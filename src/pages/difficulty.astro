@@ -1,0 +1,11 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="Select Difficulty | SSC CGL & JPSC Practice"
+  description="Choose question count and Easy, Medium, or Hard difficulty tier."
+>
+  <ScreenHost screen="Difficulty" client:only="react" />
+</AppLayout>

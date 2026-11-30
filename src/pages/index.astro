@@ -1,0 +1,23 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="SSC CGL & JPSC Practice | Bilingual Mock Tests & Smart Revision"
+  description="Free bilingual SSC CGL (Tier 1 & Tier 2) and JPSC Prelims practice app with 4,500+ questions, timed mock tests, spaced repetition revision, and smart daily study plans."
+>
+  <ScreenHost screen="Splash" client:only="react" />
+  <noscript>
+    <section style="padding: 24px; color: #cbd5e1; font-family: sans-serif;">
+      <h1>SSC CGL &amp; JPSC Practice Engine</h1>
+      <p>Tier 1 &amp; Tier 2 Practice Engine — 4,500+ bilingual questions with instant explanations.</p>
+      <ul>
+        <li>Topic-wise practice across Quant, Reasoning, English, General Awareness, and JPSC GS-I &amp; GS-II</li>
+        <li>Full-length timed mock tests with official +2 / -0.5 and +2 / 0 scoring</li>
+        <li>Spaced repetition revision queue and daily smart study plan</li>
+      </ul>
+      <p>Please enable JavaScript to launch the interactive practice app, or go to <a href="/home" style="color: #818cf8;">Home</a>.</p>
+    </section>
+  </noscript>
+</AppLayout>

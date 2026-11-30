@@ -1,0 +1,158 @@
+import type {
+  PracticeStartResponse,
+  Question,
+  StartPracticeParams,
+} from '../mobile/types/question';
+import { getSubjectBySlug, getTopicBySlug, loadHierarchy, loadQuestionsForExam, loadSubjectQuestions } from './data';
+import { todayKey } from './dates';
+import { ApiError } from './errors';
+import { sample, shuffle } from './random';
+import { getAttempts, getPlans, getSelectedExamPref } from './storage';
+import type { WebQuestion } from './types';
+
+function sanitizeQuestion(q: WebQuestion): Question {
+  return {
+    _id: q._id,
+    subjectId: q.subjectId,
+    topicId: q.topicId,
+    questionText: q.questionText,
+    ...(q.questionText_hi ? { questionText_hi: q.questionText_hi } : {}),
+    optionA: q.optionA,
+    optionB: q.optionB,
+    optionC: q.optionC,
+    optionD: q.optionD,
+    ...(q.optionA_hi ? { optionA_hi: q.optionA_hi } : {}),
+    ...(q.optionB_hi ? { optionB_hi: q.optionB_hi } : {}),
+    ...(q.optionC_hi ? { optionC_hi: q.optionC_hi } : {}),
+    ...(q.optionD_hi ? { optionD_hi: q.optionD_hi } : {}),
+    difficulty: q.difficulty,
+  };
+}
+
+export async function selectPracticeQuestions(
+  params: StartPracticeParams
+): Promise<PracticeStartResponse> {
+  const { subjectId, topicId, difficulty, count = 25, examId } = params;
+
+  if (!['Easy', 'Medium', 'Hard'].includes(difficulty)) {
+    throw new ApiError('Difficulty must be Easy, Medium, or Hard', 400);
+  }
+
+  await loadHierarchy();
+
+  const isMiniMock = subjectId === 'mini-mock' || topicId === 'mixed';
+  let resolvedExamId = examId?.trim().toLowerCase();
+
+  if (isMiniMock && !resolvedExamId) {
+    const plans = await getPlans();
+    const today = todayKey();
+    const todayPlans = Object.values(plans)
+      .filter((p) => p.dateKey === today)
+      .sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+    if (todayPlans[0]?.examSlug) {
+      resolvedExamId = todayPlans[0].examSlug;
+    } else {
+      resolvedExamId = getSelectedExamPref() || 'ssc-cgl';
+    }
+  }
+
+  let pool: WebQuestion[] = [];
+  if (isMiniMock) {
+    pool = await loadQuestionsForExam(resolvedExamId || 'ssc-cgl');
+  } else {
+    const subject = getSubjectBySlug(subjectId);
+    if (!subject || !subject.isActive) {
+      throw new ApiError('Subject not found or is inactive', 404);
+    }
+    const topic = getTopicBySlug(topicId);
+    if (!topic || !topic.isActive || topic.subjectId !== subject.slug) {
+      throw new ApiError('Topic not found, inactive, or belongs to another subject', 404);
+    }
+    const subjectPool = await loadSubjectQuestions(subject.slug);
+    pool = subjectPool.filter((q) => q.topicId === topic.slug);
+    if (resolvedExamId) {
+      pool = pool.filter((q) => q.examId === resolvedExamId);
+    }
+  }
+
+  const totalInTopic = pool.length;
+  if (totalInTopic === 0) {
+    throw new ApiError('Not enough questions available for this test.', 400);
+  }
+
+  const rawTargetCount = Math.max(1, Number(count) || 25);
+  const eligibleInDifficulty = pool.filter((q) => q.difficulty === difficulty);
+
+  if (rawTargetCount > 100 && eligibleInDifficulty.length < rawTargetCount) {
+    throw new ApiError('Not enough questions available for this test.', 400);
+  }
+
+  const targetCount = Math.min(rawTargetCount, totalInTopic);
+
+  const attempts = await getAttempts();
+  const attemptedSet = new Set<string>();
+  for (const a of attempts) {
+    if (!isMiniMock) {
+      if (a.topicId === topicId) attemptedSet.add(a.questionId);
+    } else if (!resolvedExamId || a.examId === resolvedExamId) {
+      attemptedSet.add(a.questionId);
+    }
+  }
+
+  const selected: WebQuestion[] = [];
+  const selectedIds = new Set<string>();
+  let unseenCount = 0;
+  let reviewCount = 0;
+
+  const pickFrom = (candidates: WebQuestion[], isReview: boolean) => {
+    const needed = targetCount - selected.length;
+    if (needed <= 0) return;
+    const picked = sample(
+      candidates.filter((q) => !selectedIds.has(q._id)),
+      needed
+    );
+    for (const q of picked) {
+      selected.push(q);
+      selectedIds.add(q._id);
+    }
+    if (isReview) reviewCount += picked.length;
+    else unseenCount += picked.length;
+  };
+
+  // a. same difficulty, unseen
+  pickFrom(
+    eligibleInDifficulty.filter((q) => !attemptedSet.has(q._id)),
+    false
+  );
+  // b. same difficulty, attempted
+  pickFrom(
+    eligibleInDifficulty.filter((q) => attemptedSet.has(q._id)),
+    true
+  );
+  // c. other difficulties, unseen
+  if (selected.length < targetCount) {
+    pickFrom(
+      pool.filter((q) => q.difficulty !== difficulty && !attemptedSet.has(q._id)),
+      false
+    );
+  }
+  // d. other difficulties, attempted
+  if (selected.length < targetCount) {
+    pickFrom(
+      pool.filter((q) => q.difficulty !== difficulty && attemptedSet.has(q._id)),
+      true
+    );
+  }
+
+  const shuffled = shuffle(selected).map(sanitizeQuestion);
+
+  return {
+    totalQuestions: shuffled.length,
+    questions: shuffled,
+    selectionInfo: {
+      unseenCount,
+      reviewCount,
+      totalEligible: eligibleInDifficulty.length,
+    },
+  };
+}

@@ -1,0 +1,11 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="Select Exam | SSC CGL & JPSC Practice"
+  description="Choose between SSC CGL (Tier I & II) and JPSC Combined Civil Services (Prelims GS-I & GS-II)."
+>
+  <ScreenHost screen="ExamSelection" client:only="react" />
+</AppLayout>

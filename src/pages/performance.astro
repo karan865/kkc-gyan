@@ -1,0 +1,11 @@
+---
+import AppLayout from '../layouts/AppLayout.astro';
+import { ScreenHost } from '../app/ScreenHost';
+---
+
+<AppLayout
+  title="Performance Analytics | SSC CGL & JPSC Practice"
+  description="Track accuracy, weak topics, difficulty breakdown, and study streak."
+>
+  <ScreenHost screen="Performance" client:only="react" />
+</AppLayout>
