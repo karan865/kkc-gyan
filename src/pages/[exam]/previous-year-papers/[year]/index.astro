@@ -1,0 +1,109 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../../data/exams';
+import type { ExamConfig } from '../../../../data/exams/types';
+import { urlSlugForSubjectId } from '../../../../data/exams/subjectSlugs';
+import { titleWithBrand } from '../../../../site/lib/brand';
+import { routes } from '../../../../site/lib/routes';
+import { getPyqYears, getQuestions } from '../../../../site/lib/bank';
+import { decide, THRESHOLDS } from '../../../../site/seo/indexing';
+import ContentShell from '../../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../../site/content/ExamSubnav.astro';
+import QuestionPreviewList from '../../../../site/content/QuestionPreviewList.astro';
+import RelatedLinks from '../../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const paths: { params: { exam: string; year: string }; props: { exam: ExamConfig; year: number } }[] = [];
+  for (const exam of liveExams()) {
+    for (const y of getPyqYears(exam.slug)) {
+      paths.push({
+        params: { exam: exam.slug, year: String(y.year) },
+        props: { exam, year: y.year },
+      });
+    }
+  }
+  return paths;
+};
+
+interface Props {
+  exam: ExamConfig;
+  year: number;
+}
+
+const { exam, year } = Astro.props;
+const yearStat = getPyqYears(exam.slug).find((y) => y.year === year);
+const subjectEntries = Object.entries(yearStat?.bySubject ?? {}).sort((a, b) => b[1] - a[1]);
+const hasQualifyingSubject = subjectEntries.some(([, count]) => count >= THRESHOLDS.pyqYearSubjectMin);
+
+const decision = decide([
+  [exam.status === 'live', 'exam not live'],
+  [hasQualifyingSubject, `no subject with >= ${THRESHOLDS.pyqYearSubjectMin} PYQs in ${year}`],
+]);
+
+const title = titleWithBrand(`${exam.name} ${year} Question Paper: PYQs with Answers`);
+const h1 = `${exam.name} ${year} Question Paper — Subject-wise PYQs with Answers`;
+const description = `${yearStat?.total ?? 0} ${exam.name} ${year} previous-year questions grouped by subject with answers and explanations.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Previous Year Papers', href: routes.examPage(exam.slug, 'previous-year-papers') },
+  { label: String(year) },
+];
+
+const relatedLinks = [
+  { title: `All ${exam.name} PYQ Years`, description: 'Back to previous-year papers hub', href: routes.examPage(exam.slug, 'previous-year-papers') },
+  { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey={`pyq-${year}`}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Questions from ${exam.name} ${year} exams, grouped by subject, with answers and step-by-step explanations.`}
+  lastUpdated={exam.pageDates?.['previous-year-papers'] ?? ''}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="previous-year-papers" />
+
+  <section class="space-y-8 mb-8">
+    {subjectEntries.map(([subjectId, count]) => {
+      const urlSlug = urlSlugForSubjectId(exam.slug, subjectId);
+      const previews = getQuestions({ exam: exam.slug, subject: subjectId, year, pyqOnly: true }).slice(0, 5);
+      const setId = `pyq-${exam.slug}-${year}-${subjectId}-1`;
+      return (
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-lg font-bold text-[var(--text)]">
+              {urlSlug ?? subjectId} ({count} PYQs)
+            </h2>
+            <div class="flex items-center gap-2">
+              {urlSlug && count >= THRESHOLDS.pyqYearSubjectMin && (
+                <a
+                  href={`/${exam.slug}/previous-year-papers/${year}/${urlSlug}/`}
+                  class="px-3 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+                >
+                  Read all {count} →
+                </a>
+              )}
+              <a
+                href={routes.app.practice({ set: setId })}
+                class="px-3 py-1 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--text)] hover:border-[var(--brand)]"
+              >
+                Attempt as test
+              </a>
+            </div>
+          </div>
+          {previews.length > 0 && <QuestionPreviewList questions={previews} />}
+        </div>
+      );
+    })}
+  </section>
+
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>

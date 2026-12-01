@@ -48,5 +48,19 @@ export function examPagesFor(exam: ExamConfig): ExamSubnavItem[] {
       href: routes.examPage(exam.slug, 'cut-off'),
     });
   }
+  if (examPageDecision(exam, 'practice').index) {
+    items.push({
+      key: 'practice',
+      label: 'Practice',
+      href: routes.examPage(exam.slug, 'practice'),
+    });
+  }
+  if (examPageDecision(exam, 'previous-year-papers').index) {
+    items.push({
+      key: 'previous-year-papers',
+      label: 'PYQs',
+      href: routes.examPage(exam.slug, 'previous-year-papers'),
+    });
+  }
   return items;
 }

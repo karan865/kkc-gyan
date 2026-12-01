@@ -1,0 +1,156 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { SUBJECT_SLUGS_BY_EXAM, type SubjectSlugEntry } from '../../../data/exams/subjectSlugs';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getQuestions, getSample, getTopicStats, isPyq } from '../../../site/lib/bank';
+import { decide, THRESHOLDS } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../site/content/ExamSubnav.astro';
+import StatPills from '../../../site/content/StatPills.astro';
+import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
+import CtaPanel from '../../../site/content/CtaPanel.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const paths: { params: { exam: string; subject: string }; props: { exam: ExamConfig; subjectEntry: SubjectSlugEntry } }[] = [];
+  for (const exam of liveExams()) {
+    const entries = SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? [];
+    for (const subjectEntry of entries) {
+      paths.push({
+        params: { exam: exam.slug, subject: subjectEntry.urlSlug },
+        props: { exam, subjectEntry },
+      });
+    }
+  }
+  return paths;
+};
+
+interface Props {
+  exam: ExamConfig;
+  subjectEntry: SubjectSlugEntry;
+}
+
+const { exam, subjectEntry } = Astro.props;
+const allSubjectQs = getQuestions({ exam: exam.slug, subject: subjectEntry.subjectId });
+const explainedCount = allSubjectQs.filter((q) => (q.explanation?.trim().length ?? 0) >= THRESHOLDS.explanationMinChars).length;
+const decision = decide([
+  [exam.status === 'live', 'exam not live'],
+  [allSubjectQs.length >= THRESHOLDS.subjectMinQuestions, `subject < ${THRESHOLDS.subjectMinQuestions} questions`],
+  [explainedCount >= THRESHOLDS.topicMinExplained, `subject < ${THRESHOLDS.topicMinExplained} explained`],
+]);
+
+const pyqCount = allSubjectQs.filter(isPyq).length;
+const topicStats = getTopicStats(exam.slug).filter((t) => t.subject === subjectEntry.subjectId);
+const hasHindi = topicStats.some((t) => t.withHindi > 0);
+const sampleQs = getSample({ exam: exam.slug, subject: subjectEntry.subjectId, explainedOnly: true }, 10, '101');
+const sampleSetId = `sample-${exam.slug}-${subjectEntry.urlSlug}`;
+const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
+
+const title = titleWithBrand(`${exam.name} ${subjectEntry.label} Questions`);
+const h1 = `${exam.name} ${subjectEntry.label} Questions with Answers (PYQ + Practice)`;
+const description = `Practise ${allSubjectQs.length} ${exam.name} ${subjectEntry.label} questions (${pyqCount} PYQs) topic-wise with detailed explanations.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Practice', href: routes.examPage(exam.slug, 'practice') },
+  { label: subjectEntry.label },
+];
+
+const relatedLinks = [
+  { title: `All ${exam.name} Subjects`, description: 'Back to practice hub', href: routes.examPage(exam.slug, 'practice') },
+  { title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') },
+  { title: `${exam.name} Syllabus`, description: 'Topic-wise syllabus with PYQ weightage', href: routes.examPage(exam.slug, 'syllabus') },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey={`practice-${subjectEntry.urlSlug}`}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Practise ${allSubjectQs.length} ${exam.name} ${subjectEntry.label} questions across ${topicStats.length} topics, including ${pyqCount} previous-year questions with step-by-step explanations.`}
+  lastUpdated={exam.pageDates?.practice ?? ''}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="practice" />
+
+  <StatPills
+    items={[
+      { label: 'Questions', value: String(allSubjectQs.length) },
+      { label: 'PYQs', value: String(pyqCount) },
+      { label: 'Topics', value: String(topicStats.length) },
+      { label: 'Hindi', value: hasHindi ? 'Available' : 'English only' },
+    ]}
+  />
+
+  {/* Topics table */}
+  <section class="my-8">
+    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Topics in {subjectEntry.label}</h2>
+    <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+          <tr>
+            <th class="px-4 py-2.5">Topic</th>
+            <th class="px-4 py-2.5">Questions</th>
+            <th class="px-4 py-2.5">PYQs</th>
+            <th class="px-4 py-2.5 text-right">Practise</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--border)]">
+          {topicStats.map((t) => (
+            <tr>
+              <td class="px-4 py-2.5 font-medium text-[var(--text)]">{t.topic}</td>
+              <td class="px-4 py-2.5 text-[var(--text-2)]">{t.total}</td>
+              <td class="px-4 py-2.5 text-[var(--text-2)]">{t.pyq}</td>
+              <td class="px-4 py-2.5 text-right">
+                {t.total > 0 ? (
+                  <a
+                    href={routes.app.practice({ topicId: t.topic })}
+                    class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+                  >
+                    Practise →
+                  </a>
+                ) : (
+                  <span class="text-xs text-[var(--text-3)]">Coming soon</span>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {/* Sample questions */}
+  {sampleQs.length > 0 && (
+    <section class="mb-8">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <h2 class="text-lg font-bold text-[var(--text)]">10 Sample Questions</h2>
+        <a
+          href={routes.app.practice({ set: sampleSetId })}
+          class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+        >
+          Practise these 10 →
+        </a>
+      </div>
+      <QuestionPreviewList questions={sampleQs} />
+    </section>
+  )}
+
+  <CtaPanel
+    title={`Practise ${subjectEntry.label} in exam mode`}
+    subtitle="Take a timed CBT mock test or practise topic-by-topic."
+    buttons={[
+      { label: 'Start Free Mock Test', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }), primary: true },
+    ]}
+  />
+
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>

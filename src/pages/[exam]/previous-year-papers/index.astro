@@ -1,0 +1,136 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { urlSlugForSubjectId } from '../../../data/exams/subjectSlugs';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getPyqYears, getSample } from '../../../site/lib/bank';
+import { getExamProse } from '../../../site/lib/examProse';
+import { decide, THRESHOLDS } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../site/content/ExamSubnav.astro';
+import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
+import CtaPanel from '../../../site/content/CtaPanel.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const years = getPyqYears(exam.slug).sort((a, b) => b.year - a.year);
+const qualifyingYears = years.filter((y) =>
+  Object.values(y.bySubject).some((count) => count >= THRESHOLDS.pyqYearSubjectMin),
+);
+const decision = decide([
+  [exam.status === 'live', 'exam not live'],
+  [qualifyingYears.length >= 1, 'no qualifying PYQ year'],
+]);
+
+const prose = await getExamProse(exam.slug, 'previous-year-papers');
+const pyqSamples = getSample({ exam: exam.slug, pyqOnly: true, explainedOnly: true }, 6, '77');
+const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
+
+const title = titleWithBrand(`${exam.name} Previous Year Question Papers: PYQs with Answers`);
+const h1 = `${exam.name} Previous Year Question Papers — PYQs with Answers & Explanations`;
+const description = `Questions from ${exam.name} previous-year exams, grouped by year and subject, with answers and step-by-step explanations.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Previous Year Papers' },
+];
+
+const relatedLinks = [
+  { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
+  { title: `${exam.name} Syllabus`, description: 'Topic-wise syllabus with PYQ weightage', href: routes.examPage(exam.slug, 'syllabus') },
+  { title: `Start ${exam.name} Mock Test`, description: 'Timed full-length CBT simulation', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }) },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="previous-year-papers"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={prose?.body ?? `Questions from ${exam.name} previous-year exams, grouped by year and subject, with answers and explanations.`}
+  lastUpdated={exam.pageDates?.['previous-year-papers'] ?? ''}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="previous-year-papers" />
+
+  {/* Year cards */}
+  <section class="mb-8">
+    <h2 class="text-lg font-bold text-[var(--text)] mb-3">PYQs by Year</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      {years.map((y) => (
+        <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-[var(--text)]">{exam.name} {y.year} PYQs</h3>
+            <p class="text-xs text-[var(--text-3)] mt-0.5">{y.total} questions across {Object.keys(y.bySubject).length} subjects</p>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {Object.entries(y.bySubject).map(([subId, count]) => {
+                const urlSlug = urlSlugForSubjectId(exam.slug, subId);
+                return urlSlug && count >= THRESHOLDS.pyqYearSubjectMin ? (
+                  <a
+                    href={`/${exam.slug}/previous-year-papers/${y.year}/${urlSlug}/`}
+                    class="text-[11px] px-2 py-0.5 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text-2)] hover:border-[var(--brand)]"
+                  >
+                    {urlSlug} ({count})
+                  </a>
+                ) : (
+                  <span class="text-[11px] px-2 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text-3)]">
+                    {subId} ({count})
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+          <a
+            href={`/${exam.slug}/previous-year-papers/${y.year}/`}
+            class="inline-flex items-center self-start px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+          >
+            Open {y.year} PYQs →
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {exam.slug === 'jpsc' && (
+    <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      <h2 class="text-base font-bold text-[var(--text)] mb-1">JPSC Mains Question Papers</h2>
+      <p class="text-xs text-[var(--text-2)]">
+        JPSC Mains is descriptive (essay and long-answer format). Mains papers and model answers are coming soon.
+      </p>
+    </section>
+  )}
+
+  {pyqSamples.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Sample Previous-Year Questions</h2>
+      <QuestionPreviewList questions={pyqSamples} />
+    </section>
+  )}
+
+  <CtaPanel
+    title={`Practise ${exam.name} PYQs in exam mode`}
+    subtitle="Take a timed CBT mock test or practise topic-by-topic."
+    buttons={[
+      { label: 'Start Free Mock Test', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }), primary: true },
+    ]}
+  />
+
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>

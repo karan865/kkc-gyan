@@ -1,0 +1,131 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { SUBJECT_SLUGS_BY_EXAM } from '../../../data/exams/subjectSlugs';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getQuestions, getSample, isPyq } from '../../../site/lib/bank';
+import { getExamProse } from '../../../site/lib/examProse';
+import { examPageDecision } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../site/content/ExamSubnav.astro';
+import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
+import CtaPanel from '../../../site/content/CtaPanel.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const decision = examPageDecision(exam, 'practice');
+const prose = await getExamProse(exam.slug, 'practice');
+const subjectEntries = SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? [];
+const allQs = getQuestions({ exam: exam.slug });
+
+const subjectCards = subjectEntries.map((entry) => {
+  const qs = allQs.filter((q) => q.subjectId === entry.subjectId);
+  const pyqCount = qs.filter(isPyq).length;
+  const topics = new Set(qs.map((q) => q.topicId)).size;
+  return {
+    ...entry,
+    total: qs.length,
+    pyqCount,
+    topics,
+    href: `/exam/${exam.slug}/`,
+    subjectUrl: `/${exam.slug}/practice/${entry.urlSlug}/`,
+    sampleSetId: `sample-${exam.slug}-${entry.urlSlug}`,
+  };
+});
+
+const pyqSamples = getSample({ exam: exam.slug, pyqOnly: true, explainedOnly: true }, 6, '42');
+const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
+
+const title = titleWithBrand(`${exam.name} Practice Questions: Topic-wise with Answers (Free)`);
+const h1 = `${exam.name} Practice Questions — Topic-wise with Answers (Free)`;
+const description = `Practise ${allQs.length}+ ${exam.name} questions topic-wise with step-by-step explanations and previous-year questions.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Practice' },
+];
+
+const relatedLinks = [
+  { title: `${exam.name} Syllabus`, description: 'Topic-wise syllabus with PYQ weightage', href: routes.examPage(exam.slug, 'syllabus') },
+  { title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') },
+  { title: `Start ${exam.name} Mock Test`, description: 'Timed full-length CBT simulation', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }) },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="practice"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={prose?.body ?? `Free topic-wise ${exam.name} practice questions with detailed explanations and previous-year questions.`}
+  lastUpdated={exam.pageDates?.practice ?? ''}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="practice" />
+
+  {/* Subject cards */}
+  <section class="mb-8">
+    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Subjects</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      {subjectCards.map((card) => (
+        <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-[var(--text)]">{card.label}</h3>
+            <p class="text-xs text-[var(--text-3)] mt-0.5">
+              {card.total} questions · {card.pyqCount} PYQs · {card.topics} topics
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a
+              href={card.subjectUrl}
+              class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+            >
+              Open Subject →
+            </a>
+            <a
+              href={routes.app.practice({ set: card.sampleSetId })}
+              class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--text)] hover:border-[var(--brand)]"
+            >
+              Quick 10
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Sample PYQs */}
+  {pyqSamples.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">From Previous Years</h2>
+      <QuestionPreviewList questions={pyqSamples} />
+    </section>
+  )}
+
+  <CtaPanel
+    title={`Ready for a full ${exam.name} mock test?`}
+    subtitle="Test your speed and accuracy under real exam timing."
+    buttons={[
+      { label: 'Start Free Mock Test', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }), primary: true },
+    ]}
+  />
+
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>

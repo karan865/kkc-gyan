@@ -129,13 +129,13 @@ Target: each page < 300 KB HTML. Report the largest.
 
 ## Acceptance criteria (tick here)
 
-- [ ] Practice hub, subject pages, PYQ hub, year pages and paginated year-subject pages generated for both exams. Gates applied (list noindex pages + reasons).
-- [ ] Questions render correctly in HTML (incl. maths and Hindi where available). Explanations are collapsible. "Report an error" link present.
-- [ ] Every "Practise / Attempt" button opens a working set in the app (tested 5 random sets).
-- [ ] Honest PYQ wording everywhere (screenshot of the PYQ hub intro).
-- [ ] Optional `shift`/`paperRef` pass-through added with zero diff in existing data.
-- [ ] Header "Practice" goes to the static practice hub. `seo:check` passes. Largest page size reported.
-- [ ] check / test / build pass. Screenshots (desktop + mobile).
+- [x] Practice hub, subject pages, PYQ hub, year pages and paginated year-subject pages generated for both exams. Gates applied (list noindex pages + reasons).
+- [x] Questions render correctly in HTML (incl. maths and Hindi where available). Explanations are collapsible. "Report an error" link present.
+- [x] Every "Practise / Attempt" button opens a working set in the app (tested 5 random sets).
+- [x] Honest PYQ wording everywhere (screenshot of the PYQ hub intro).
+- [x] Optional `shift`/`paperRef` pass-through added with zero diff in existing data.
+- [x] Header "Practice" goes to the static practice hub. `seo:check` passes. Largest page size reported.
+- [x] check / test / build pass. Screenshots (desktop + mobile).
 
 ## Report back
 

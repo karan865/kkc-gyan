@@ -1,0 +1,114 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import { liveExams } from '../../../../../data/exams';
+import type { ExamConfig } from '../../../../../data/exams/types';
+import { SUBJECT_SLUGS_BY_EXAM, type SubjectSlugEntry } from '../../../../../data/exams/subjectSlugs';
+import { titleWithBrand } from '../../../../../site/lib/brand';
+import { routes } from '../../../../../site/lib/routes';
+import { getPyqYears, getQuestions, type BankQuestion } from '../../../../../site/lib/bank';
+import { decide, THRESHOLDS } from '../../../../../site/seo/indexing';
+import ContentShell from '../../../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../../../site/content/ExamSubnav.astro';
+import QuestionPreviewList from '../../../../../site/content/QuestionPreviewList.astro';
+import RelatedLinks from '../../../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = ({ paginate }) => {
+  const paths: ReturnType<typeof paginate> = [];
+  for (const exam of liveExams()) {
+    const entries = SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? [];
+    for (const y of getPyqYears(exam.slug)) {
+      for (const subjectEntry of entries) {
+        const qs = getQuestions({
+          exam: exam.slug,
+          subject: subjectEntry.subjectId,
+          year: y.year,
+          pyqOnly: true,
+        });
+        if (qs.length < THRESHOLDS.pyqYearSubjectMin) continue;
+        paths.push(
+          ...paginate(qs, {
+            pageSize: 50,
+            params: {
+              exam: exam.slug,
+              year: String(y.year),
+              subject: subjectEntry.urlSlug,
+            },
+            props: { exam, year: y.year, subjectEntry },
+          }),
+        );
+      }
+    }
+  }
+  return paths;
+};
+
+interface Props {
+  page: Page<BankQuestion>;
+  exam: ExamConfig;
+  year: number;
+  subjectEntry: SubjectSlugEntry;
+}
+
+const { page, exam, year, subjectEntry } = Astro.props;
+const decision = decide([
+  [exam.status === 'live', 'exam not live'],
+  [page.total >= THRESHOLDS.pyqYearSubjectMin, `< ${THRESHOLDS.pyqYearSubjectMin} PYQs`],
+]);
+
+const pageSuffix = page.currentPage > 1 ? ` (Page ${page.currentPage})` : '';
+const title = titleWithBrand(`${exam.name} ${year} ${subjectEntry.label} PYQs${pageSuffix}`);
+const h1 = `${exam.name} ${year} ${subjectEntry.label} Questions${pageSuffix}`;
+const description = `Questions ${page.start + 1}–${page.end + 1} of ${page.total} from ${exam.name} ${year} ${subjectEntry.label} previous-year papers, complete with verified answers and step-by-step explanations.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Previous Year Papers', href: routes.examPage(exam.slug, 'previous-year-papers') },
+  { label: String(year), href: `/${exam.slug}/previous-year-papers/${year}/` },
+  { label: subjectEntry.label },
+];
+
+const relatedLinks = [
+  { title: `${exam.name} ${year} All Subjects`, description: `Back to ${year} PYQs`, href: `/${exam.slug}/previous-year-papers/${year}/` },
+  { title: `${subjectEntry.label} Practice`, description: 'Topic-wise practice', href: `/${exam.slug}/practice/${subjectEntry.urlSlug}/` },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey={`pyq-${year}-${subjectEntry.urlSlug}`}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Showing ${page.start + 1}–${page.end + 1} of ${page.total} ${exam.name} ${year} ${subjectEntry.label} previous-year questions with answers and explanations.`}
+  lastUpdated={exam.pageDates?.['previous-year-papers'] ?? ''}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="previous-year-papers" />
+
+  <section class="mb-8">
+    <QuestionPreviewList questions={page.data} />
+  </section>
+
+  {page.lastPage > 1 && (
+    <nav aria-label="Pagination" class="mb-8 flex items-center justify-between gap-2 text-sm">
+      {page.url.prev ? (
+        <a rel="prev" href={page.url.prev} class="px-3 py-1.5 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--brand)]">
+          ← Previous
+        </a>
+      ) : <span />}
+      <span class="text-xs text-[var(--text-3)]">
+        Page {page.currentPage} of {page.lastPage}
+      </span>
+      {page.url.next ? (
+        <a rel="next" href={page.url.next} class="px-3 py-1.5 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--brand)]">
+          Next →
+        </a>
+      ) : <span />}
+    </nav>
+  )}
+
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>
