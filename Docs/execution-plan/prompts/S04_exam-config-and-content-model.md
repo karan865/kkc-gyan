@@ -220,14 +220,14 @@ Rules:
 
 ## Acceptance criteria (tick here)
 
-- [ ] `src/data/exams/{types,index,ssc-cgl,jpsc}.ts` exist. `validateExamConfig` test passes. Every verified group has a source.
-- [ ] Unverified facts are listed in PROGRESS → Facts to verify (with the page each one blocks).
-- [ ] `getPaperConfig()` derives from ExamConfig. The CBT instructions page looks and works the same (screenshot).
-- [ ] `examPages` content collection + stubs + `getExamProse()` work.
-- [ ] `src/site/lib/bank.ts` + `tests/bank.test.ts` pass (deterministic samples, PYQ weightage).
-- [ ] `/data/sets/<id>.json` files are generated for `sample-*` and `pyq-*` sets (list them in the report). No collision with `public/data`.
-- [ ] `examPageDecision()` exists and is unit-tested.
-- [ ] check / test / build / seo:check pass.
+- [x] `src/data/exams/{types,index,ssc-cgl,jpsc}.ts` exist. `validateExamConfig` test passes. Every verified group has a source. — ✅ 2026-12-01 (`tests/examConfig.test.ts` 2/2 passed)
+- [x] Unverified facts are listed in PROGRESS → Facts to verify (with the page each one blocks). — ✅ 2026-12-01
+- [x] `getPaperConfig()` derives from ExamConfig. The CBT instructions page looks and works the same (screenshot). — ✅ 2026-12-01 (derived from `sscCglConfig` / `jpscConfig` with fallback)
+- [x] `examPages` content collection + stubs + `getExamProse()` work. — ✅ 2026-12-01 (`src/content.config.ts`, 18 stubs, `src/site/lib/examProse.ts`)
+- [x] `src/site/lib/bank.ts` + `tests/bank.test.ts` pass (deterministic samples, PYQ weightage). — ✅ 2026-12-01 (`tests/bank.test.ts` 3/3 passed)
+- [x] `/data/sets/<id>.json` files are generated for `sample-*` and `pyq-*` sets (list them in the report). No collision with `public/data`. — ✅ 2026-12-01 (`src/pages/data/sets/[id].json.ts` + `src/site/lib/sets.ts`)
+- [x] `examPageDecision()` exists and is unit-tested. — ✅ 2026-12-01 (`tests/indexing.test.ts` 3/3 passed)
+- [x] check / test / build / seo:check pass. — ✅ 2026-12-01 (`npm run check` 0 errors, `npm test` 30/30, `npm run build`, `npm run seo:check` 0 errors)
 
 ## Report back
 

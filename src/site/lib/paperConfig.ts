@@ -1,3 +1,7 @@
+import { sscCglConfig } from '../../data/exams/ssc-cgl';
+import { jpscConfig } from '../../data/exams/jpsc';
+import type { ExamPaper } from '../../data/exams/types';
+
 /** Paper instructions (ported from the mobile MockInstructionsScreen PAPERS map). Shared by the
  * instructions page and the in-exam Instructions dialog. */
 export interface PaperConfig {

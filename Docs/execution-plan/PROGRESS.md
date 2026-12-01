@@ -9,7 +9,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S01 | Brand, domain, brand config | done | 2026-12-01 | | KKC Gyan + https://kkcgyan.in |
 | S02 | Route helper + app screens → /app/ | done | 2026-12-01 | | `routes.ts`, 15 `/app/*` pages, legacy stubs, `robots.txt` |
 | S03 | SEO foundation | done | 2026-12-01 | | `SiteLayout`, `indexing.ts`, `html-sitemap`, `seo:check`, 5 trust pages, SSR `/exams/` |
-| S04 | Exam config + content model + bank helpers | todo | | | |
+| S04 | Exam config + content model + bank helpers | done | 2026-12-01 | | `ExamConfig`, `examPages`, `bank.ts`, `sets.ts`, `examPageDecision()` |
 | S05 | Page templates + exam hubs + practice set mode | todo | | | |
 | S06 | Syllabus + exam pattern pages | todo | | | |
 | S07 | Eligibility + cut-off pages | todo | | | |
@@ -40,6 +40,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | S01 | Created `brand.ts` + `brand-config.mjs`, replaced all "SSC CGL Practice" & `YOUR-DOMAIN` references with "KKC Gyan" & `https://kkcgyan.in`, generated 1200×630 `public/og-image.png` | `npm run check` (0 errors, 0 warnings), `npm test` (17/17), `npm run build` (21 pages), `git grep` (0 leftovers), desktop & mobile screenshots |
 | 2026-12-01 | S02 | Created `routes.ts` + `tests/routes.test.ts`, moved 15 app pages to `/app/*` (`noindex`), added `LegacyRedirect.astro` stubs, updated `_redirects`, `robots.txt`, `astro.config.mjs`, `W2_ARCHITECTURE.md` | `npm run check` (0 errors, 0 warnings), `npm test` (22/22), `npm run build` (36 pages), `git grep` (0 hard-coded links), browser smoke test & screenshots |
 | 2026-12-01 | S03 | Extended `SiteLayout.astro` (SEO/JSON-LD/breadcrumbs), created `indexing.ts`, `html-sitemap.mjs`, `seo-check.mjs`, 5 trust pages, server-rendered `/exams/` | `npm run check` (0 errors), `npm test` (22/22), `npm run build` (41 pages), `npm run seo:check` (0 errors, 9 URLs), screenshots |
+| 2026-12-01 | S04 | Created `src/data/exams/*`, `examPages` collection + 18 stubs, `bank.ts`, `sets.ts`, `/data/sets/[id].json.ts`, `examPageDecision()` | `npm run check` (0 errors), `npm test` (30/30), `npm run build`, `npm run seo:check` (0 errors) |
 
 ## Decisions log
 
@@ -56,6 +57,8 @@ Every fact that could not be confirmed from an official source. The page that ne
 |---|---|---|---|---|---|
 | 1 | All | Contact email (`BRAND.contactEmail` / `OWNER_INPUTS.md` §A) | `/contact/`, policies (S03) | Owner | open |
 | 2 | All | Organisation / owner name (`OWNER_INPUTS.md` §A) | `/about/` (S03) | Owner | open |
+| 3 | SSC CGL | `pattern`, `syllabus`, `eligibility`, `posts`, `cutoffs`, `cycle`, `howToApply` (`verified: false`) | `/ssc-cgl/*` (S06–S07) | `ssc.gov.in` official notice | open |
+| 4 | JPSC | `pattern`, `syllabus`, `eligibility`, `posts`, `cutoffs`, `cycle`, `howToApply` (`verified: false`) | `/jpsc/*` (S06–S07) | `jpsc.gov.in` official notice | open |
 
 ## Indexing snapshot (fill from S14 onwards, monthly)
 
