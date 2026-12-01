@@ -40,14 +40,17 @@ const noteEntries = kind === 'topic' ? allNotes.filter((entry) => entry.data.top
 const note = noteEntries[0];
 const noteContent = note ? await render(note) : null;
 const indexable = kind === 'topic' && questions.length >= THRESHOLDS.topicMinQuestions && explainedCount >= THRESHOLDS.topicMinExplained && Boolean(note);
-const noindex = kind === 'topic' && !indexable;
+const liveHubTopics = hubTopics.filter((item) => {
+  const qs = getTopicQuestions(item.sources);
+  return notedTopics.has(item.slug) && qs.length >= THRESHOLDS.topicMinQuestions && qs.filter(isExplained).length >= THRESHOLDS.topicMinExplained;
+});
+const comingSoonTopics = hubTopics.filter((item) => !liveHubTopics.some((live) => live.slug === item.slug));
+const hubIndexable = kind === 'hub' && liveHubTopics.length >= 3;
+const noindex = kind === 'hub' ? !hubIndexable : !indexable;
 const topicLabel = topic?.name ?? hub.name;
 const title = kind === 'hub'
   ? titleWithBrand(`${hub.name} Questions for SSC and JPSC`)
   : titleWithBrand(`${topicLabel.replace('&', 'and')} Questions with Answers`);
-const description = kind === 'hub'
-  ? `Browse ${hubTopics.length} ${hub.name.toLowerCase()} topic sets for SSC and JPSC. See question counts, answer coverage, and exam-focused practice links with answers.`
-  : `Study ${questions.length} ${topicLabel.toLowerCase()} questions, including ${pyqCount} PYQs, with answers and explanations. Use topic notes and exam links to continue practice.`;
 const crumbs = [{ label: 'Home', href: routes.home() }, { label: 'Questions', href: routes.questions() }, ...(kind === 'topic' ? [{ label: topicLabel }] : [])];
 const chosen = kind === 'topic' ? [...questions].sort((a, b) => (Number(isPyq(b)) + Number(isExplained(b))) - (Number(isPyq(a)) + Number(isExplained(a))) || a._id.localeCompare(b._id)).slice(0, 15) : [];
 const topicStats = questions.reduce((acc, q) => { acc[q.difficulty ?? 'Unknown'] = (acc[q.difficulty ?? 'Unknown'] ?? 0) + 1; return acc; }, {} as Record<string, number>);
@@ -71,9 +74,19 @@ const examPracticeLinks = allExamSlugs.map((exam) => {
   }
   return { exam, href: routes.examPage(exam, `practice/${subjectSlug}`) };
 });
-const intro = kind === 'hub'
-  ? `Explore ${hub.name.toLowerCase()} questions across the shared practice bank. Each listed topic shows whether its sample page meets the current content threshold. Available topics lead to a static page with sample questions, explanations and a link to continue practising. Question totals are counts from this site’s bank and should be treated as a study aid, not as official exam weightage.`
-  : `Practise ${topicLabel.toLowerCase()} questions with answers and explanations. This topic page brings together matching records in our shared bank for SSC, JPSC and other exams. Check each explanation, then continue with a focused practice set. These examples are practice material unless a question is explicitly identified as a previous-year question.`;
+const noteSubconcepts = String(note?.body ?? '')
+  .split('\n')
+  .filter((line) => /^#{2,3}\s+/.test(line))
+  .map((line) => line.replace(/^#{2,3}\s+/, '').trim())
+  .slice(0, 2);
+const topicYears = [...new Set(questions.filter(isPyq).map((q) => q.year).filter((year): year is number => Boolean(year)))].sort((a, b) => a - b);
+const liveTopicNames = liveHubTopics.map((item) => item.name);
+const topicIntro = `${topicLabel} has ${questions.length} records in the current bank, including ${pyqCount} questions labelled as previous-year questions. ${topicYears.length ? `${topicLabel} PYQs currently carry these years: ${topicYears.join(', ')}.` : `${topicLabel} has no year-tagged PYQs in this bank.`} The note covers ${noteSubconcepts.length ? noteSubconcepts.join(' and ') : topicLabel}, followed by a sample from the available question records.`;
+const description = kind === 'hub'
+  ? `${hub.name} includes ${liveHubTopics.length} published topics: ${liveTopicNames.slice(0, 5).join(', ') || 'none meet current checks yet'}.`
+  : `${questions.length} ${topicLabel} questions include ${pyqCount} PYQs and ${explainedCount} explanations. Years represented: ${topicYears.join(', ') || 'not labelled'}. Review ${noteSubconcepts.join(', ') || topicLabel} examples.`;
+const hubIntro = `${hub.name} includes ${liveHubTopics.length} topic pages that currently meet the question-count, explanation and note checks. The available topics include ${liveTopicNames.join(', ')}. Use this subject page to choose a focused set; the shared bank counts describe this site’s records and are not official exam weightage.`;
+const intro = kind === 'hub' ? hubIntro : topicIntro;
 ---
 <SiteLayout title={title} description={description} noindex={noindex} pageType={kind === 'hub' ? 'questions-subject-hub' : 'questions-topic'} breadcrumbs={crumbs} activePage="exams">
   <main id="main-content" class="container max-w-5xl py-10 space-y-8">
@@ -87,28 +100,25 @@ const intro = kind === 'hub'
       <>
         <section class="space-y-4">
           <h2 class="font-display text-xl font-bold text-[var(--text)]">{hub.name} topic questions</h2>
-          <p class="text-sm text-[var(--text-2)]">Choose a topic to see its question count and available explanations. Pages below the publishing threshold are shown as coming soon.</p>
+          <p class="text-sm text-[var(--text-2)]">Each {hub.name.toLowerCase()} card shows the current record count for that topic; only pages that pass the publishing checks are linked.</p>
           <div class="grid sm:grid-cols-2 gap-3">
-            {hubTopics.map((item) => {
+            {liveHubTopics.map((item) => {
               const qs = getTopicQuestions(item.sources);
-              // Exam Focus: a topic card belongs to every exam that has questions in it
               const scope = [...new Set(qs.map((q) => q.examId))].join(' ') || 'common';
-              const enough = qs.length >= THRESHOLDS.topicMinQuestions && qs.filter(isExplained).length >= THRESHOLDS.topicMinExplained && notedTopics.has(item.slug);
-              return enough
-                ? <a data-exam-scope={scope} href={routes.questionTopic(item.slug)} class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)]"><span class="font-semibold text-[var(--text)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">{qs.length} questions →</span></a>
-                  : <div data-exam-scope={scope} class="flex items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-4"><span class="font-semibold text-[var(--text-2)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">Coming soon · {qs.length}</span></div>;
+              return <a data-exam-scope={scope} href={routes.questionTopic(item.slug)} class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)]"><span class="font-semibold text-[var(--text)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">{qs.length} questions</span></a>;
             })}
+            {comingSoonTopics.length > 0 && <details class="sm:col-span-2 rounded-xl border border-dashed border-[var(--border)] px-4 py-3 text-sm text-[var(--text-2)]"><summary class="cursor-pointer font-semibold">{comingSoonTopics.length} more topics coming soon</summary><p class="mt-2 text-xs text-[var(--text-3)]">{comingSoonTopics.map((item) => item.name).join(', ')}</p></details>}
           </div>
         </section>
         <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 space-y-2">
           <h2 class="font-display text-lg font-bold text-[var(--text)]">Practice by topic</h2>
-          <p class="text-sm leading-relaxed text-[var(--text-2)]">A topic-wise approach can help you focus revision and review explanations as you go. Start with a topic you want to strengthen, then use the practice app to work through additional questions. Topic availability depends on the size and explanation coverage of the bank.</p>
+          <p class="text-sm leading-relaxed text-[var(--text-2)]">For {hub.name.toLowerCase()}, start with {liveTopicNames.slice(0, 3).join(', ') || 'a topic shown above'}. Open one set, answer before reading its explanation, then use the practice app to continue with more questions from the same subject.</p>
           <a class="text-sm font-semibold text-[var(--brand)] underline" href={routes.app.practice({ subjectId: SUBJECT_ID_BY_HUB[hub.slug] })}>Start {hub.name} practice</a>
         </section>
         <section class="space-y-3">
           <h2 class="font-display text-xl font-bold text-[var(--text)]">Build a focused {hub.name.toLowerCase()} practice session</h2>
-          <p class="text-sm leading-relaxed text-[var(--text-2)]">Use the topic list to choose a narrow area for revision before opening a longer practice session. Read the question carefully, note the method you plan to use, and then compare your answer with the explanation. If a concept is unfamiliar, pause to review it before repeating similar questions. For speed-based topics, practise accuracy first and increase pace only when the steps feel clear.</p>
-          <p class="text-sm leading-relaxed text-[var(--text-2)]">Topics shown as coming soon do not currently meet the site’s publishing checks. That status can change as the bank is reviewed and explained examples are added. When you choose an available topic, its page shows a sample directly in the HTML and provides an action to continue in the practice app. The shared bank is intended as a revision resource; it does not replace an official syllabus or guarantee which questions may appear.</p>
+          <p class="text-sm leading-relaxed text-[var(--text-2)]">Build a focused {hub.name.toLowerCase()} session around {liveTopicNames.slice(0, 2).join(' and ') || 'the available topics'}. Before opening a longer set, note which method you expect to use, then compare it with the answer after attempting each question. This makes the topic choice and the review step part of one session.</p>
+          <p class="text-sm leading-relaxed text-[var(--text-2)]">This hub currently has {liveHubTopics.length} published {hub.name.toLowerCase()} topics. {comingSoonTopics.length ? `${comingSoonTopics.length} other topics are shown as coming soon because they do not yet meet the page checks.` : `Every topic in this subject currently has a published page.`} The counts describe this site's shared question bank, not official exam weightage.</p>
         </section>
       </>
     ) : (

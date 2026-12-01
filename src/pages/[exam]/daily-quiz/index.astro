@@ -12,6 +12,7 @@ import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro
 import { PrintButton } from '../../../site/components/PrintButton';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
 import { DailyQuizIsland } from '../../../site/components/tools/DailyQuizIsland';
+import { primaryQuestionHome, questionHasPrimaryExplanation } from '../../../site/lib/questionHome';
 
 export const getStaticPaths: GetStaticPaths = () => {
   return liveExams().map((exam) => ({
@@ -38,7 +39,8 @@ const islandQuestions = quiz.questions.map((q) => ({
   question: q.questionText,
   options: [q.optionA, q.optionB, q.optionC, q.optionD],
   correctOptionIndex: ['A', 'B', 'C', 'D'].indexOf(q.correctAnswer),
-  explanation: q.explanation,
+  explanation: questionHasPrimaryExplanation(q, Astro.url.pathname) ? q.explanation : undefined,
+  explanationHref: primaryQuestionHome(q)?.href,
 }));
 
 

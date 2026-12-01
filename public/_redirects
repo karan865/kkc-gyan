@@ -1,3 +1,8 @@
 /onboarding /         301
 /exam/:slug /:slug/    301
 /exam/:slug/ /:slug/   301
+/result /result/ 301
+/mock-test/english/ /ssc-cgl/mock-test/english/ 301
+/mock-test/maths/ /ssc-cgl/mock-test/maths/ 301
+/mock-test/reasoning/ /ssc-cgl/mock-test/reasoning/ 301
+/mock-test/general-awareness/ /ssc-cgl/mock-test/general-awareness/ 301

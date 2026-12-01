@@ -54,9 +54,11 @@ const { page, exam, year, subjectEntry } = Astro.props;
 const decision = decide([
   [exam.status === 'live', 'exam not live'],
   [page.total >= THRESHOLDS.pyqYearSubjectMin, `< ${THRESHOLDS.pyqYearSubjectMin} PYQs`],
+  [page.currentPage === 1, 'page-n held noindex until duplicate-page review'],
 ]);
 
 const pageSuffix = page.currentPage > 1 ? ` (Page ${page.currentPage})` : '';
+const withTrailingSlash = (href: string | undefined) => href && !href.endsWith('/') ? `${href}/` : href;
 const title = titleWithBrand(`${exam.name} ${year} ${subjectEntry.urlSlug} PYQs${pageSuffix}`);
 const h1 = `${exam.name} ${year} ${subjectEntry.label} Questions${pageSuffix}`;
 const description = `Page ${page.currentPage} of ${exam.name} ${year} ${subjectEntry.urlSlug} PYQs: questions ${page.start + 1}–${page.end + 1} of ${page.total}, with verified answers and step-by-step explanations for exam revision.`;
@@ -99,7 +101,7 @@ const relatedLinks = [
   {page.lastPage > 1 && (
     <nav aria-label="Pagination" class="mb-8 flex items-center justify-between gap-2 text-sm">
       {page.url.prev ? (
-        <a rel="prev" href={page.url.prev} class="px-3 py-1.5 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--brand)]">
+        <a rel="prev" href={withTrailingSlash(page.url.prev)} class="px-3 py-1.5 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--brand)]">
           ← Previous
         </a>
       ) : <span />}
@@ -107,7 +109,7 @@ const relatedLinks = [
         Page {page.currentPage} of {page.lastPage}
       </span>
       {page.url.next ? (
-        <a rel="next" href={page.url.next} class="px-3 py-1.5 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--brand)]">
+        <a rel="next" href={withTrailingSlash(page.url.next)} class="px-3 py-1.5 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--brand)]">
           Next →
         </a>
       ) : <span />}

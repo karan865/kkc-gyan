@@ -2,11 +2,12 @@
 import type { GetStaticPaths } from 'astro';
 import type { BankQuestion } from '../../site/lib/bank';
 import { isPyq, topicName } from '../../site/lib/bank';
-import { buildQuestionTitles, fitWords, plainMath, selectQuestionPages } from '../../site/lib/questionPages';
+import { buildQuestionTitles, plainMath, questionCore, selectQuestionPages } from '../../site/lib/questionPages';
 import { routes } from '../../site/lib/routes';
 import { decide } from '../../site/seo/indexing';
+import { publicTopics } from '../../data/topics';
+import { primaryQuestionHome } from '../../site/lib/questionHome';
 import ContentShell from '../../site/content/ContentShell.astro';
-import RelatedLinks from '../../site/content/RelatedLinks.astro';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const batch = selectQuestionPages(300);
@@ -49,26 +50,19 @@ const subjectLabels: Record<string, string> = {
 };
 const subjectLabel = subjectLabels[question.subjectId] ?? (question.subjectId.startsWith('mains-p2-') ? 'JPSC Mains' : 'Exam Practice');
 const topicDescriptor = topic.length <= 24 ? topic : subjectLabel;
-const h1 = cleanText;
-// People search the question text itself, so the title and description must lead with it.
-// Whole words only (no mid-word cuts, no "…").
-const plainStem = plainMath(cleanText).replace(/[_]{2,}/g, '___');
+const topicEntry = publicTopics().find((item) => item.sources.includes(question.topicId));
+const topicHref = topicEntry ? routes.questionTopic(topicEntry.slug) : routes.questions();
+const home = primaryQuestionHome(question);
+const pagePath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const showFullExplanation = Boolean(home && pagePath === home.href);
 const title = pageTitle;
 const correctText = plainMath(String((question as unknown as Record<string, unknown>)[`option${question.correctAnswer}`] ?? ''));
-const answerPart = ` — Answer: ${fitWords(correctText, 40) || `option ${question.correctAnswer}`}, with explanation.`;
-const stemPart = fitWords(plainStem, 150 - answerPart.length);
-let description = `${stemPart}${answerPart}`.replace(/\s+—/, ' —');
-// Short questions: add the start of this question's own explanation (page-specific, never boilerplate).
-if (description.length < 120) {
-  const expl = plainMath(String(question.explanation ?? ''));
-  const extra = fitWords(expl, 154 - description.length);
-  if (extra) description = `${description} ${extra}${/[.!?]$/.test(extra) ? '' : '.'}`;
-}
-if (description.length < 120) description = `${description} ${topicDescriptor} practice question.`;
-if (description.length > 155) description = fitWords(description, 155);
+const h1 = cleanText;
+const description = `${plainMath(questionCore(question.questionText))}. Correct answer: ${correctText || `Option ${question.correctAnswer}`}. The full solution and a ${topicDescriptor} practice link are available on this page.`;
 void shortId;
 const decision = decide([[true, 'selective explained question']]);
 const sourceLabel = isPyq(question) ? (question.source || 'Previous Year Question') : 'Practice Question';
+const correctOption = String((question as unknown as Record<string, unknown>)[`option${question.correctAnswer}`] ?? '');
 ---
 
 <ContentShell
@@ -94,11 +88,12 @@ const sourceLabel = isPyq(question) ? (question.source || 'Previous Year Questio
       <li><strong>D.</strong> {question.optionD}</li>
     </ul>
     <div class="p-4 rounded-[var(--r-md)] border border-emerald-500/40 bg-emerald-500/10">
-      <p class="text-sm font-bold text-emerald-700 dark:text-emerald-300">
-        Correct Answer: Option {question.correctAnswer}
-      </p>
-      <p class="text-sm text-[var(--text)] mt-2 leading-relaxed">{question.explanation}</p>
+      <p class="text-sm font-bold text-emerald-700 dark:text-emerald-300">Correct Answer: Option {question.correctAnswer} — {correctOption}</p>
+      {showFullExplanation && <p class="text-sm text-[var(--text)] mt-2 leading-relaxed">{question.explanation}</p>}
+      {!showFullExplanation && home?.indexable && <a href={home.href} class="text-sm font-semibold text-[var(--brand)] underline">Full explanation</a>}
     </div>
+    <a href={topicHref} class="text-sm font-semibold text-[var(--brand)] underline underline-offset-2">More {topic} questions</a>
+    <a href={routes.app.practice({ topicId: question.topicId, count: 10 })} class="inline-flex items-center justify-center rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white">Practise similar questions</a>
     <p class="text-xs text-[var(--text-3)]">
       Found a typo or error in this solution? <a href="/contact/" class="underline">Report an error</a>.
     </p>
@@ -110,30 +105,11 @@ const sourceLabel = isPyq(question) ? (question.source || 'Previous Year Questio
       <ul>
         {related.map((r) => (
           <li>
-            <a href={`/q/${r.slug}/`} class="text-[var(--brand)] underline underline-offset-2 hover:no-underline">{r.text.slice(0, 95)}…</a>
+            <a href={routes.questionDetail(r.slug)} class="text-[var(--brand)] underline underline-offset-2 hover:no-underline">{r.text.slice(0, 95)}…</a>
           </li>
         ))}
       </ul>
     </section>
   )}
 
-  <section class="prose-section">
-    <h2>Practise More Similar Questions</h2>
-    <p>
-      Build speed and accuracy by practising timed sets from the same topic, or test yourself with a full-length CBT mock test. Reviewing step-by-step explanations after each attempt helps you spot recurring exam patterns, avoid common traps, and improve your overall score.
-    </p>
-    <p>
-      You can bookmark tricky questions during practice, revisit your wrong answers in the spaced-revision queue, and compare your timing against real exam section limits. Consistent daily practice across quantitative aptitude, reasoning, English comprehension, and general awareness is the fastest way to improve accuracy and cut negative marking in both SSC CGL and JPSC exams. Use the topic-wise practice sets below to drill similar problems under timed conditions, track your daily streak, and build lasting exam confidence without any sign-up or fees.
-    </p>
-    <p>
-      Every explanation on this page is curated to highlight the core concept or formula so you can solve variations of the same question quickly in the actual computer-based test. For best results, attempt the question on your own first before reading the solution, and then try at least ten more questions from the same topic to lock in the method.
-    </p>
-  </section>
-
-  <RelatedLinks
-    items={[
-      { title: 'All Topic Questions', description: 'Browse by subject & topic', href: routes.questions() },
-      { title: 'Free Mock Tests', description: 'Full-length CBT simulations', href: '/mock-test/' },
-    ]}
-  />
 </ContentShell>

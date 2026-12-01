@@ -11,4 +11,5 @@ Log every deploy that changes what Google sees, so an impressions drop can be tr
 
 | Date | Commit | Change | Pages affected (count/types) | Why |
 |---|---|---|---|---|
+| 2026-12-02 | SEO-02 commit | Established one primary home for full question explanations, deduped `/q/` candidates, made topic intros data-backed, collapsed non-live hub topics, noindexed unreviewed page-N PYQs, and redirected common sectional paths | `/q/`: 300 → 17 candidates; 0 of 136 candidate pairs reach Jaccard 0.45 (test); sitemap has 84 indexable URLs | Prevent repeated explanations and near-duplicate/template pages; guard-based boilerplate percentages await SEO-05 |
 | 2026-12-02 | SEO-01 commit | Added phase-one indexing controls and removed links to excluded templates | 431 → 110 indexable: hubs, exam mocks/sectionals, qualifying PYQ pages, daily quizzes, tools, topic notes, trust and GK | Keep thin, doorway-like and unreviewed page types out of the launch index |

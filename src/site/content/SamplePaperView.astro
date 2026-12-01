@@ -4,6 +4,7 @@ import { routes } from '../lib/routes';
 import { getPaperConfig } from '../lib/paperConfig';
 import { buildSamplePaper, samplePaperSetId } from '../lib/samplePaper';
 import { renderMath } from '../lib/bank';
+import { primaryQuestionHome, questionHasPrimaryExplanation } from '../lib/questionHome';
 import QuestionPreviewList from './QuestionPreviewList.astro';
 import { PrintButton } from '../components/PrintButton';
 
@@ -40,7 +41,8 @@ const answerRows = sectionsWithIndex.flatMap((section) =>
   section.questions.map((q, i) => ({
     qnum: section.start + i,
     answer: q.correctAnswer,
-    explanation: q.explanation ?? '',
+    explanation: questionHasPrimaryExplanation(q, Astro.url.pathname) ? q.explanation ?? '' : '',
+    explanationHref: primaryQuestionHome(q)?.href ?? '',
   })),
 );
 ---
@@ -159,12 +161,14 @@ const answerRows = sectionsWithIndex.flatMap((section) =>
       </div>
       <div class="space-y-3">
         {answerRows.map((row) => (
-          row.explanation && (
+          row.explanation ? (
             <div class="text-sm text-[var(--text-2)]">
               <p class="font-bold text-[var(--text)]">Q{row.qnum}</p>
               <div set:html={renderMath(row.explanation)} />
             </div>
-          )
+          ) : row.explanationHref ? (
+            <p class="text-sm"><a href={row.explanationHref} class="font-semibold text-[var(--brand)] underline">Full explanation for Q{row.qnum}</a></p>
+          ) : null
         ))}
       </div>
     </div>

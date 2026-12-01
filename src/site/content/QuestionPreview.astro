@@ -1,6 +1,8 @@
 ---
 import { isPyq, renderMath, type BankQuestion } from '../lib/bank';
 import { BRAND } from '../lib/brand';
+import { routes } from '../lib/routes';
+import { primaryQuestionHome, questionHasPrimaryExplanation } from '../lib/questionHome';
 
 interface Props {
   q: BankQuestion;
@@ -17,9 +19,12 @@ const options = [
   { key: 'D', val: lang === 'hi' && q.optionD_hi ? q.optionD_hi : q.optionD },
 ];
 const explanation = lang === 'hi' && q.explanation_hi ? q.explanation_hi : q.explanation;
+const home = primaryQuestionHome(q);
+const showFullExplanation = Boolean(home?.indexable && questionHasPrimaryExplanation(q, Astro.url.pathname));
 const showPyq = isPyq(q);
-const reportEmail = BRAND.contactEmail || 'contact@kkcgyan.in';
-const reportHref = `mailto:${reportEmail}?subject=${encodeURIComponent(`Question error report: ${q._id}`)}`;
+const reportHref = BRAND.contactEmail
+  ? `mailto:${BRAND.contactEmail}?subject=${encodeURIComponent(`Question error report: ${q._id}`)}`
+  : routes.contact();
 ---
 
 <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4" data-qnum={index} data-correct-answer={q.correctAnswer}>
@@ -49,17 +54,21 @@ const reportHref = `mailto:${reportEmail}?subject=${encodeURIComponent(`Question
   </ul>
 
   <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-    <details class="flex-1 min-w-[220px]">
-      <summary class="cursor-pointer text-xs font-bold text-[var(--brand)] hover:underline">
-        Show answer &amp; explanation
-      </summary>
-      <div class="mt-2 rounded-xl bg-[var(--surface-2)] p-3.5 text-xs sm:text-sm space-y-1.5 text-[var(--text-2)]">
-        <p class="font-bold text-emerald-700 dark:text-emerald-400">
-          Correct Answer: {q.correctAnswer}
-        </p>
-        {explanation && <div set:html={renderMath(explanation)} />}
-      </div>
-    </details>
+    <div class="flex-1 min-w-[220px] rounded-xl bg-[var(--surface-2)] p-3.5 text-xs sm:text-sm space-y-2 text-[var(--text-2)]">
+      <p class="font-bold text-emerald-700 dark:text-emerald-400">
+        Correct Answer: {q.correctAnswer} — <span set:html={renderMath(options.find((opt) => opt.key === q.correctAnswer)?.val ?? '')} />
+      </p>
+      {showFullExplanation && explanation ? (
+        <details>
+          <summary class="cursor-pointer font-bold text-[var(--brand)] hover:underline">Full explanation</summary>
+          <div class="mt-2 leading-relaxed" set:html={renderMath(explanation)} />
+        </details>
+      ) : home?.indexable ? (
+        <a href={home.href} class="font-semibold text-[var(--brand)] underline underline-offset-2">Full explanation â†’</a>
+      ) : (
+        <span class="text-[var(--text-3)]">A full explanation is not published on an indexable page yet.</span>
+      )}
+    </div>
     <a href={reportHref} class="text-xs text-[var(--text-3)] hover:text-[var(--brand)] underline">
       Report an error
     </a>

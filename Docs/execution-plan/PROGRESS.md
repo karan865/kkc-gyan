@@ -38,6 +38,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | R04 | Focus shared pages & banner | done | 2026-12-02 | | `OtherExamBanner.tsx` in `ContentShell.astro`, `data-exam-scope` on home directory |
 | R05 | QA: SEO parity & UX | partial | 2026-12-02 | | SEO snippets, ItemList, OG assets, and maths notes verified; Lighthouse unavailable, so Lighthouse and journey boxes remain unticked |
 | SEO-01 | Launch phase and thin/doorway cleanup | done | 2026-12-02 | SEO-01 commit | Phase-one gates, 110 sitemap URLs, filtered out-of-phase links and hreflang |
+| SEO-02 | One home per question and unique templates | done | 2026-12-02 | SEO-02 commit | Primary explanation home, `/q/` candidate dedupe and batch cap, data-backed topic intros, compact subject hubs, common sectional redirects; report records metrics unavailable until SEO-05 guard |
 
 ## Progress log
 
@@ -60,12 +61,14 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | S15 | Rewrote the seven numeric generators with exact answers, mistake-based distractors, 5–6 SSC-style types per topic, and a 16/16/8 difficulty mix. Regenerated 280 review drafts with TYPE/difficulty labels and `reviewedOn: null`; independently recomputed all 40 answers per topic during audit, with seeded 10-question summaries in each review header. No generated record entered the bank. | `npm run check` (0 errors, 0 warnings), `npm test` (62/62), `npm run build` (253 pages; bank hash unchanged), `npm run seo:check` (0 errors), `npm run links:check` (5,822 links, 0 broken), `node scripts/qa-generated.mjs` (280 pass); screenshots unavailable |
 
 | 2026-12-02 | SEO-01 | Added phase-one allowlist in `launchPhase.ts`, phase metadata and noindex enforcement in `SiteLayout`, phase-gated Hindi alternates, and direct topic links from `/questions/`. Removed links to unavailable or out-of-phase pages. | `check` (0 errors, 0 warnings), `test` (93/93), `build` (605 pages; sitemap 110 URLs), `seo:check` (110 pages, 0 errors/warnings), `links:check` (14,738 links, 0 broken/legacy), `parity:check` (20 pages); 110/110 indexable HTML files have page-type metadata; no indexable non-app page links to noindex URLs |
+| 2026-12-02 | SEO-02 | Added `questionHome.ts` as the single explanation-home resolver; previews and sample papers show an explanation only at its primary indexable route, and the daily quiz links to the explanation instead of embedding duplicate text. `/q/` candidates require 300-character explanations, are deduped by 8-word shingle Jaccard (0.45), prefer PYQs and are capped at 50; topic pages use counts, PYQ years, note headings and samples; hubs filter live topics and collapse the remainder. Page-N PYQs are noindex pending guard review. | `check` (0 errors, 0 warnings), `test` (97/97), `build` (318 pages), `seo:check` (84 indexable, 0 errors/warnings), `links:check` (12,283 internal links, 0 broken/legacy), `parity:check` (20 pages); see `Docs/seo-safety/SEO-02_REPORT.md` |
 
 ## Decisions log
 
 | Date | Stage | Decision / deviation | Why |
 |---|---|---|---|
 | 2026-12-02 | SEO-01 | Phase type is resolved from the canonical route in `SiteLayout` and recorded as `kkc-page-type`; `/questions/` templates pass explicit hub/topic types. | The route resolver covers the generated dynamic routes centrally; SEO-05 will verify all built indexable pages declare a recognized type. |
+| 2026-12-02 | SEO-02 | Removed `/mock-test/{english,maths,reasoning,general-awareness}/` and added 301 redirects to matching SSC CGL sectional pages; page-N PYQs stay noindex until duplicate review. | Only one live exam-neutral sectional target exists; prevent weak cross-exam claims and avoid promoting unmeasured page-N duplicates. |
 | 2026-12-01 | S01 | Named the `.mjs` twin `src/site/lib/brand-config.mjs` instead of `brand.mjs` | Vite resolves `../site/lib/brand` to `.mjs` before `.ts` when both exist in the same directory |
 | 2026-12-01 | S03 | Replaced `@astrojs/sitemap` with `integrations/html-sitemap.mjs` | Reads built HTML directly so `noindex` pages and `/app/*` are excluded automatically without maintaining a manual filter |
 | 2026-12-01 | Review S01–S14 | **Bug fixed:** sectional tests and the CBT demo always started a FULL mock, because `CbtInstructions` ignored `?section=` / `?demo=`. Now it reads them, passes them to `startMockTest`, and shows the variant's counts, time and rules | S09 was marked done but the feature did not work |

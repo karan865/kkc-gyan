@@ -15,7 +15,7 @@ export default defineConfig({
   site: SITE_URL,
   output: 'static',
   devToolbar: { enabled: false },
-  trailingSlash: 'always',
+  trailingSlash: 'ignore',
   build: { format: 'directory' },
   integrations: [
     react(),

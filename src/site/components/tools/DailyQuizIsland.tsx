@@ -8,6 +8,7 @@ export interface DailyQuizQuestionProp {
   options: string[];
   correctOptionIndex: number;
   explanation?: string;
+  explanationHref?: string;
 }
 
 interface Props {
@@ -147,6 +148,11 @@ export const DailyQuizIsland: React.FC<Props> = ({
                 <strong className="text-[var(--text)]">Explanation: </strong>
                 {q.explanation}
               </div>
+            )}
+            {locked && !q.explanation && q.explanationHref && (
+              <a className="inline-block text-xs font-semibold text-[var(--brand)] underline" href={q.explanationHref}>
+                Full explanation â†’
+              </a>
             )}
           </div>
         );

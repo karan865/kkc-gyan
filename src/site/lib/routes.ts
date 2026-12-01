@@ -17,6 +17,7 @@ export const routes = {
   exams: () => '/exams/',
   questions: () => '/questions/',
   questionTopic: (slug: string) => `/questions/${slug}/`,
+  questionDetail: (slug: string) => `/q/${slug}/`,
   about: () => '/about/',
   contact: () => '/contact/',
   privacyPolicy: () => '/privacy-policy/',
@@ -24,6 +25,9 @@ export const routes = {
   disclaimer: () => '/disclaimer/',
   examHub: (exam: string) => `/${exam}/`,
   examPage: (exam: string, page: string) => `/${exam}/${page}/`, // used from S06 on
+  pyqYear: (exam: string, year: number) => `/${exam}/previous-year-papers/${year}/`,
+  pyqYearSubject: (exam: string, year: number, subject: string, page = 1) =>
+    `/${exam}/previous-year-papers/${year}/${subject}/${page > 1 ? `${page}/` : ''}`,
   samplePaper: (exam: string, paper?: string) =>
     `/${exam}/mock-test/sample-paper/${paper ? `${paper}/` : ''}`,
   app: {
