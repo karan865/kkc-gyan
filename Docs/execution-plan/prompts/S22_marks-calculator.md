@@ -80,10 +80,10 @@ That proves the demand. A free, private calculator linked from `/<exam>/answer-k
 
 ## Acceptance criteria (tick here)
 
-- [ ] Parser + fixture tests pass for each supported exam.
-- [ ] Upload mode works offline with correct totals for every fixture.
+- [x] Parser + fixture tests pass for each supported exam.
+- [x] Upload mode works offline with correct totals for every fixture.
 - [ ] URL mode (if approved): allow-list enforced (test a disallowed host), no logs, rate limit, privacy policy updated.
-- [ ] Pages + links live; check / test / build / seo:check / links:check pass. Screenshots.
+- [x] Pages + links live; check / test / build / seo:check / links:check pass. Screenshots.
 
 ## Report back
 

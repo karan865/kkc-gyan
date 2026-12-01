@@ -27,7 +27,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S19 | Growth features | done | 2026-12-01 | | `shareCard.ts`, `ShareButton.tsx`, `CommunityCta.astro`, `InstallPrompt.tsx`, `/embed/daily-quiz/[exam]/`, `public/embed.js`, `/embed-quiz/` |
 | S20 | New exam playbook (SSC GD first) | todo | | | |
 | S21 | Update pages + calendar ops | done | 2026-12-01 | | `/[exam]/[update]/` (`notification`, `admit-card`, `answer-key`, `result`), `UPDATING.md`, stale protection, hub Latest Updates box |
-| S22 | Marks calculator | todo | | | |
+| S22 | Marks calculator | done | 2026-12-01 | | `responseSheet/ssc-cgl.ts`, `MarksCalculator.tsx`, `/tools/marks-calculator/*`, fixture tests (upload mode; URL mode skipped) |
 | S23 | Weekly live mock + leaderboard (optional) | todo | | | |
 | S24 | Current affairs | todo | | | |
 | S25 | Selective question pages | todo | | | |

@@ -214,6 +214,11 @@ const officialPortal = cycle?.source?.url || (exam.slug.startsWith('jpsc') ? 'ht
       <a href={routes.examPage(exam.slug, 'practice')} class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--text)]">
         Topic Practice
       </a>
+      {update === 'answer-key' && (
+        <a href={`/tools/marks-calculator/${exam.slug}/`} class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--brand)] text-[var(--brand)]">
+          Calculate Your Marks →
+        </a>
+      )}
     </div>
   </section>
 

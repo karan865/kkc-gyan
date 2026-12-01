@@ -1,0 +1,74 @@
+---
+import { liveExams } from '../../../data/exams';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { decide } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+const decision = decide([[true, '']]);
+const title = titleWithBrand('Marks Calculator — Check Score from Response Sheet');
+const h1 = 'Free Exam Marks Calculator (Offline Response Sheet Upload)';
+---
+
+<ContentShell
+  pageKey="marks-calculator-hub"
+  lastUpdated="2026-12-01"
+  title={title}
+  description="Calculate your raw score section-by-section from your saved official response sheet HTML. 100% private — nothing leaves your device."
+  h1={h1}
+  intro="<p>Save your official answer key / response sheet page as HTML and upload it below to get an instant section-wise score breakdown. All parsing happens locally in your browser.</p>"
+  breadcrumbs={[
+    { label: 'Home', href: routes.home() },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'Marks Calculator' },
+  ]}
+  decision={decision}
+>
+  <section class="prose-section">
+    <h2>Choose Your Exam</h2>
+    <ul>
+      {liveExams().map((exam) => (
+        <li>
+          <a href={`/tools/marks-calculator/${exam.slug}/`} class="font-semibold">
+            {exam.name} Marks Calculator
+          </a>{' '}
+          — {exam.fullName}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="prose-section">
+    <h2>How It Works (100% Private)</h2>
+    <ol>
+      <li>Open your official response sheet link in Chrome or Edge.</li>
+      <li>Press <strong>Ctrl + S</strong> (or Share → Save Page) and save it as an <strong>HTML</strong> file.</li>
+      <li>Select your exam above and upload the saved HTML file.</li>
+      <li>View your section-wise attempted, correct, wrong, unattempted counts and raw marks instantly.</li>
+    </ol>
+    <p>
+      We never upload, log, or store your response sheet, roll number, or score. Everything runs inside your browser tab.
+    </p>
+  </section>
+
+  <section class="prose-section">
+    <h2>Why Use an Offline Marks Calculator?</h2>
+    <p>
+      During answer-key season, official portals often slow down or log you out. Saving your response sheet HTML once lets you re-check your section-wise marks, accuracy, and unattempted questions anytime—even without an internet connection.
+    </p>
+    <p>
+      Once you know your raw score, visit the exam's cut-off page to compare your marks against previous-year category cut-offs, and use our topic-wise practice hub to strengthen any weak section before the next tier. No sign-up, login, or personal details are ever required.
+    </p>
+    <p>
+      Supported formats include official SSC response sheet HTML files saved directly from your browser. Additional exam parsers are added as soon as official response sheets are verified.
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'All Tools', description: 'Typing test & photo resizer', href: '/tools/' },
+      { title: 'SSC CGL Answer Key', description: 'Official key & objection dates', href: '/ssc-cgl/answer-key/' },
+    ]}
+  />
+</ContentShell>

@@ -1,0 +1,85 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { decide } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+import { MarksCalculator } from '../../../site/components/tools/MarksCalculator';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const marksPerCorrect = 2;
+const negativePerWrong = exam.slug === 'jpsc' ? 0 : 0.5;
+const isSupported = exam.slug === 'ssc-cgl';
+
+const decision = decide([
+  [exam.status === 'live', 'exam live'],
+  [isSupported, 'parser fixture verified'],
+]);
+
+const title = titleWithBrand(`${exam.name} Marks Calculator — Check Response Sheet Score`);
+const description = `Calculate your ${exam.name} raw score section-wise from your saved official response sheet HTML. 100% private and offline.`;
+const h1 = `${exam.name} Marks Calculator — Check Your Score from the Response Sheet`;
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="marks-calculator"
+  lastUpdated="2026-12-01"
+  title={title}
+  description={description}
+  h1={h1}
+  intro={`<p>Upload your saved ${exam.name} response sheet HTML file to calculate section-wise attempted, correct, wrong, and raw marks locally in your browser.</p>`}
+  breadcrumbs={[
+    { label: 'Home', href: routes.home() },
+    { label: 'Tools', href: '/tools/' },
+    { label: 'Marks Calculator', href: '/tools/marks-calculator/' },
+    { label: exam.name },
+  ]}
+  decision={decision}
+>
+  <MarksCalculator
+    client:idle
+    examSlug={exam.slug}
+    examName={exam.name}
+    marksPerCorrect={marksPerCorrect}
+    negativePerWrong={negativePerWrong}
+    cutoffHref={routes.examPage(exam.slug, 'cut-off')}
+  />
+
+  <section class="prose-section">
+    <h2>How to Save &amp; Upload Your Response Sheet</h2>
+    <ol>
+      <li>Log in to the official {exam.body} answer key / response sheet portal.</li>
+      <li>Press <strong>Ctrl + S</strong> (Webpage, HTML Only) to save the page on your device.</li>
+      <li>Click <strong>Choose Response Sheet HTML</strong> above and select the saved file.</li>
+    </ol>
+  </section>
+
+  <section class="prose-section">
+    <h2>Frequently Asked Questions</h2>
+    <p><strong>Is this an official {exam.body} calculator?</strong><br />No. This is an independent tool that reads your saved response sheet HTML using the verified marking scheme (+{marksPerCorrect} / -{negativePerWrong}).</p>
+    <p><strong>Does it calculate normalised marks?</strong><br />No. Only raw marks are computed. Final normalised scores depend on shift difficulty and the official commission formula.</p>
+    <p><strong>Is my response sheet data saved anywhere?</strong><br />No. All parsing happens locally in your browser memory. Your roll number, responses, and score never leave your device and are cleared as soon as you close or refresh the tab.</p>
+    <p><strong>What if I see an unsupported format error?</strong><br />Make sure you saved the full response sheet page as "Webpage, HTML Only" rather than a PDF or screenshot. Only HTML files from the official answer-key portal can be parsed.</p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: `${exam.name} Answer Key`, description: 'Official key & objection dates', href: `/${exam.slug}/answer-key/` },
+      { title: `${exam.name} Cut-Off`, description: 'Past category-wise cut-offs', href: routes.examPage(exam.slug, 'cut-off') },
+    ]}
+  />
+</ContentShell>
