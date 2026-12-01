@@ -106,12 +106,9 @@ const relatedLinks = [
     <h2 class="text-base font-bold text-[var(--text)] mb-2">Previous Quizzes (Last 14 Days)</h2>
     <div class="flex flex-wrap gap-2">
       {recentDates.map((d) => (
-        <a
-          href={`/${exam.slug}/daily-quiz/${d}/`}
-          class="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--text-2)] hover:border-[var(--brand)]"
-        >
+        <span class="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface-2)] text-xs text-[var(--text-3)]">
           {d}
-        </a>
+        </span>
       ))}
     </div>
   </section>

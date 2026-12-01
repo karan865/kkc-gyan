@@ -9,6 +9,7 @@ import { getTopicStats, getQuestions, isPyq } from '../../site/lib/bank';
 import { getExamProse } from '../../site/lib/examProse';
 import { examPagesFor } from '../../site/lib/examPages';
 import { examPageDecision } from '../../site/seo/indexing';
+import { getDailyQuiz, istDateString } from '../../site/lib/dailyQuiz';
 import ContentShell from '../../site/content/ContentShell.astro';
 import ExamSubnav from '../../site/content/ExamSubnav.astro';
 import FactTable, { type FactRow } from '../../site/content/FactTable.astro';
@@ -59,6 +60,15 @@ if (exam.pattern.verified) {
 }
 
 const existingPages = new Set<string>(examPagesFor(exam).map((p) => p.key));
+const hasDailyQuiz = getDailyQuiz(exam.slug, istDateString()).questions.length === 10;
+const updateTypes = ['notification', 'admit-card', 'answer-key', 'result'] as const;
+const checkedOn = exam.cycle?.source?.checkedOn ?? '';
+const staleUpdates = !checkedOn || Date.now() - Date.parse(checkedOn) > 45 * 86400000;
+const visibleUpdates = updateTypes.filter((type) => examPageDecision(exam, type, [
+  [Boolean(exam.cycle?.verified), 'cycle verified'],
+  [Boolean(exam.cycle?.updates?.some((item) => item.type === type)), 'has official update'],
+  [!staleUpdates, 'checked recently'],
+]).index);
 const defaultPaperSlug = exam.slug === 'jpsc' ? 'paper-1' : 'tier-1';
 
 const decision = examPageDecision(exam, 'hub', [
@@ -74,7 +84,7 @@ const hubItems = [
   { key: 'practice', name: `${exam.name} Practice Questions`, href: routes.examPage(exam.slug, 'practice') },
   { key: 'mock-test', name: `${exam.name} Mock Tests`, href: routes.examPage(exam.slug, 'mock-test') },
   { key: 'daily-quiz', name: `${exam.name} Daily Quiz`, href: routes.examPage(exam.slug, 'daily-quiz') },
-].filter((item) => existingPages.has(item.key));
+].filter((item) => existingPages.has(item.key) && (item.key !== 'daily-quiz' || hasDailyQuiz));
 const itemListJsonLd = {
   '@type': 'ItemList',
   name: `${exam.name} exam preparation pages`,
@@ -108,21 +118,14 @@ const h1 = `${exam.name} ${exam.cycleYear}: Exam Pattern, Syllabus, Eligibility 
   <ExamSubnav exam={exam} current="hub" />
   <CommunityCta />
 
-  <section class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] my-4">
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-      <h2 class="text-sm font-bold text-[var(--text)]">Latest Updates ({exam.cycleYear})</h2>
-      <a href={`/${exam.slug}/notification/`} class="text-xs font-semibold text-[var(--brand)] hover:underline">
-        All updates →
-      </a>
-    </div>
-    <div class="flex flex-wrap gap-2 text-xs">
-      <a href={`/${exam.slug}/notification/`} class="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--border)] hover:border-[var(--brand)]">Notification</a>
-      <a href={`/${exam.slug}/admit-card/`} class="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--border)] hover:border-[var(--brand)]">Admit Card</a>
-      <a href={`/${exam.slug}/answer-key/`} class="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--border)] hover:border-[var(--brand)]">Answer Key</a>
-      <a href={`/${exam.slug}/result/`} class="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--border)] hover:border-[var(--brand)]">Result</a>
-    </div>
-  </section>
-
+  {visibleUpdates.length > 0 && (
+    <section class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] my-4">
+      <h2 class="text-sm font-bold text-[var(--text)] mb-2">Latest verified updates ({exam.cycleYear})</h2>
+      <div class="flex flex-wrap gap-2 text-xs">
+        {visibleUpdates.map((type) => <a href={routes.examPage(exam.slug, type)} class="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--border)] hover:border-[var(--brand)]">{type.replace('-', ' ')}</a>)}
+      </div>
+    </section>
+  )}
   <StatPills
     items={[
       { label: 'Questions', value: allQuestions.length.toLocaleString('en-IN') },

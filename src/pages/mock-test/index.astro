@@ -4,27 +4,19 @@ import { BRAND, titleWithBrand } from '../../site/lib/brand';
 import { routes } from '../../site/lib/routes';
 import { decide } from '../../site/seo/indexing';
 import ContentShell from '../../site/content/ContentShell.astro';
-import RelatedLinks from '../../site/content/RelatedLinks.astro';
 
 const exams = liveExams();
 const decision = decide([[exams.length > 0, 'no live exams']]);
-const subjects = [
-  { slug: 'reasoning', label: 'Reasoning Mock Test' },
-  { slug: 'english', label: 'English Mock Test' },
-  { slug: 'maths', label: 'Maths / Quantitative Aptitude Mock Test' },
-  { slug: 'general-awareness', label: 'General Awareness / GS Mock Test' },
-];
 const itemListJsonLd = {
-  '@type': 'ItemList', name: 'Exam and subject mock tests',
+  '@type': 'ItemList', name: 'Exam mock test pages',
   itemListElement: [
     ...exams.map((exam, index) => ({ '@type': 'ListItem', position: index + 1, name: `${exam.name} Mock Tests`, url: `${BRAND.siteUrl}${routes.examPage(exam.slug, 'mock-test')}` })),
-    ...subjects.map((subject, index) => ({ '@type': 'ListItem', position: exams.length + index + 1, name: subject.label, url: `${BRAND.siteUrl}/mock-test/${subject.slug}/` })),
   ],
 };
 
 const title = titleWithBrand('Free Online Mock Tests for SSC CGL & JPSC');
 const h1 = 'Free Online Mock Tests — Full-Length, Sectional & CBT Demo';
-const description = 'Directory of free online mock tests for SSC CGL, JPSC, and subject-wise sectional tests, plus an interactive CBT exam demo.';
+const description = 'Browse free online mock test pages for SSC CGL and JPSC, with full-length exam simulations, section options, score summaries and answer review.';
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -40,7 +32,7 @@ const breadcrumbs = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro="Practise full-length exam simulations, 25-question sectional tests, or try our 12-question CBT exam demo — free with no registration."
+  intro="Choose an exam mock page to see its available full-length and subject-specific tests. Sessions run in the CBT interface and provide an answer review after completion."
   lastUpdated="2026-12-01"
 >
   <section class="mb-8">
@@ -60,35 +52,19 @@ const breadcrumbs = [
     </div>
   </section>
 
-  <section class="mb-8">
-    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Subject-wise Sectional Tests</h2>
-    <div class="grid sm:grid-cols-2 gap-3">
-      {subjects.map((s) => (
-        <a
-          href={`/mock-test/${s.slug}/`}
-          class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between text-sm transition"
-        >
-          <span class="font-semibold text-[var(--text)]">{s.label}</span>
-          <span class="text-xs font-semibold text-[var(--brand)]">Start →</span>
-        </a>
-      ))}
-    </div>
-  </section>
-
   <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
     <h2 class="text-base font-bold text-[var(--text)]">Why Practise Free Mock Tests on KKC Gyan?</h2>
     <p>
       Every mock test on KKC Gyan runs in a realistic Computer-Based Test (CBT) interface with sectional timers, question palette status indicators, Mark for Review, and keyboard shortcuts. No account or registration is required, and all your attempts are saved locally on your device.
     </p>
     <p>
-      Whether you are preparing for SSC CGL Tier 1, JPSC Prelims Paper 1 &amp; Paper 2, or building speed in a single subject with our 25-question sectional tests, you get instant scorecards and detailed explanations after every test.
-    </p>
+      Open an exam-specific mock page for its available full-length and sectional options. Results include an answer review after each session.</p>
   </section>
 
-  <RelatedLinks
-    items={[
-      { title: 'CBT Exam Demo', description: 'Learn the real CBT interface with a 12-question demo', href: '/mock-test/cbt-exam-demo/' },
-      { title: 'SSC Mock Tests', description: 'SSC-wide mock test directory', href: '/ssc/mock-test/' },
-    ]}
-  />
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">Choose a mock that matches your revision goal</h2>
+    <p>Use a full-length mock when you want to practise moving between sections and reviewing an entire paper. Choose a subject test when you want to isolate one area, such as quantitative aptitude or general awareness. Before starting, check the exam-specific page for the paper structure and session settings that apply to that test.</p>
+    <p>After submitting, revisit each incorrect or skipped response and write down the reason for the miss. Separate concept gaps from calculation slips and rushed reading. Use that short review to decide which topic to practise next, rather than repeating a full test without a plan.</p>
+  </section>
+
 </ContentShell>

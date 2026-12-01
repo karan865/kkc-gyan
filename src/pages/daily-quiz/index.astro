@@ -14,11 +14,12 @@ const quizzes = exams.map((exam) => ({
   exam,
   quiz: getDailyQuiz(exam.slug, today),
 }));
+const availableQuizzes = quizzes.filter(({ quiz }) => quiz.questions.length === 10);
 
-const decision = decide([[quizzes.length > 0, 'no live exams']]);
+const decision = decide([[availableQuizzes.length > 0, 'no complete daily quizzes available']]);
 const itemListJsonLd = {
   '@type': 'ItemList', name: `Daily quizzes for ${today}`,
-  itemListElement: quizzes.map(({ exam }, index) => ({
+  itemListElement: availableQuizzes.map(({ exam }, index) => ({
     '@type': 'ListItem', position: index + 1, name: `${exam.name} Daily Quiz`,
     url: `${BRAND.siteUrl}${routes.examPage(exam.slug, 'daily-quiz')}`,
   })),
@@ -46,7 +47,7 @@ const breadcrumbs = [
   lastUpdated={today}
 >
   <section class="space-y-8 mb-8">
-    {quizzes.map(({ exam, quiz }) => (
+    {availableQuizzes.map(({ exam, quiz }) => (
       <div data-exam-scope={exam.slug} class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>

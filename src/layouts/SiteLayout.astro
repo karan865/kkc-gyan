@@ -14,6 +14,7 @@ import { alternatesFor, hindiTwinPath } from '../site/i18n';
 import { liveExams } from '../data/exams';
 import { EXAM_PREF_KEY, generateFocusCss } from '../site/lib/examFocus';
 import { ExamChooserSheet } from '../site/components/ExamChooserSheet';
+import { pageTypeForPath, phaseAllows, type PageType } from '../site/seo/launchPhase';
 
 interface AlternateLink {
   hreflang: 'en' | 'hi' | 'x-default';
@@ -35,6 +36,7 @@ interface Props {
   preloadHierarchy?: boolean;
   activePage?: string;
   hideChrome?: boolean;
+  pageType?: PageType;
 }
 
 const {
@@ -52,15 +54,28 @@ const {
   preloadHierarchy = true,
   activePage = '',
   hideChrome = false,
+  pageType: pageTypeProp,
 } = Astro.props;
 
 const rawPath = Astro.url.pathname;
 const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const pageType = pageTypeProp ?? pageTypeForPath(normalizedPath);
+const effectiveNoindex = noindex || (pageType !== null && !phaseAllows(pageType));
 const resolvedTitle = title;
 const resolvedDesc = description;
 // English pages that have a Hindi twin get hreflang links automatically (both directions are required).
 const hiTwin = lang === 'en' && alternatesProp.length === 0 ? hindiTwinPath(normalizedPath, liveExams().map((e) => e.slug)) : null;
-const alternates = hiTwin ? alternatesFor(normalizedPath, hiTwin, BRAND.siteUrl) : alternatesProp;
+const requestedAlternates = hiTwin ? alternatesFor(normalizedPath, hiTwin, BRAND.siteUrl) : alternatesProp;
+const alternatesAllowed = requestedAlternates.every((alternate) => {
+  try {
+    const path = new URL(alternate.href, BRAND.siteUrl).pathname;
+    const alternateType = pageTypeForPath(path);
+    return alternateType === null || phaseAllows(alternateType);
+  } catch {
+    return false;
+  }
+});
+const alternates = alternatesAllowed ? requestedAlternates : [];
 const canonicalUrl = canonical
   ? canonical.endsWith('/')
     ? canonical
@@ -122,7 +137,8 @@ const focusCss = generateFocusCss(examOptions.map((e) => e.slug));
     <meta name="theme-color" content="#0b1220" />
     <title>{resolvedTitle}</title>
     <meta name="description" content={resolvedDesc} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {effectiveNoindex && <meta name="robots" content="noindex, follow" />}
+    {pageType && <meta name="kkc-page-type" content={pageType} />}
     {lastUpdated && <meta name="last-updated" content={lastUpdated} />}
     {BRAND.googleSiteVerification && (
       <meta name="google-site-verification" content={BRAND.googleSiteVerification} />

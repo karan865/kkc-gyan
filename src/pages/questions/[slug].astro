@@ -75,7 +75,7 @@ const intro = kind === 'hub'
   ? `Explore ${hub.name.toLowerCase()} questions across the shared practice bank. Each listed topic shows whether its sample page meets the current content threshold. Available topics lead to a static page with sample questions, explanations and a link to continue practising. Question totals are counts from this site’s bank and should be treated as a study aid, not as official exam weightage.`
   : `Practise ${topicLabel.toLowerCase()} questions with answers and explanations. This topic page brings together matching records in our shared bank for SSC, JPSC and other exams. Check each explanation, then continue with a focused practice set. These examples are practice material unless a question is explicitly identified as a previous-year question.`;
 ---
-<SiteLayout title={title} description={description} noindex={noindex} breadcrumbs={crumbs} activePage="exams">
+<SiteLayout title={title} description={description} noindex={noindex} pageType={kind === 'hub' ? 'questions-subject-hub' : 'questions-topic'} breadcrumbs={crumbs} activePage="exams">
   <main id="main-content" class="container max-w-5xl py-10 space-y-8">
     <header class="space-y-3">
       <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">{kind === 'hub' ? 'Question subject' : `${hubTopics.length ? topic?.subject.replaceAll('-', ' ') : ''} practice`}</p>

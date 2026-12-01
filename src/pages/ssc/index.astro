@@ -5,7 +5,6 @@ import { routes } from '../../site/lib/routes';
 import { alternatesFor } from '../../site/i18n';
 import { decide } from '../../site/seo/indexing';
 import ContentShell from '../../site/content/ContentShell.astro';
-import RelatedLinks from '../../site/content/RelatedLinks.astro';
 
 const sscExams = liveExams().filter((e) => e.slug.startsWith('ssc'));
 const decision = decide([[sscExams.length > 0, 'no live SSC exams']]);
@@ -58,18 +57,13 @@ const breadcrumbs = [
     </p>
   </section>
 
-  <RelatedLinks
-    items={[
-      { title: 'SSC Mock Tests', description: 'Free full-length and sectional SSC mocks', href: '/ssc/mock-test/' },
-      { title: 'SSC Exam Calendar', description: 'Upcoming notification and exam dates', href: '/ssc/exam-calendar/' },
-      { title: 'SSC (हिन्दी)', description: 'SSC क्या है? (हिन्दी में पढ़ें)', href: '/hi/ssc/' },
-    ]}
-  />
-
   <section class="prose-section">
     <h2>How to Use This SSC Hub</h2>
     <p>
       Start with the exam calendar to track upcoming notification and tier dates, then pick your target exam such as SSC CGL to access topic-wise practice, previous year papers, and full-length mock tests.
+    </p>
+    <p>
+      Use this directory to move between the live exam pages and their available preparation material. Check the latest SSC notice for requirements that apply to your chosen post; this hub does not replace official eligibility or application instructions.
     </p>
   </section>
 </ContentShell>

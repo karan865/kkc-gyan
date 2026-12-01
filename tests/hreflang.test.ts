@@ -4,12 +4,12 @@ import { hindiTwinPath } from '../src/site/i18n';
 const exams = ['ssc-cgl', 'jpsc'];
 
 describe('hindiTwinPath', () => {
-  it('maps pages that have a Hindi version', () => {
-    expect(hindiTwinPath('/jpsc/', exams)).toBe('/hi/jpsc/');
-    expect(hindiTwinPath('/ssc-cgl/syllabus/', exams)).toBe('/hi/ssc-cgl/syllabus/');
-    expect(hindiTwinPath('/jpsc/cut-off/', exams)).toBe('/hi/jpsc/cut-off/');
-    expect(hindiTwinPath('/ssc/', exams)).toBe('/hi/ssc/');
-    expect(hindiTwinPath('/jharkhand-gk/', exams)).toBe('/hi/jharkhand-gk/');
+  it('omits Hindi twins while those pages are outside launch phase one', () => {
+    expect(hindiTwinPath('/jpsc/', exams)).toBeNull();
+    expect(hindiTwinPath('/ssc-cgl/syllabus/', exams)).toBeNull();
+    expect(hindiTwinPath('/jpsc/cut-off/', exams)).toBeNull();
+    expect(hindiTwinPath('/ssc/', exams)).toBeNull();
+    expect(hindiTwinPath('/jharkhand-gk/', exams)).toBeNull();
   });
 
   it('returns null for pages without a Hindi version', () => {

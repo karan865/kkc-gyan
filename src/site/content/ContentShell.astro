@@ -5,6 +5,7 @@ import LastUpdated from '../components/LastUpdated.astro';
 import type { BreadcrumbItem } from '../components/Breadcrumbs.astro';
 import type { ExamConfig, ExamPageKey } from '../../data/exams/types';
 import type { IndexDecision } from '../seo/indexing';
+import type { PageType } from '../seo/launchPhase';
 
 interface Props {
   exam?: ExamConfig;
@@ -22,6 +23,7 @@ interface Props {
   sourceUrl?: string;
   jsonLd?: Record<string, unknown>[];
   ogImage?: string;
+  pageType?: PageType;
 }
 
 const {
@@ -39,6 +41,7 @@ const {
   sourceUrl,
   jsonLd = [],
   ogImage,
+  pageType,
 } = Astro.props;
 
 const isDev = import.meta.env.DEV;
@@ -53,6 +56,7 @@ const isDev = import.meta.env.DEV;
   breadcrumbs={breadcrumbs}
   jsonLd={jsonLd}
   ogImage={ogImage}
+  pageType={pageType}
   lastUpdated={lastUpdated}
   activePage="exams"
 >
