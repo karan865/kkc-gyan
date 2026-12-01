@@ -39,6 +39,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | R05 | QA: SEO parity & UX | partial | 2026-12-02 | | SEO snippets, ItemList, OG assets, and maths notes verified; Lighthouse unavailable, so Lighthouse and journey boxes remain unticked |
 | SEO-01 | Launch phase and thin/doorway cleanup | done | 2026-12-02 | SEO-01 commit | Phase-one gates, 110 sitemap URLs, filtered out-of-phase links and hreflang |
 | SEO-02 | One home per question and unique templates | done | 2026-12-02 | SEO-02 commit | Primary explanation home, `/q/` candidate dedupe and batch cap, data-backed topic intros, compact subject hubs, common sectional redirects; report records metrics unavailable until SEO-05 guard |
+| SEO-03 | Honest Who/How/Why, editorial policy and review records | done | 2026-12-02 | SEO-03 commit | Owner details supplied by Karan Kumar Yadav; About, Contact and Editorial policy rewritten; unsupported bilingual/verification claims corrected; reviewer component only renders approved entries. Human review rows remain pending and will gate indexing in SEO-05/06. |
 
 ## Progress log
 
@@ -62,6 +63,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 
 | 2026-12-02 | SEO-01 | Added phase-one allowlist in `launchPhase.ts`, phase metadata and noindex enforcement in `SiteLayout`, phase-gated Hindi alternates, and direct topic links from `/questions/`. Removed links to unavailable or out-of-phase pages. | `check` (0 errors, 0 warnings), `test` (93/93), `build` (605 pages; sitemap 110 URLs), `seo:check` (110 pages, 0 errors/warnings), `links:check` (14,738 links, 0 broken/legacy), `parity:check` (20 pages); 110/110 indexable HTML files have page-type metadata; no indexable non-app page links to noindex URLs |
 | 2026-12-02 | SEO-02 | Added `questionHome.ts` as the single explanation-home resolver; previews and sample papers show an explanation only at its primary indexable route, and the daily quiz links to the explanation instead of embedding duplicate text. `/q/` candidates require 300-character explanations, are deduped by 8-word shingle Jaccard (0.45), prefer PYQs and are capped at 50; topic pages use counts, PYQ years, note headings and samples; hubs filter live topics and collapse the remainder. Page-N PYQs are noindex pending guard review. | `check` (0 errors, 0 warnings), `test` (97/97), `build` (318 pages), `seo:check` (84 indexable, 0 errors/warnings), `links:check` (12,283 internal links, 0 broken/legacy), `parity:check` (20 pages); see `Docs/seo-safety/SEO-02_REPORT.md` |
+| 2026-12-02 | SEO-03 | Added owner/contact details from `OWNER_INPUTS.md`, rewrote About and Contact, added `/editorial-policy/`, footer link and approved-only reviewer component; corrected unsupported bilingual, official-pattern and explanation-depth claims and tagged AI-written intro/FAQ/note blocks. | `check` (0 errors, 0 warnings), `test` (97/97), `build` (319 pages; sitemap 85 URLs), `seo:check` (85 indexable, 0 errors/warnings), `links:check` (8,926 internal links, 0 broken/legacy), `parity:check` (20 pages). Review-log entries remain pending; no reviewer was invented. |
 
 ## Decisions log
 

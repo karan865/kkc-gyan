@@ -2,6 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { OtherExamBanner } from '../components/OtherExamBanner';
 import LastUpdated from '../components/LastUpdated.astro';
+import ReviewedBy from '../components/ReviewedBy.astro';
 import type { BreadcrumbItem } from '../components/Breadcrumbs.astro';
 import type { ExamConfig, ExamPageKey } from '../../data/exams/types';
 import type { IndexDecision } from '../seo/indexing';
@@ -28,6 +29,7 @@ interface Props {
 
 const {
   exam,
+  pageKey,
   title,
   description,
   h1,
@@ -75,6 +77,7 @@ const isDev = import.meta.env.DEV;
         <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text)]">
           {h1}
         </h1>
+        <ReviewedBy contentKey={String(pageKey)} />
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-3)]">
           <LastUpdated date={lastUpdated} />
           {sourceLabel && (
@@ -91,7 +94,7 @@ const isDev = import.meta.env.DEV;
           )}
         </div>
         {intro && (
-          <div class="prose prose-sm max-w-3xl text-[var(--text-2)] pt-1" set:html={intro} />
+          <div data-ai-source="examPageIntros" class="prose prose-sm max-w-3xl text-[var(--text-2)] pt-1" set:html={intro} />
         )}
       </div>
     </header>

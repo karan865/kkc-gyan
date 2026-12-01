@@ -25,8 +25,8 @@ const topicCards = JHARKHAND_TOPICS.map((t) => {
 const samples = getSample({ exam: 'jpsc', subject: 'prelims-gs1-jharkhand', explainedOnly: true }, 10, 'jh-hub');
 
 const title = titleWithBrand('Jharkhand GK Questions with Answers');
-const h1 = `Jharkhand GK — ${allJhQs.length}+ Questions with Answers (Hindi & English)`;
-const description = `Practise ${allJhQs.length}+ bilingual Jharkhand GK questions (${hindiCount} in Hindi & English) for JPSC, JSSC CGL, Jharkhand Police, and CDPO.`;
+const h1 = `Jharkhand GK — ${allJhQs.length} Questions (${hindiCount} with Hindi text)`;
+const description = `Practise ${allJhQs.length} Jharkhand GK questions, including ${hindiCount} with Hindi text, across history, governance, geography and state topics for JPSC.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -42,7 +42,7 @@ const breadcrumbs = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={`Our bilingual Jharkhand GK bank covers ${allJhQs.length}+ questions (${hindiCount} with Hindi translation) across Jharkhand history, tribal governance, CNT/SPT land laws, geography, minerals, and state schemes.`}
+  intro={`The Jharkhand GK bank contains ${allJhQs.length} question records; ${hindiCount} include Hindi question text. Topics include Jharkhand history, tribal governance, CNT/SPT land laws, geography, minerals, and state schemes.`}
   lastUpdated="2026-12-01"
 >
   <section class="mb-6 flex flex-wrap items-center gap-2 text-xs">

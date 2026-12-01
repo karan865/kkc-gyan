@@ -44,7 +44,7 @@ const durationMin = exam.slug === 'ssc-cgl' ? 15 : 30;
 
 const title = titleWithBrand(`${exam.name} ${subjectEntry.urlSlug.replaceAll('-', ' ')} Mock Test`);
 const h1 = `${exam.name} ${subjectEntry.label} Mock Test — 25 Questions, ${durationMin} Minutes (Free)`;
-const description = `Take a free ${exam.name} ${subjectEntry.urlSlug} sectional mock with 25 questions in ${durationMin} minutes, a CBT timer, answer review, and step-by-step solutions.`;
+const description = `Try a free ${exam.name} ${subjectEntry.label} mock: 25 questions, ${durationMin} minutes, CBT timer and score breakdown with answer review for practice.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },

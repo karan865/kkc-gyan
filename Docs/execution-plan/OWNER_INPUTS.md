@@ -10,8 +10,11 @@ Fill this file before the stage that needs each item. Antigravity reads it befor
 | Logo text split for the two-tone logo (e.g. `Pariksha` + `Path`) | `KKC` + `Gyan` | S01 |
 | Tagline (one line) | Free mock tests & daily practice for SSC, JPSC and more | S01 |
 | Domain (bought, e.g. `https://example.in`) | https://kkcgyan.in | S01 |
-| Contact email for /contact/ and policies | TBD | S03 |
-| Organisation / owner name shown on /about/ | TBD | S03 |
+| Contact email for /contact/ and policies | amaryadavgya5@gmail.com | S03 |
+| Organisation / owner name shown on /about/ | Karan Kumar Yadav | S03 |
+| Owner role | Software Engineer | S03 |
+| Owner bio (short factual bio for /about/) | Software Engineer | S03 |
+| Owner since date | 2026-02-12 (owner confirmed 12 February 2026) | S03 |
 | Author name + 3-line bio + photo (for preparation guides, E-E-A-T) | TBD | S18 |
 | GitHub repo connected to Cloudflare Pages? (yes/no + repo URL) | TBD | S10, S14 |
 | Google Search Console verification method (DNS TXT recommended) | TBD | S14 |

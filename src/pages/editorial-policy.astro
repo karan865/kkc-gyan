@@ -1,0 +1,70 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LastUpdated from '../site/components/LastUpdated.astro';
+import { BRAND, titleWithBrand } from '../site/lib/brand';
+import { routes } from '../site/lib/routes';
+
+const lastUpdated = '2026-12-02';
+const description = `Read how ${BRAND.name} labels PYQs and practice, handles answer explanations, uses AI drafts, checks exam facts and records corrections.`;
+---
+
+<SiteLayout
+  title={titleWithBrand('Editorial Policy')}
+  description={description}
+  breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Editorial Policy' }]}
+  lastUpdated={lastUpdated}
+>
+  <main id="main-content" class="container py-10 max-w-3xl space-y-8" data-ai-source="seo03-editorial">
+    <header class="space-y-3">
+      <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">Editorial Policy</h1>
+      <LastUpdated date={lastUpdated} />
+      <p class="text-base leading-relaxed text-[var(--text-2)]">
+        This page explains how {BRAND.name} labels questions, handles explanations, uses AI-assisted drafts and records corrections. It describes the site's intended editorial process; a pending review-log row is not evidence that a person has reviewed that material.
+      </p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Question sources</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Questions labelled PYQ are taken from official examination papers for the years recorded with those entries. Practice questions are written for this site and are kept separate from PYQs. A practice question is not relabelled as a previous-year question because it resembles an exam question.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Answer keys and explanations</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Each question record has a stored correct-option key. Explanations vary in length and detail, and some records do not have a full worked solution. The site does not claim that every answer has been independently verified by an exam expert. Reports are checked against the question and available source before a correction is made.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Use of AI and human review</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        AI tools have assisted with drafts of topic notes, Hindi translations, typing passages and page introductions. These drafts require a human review for factual accuracy, clarity and language quality before they are treated as approved. The review log records the content, reviewer, date and status; pending or rejected entries are not represented as reviewed. Hindi text requires a Hindi-native reviewer.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Exam facts and sources</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Dates, eligibility rules, fees, marks and other exam facts should be checked against an official commission notice. A fact is described as verified only when its page identifies an official source and a checked-on date. If that evidence is missing, the site keeps the fact unverified and does not fill the gap with an estimate.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Corrections</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        To report an issue, email <a class="text-[var(--brand)] underline" href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a> with the question ID or page URL and the reason for the correction. There is no fixed response-time promise. When a report is confirmed, the underlying record is corrected and the change is recorded in the review or change log. Unconfirmed reports are not silently presented as verified corrections.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Independence</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        {BRAND.name} is an independent preparation resource. It is not affiliated with the Staff Selection Commission, the Jharkhand Public Service Commission or any government body. Official notices and decisions remain the responsibility of the respective commission.
+      </p>
+    </section>
+
+    <p class="text-sm text-[var(--text-2)]">Questions about this policy? Visit the <a href={routes.contact()} class="text-[var(--brand)] underline">contact page</a> or read <a href={routes.about()} class="text-[var(--brand)] underline">About {BRAND.name}</a>.</p>
+  </main>
+</SiteLayout>

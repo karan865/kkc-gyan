@@ -20,6 +20,7 @@ export const routes = {
   questionDetail: (slug: string) => `/q/${slug}/`,
   about: () => '/about/',
   contact: () => '/contact/',
+  editorialPolicy: () => '/editorial-policy/',
   privacyPolicy: () => '/privacy-policy/',
   terms: () => '/terms/',
   disclaimer: () => '/disclaimer/',

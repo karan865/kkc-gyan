@@ -14,7 +14,7 @@ export const jpscConfig: ExamConfig = {
   level: 'Graduate level (State Civil Services)',
   cycleYear: 2026,
   summary:
-    'The JPSC Combined Civil Services examination selects officers for state administrative, police, finance, and allied services in Jharkhand. Prepare for Prelims Paper I (General Studies) and Paper II (Jharkhand Special) with bilingual questions and timed mock tests.',
+    'The JPSC Combined Civil Services examination selects officers for state administrative, police, finance, and allied services in Jharkhand. Explore Prelims Paper I (General Studies), Paper II (Jharkhand Special), and timed mock practice.',
 
   pattern: {
     verified: false,

@@ -9,6 +9,7 @@ import { titleWithBrand } from '../../site/lib/brand';
 import { THRESHOLDS } from '../../site/seo/indexing';
 import StatPills from '../../site/content/StatPills.astro';
 import QuestionPreviewList from '../../site/content/QuestionPreviewList.astro';
+import ReviewedBy from '../../site/components/ReviewedBy.astro';
 
 type PageKind = 'hub' | 'topic';
 interface Props { kind: PageKind; slug: string; topic?: PublicTopic }
@@ -126,7 +127,8 @@ const intro = kind === 'hub' ? hubIntro : topicIntro;
         <StatPills items={[{ label: 'questions', value: questions.length }, { label: 'PYQs', value: pyqCount }, { label: 'exams represented', value: allExamSlugs.length }, { label: 'explained', value: explainedCount }, ...Object.entries(topicStats).map(([label, value]) => ({ label: `${label.toLowerCase()} difficulty`, value }))]} />
         <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
           <h2 class="font-display text-xl font-bold text-[var(--text)]">{topicLabel}: concept note</h2>
-          {noteContent ? <div class="prose prose-sm max-w-none text-[var(--text-2)]"><noteContent.Content /></div> : <p class="text-sm leading-relaxed text-[var(--text-2)]">A topic guide is being prepared for this page. Use the available practice link to review matching questions while the learning note is completed.</p>}
+          <ReviewedBy contentKey={`topicNotes:${slug}`} />
+          {noteContent ? <div data-ai-source="topicNotes" class="prose prose-sm max-w-none text-[var(--text-2)]"><noteContent.Content /></div> : <p class="text-sm leading-relaxed text-[var(--text-2)]">A topic guide is being prepared for this page. Use the available practice link to review matching questions while the learning note is completed.</p>}
         </section>
         <section class="space-y-4">
           <div><h2 class="font-display text-xl font-bold text-[var(--text)]">{topicLabel} questions with solutions</h2><p class="mt-1 text-sm text-[var(--text-2)]">The sample is selected from the available bank, with previous-year and explained questions prioritised.</p></div>

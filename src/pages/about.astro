@@ -3,53 +3,71 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import LastUpdated from '../site/components/LastUpdated.astro';
 import { BRAND, titleWithBrand } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
+import { EXAMS } from '../data/exams';
+import { getQuestions, getPyqYears } from '../site/lib/bank';
 
-const lastUpdated = '2026-12-01';
+const lastUpdated = '2026-12-02';
+const coverage = EXAMS.map((exam) => {
+  const questions = getQuestions({ exam: exam.slug });
+  return {
+    name: exam.name,
+    total: questions.length,
+    withHindi: questions.filter((question) => Boolean(question.questionText_hi?.trim())).length,
+    pyqYears: getPyqYears(exam.slug).map(({ year }) => year).sort((a, b) => a - b),
+  };
+});
+const description = `Meet ${BRAND.owner.name}, learn how ${BRAND.name} separates previous-year questions from site-written practice, and see the Hindi coverage recorded for each exam.`;
 ---
 
 <SiteLayout
   title={titleWithBrand(`About ${BRAND.name}`)}
-  description={`Learn about ${BRAND.name} — our mission to provide free bilingual mock tests, previous year questions, and smart revision for SSC, JPSC, and govt exams.`}
+  description={description}
   breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'About' }]}
   lastUpdated={lastUpdated}
 >
   <main id="main-content" class="container py-10 max-w-3xl space-y-8">
-    <header class="space-y-3">
-      <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">
-        About {BRAND.name}
-      </h1>
+    <header class="space-y-3" data-ai-source="seo03-about">
+      <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">About {BRAND.name}</h1>
       <LastUpdated date={lastUpdated} />
       <p class="text-base leading-relaxed text-[var(--text-2)]">
-        {BRAND.name} is an independent, free online preparation platform built for aspirants targeting Indian central and state government examinations, including SSC CGL and JPSC Combined Civil Services.
+        {BRAND.owner.name} is a {BRAND.owner.role.toLowerCase()} and runs {BRAND.name}. The site provides question practice and CBT-format mocks for SSC CGL and JPSC preparation.
       </p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">{BRAND.owner.name} has worked on {BRAND.name} since {new Date(`${BRAND.owner.since}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.</p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">The site is an independent preparation resource. It brings together question records, subject practice, timed mock interfaces and locally stored progress so learners can choose a short drill or a longer session without an account.</p>
     </header>
 
-    <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Our Mission</h2>
+    <section class="space-y-3" data-ai-source="seo03-about">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Why the site exists</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Quality exam practice should not sit behind expensive paywalls or mandatory sign-ups. Every aspirant deserves a clean, distraction-free environment to practice topic-wise questions, attempt realistic Computer-Based Test (CBT) mock exams, and revise past mistakes using spaced repetition. All progress on {BRAND.name} stays on your own device so you can study offline or online without creating an account.
+        {BRAND.name} brings practice questions, timed mock interfaces and revision tools together for learners preparing for SSC CGL and JPSC. The platform is independent and is not affiliated with either commission or a government body.
       </p>
     </section>
 
-    <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">How Questions Are Sourced</h2>
+    <section class="space-y-3" data-ai-source="seo03-about">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Question sources and explanations</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Our question bank combines Previous Year Questions (PYQs) from official examination papers with original practice questions written to match the latest syllabus and difficulty distribution. Every question includes bilingual support (English and Hindi where available) and step-by-step explanations so you understand the concept behind the answer rather than memorizing options.
+        Questions labelled PYQ come from official examination papers for the years listed below. Other records are practice questions written for this site and are not presented as PYQs. Explanation depth varies: some answers have a short note, while others include more working.
+      </p>
+      <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-2)]">
+        {coverage.map((exam) => (
+          <li>{exam.name}: {exam.total.toLocaleString('en-IN')} question records; {exam.withHindi.toLocaleString('en-IN')} include Hindi question text; PYQ years represented: {exam.pyqYears.join(', ') || 'none recorded'}.</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="space-y-3" data-ai-source="seo03-about">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Corrections and editorial approach</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Facts about exams are shown as verified only when supported by an official notice and a checked-on date. Reports about question errors are reviewed before a record is changed. Read the <a href={routes.editorialPolicy()} class="text-[var(--brand)] underline font-medium">editorial policy</a> for how sources, AI-assisted drafts and corrections are handled.
       </p>
     </section>
 
-    <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">How We Keep Facts Updated</h2>
+    <section class="space-y-3" data-ai-source="seo03-about">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Contact</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Exam schedules, eligibility rules, age limits, and cut-off marks are verified against official notifications published by the Staff Selection Commission (SSC), Jharkhand Public Service Commission (JPSC), and respective recruiting bodies. Every informational page displays a clear last-updated date. When an official notice is pending, we mark the section clearly rather than guessing.
+        To report a question issue or ask about the site, use the <a href={routes.contact()} class="text-[var(--brand)] underline font-medium">contact page</a>. For exam dates, eligibility or results, check the relevant commission's notice.
       </p>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Get in Touch</h2>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Spotted a wrong answer, typo, or outdated exam detail? Visit our <a href={routes.contact()} class="text-[var(--brand)] underline font-medium">Contact page</a> to reach out, or explore <a href={routes.exams()} class="text-[var(--brand)] underline font-medium">all supported exams</a> to start practicing right away. Whether you are starting your preparation from scratch or doing final-month revision before Tier I or Prelims, {BRAND.name} is built to support consistent daily practice.
-      </p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">Question records can be filtered by exam, subject, year and topic. Counts on this page describe the current site bank and are not official exam weightage or a forecast of future papers.</p>
     </section>
   </main>
 </SiteLayout>

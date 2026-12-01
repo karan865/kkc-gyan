@@ -55,7 +55,6 @@ const defaultPaperSlug = examSlug === 'ssc-cgl' ? 'tier-1' : 'paper-1';
             ) : (
               <Badge variant="neutral" className="text-xs">Available Exam</Badge>
             )}
-            <Badge variant="neutral" className="text-xs">English + हिन्दी</Badge>
             <Badge variant="neutral" className="text-xs">{markingTag}</Badge>
           </div>
 
@@ -63,7 +62,7 @@ const defaultPaperSlug = examSlug === 'ssc-cgl' ? 'tier-1' : 'paper-1';
             {name}
           </h1>
           <p class="mt-1 text-sm sm:text-sm text-[var(--text-2)] max-w-2xl leading-relaxed">
-            {stagesCount} Stages Covered &middot; {questionCount.toLocaleString('en-IN')} Bilingual Questions &middot; {mockCount} Full Mock Papers
+            {stagesCount} stages &middot; {questionCount.toLocaleString('en-IN')} question records &middot; {mockCount} mock papers
           </p>
         </div>
       </div>

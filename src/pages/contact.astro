@@ -4,51 +4,55 @@ import LastUpdated from '../site/components/LastUpdated.astro';
 import { BRAND, titleWithBrand } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
 
-const lastUpdated = '2026-12-01';
-const contactEmail = BRAND.contactEmail || 'contact@kkcgyan.in (to be confirmed)';
+const lastUpdated = '2026-12-02';
+const description = `Contact ${BRAND.name} at ${BRAND.contactEmail} to report a question issue, site bug or correction. Include the page URL or question ID when available.`;
 ---
 
 <SiteLayout
   title={titleWithBrand(`Contact ${BRAND.name}`)}
-  description={`Contact ${BRAND.name} to report question errors, suggest new exam topics, or share feedback on our free mock tests and practice tools.`}
+  description={description}
   breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Contact' }]}
   lastUpdated={lastUpdated}
 >
   <main id="main-content" class="container py-10 max-w-3xl space-y-8">
-    <header class="space-y-3">
-      <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">
-        Contact {BRAND.name}
-      </h1>
+    <header class="space-y-3" data-ai-source="seo03-contact">
+      <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">Contact {BRAND.name}</h1>
       <LastUpdated date={lastUpdated} />
       <p class="text-base leading-relaxed text-[var(--text-2)]">
-        We welcome feedback from students, educators, and fellow aspirants. Your reports help keep our question bank accurate and our tools useful.
+        Send question corrections, report a site problem or ask about the content. Include enough detail to identify the page or question.
       </p>
     </header>
 
-    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-6 space-y-2">
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-6 space-y-2" data-ai-source="seo03-contact">
       <h2 class="font-display text-lg font-bold text-[var(--text-1)]">Email</h2>
       <p class="text-sm text-[var(--text-2)]">
-        Reach us at: <strong class="text-[var(--text-1)]">{contactEmail}</strong>
+        <a class="text-[var(--brand)] underline font-semibold" href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a>
       </p>
       <p class="text-xs text-[var(--text-3)]">
-        Typical response time: 2–3 working days. Please include a screenshot, browser name, or question ID if available so our team can locate and review the exact item faster.
+        No fixed response time is promised. If available, include the page URL, exam, subject and question ID so the report can be located.
       </p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">A correction request can identify an incorrect option, missing explanation or mismatched year label. For an exam fact, link the official notice and name its section so it can be compared with the page.</p>
     </section>
 
-    <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">What to Write About</h2>
+    <section class="space-y-3" data-ai-source="seo03-contact">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Useful details to include</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">Email the address above with a clear subject line. This helps distinguish a content correction from a technical problem and gives enough context to locate the affected page.</p>
       <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-2)]">
-        <li><strong>Question or answer errors:</strong> Include the exam name, subject, topic, and a brief note on why the marked option or explanation needs correction.</li>
-        <li><strong>Official notice updates:</strong> Share links to official SSC, JPSC, or state commission PDFs if a date, syllabus, or cut-off has been updated.</li>
-        <li><strong>Feature requests &amp; bug reports:</strong> Let us know your device, browser, and what happened so we can reproduce and fix it quickly.</li>
-        <li><strong>New exam requests:</strong> Tell us which government exam you are preparing for next, such as SSC CHSL, SSC GD, SSC MTS, or state PSC exams, so we can prioritize upcoming question banks and mock test series.</li>
+        <li>For an answer or explanation issue, include the question ID or its page URL and describe the specific concern.</li>
+        <li>For an exam fact correction, share the official commission notice or PDF link and the relevant page or section.</li>
+        <li>For a bug, mention your device, browser, what you expected and what happened.</li>
       </ul>
     </section>
 
-    <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Before You Write</h2>
+    <section class="space-y-3" data-ai-source="seo03-contact">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">What happens to a report</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">Reports can be checked against the displayed record and any source you share. A correction may update the record or its explanation when the evidence supports a change. Sending a report does not guarantee a response time or a particular outcome.</p>
+    </section>
+
+    <section class="space-y-3" data-ai-source="seo03-contact">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">About this site</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Please note that {BRAND.name} is an independent practice platform and is not affiliated with SSC, JPSC, or any government body. For official admit cards, application status, or result grievances, always contact the respective commission directly. When reporting a question issue, please mention whether you were using English or Hindi mode, as bilingual translations are reviewed separately. You can also review our <a href={routes.disclaimer()} class="text-[var(--brand)] underline font-medium">Disclaimer</a>, read our <a href={routes.privacyPolicy()} class="text-[var(--brand)] underline font-medium">Privacy Policy</a>, or return to <a href={routes.exams()} class="text-[var(--brand)] underline font-medium">All Exams</a>.
+        {BRAND.name} is an independent practice site and is not affiliated with SSC, JPSC or a government body. For applications, admit cards and results, contact the relevant commission. See our <a href={routes.editorialPolicy()} class="text-[var(--brand)] underline font-medium">editorial policy</a> and <a href={routes.disclaimer()} class="text-[var(--brand)] underline font-medium">disclaimer</a>.
       </p>
     </section>
   </main>

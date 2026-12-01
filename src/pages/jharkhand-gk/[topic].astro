@@ -33,7 +33,8 @@ const decision = decide([
 const samples = qs.slice(0, 15);
 const title = titleWithBrand(`${topic.title.split(/[,&]/)[0].trim()} GK Questions`);
 const h1 = `${topic.title} — Jharkhand GK Questions with Answers`;
-const description = `${qs.length} bilingual Jharkhand GK questions on ${topic.title} with answers and explanations in Hindi and English.`;
+const hindiCount = qs.filter((question) => Boolean(question.questionText_hi?.trim())).length;
+const description = `${qs.length} Jharkhand GK records on ${topic.title}. ${hindiCount} have Hindi text; browse questions, answer keys and available explanations.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -49,7 +50,7 @@ const breadcrumbs = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={`${topic.description} Practise ${qs.length} questions below with answers and explanations in English and Hindi.`}
+  intro={`${topic.description} This page lists ${qs.length} records, including ${hindiCount} with Hindi question text. Review answer keys and explanations where present.`}
   lastUpdated="2026-12-01"
 >
   {samples.length > 0 ? (

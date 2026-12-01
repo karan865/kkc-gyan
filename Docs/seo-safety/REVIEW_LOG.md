@@ -21,3 +21,8 @@ Every piece of AI-written prose that appears on an **indexable** page must have 
 | `src/data/tools/typingPassages.ts` | typing test pages | en | | | pending | |
 | `src/content/topics/jharkhand-*.md` (Jharkhand notes) | `/jharkhand-gk/*` | en/hi | | | pending | |
 | Templated titles/descriptions (generators in page files) | all templated pages | en/hi | | | pending | Review 20 random samples |
+| `seo03-about` | `/about/` | en | | | pending | Owner should confirm the profile and wording before indexing |
+| `seo03-contact` | `/contact/` | en | | | pending | Check the email link and correction instructions |
+| `seo03-editorial` | `/editorial-policy/` | en | | | pending | Check this description of the actual editorial process |
+| `examPageIntros` | exam pages | en | | | pending | Review generated intros against each exam's source content |
+| `examFaqs` | exam pages | en/hi | | | pending | Review the FAQ text and supporting facts |

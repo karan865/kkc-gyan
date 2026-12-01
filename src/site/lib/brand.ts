@@ -7,7 +7,13 @@ export const BRAND = {
   tagline: BRAND_TAGLINE,
   siteUrl: SITE_URL, // no trailing slash
   locale: 'en_IN',
-  contactEmail: '', // filled in S03
+  contactEmail: 'amaryadavgya5@gmail.com',
+  owner: {
+    name: 'Karan Kumar Yadav',
+    role: 'Software Engineer',
+    bio: 'Software Engineer',
+    since: '2026-02-12',
+  },
   telegramUrl: '', // filled in S19
   whatsappUrl: '', // filled in S19
   playStoreUrl: '', // filled in S18

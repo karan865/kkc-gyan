@@ -4,6 +4,7 @@ import LastUpdated from '../site/components/LastUpdated.astro';
 import { BRAND, titleWithBrand } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
 import { getExamQuestionTotal, getTotalQuestions } from '../site/lib/siteData';
+import { getQuestions } from '../site/lib/bank';
 import { decide, THRESHOLDS } from '../site/seo/indexing';
 import { ArrowRight, Award, Landmark } from 'lucide-react';
 
@@ -11,13 +12,15 @@ const lastUpdated = '2026-12-01';
 const totalQuestions = getTotalQuestions();
 const sscQuestions = getExamQuestionTotal('ssc-cgl');
 const jpscQuestions = getExamQuestionTotal('jpsc');
+const sscHindi = getQuestions({ exam: 'ssc-cgl' }).filter((question) => Boolean(question.questionText_hi?.trim())).length;
+const jpscHindi = getQuestions({ exam: 'jpsc' }).filter((question) => Boolean(question.questionText_hi?.trim())).length;
 
 const exams = [
   {
     slug: 'ssc-cgl',
     name: 'SSC CGL (Tier I & II)',
     shortDesc:
-      'Staff Selection Commission Combined Graduate Level exam. Practice Quantitative Aptitude, General Intelligence & Reasoning, English Comprehension, and General Awareness with bilingual PYQs and full-length CBT mock tests.',
+      `Staff Selection Commission Combined Graduate Level exam. Explore Tier I and Tier II subjects, ${sscQuestions.toLocaleString('en-IN')} question records (${sscHindi.toLocaleString('en-IN')} with Hindi text), and timed CBT mock interfaces.`,
     questions: sscQuestions,
     papers: 'Tier I + Tier II',
     href: routes.examHub('ssc-cgl'),
@@ -26,7 +29,7 @@ const exams = [
     slug: 'jpsc',
     name: 'JPSC Combined Civil Services',
     shortDesc:
-      'Jharkhand Public Service Commission Prelims (Paper I General Studies & Paper II Jharkhand Specific GK). Practice state-specific history, geography, polity, economy, and current affairs with timed mock tests.',
+      `Jharkhand Public Service Commission Prelims (Paper I General Studies & Paper II Jharkhand Specific GK). Browse ${jpscQuestions.toLocaleString('en-IN')} question records, including ${jpscHindi.toLocaleString('en-IN')} with Hindi text, and timed mock practice.`,
     questions: jpscQuestions,
     papers: 'Prelims Paper I & II',
     href: routes.examHub('jpsc'),
@@ -60,7 +63,7 @@ const itemListJsonLd = {
         </h1>
         <LastUpdated date={lastUpdated} />
         <p class="text-base leading-relaxed text-[var(--text-2)]">
-          Choose your target examination below to explore the complete syllabus, subject-wise practice sets, and full-length Computer-Based Test (CBT) mock exams. Every exam module includes {totalQuestions.toLocaleString('en-IN')}+ bilingual questions with step-by-step explanations, spaced repetition revision, and local progress tracking stored directly on your device.
+          Choose an examination to open its subject practice, PYQ sets and timed mock interfaces. Across the two exam banks there are {totalQuestions.toLocaleString('en-IN')} question records; Hindi text coverage differs by exam. Progress tracking is stored on this device.
         </p>
       </header>
 

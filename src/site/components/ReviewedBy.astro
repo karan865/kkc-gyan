@@ -1,0 +1,16 @@
+---
+import { APPROVED_REVIEWERS } from '../../data/reviewers';
+
+interface Props {
+  contentKey: string;
+}
+
+const { contentKey } = Astro.props;
+const reviewer = APPROVED_REVIEWERS[contentKey];
+---
+
+{reviewer && (
+  <p class="text-xs text-[var(--text-3)]">
+    Reviewed by {reviewer.name} on <time datetime={reviewer.date}>{reviewer.date}</time>
+  </p>
+)}

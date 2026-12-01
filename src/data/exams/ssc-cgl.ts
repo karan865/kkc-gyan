@@ -14,7 +14,7 @@ export const sscCglConfig: ExamConfig = {
   level: 'Graduate level',
   cycleYear: 2026,
   summary:
-    'The SSC Combined Graduate Level (CGL) examination recruits graduates for Group B and Group C posts across central government ministries and departments. Practice Tier I and Tier II subjects with bilingual questions and timed CBT mock tests.',
+    'The SSC Combined Graduate Level (CGL) examination recruits graduates for Group B and Group C posts across central government ministries and departments. Explore Tier I and Tier II subject practice and timed CBT mock interfaces.',
 
   pattern: {
     verified: false,

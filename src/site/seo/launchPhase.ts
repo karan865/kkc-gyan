@@ -40,6 +40,7 @@ export function pageTypeForPath(path: string): PageType | null {
   if (p === '/') return 'home';
   if (p === '/exams/') return 'exams';
   if (['/about/', '/contact/', '/privacy-policy/', '/terms/', '/disclaimer/'].includes(p)) return 'trust';
+  if (p === '/editorial-policy/') return 'editorial';
   if (p === '/mobile-app/') return 'mobile-app';
   if (p === '/mock-test/') return 'common-mock-hub';
   if (p === '/mock-test/cbt-exam-demo/') return 'common-sectional';

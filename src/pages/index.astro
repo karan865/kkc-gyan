@@ -65,7 +65,7 @@ const jsonLd = {
 
 <SiteLayout
   title={`${BRAND.name} — Free Govt Exam Mock Tests & Practice`}
-  description="Free mock tests, previous year questions and daily practice for SSC CGL, JPSC and more. Bilingual questions, instant explanations, no sign-up."
+  description={`SSC CGL and JPSC practice with ${totalQuestions.toLocaleString('en-IN')} question records, timed mock interfaces, daily quizzes, revision tools and local progress tracking.`}
   activePage="home"
   lastUpdated="2026-12-01"
   preloadHierarchy={true}
@@ -96,7 +96,7 @@ const jsonLd = {
           <div class="min-w-0">
             <div class="inline-flex items-center gap-[0.5em] rounded-full bg-[#ede9fe] px-[1em] py-[0.45em] text-[clamp(13px,1vw,18px)] font-bold text-[#5b21b6] dark:bg-[var(--brand-100)] dark:text-[var(--brand)]">
               <span aria-hidden="true">🏆</span>
-              <span>Free · Bilingual · Real exam mocks</span>
+              <span>Free · Question practice · Timed mock interfaces</span>
             </div>
 
             <h1 class="hero-h1 mt-[clamp(16px,1.6vw,28px)] font-display font-extrabold text-[var(--text)]">
@@ -126,7 +126,7 @@ const jsonLd = {
             </ul>
 
             <p class="mt-[clamp(10px,1vw,18px)] max-w-[34em] text-[clamp(15px,1.12vw,20px)] leading-[1.55] text-[var(--text-2)]">
-              A smart, all-in-one platform to practise, test, revise and track your progress for SSC CGL and JPSC — {totalQuestions.toLocaleString('en-IN')} bilingual questions, free and private.
+              Practise, use timed mock interfaces, revise and track local progress for SSC CGL and JPSC. The question bank contains {sscQuestions.toLocaleString('en-IN')} SSC CGL and {jpscQuestions.toLocaleString('en-IN')} JPSC records.
             </p>
 
             <div class="hero-ctas mt-[clamp(20px,2vw,38px)] min-h-[clamp(48px,3.2vw,60px)] text-[clamp(15px,1.05vw,19px)]">
@@ -398,7 +398,7 @@ const jsonLd = {
             bullets={[
               '8 GS subjects with official quotas',
               'Single continuous timer',
-              'Bilingual solutions',
+              'Review available answer notes',
             ]}
             href={routes.app.mockInstructions({ examSlug: 'jpsc', paperSlug: 'paper-1' })}
           />
@@ -549,7 +549,7 @@ const jsonLd = {
             Why prepare with us?
           </h2>
           <p class="mt-4 text-base text-[var(--text-2)] leading-relaxed">
-            Everything you need to go from first question to exam-ready — <strong class="text-[var(--text)]">free, bilingual and private</strong>. No account, no ads, no tracking.
+            Use free question practice, mock interfaces and revision tools without creating an account. Progress stays on this device.
           </p>
           <div class="mt-8">
             <a href={routes.app.dashboard()} class="inline-flex items-center justify-center rounded-[12px] bg-[image:var(--grad-cta)] hover:bg-[image:var(--grad-cta-hover)] px-6 py-3.5 text-sm font-bold text-white shadow-[var(--sh-cta)] transition-all hover:-translate-y-0.5 active:translate-y-0">
@@ -563,7 +563,7 @@ const jsonLd = {
             <FeatureCard
               tone="green"
               title="Topic-wise practice"
-              description="Instant answer check with detailed English & Hindi step-by-step explanations."
+              description="Check an answer after selecting an option, then read the explanation when one is available."
             >
               <BookOpenCheck slot="icon" className="size-6" />
             </FeatureCard>
