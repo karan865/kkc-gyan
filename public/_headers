@@ -10,3 +10,10 @@
 /data/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
   Access-Control-Allow-Origin: *
+
+/ssc-cgl/daily-quiz/*
+  Cache-Control: public, max-age=300, must-revalidate
+/jpsc/daily-quiz/*
+  Cache-Control: public, max-age=300, must-revalidate
+/daily-quiz/*
+  Cache-Control: public, max-age=300, must-revalidate

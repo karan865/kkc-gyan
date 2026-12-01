@@ -1,0 +1,74 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getDailyQuiz, getRecentDates, istDateString } from '../../../site/lib/dailyQuiz';
+import { decide } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../site/content/ExamSubnav.astro';
+import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const today = istDateString();
+  const dates = getRecentDates(14, today);
+  const paths: { params: { exam: string; date: string }; props: { exam: ExamConfig; date: string } }[] = [];
+  for (const exam of liveExams()) {
+    for (const date of dates) {
+      paths.push({
+        params: { exam: exam.slug, date },
+        props: { exam, date },
+      });
+    }
+  }
+  return paths;
+};
+
+interface Props {
+  exam: ExamConfig;
+  date: string;
+}
+
+const { exam, date } = Astro.props;
+const quiz = getDailyQuiz(exam.slug, date);
+// Archive pages are always noindex
+const decision = decide([[false, 'daily quiz archive']]);
+
+const title = titleWithBrand(`${exam.name} Daily Quiz Archive (${date})`);
+const h1 = `${exam.name} Daily Quiz — ${date}`;
+const description = `Archive of the ${exam.name} Daily Quiz for ${date} with 10 questions and explanations.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Daily Quiz', href: routes.examPage(exam.slug, 'daily-quiz') },
+  { label: date },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey={`daily-quiz-${date}`}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Archived ${exam.name} Daily Quiz from ${date}.`}
+  lastUpdated={date}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="daily-quiz" />
+
+  <section class="mb-8">
+    <QuestionPreviewList questions={quiz.questions} />
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: `Today's ${exam.name} Daily Quiz`, description: 'Play today’s 10 fresh questions', href: routes.examPage(exam.slug, 'daily-quiz') },
+    ]}
+  />
+</ContentShell>

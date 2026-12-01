@@ -1,0 +1,111 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getDailyQuiz, getRecentDates, istDateString } from '../../../site/lib/dailyQuiz';
+import { decide } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../site/content/ExamSubnav.astro';
+import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+import { DailyQuizIsland } from '../../../site/components/tools/DailyQuizIsland';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const today = istDateString();
+const quiz = getDailyQuiz(exam.slug, today);
+const recentDates = getRecentDates(14, today);
+const decision = decide([
+  [exam.status === 'live', 'exam not live'],
+  [quiz.questions.length === 10, 'fewer than 10 daily questions'],
+]);
+
+const islandQuestions = quiz.questions.map((q) => ({
+  id: q._id,
+  question: q.questionText,
+  options: [q.optionA, q.optionB, q.optionC, q.optionD],
+  correctOptionIndex: ['A', 'B', 'C', 'D'].indexOf(q.correctAnswer),
+  explanation: q.explanation,
+}));
+
+const title = titleWithBrand(`${exam.name} Daily Quiz (${today}): 10 Questions`);
+const h1 = `${exam.name} Daily Quiz — ${today} (10 Questions with Answers)`;
+const description = `Practise the ${exam.name} Daily Quiz (${today}) with 10 fresh questions, instant answers, explanations, and daily streak tracking.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Daily Quiz' },
+];
+
+const relatedLinks = [
+  { title: 'All Daily Quizzes', description: 'Today’s quizzes for every exam', href: '/daily-quiz/' },
+  { title: `${exam.name} Mock Tests`, description: 'Full-length and sectional CBT mocks', href: routes.examPage(exam.slug, 'mock-test') },
+  { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="daily-quiz"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`New ${exam.name} quiz every day at 12:00 AM IST. Answer all 10 questions below to build your daily streak, or expand the static answers for quick revision.`}
+  lastUpdated={today}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="daily-quiz" />
+
+  <section class="mb-8">
+    <DailyQuizIsland
+      client:visible
+      examSlug={exam.slug}
+      examName={exam.name}
+      date={today}
+      questions={islandQuestions}
+      practiceHref={routes.app.practice({ set: quiz.setId })}
+    />
+  </section>
+
+  {/* Static HTML fallback for crawlers & no-JS */}
+  <details class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
+    <summary class="text-sm font-bold text-[var(--text)] cursor-pointer">
+      View All 10 Questions &amp; Explanations (Static Text)
+    </summary>
+    <div class="mt-4">
+      <QuestionPreviewList questions={quiz.questions} />
+    </div>
+  </details>
+
+  {/* Previous 14 days */}
+  <section class="mb-8">
+    <h2 class="text-base font-bold text-[var(--text)] mb-2">Previous Quizzes (Last 14 Days)</h2>
+    <div class="flex flex-wrap gap-2">
+      {recentDates.map((d) => (
+        <a
+          href={`/${exam.slug}/daily-quiz/${d}/`}
+          class="px-2.5 py-1 rounded-[var(--r-sm)] border border-[var(--border)] bg-[var(--surface)] text-xs text-[var(--text-2)] hover:border-[var(--brand)]"
+        >
+          {d}
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>

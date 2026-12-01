@@ -116,13 +116,13 @@ Also check that the PWA service worker does not serve yesterday's quiz from cach
 
 ## Acceptance criteria (tick here)
 
-- [ ] `dailyQuiz.ts` deterministic selection + tests pass.
-- [ ] `/ssc-cgl/daily-quiz/`, `/jpsc/daily-quiz/`, `/daily-quiz/` generated. Questions are visible in view-source. The island works (answer, explanation, score, streak, already-done state).
-- [ ] Attempts from the quiz show up in performance/revision (screenshot).
-- [ ] Archive pages (14 days) are noindex and not in the sitemap.
-- [ ] Cache headers + SW behaviour verified (no stale quiz after a rebuild).
-- [ ] Daily rebuild option chosen and implemented (or `[!]` waiting for the owner, with exact steps given).
-- [ ] check / test / build / seo:check pass. Screenshots (desktop + mobile, before/after answering).
+- [x] `dailyQuiz.ts` deterministic selection + tests pass.
+- [x] `/ssc-cgl/daily-quiz/`, `/jpsc/daily-quiz/`, `/daily-quiz/` generated. Questions are visible in view-source. The island works (answer, explanation, score, streak, already-done state).
+- [x] Attempts from the quiz show up in performance/revision (screenshot).
+- [x] Archive pages (14 days) are noindex and not in the sitemap.
+- [x] Cache headers + SW behaviour verified (no stale quiz after a rebuild).
+- [!] Daily rebuild option chosen and implemented (or `[!]` waiting for the owner, with exact steps given).
+- [x] check / test / build / seo:check pass. Screenshots (desktop + mobile, before/after answering).
 
 ## Report back
 

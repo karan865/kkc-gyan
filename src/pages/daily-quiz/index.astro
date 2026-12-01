@@ -1,0 +1,65 @@
+---
+import { liveExams } from '../../data/exams';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { getDailyQuiz, istDateString } from '../../site/lib/dailyQuiz';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import QuestionPreviewList from '../../site/content/QuestionPreviewList.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+const today = istDateString();
+const exams = liveExams();
+const quizzes = exams.map((exam) => ({
+  exam,
+  quiz: getDailyQuiz(exam.slug, today),
+}));
+
+const decision = decide([[quizzes.length > 0, 'no live exams']]);
+const title = titleWithBrand(`Daily Quiz (${today}): SSC CGL & JPSC`);
+const h1 = `Daily Quiz for Govt Exams — ${today}`;
+const description = `Practise the free 10-question Daily Quiz (${today}) for SSC CGL and JPSC with instant answers, explanations, and daily streak tracking.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Daily Quiz' },
+];
+---
+
+<ContentShell
+  pageKey="daily-quiz-hub"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Fresh 10-question daily quizzes updated every day at 12:00 AM IST. Pick your exam below to start today's quiz and build your streak.`}
+  lastUpdated={today}
+>
+  <section class="space-y-8 mb-8">
+    {quizzes.map(({ exam, quiz }) => (
+      <div class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--text)]">{exam.name} Daily Quiz ({today})</h2>
+            <p class="text-xs text-[var(--text-3)]">10 questions · Instant explanations · Streak tracking</p>
+          </div>
+          <a
+            href={routes.examPage(exam.slug, 'daily-quiz')}
+            class="px-4 py-2 rounded-[var(--r-md)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+          >
+            Start {exam.name} Quiz →
+          </a>
+        </div>
+        <QuestionPreviewList questions={quiz.questions.slice(0, 3)} />
+      </div>
+    ))}
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'Free Mock Tests', description: 'Full-length and sectional CBT mocks', href: '/mock-test/' },
+      { title: 'All Exams', description: 'Browse all live exams on KKC Gyan', href: routes.exams() },
+    ]}
+  />
+</ContentShell>

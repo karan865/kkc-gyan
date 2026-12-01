@@ -69,5 +69,12 @@ export function examPagesFor(exam: ExamConfig): ExamSubnavItem[] {
       href: routes.examPage(exam.slug, 'mock-test'),
     });
   }
+  if (examPageDecision(exam, 'daily-quiz').index) {
+    items.push({
+      key: 'daily-quiz',
+      label: 'Daily Quiz',
+      href: routes.examPage(exam.slug, 'daily-quiz'),
+    });
+  }
   return items;
 }
