@@ -1,0 +1,99 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { SUBJECT_SLUGS_BY_EXAM, type SubjectSlugEntry } from '../../../data/exams/subjectSlugs';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getQuestions, getSample } from '../../../site/lib/bank';
+import { decide, THRESHOLDS } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../site/content/ExamSubnav.astro';
+import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const paths: { params: { exam: string; subject: string }; props: { exam: ExamConfig; subjectEntry: SubjectSlugEntry } }[] = [];
+  for (const exam of liveExams()) {
+    for (const subjectEntry of SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? []) {
+      if (subjectEntry.urlSlug === 'tier-2-maths') continue;
+      paths.push({
+        params: { exam: exam.slug, subject: subjectEntry.urlSlug },
+        props: { exam, subjectEntry },
+      });
+    }
+  }
+  return paths;
+};
+
+interface Props {
+  exam: ExamConfig;
+  subjectEntry: SubjectSlugEntry;
+}
+
+const { exam, subjectEntry } = Astro.props;
+const qs = getQuestions({ exam: exam.slug, subject: subjectEntry.subjectId });
+const decision = decide([
+  [exam.status === 'live', 'exam not live'],
+  [qs.length >= THRESHOLDS.subjectMinQuestions, `< ${THRESHOLDS.subjectMinQuestions} questions`],
+]);
+
+const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
+const sampleQs = getSample({ exam: exam.slug, subject: subjectEntry.subjectId, explainedOnly: true }, 5, '99');
+const durationMin = exam.slug === 'ssc-cgl' ? 15 : 30;
+
+const title = titleWithBrand(`${exam.name} ${subjectEntry.label} Mock Test (Free)`);
+const h1 = `${exam.name} ${subjectEntry.label} Mock Test — 25 Questions, ${durationMin} Minutes (Free)`;
+const description = `Attempt a free ${exam.name} ${subjectEntry.label} sectional mock test (25 questions, ${durationMin} minutes) in CBT mode with instant solutions.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Mock Tests', href: routes.examPage(exam.slug, 'mock-test') },
+  { label: subjectEntry.label },
+];
+
+const relatedLinks = [
+  { title: `All ${exam.name} Mock Tests`, description: 'Full-length and sectional mocks', href: routes.examPage(exam.slug, 'mock-test') },
+  { title: `${subjectEntry.label} Practice`, description: 'Topic-wise practice questions', href: `/${exam.slug}/practice/${subjectEntry.urlSlug}/` },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey={`mock-${subjectEntry.urlSlug}`}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Timed ${exam.name} ${subjectEntry.label} sectional test: 25 questions in ${durationMin} minutes with instant score breakdown and explanations.`}
+  lastUpdated={exam.pageDates?.['mock-test'] ?? ''}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="mock-test" />
+
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h2 class="text-base font-bold text-[var(--text)]">{exam.name} {subjectEntry.label} Sectional Test</h2>
+      <p class="text-xs text-[var(--text-3)] mt-0.5">
+        25 questions · {durationMin} minutes · Real CBT interface · {qs.length} questions in bank
+      </p>
+    </div>
+    <a
+      href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug, section: subjectEntry.subjectId })}
+      class="px-4 py-2 rounded-[var(--r-md)] text-sm font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+    >
+      Start Sectional Test →
+    </a>
+  </section>
+
+  {sampleQs.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Sample Questions</h2>
+      <QuestionPreviewList questions={sampleQs} />
+    </section>
+  )}
+
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>

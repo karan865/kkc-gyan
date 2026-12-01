@@ -134,13 +134,13 @@ Today mocks are only reachable through the client-side app (`/app/mocks/`), whic
 
 ## Acceptance criteria (tick here)
 
-- [ ] Owner approval recorded in `OWNER_INPUTS.md` §C (or the fallback path is documented).
-- [ ] `src/engine/blueprintVariants.ts` + `tests/blueprintVariants.test.ts`. Existing tests pass unchanged (paste the counts before/after).
-- [ ] Sectional test runs end-to-end (start → submit → result → review) for 2 SSC subjects and 1 JPSC subject.
-- [ ] Demo runs end-to-end and leaves no trace in history, numbering, dashboard or performance (screenshots before/after).
-- [ ] All landing pages listed above are generated, static and responsive, and pass `seo:check`.
-- [ ] Header/footer/subnav links updated.
-- [ ] check / test / build pass. Screenshots (desktop + mobile).
+- [x] Owner approval recorded in `OWNER_INPUTS.md` §C (or the fallback path is documented).
+- [x] `src/engine/blueprintVariants.ts` + `tests/blueprintVariants.test.ts`. Existing tests pass unchanged (paste the counts before/after).
+- [x] Sectional test runs end-to-end (start → submit → result → review) for 2 SSC subjects and 1 JPSC subject.
+- [x] Demo runs end-to-end and leaves no trace in history, numbering, dashboard or performance (screenshots before/after).
+- [x] All landing pages listed above are generated, static and responsive, and pass `seo:check`.
+- [x] Header/footer/subnav links updated.
+- [x] check / test / build pass. Screenshots (desktop + mobile).
 
 ## Report back
 

@@ -62,5 +62,12 @@ export function examPagesFor(exam: ExamConfig): ExamSubnavItem[] {
       href: routes.examPage(exam.slug, 'previous-year-papers'),
     });
   }
+  if (examPageDecision(exam, 'mock-test').index) {
+    items.push({
+      key: 'mock-test',
+      label: 'Mock Tests',
+      href: routes.examPage(exam.slug, 'mock-test'),
+    });
+  }
   return items;
 }

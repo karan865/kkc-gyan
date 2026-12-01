@@ -1,4 +1,5 @@
 import type { HierarchyData } from './types';
+import { toDemoBlueprint, toSectionalBlueprint } from './blueprintVariants';
 
 export interface BlueprintSectionSpec {
   sectionIndex: number;
@@ -26,6 +27,16 @@ export interface MockBlueprint {
 }
 
 export function resolveMockBlueprint(
+  hierarchy: HierarchyData,
+  params?: { testType?: string; examId?: string; paperId?: string; section?: string; demo?: boolean }
+): MockBlueprint {
+  const base = resolveBaseMockBlueprint(hierarchy, params);
+  if (params?.demo) return toDemoBlueprint(base);
+  if (params?.section) return toSectionalBlueprint(base, params.section);
+  return base;
+}
+
+function resolveBaseMockBlueprint(
   hierarchy: HierarchyData,
   params?: { testType?: string; examId?: string; paperId?: string }
 ): MockBlueprint {

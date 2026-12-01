@@ -1,0 +1,69 @@
+---
+import { liveExams } from '../../data/exams';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+const sscExams = liveExams().filter((e) => e.slug.startsWith('ssc'));
+const decision = decide([[sscExams.length > 0, 'no live SSC exams']]);
+
+const title = titleWithBrand('SSC Mock Test 2026: Free Online SSC CGL & Exam Mocks');
+const h1 = 'SSC Mock Test 2026 — Free Full-Length & Sectional Mocks';
+const description = 'Practise free SSC mock tests online in a real CBT interface with sectional timing, negative marking, and instant score analysis.';
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Mock Tests', href: '/mock-test/' },
+  { label: 'SSC Mock Tests' },
+];
+---
+
+<ContentShell
+  pageKey="ssc-mock-test"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro="Free online SSC mock tests built on the official CBT pattern, with instant scorecards and detailed explanations."
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8 grid sm:grid-cols-2 gap-4">
+    {sscExams.map((exam) => (
+      <a
+        href={routes.examPage(exam.slug, 'mock-test')}
+        class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition"
+      >
+        <h2 class="text-base font-bold text-[var(--text)]">{exam.name} Mock Tests</h2>
+        <p class="text-xs text-[var(--text-2)] mt-1">{exam.summary}</p>
+        <span class="inline-block mt-3 text-xs font-semibold text-[var(--brand)]">Open {exam.name} Mocks →</span>
+      </a>
+    ))}
+    <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)]">
+      <h2 class="text-base font-bold text-[var(--text)]">SSC CHSL, GD, MTS &amp; CPO</h2>
+      <p class="text-xs text-[var(--text-3)] mt-1">Additional SSC exam mock series coming soon.</p>
+    </div>
+  </section>
+
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">About SSC Online Mock Tests</h2>
+    <p>
+      Staff Selection Commission (SSC) exams such as SSC CGL, CHSL, GD, MTS, and CPO are conducted in Computer-Based Test (CBT) mode with strict sectional or overall time limits and negative marking. Practising in a realistic CBT environment helps you manage time across Reasoning, General Awareness, Quantitative Aptitude, and English Comprehension.
+    </p>
+    <p>
+      Our SSC mock tests require no registration, work offline as a Progressive Web App (PWA), and provide instant scorecards with detailed explanations for every question.
+    </p>
+    <p>
+      You can choose between full-length Tier 1 simulations (100 questions in 60 minutes) and focused 25-question sectional tests (15 minutes each) for Reasoning, Quantitative Aptitude, English, and General Awareness. If you are taking a computer-based test for the first time, start with our 12-question CBT Exam Demo to get comfortable with the palette and controls before attempting a full paper.
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'All Mock Tests', description: 'Browse mocks across all exams', href: '/mock-test/' },
+      { title: 'CBT Exam Demo', description: 'Try a 12-question interactive CBT demo', href: '/mock-test/cbt-exam-demo/' },
+    ]}
+  />
+</ContentShell>

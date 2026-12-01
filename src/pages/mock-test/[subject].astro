@@ -1,0 +1,82 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const SUBJECTS = [
+    { urlSlug: 'reasoning', subjectId: 'reasoning', label: 'Reasoning' },
+    { urlSlug: 'english', subjectId: 'english', label: 'English' },
+    { urlSlug: 'maths', subjectId: 'quantitative-aptitude', label: 'Maths / Quantitative Aptitude' },
+    { urlSlug: 'general-awareness', subjectId: 'general-awareness', label: 'General Awareness / GS' },
+  ];
+  return SUBJECTS.map((s) => ({
+    params: { subject: s.urlSlug },
+    props: { subject: s },
+  }));
+};
+
+interface Props {
+  subject: { urlSlug: string; subjectId: string; label: string };
+}
+
+const { subject } = Astro.props;
+const decision = decide([[true, '']]);
+
+const title = titleWithBrand(`${subject.label} Mock Test: Free Online Sectional Test`);
+const h1 = `${subject.label} Mock Test — 25 Questions, 15 Minutes (Free)`;
+const description = `Practise a free 25-question ${subject.label} mock test in 15 minutes with CBT timer, negative marking, and instant solutions.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Mock Tests', href: '/mock-test/' },
+  { label: `${subject.label} Mock Test` },
+];
+---
+
+<ContentShell
+  pageKey={`mock-dir-${subject.urlSlug}`}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Timed 25-question ${subject.label} sectional mock test (15 minutes) built on the SSC CGL Tier 1 CBT pattern.`}
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <h2 class="text-base font-bold text-[var(--text)]">{subject.label} Sectional Mock</h2>
+      <p class="text-xs text-[var(--text-3)] mt-0.5">25 questions · 15 minutes · +2 / -0.5 marking</p>
+    </div>
+    <a
+      href={routes.app.mockInstructions({ examSlug: 'ssc-cgl', paperSlug: 'tier-1', section: subject.subjectId })}
+      class="px-4 py-2 rounded-[var(--r-md)] text-sm font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+    >
+      Start {subject.label} Mock →
+    </a>
+  </section>
+
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">What to Expect in This {subject.label} Sectional Test</h2>
+    <p>
+      This 25-question {subject.label} mock test is designed for competitive exam aspirants preparing for SSC CGL and similar CBT-based examinations. You get 15 minutes on a live countdown timer, with +2 marks for each correct answer and -0.5 marks for each wrong answer.
+    </p>
+    <p>
+      You can navigate freely, mark questions for review, clear responses, and use keyboard shortcuts (1–4 to select options, C to clear, M to mark for review). After submitting, you receive an instant score breakdown along with step-by-step explanations for every question, and your sectional attempt is saved locally on your device for revision.
+    </p>
+    <p>
+      No sign-up or fee is required. Practise as many times as you like, track your accuracy over time, and switch seamlessly between English and Hindi where bilingual questions are available. Once you feel confident in {subject.label}, move on to a full-length mock test to build stamina across all sections. Every session is stored locally on your device so you can review your answers offline at any time and improve your weak topics before the actual exam day with full confidence and speed.
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'All Mock Tests', description: 'Browse full-length and sectional mocks', href: '/mock-test/' },
+      { title: `SSC CGL ${subject.label} Practice`, description: 'Topic-wise practice questions', href: `/ssc-cgl/practice/${subject.urlSlug}/` },
+    ]}
+  />
+</ContentShell>

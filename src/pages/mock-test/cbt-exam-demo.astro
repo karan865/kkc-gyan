@@ -1,0 +1,76 @@
+---
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import CtaPanel from '../../site/content/CtaPanel.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+const decision = decide([[true, '']]);
+const title = titleWithBrand('Online CBT Exam Demo: Practise Computer-Based Test');
+const h1 = 'Online CBT Exam Demo — Practise the Real Computer-Based Test Interface';
+const description = 'Try a free 12-question online CBT exam demo to learn the question palette, timer, mark-for-review, and keyboard shortcuts before exam day.';
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Mock Tests', href: '/mock-test/' },
+  { label: 'CBT Exam Demo' },
+];
+---
+
+<ContentShell
+  pageKey="cbt-exam-demo"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro="New to computer-based tests (CBT)? Learn how the question palette, countdown timer, and Mark for Review controls work, then try our 12-question interactive demo."
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-4">
+    <h2 class="text-lg font-bold text-[var(--text)]">CBT Screen Controls Explained</h2>
+    <div class="grid sm:grid-cols-2 gap-3 text-xs">
+      <div class="p-3 rounded-[var(--r-md)] bg-[var(--surface-2)]">
+        <strong class="text-[var(--text)]">1. Countdown Timer &amp; Sections</strong>
+        <p class="text-[var(--text-2)] mt-1">Each section has its own timer (3 min/section in this demo). When time ends, it auto-advances.</p>
+      </div>
+      <div class="p-3 rounded-[var(--r-md)] bg-[var(--surface-2)]">
+        <strong class="text-[var(--text)]">2. Save &amp; Next / Clear</strong>
+        <p class="text-[var(--text-2)] mt-1">Your answer is recorded when you press Save &amp; Next. Use Clear to deselect an option.</p>
+      </div>
+      <div class="p-3 rounded-[var(--r-md)] bg-[var(--surface-2)]">
+        <strong class="text-[var(--text)]">3. Mark for Review</strong>
+        <p class="text-[var(--text-2)] mt-1">Flag uncertain questions to revisit. Answered &amp; Marked questions are evaluated for your score.</p>
+      </div>
+      <div class="p-3 rounded-[var(--r-md)] bg-[var(--surface-2)]">
+        <strong class="text-[var(--text)]">4. Keyboard Shortcuts</strong>
+        <p class="text-[var(--text-2)] mt-1">Keys 1–4 select options, C clears, M marks for review, and Arrow keys navigate questions.</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaPanel
+    title="Try the 12-question CBT Exam Demo"
+    subtitle="3 questions from each SSC CGL Tier 1 section, 3 minutes per section."
+    buttons={[
+      { label: 'Start 12-Question Demo →', href: routes.app.mockInstructions({ examSlug: 'ssc-cgl', paperSlug: 'tier-1', demo: true }), primary: true },
+    ]}
+  />
+
+  <section class="my-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3">
+    <h2 class="text-lg font-bold text-[var(--text)]">CBT Demo FAQs</h2>
+    <div class="space-y-2 text-sm text-[var(--text-2)]">
+      <p><strong>What is a Computer-Based Test (CBT)?</strong> A CBT is an online exam conducted at an exam centre where you read questions on screen, select options with a mouse or keyboard, and submit before the countdown timer expires.</p>
+      <p><strong>Are "Answered &amp; Marked for Review" questions evaluated?</strong> Yes. Any question you answer and mark for review is counted toward your final score, while unanswered marked questions are not penalised.</p>
+      <p><strong>Does this demo affect my mock test history?</strong> No. Demo sessions are kept separate from your full-length mock history and performance trends.</p>
+    </div>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'All Mock Tests', description: 'Full-length and sectional mock tests', href: '/mock-test/' },
+      { title: 'SSC CGL Mock Tests', description: 'Full 100-question Tier 1 simulation', href: '/ssc-cgl/mock-test/' },
+    ]}
+  />
+</ContentShell>

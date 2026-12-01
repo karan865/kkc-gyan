@@ -59,6 +59,8 @@ export async function startMockTest(
         examId?: string;
         stageId?: string;
         paperId?: string;
+        section?: string;
+        demo?: boolean;
       }
     | string
 ): Promise<MockStartResponse> {

@@ -1,0 +1,131 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { SUBJECT_SLUGS_BY_EXAM } from '../../../data/exams/subjectSlugs';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getExamProse } from '../../../site/lib/examProse';
+import { examPageDecision } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../site/content/ExamSubnav.astro';
+import CtaPanel from '../../../site/content/CtaPanel.astro';
+import FaqList from '../../../site/content/FaqList.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const decision = examPageDecision(exam, 'mock-test');
+const prose = await getExamProse(exam.slug, 'mock-test');
+const subjectEntries = (SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? []).filter(
+  (s) => s.urlSlug !== 'tier-2-maths',
+);
+const mockPapers = exam.pattern.stages.flatMap((s) =>
+  s.papers.filter((p) => Boolean(p.mockBlueprint)),
+);
+
+const title = titleWithBrand(`${exam.name} Mock Test ${exam.cycleYear} Free Online (CBT)`);
+const h1 = `${exam.name} Mock Test ${exam.cycleYear} — Free Full-Length & Sectional Mocks`;
+const description = `Attempt free ${exam.name} ${exam.cycleYear} mock tests in a real CBT interface with instant score analysis, negative marking, and detailed solutions.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Mock Tests' },
+];
+
+const relatedLinks = [
+  { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
+  { title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') },
+  { title: 'CBT Exam Demo', description: 'Try a 12-question interactive CBT demo', href: '/mock-test/cbt-exam-demo/' },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="mock-test"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={prose?.body ?? `Free ${exam.name} ${exam.cycleYear} mock tests with real CBT interface, instant results, and offline PWA support — no registration required.`}
+  lastUpdated={exam.pageDates?.['mock-test'] ?? ''}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="mock-test" />
+
+  {/* Full-length mocks */}
+  <section class="mb-8">
+    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Full-Length Mock Tests</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      {mockPapers.map((paper) => (
+        <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-[var(--text)]">{paper.name}</h3>
+            <p class="text-xs text-[var(--text-3)] mt-1">
+              {paper.questions} questions · {paper.marks} marks · {paper.durationMinutes} min ·{' '}
+              {paper.negativeMarks && paper.negativeMarks > 0 ? `-${paper.negativeMarks} negative` : 'No negative marking'}
+            </p>
+          </div>
+          <a
+            href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: paper.slug })}
+            class="inline-flex items-center self-start px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+          >
+            Start Free Mock →
+          </a>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Sectional tests */}
+  {subjectEntries.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Sectional Mock Tests</h2>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {subjectEntries.map((entry) => (
+          <a
+            href={`/${exam.slug}/mock-test/${entry.urlSlug}/`}
+            class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between text-sm transition"
+          >
+            <span class="font-semibold text-[var(--text)]">{entry.label}</span>
+            <span class="text-xs font-semibold text-[var(--brand)]">Open →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <CtaPanel
+    title="New to computer-based tests?"
+    subtitle="Try our 12-question CBT Exam Demo to learn the palette, timer, and review controls."
+    buttons={[
+      { label: 'Try CBT Exam Demo', href: '/mock-test/cbt-exam-demo/', primary: true },
+    ]}
+  />
+
+  <section class="my-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3">
+    <h2 class="text-lg font-bold text-[var(--text)]">How Our {exam.name} Mock Tests Work</h2>
+    <ol class="list-decimal list-inside space-y-1.5 text-sm text-[var(--text-2)]">
+      <li><strong>Select a full-length or sectional test:</strong> Every mock mirrors the official {exam.name} question count, sectional timing, and negative marking scheme.</li>
+      <li><strong>Practise in a real CBT interface:</strong> Use Save &amp; Next, Mark for Review, Clear Response, and keyboard shortcuts (1–4, C, M, Arrow keys) just like exam day.</li>
+      <li><strong>Auto-save &amp; offline support:</strong> Your progress is saved locally in your browser so you never lose answers on an accidental reload, and the app works offline as a PWA.</li>
+      <li><strong>Instant scorecard &amp; solution review:</strong> Submit to see your accuracy, subject-wise breakdown, and step-by-step explanations for every question.</li>
+      <li><strong>No registration or paywall:</strong> Start any full-length or sectional {exam.name} mock test immediately, and review your past attempts anytime from this device, even when offline.</li>
+    </ol>
+  </section>
+
+  {exam.faqs && exam.faqs.length > 0 && <FaqList items={exam.faqs.slice(0, 4)} />}
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>
