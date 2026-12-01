@@ -219,7 +219,7 @@ const jsonLd = {
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="exam-grid">
           {/* Active: SSC CGL */}
           <a
-            href="/exam/ssc-cgl/"
+            href={routes.examHub('ssc-cgl')}
             class="exam-grid-item group flex items-center justify-between gap-4 rounded-[20px] border border-[var(--brand-200)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--sh-card-hover)]"
             data-category="ssc"
           >
@@ -243,7 +243,7 @@ const jsonLd = {
 
           {/* Active: JPSC */}
           <a
-            href="/exam/jpsc/"
+            href={routes.examHub('jpsc')}
             class="exam-grid-item group flex items-center justify-between gap-4 rounded-[20px] border border-emerald-200 dark:border-emerald-900/50 bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--sh-card-hover)]"
             data-category="psc"
           >
@@ -336,7 +336,7 @@ const jsonLd = {
 
           {/* Explore all */}
           <a
-            href="/exams"
+            href={routes.exams()}
             class="exam-grid-item group flex items-center justify-center gap-2.5 rounded-[20px] border border-[var(--brand-200)] bg-[var(--brand-50)] p-5 font-bold text-sm sm:text-base text-[var(--brand)] hover:bg-[var(--brand-100)] transition-all hover:-translate-y-0.5"
             data-category="all"
           >
@@ -360,7 +360,7 @@ const jsonLd = {
               Computer-based test interface, sectional timers and instant analysis — exactly like exam day.
             </p>
           </div>
-          <a href="/mock" class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand)] hover:underline">
+          <a href={routes.app.mocks()} class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand)] hover:underline">
             All mock tests
             <ArrowRight className="size-3.5" />
           </a>
@@ -463,7 +463,60 @@ const jsonLd = {
           </div>
         ))}
       </div>
-      <script>
+      <!-- Static internal-linking directory for crawlers & quick access -->
+  <section class="py-12 border-t border-[var(--border)] bg-[var(--surface-2)]">
+    <div class="container grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h2 class="font-display text-base font-bold text-[var(--text)] mb-3">Start with your exam</h2>
+        <div class="space-y-3 text-xs">
+          <div>
+            <p class="font-semibold text-[var(--text)] mb-1">SSC CGL</p>
+            <div class="flex flex-wrap gap-2 text-[var(--text-2)]">
+              <a href={routes.examHub('ssc-cgl')} class="hover:text-[var(--brand)]">Hub</a>
+              <a href={routes.examPage('ssc-cgl', 'syllabus')} class="hover:text-[var(--brand)]">Syllabus</a>
+              <a href={routes.examPage('ssc-cgl', 'mock-test')} class="hover:text-[var(--brand)]">Mock Test</a>
+              <a href={routes.examPage('ssc-cgl', 'previous-year-papers')} class="hover:text-[var(--brand)]">PYQs</a>
+              <a href={routes.examPage('ssc-cgl', 'practice')} class="hover:text-[var(--brand)]">Practice</a>
+              <a href={routes.examPage('ssc-cgl', 'daily-quiz')} class="hover:text-[var(--brand)]">Daily Quiz</a>
+            </div>
+          </div>
+          <div>
+            <p class="font-semibold text-[var(--text)] mb-1">JPSC</p>
+            <div class="flex flex-wrap gap-2 text-[var(--text-2)]">
+              <a href={routes.examHub('jpsc')} class="hover:text-[var(--brand)]">Hub</a>
+              <a href={routes.examPage('jpsc', 'syllabus')} class="hover:text-[var(--brand)]">Syllabus</a>
+              <a href={routes.examPage('jpsc', 'mock-test')} class="hover:text-[var(--brand)]">Mock Test</a>
+              <a href={routes.examPage('jpsc', 'previous-year-papers')} class="hover:text-[var(--brand)]">PYQs</a>
+              <a href={routes.examPage('jpsc', 'practice')} class="hover:text-[var(--brand)]">Practice</a>
+              <a href={routes.examPage('jpsc', 'daily-quiz')} class="hover:text-[var(--brand)]">Daily Quiz</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="font-display text-base font-bold text-[var(--text)] mb-3">Free tools</h2>
+        <ul class="space-y-1.5 text-xs text-[var(--text-2)]">
+          <li><a href="/tools/typing-test/" class="hover:text-[var(--brand)]">SSC Typing Test (DEST)</a></li>
+          <li><a href="/tools/photo-signature-resizer/" class="hover:text-[var(--brand)]">Photo &amp; Signature Resizer</a></li>
+          <li><a href="/tools/marks-calculator/" class="hover:text-[var(--brand)]">Offline Marks Calculator</a></li>
+          <li><a href="/mock-test/cbt-exam-demo/" class="hover:text-[var(--brand)]">CBT Exam Interface Demo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="font-display text-base font-bold text-[var(--text)] mb-3">Practice by topic</h2>
+        <ul class="space-y-1.5 text-xs text-[var(--text-2)]">
+          <li><a href={routes.questions()} class="hover:text-[var(--brand)]">Topic Question Bank</a></li>
+          <li><a href="/jharkhand-gk/" class="hover:text-[var(--brand)]">Jharkhand GK Hub</a></li>
+          <li><a href="/daily-quiz/" class="hover:text-[var(--brand)]">Daily Quiz Hub</a></li>
+          <li><a href={routes.exams()} class="hover:text-[var(--brand)]">All Exams Directory</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <script>
         document.querySelectorAll<HTMLElement>('[data-subject-pills]').forEach((bar) => {
           bar.addEventListener('click', (e) => {
             const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-exam]');
@@ -492,7 +545,7 @@ const jsonLd = {
             Everything you need to go from first question to exam-ready — <strong class="text-[var(--text)]">free, bilingual and private</strong>. No account, no ads, no tracking.
           </p>
           <div class="mt-8">
-            <a href="/home" class="inline-flex items-center justify-center rounded-[12px] bg-[image:var(--grad-cta)] hover:bg-[image:var(--grad-cta-hover)] px-6 py-3.5 text-sm font-bold text-white shadow-[var(--sh-cta)] transition-all hover:-translate-y-0.5 active:translate-y-0">
+            <a href={routes.app.dashboard()} class="inline-flex items-center justify-center rounded-[12px] bg-[image:var(--grad-cta)] hover:bg-[image:var(--grad-cta-hover)] px-6 py-3.5 text-sm font-bold text-white shadow-[var(--sh-cta)] transition-all hover:-translate-y-0.5 active:translate-y-0">
               Get started for free
             </a>
           </div>

@@ -36,20 +36,20 @@ import { routes } from '../site/lib/routes';
       </a>
 
       <a
-        href="/mock"
+        href={routes.app.mocks()}
         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-2)] shadow-xs transition-colors"
       >
-        <span>🏆</span>
-        <span>Take a Mock Test</span>
+        <span>📝</span>
+        <span>Mock Tests</span>
       </a>
+    </div>
 
-      <a
-        href="/exams"
-        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:bg-[var(--surface-2)] shadow-xs transition-colors"
-      >
-        <span>📚</span>
-        <span>Browse All Exams</span>
-      </a>
+    <div class="pt-4 text-xs text-[var(--text-2)] flex flex-wrap justify-center gap-3">
+      <a href={routes.examHub('ssc-cgl')} class="hover:text-[var(--brand)] underline">SSC CGL Hub</a>
+      <a href={routes.examHub('jpsc')} class="hover:text-[var(--brand)] underline">JPSC Hub</a>
+      <a href="/daily-quiz/" class="hover:text-[var(--brand)] underline">Daily Quiz</a>
+      <a href={routes.questions()} class="hover:text-[var(--brand)] underline">Topic Questions</a>
+      <a href={routes.exams()} class="hover:text-[var(--brand)] underline">Browse All Exams</a>
     </div>
   </main>
 </SiteLayout>

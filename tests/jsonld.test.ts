@@ -1,0 +1,37 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const DIST = path.resolve(process.cwd(), 'dist');
+
+function extractJsonLd(htmlPath: string): unknown[] {
+  const full = path.join(DIST, htmlPath);
+  if (!fs.existsSync(full)) return [];
+  const html = fs.readFileSync(full, 'utf8');
+  const blocks: unknown[] = [];
+  const re = /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = re.exec(html)) !== null) {
+    blocks.push(JSON.parse(m[1]));
+  }
+  return blocks;
+}
+
+describe('JSON-LD structured data on built pages', () => {
+  const samplePages = [
+    'index.html',
+    'ssc-cgl/index.html',
+    'jpsc/index.html',
+    'questions/index.html',
+    'exams/index.html',
+  ];
+
+  it.each(samplePages)('%s has valid JSON-LD blocks without parse errors', (page) => {
+    const blocks = extractJsonLd(page);
+    expect(blocks.length).toBeGreaterThan(0);
+    for (const b of blocks) {
+      expect(typeof b).toBe('object');
+      expect(b).not.toBeNull();
+    }
+  });
+});

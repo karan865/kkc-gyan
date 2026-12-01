@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { ExamPickerDialog } from '../layout/ExamPickerDialog';
 import { ArrowRight, BarChart3, PlayCircle } from 'lucide-react';
@@ -39,7 +40,7 @@ function UserHeroContent() {
             <span>Continue Today's Plan</span>
             <ArrowRight className="size-[1.05em]" />
           </a>
-          <a href="/home" className={secondaryCls}>
+          <a href={routes.app.dashboard()} className={secondaryCls}>
             <BarChart3 className="size-[1.25em]" strokeWidth={2.5} />
             <span>My Dashboard</span>
           </a>

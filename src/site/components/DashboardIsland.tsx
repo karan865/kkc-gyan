@@ -381,7 +381,7 @@ function DashboardInner() {
               </Button>
             </a>
             {bestMockScore !== null ? (
-              <a href="/mock" className="text-xs font-semibold text-yellow-300 hover:underline">
+              <a href={routes.app.mocks()} className="text-xs font-semibold text-yellow-300 hover:underline">
                 Best: {bestMockScore}/200 →
               </a>
             ) : (
@@ -704,7 +704,7 @@ function DashboardInner() {
               <History className="size-4 text-[var(--brand)]" />
               <h3 className="font-display text-sm font-bold text-[var(--text)]">Recent Mock Tests</h3>
             </div>
-            <a href="/mock" className="text-xs font-semibold text-[var(--brand)] hover:underline">
+            <a href={routes.app.mocks()} className="text-xs font-semibold text-[var(--brand)] hover:underline">
               All mocks
             </a>
           </div>
@@ -785,7 +785,7 @@ function DashboardInner() {
             </p>
           </div>
         </div>
-        <a href="/mock">
+        <a href={routes.app.mocks()}>
           <Button variant="secondary" size="sm" className="shrink-0">
             Schedule a mock
           </Button>

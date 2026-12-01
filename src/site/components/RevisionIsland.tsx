@@ -1,4 +1,5 @@
 ﻿import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
@@ -421,7 +422,7 @@ function RevisionInner() {
           <a href="/plan">
             <Button size="lg" className="shadow-[var(--sh-cta)]">Back to today's plan</Button>
           </a>
-          <a href="/home">
+          <a href={routes.app.dashboard()}>
             <Button size="lg" variant="outline-brand">Dashboard</Button>
           </a>
         </div>

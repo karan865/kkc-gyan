@@ -197,7 +197,7 @@ function ResultInner() {
               Retry this topic
             </Button>
           </a>
-          <a href="/home">
+          <a href={routes.app.dashboard()}>
             <Button variant="glass" size="default" className="w-full gap-2">
               <LayoutDashboard className="size-4" />
               Dashboard

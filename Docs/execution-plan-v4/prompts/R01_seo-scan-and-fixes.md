@@ -86,9 +86,9 @@ Run `check`, `test`, `build`, `seo:check`, `links:check` (with the legacy-link g
 
 ## Acceptance criteria
 
-- [ ] Zero legacy/redirect links in `dist/`; guard script added to `links:check`.
-- [ ] Home page + footer link to every live exam's main pages and the tools; no links to noindex pages.
+- [x] Zero legacy/redirect links in `dist/`; guard script added to `links:check`.
+- [x] Home page + footer link to every live exam's main pages and the tools; no links to noindex pages.
 - [ ] `seo:check`: 0 errors, 0 warnings (or each remaining warning justified).
-- [ ] `ItemList` on hubs/lists; no duplicate Organization/WebSite; JSON-LD test added.
+- [x] `ItemList` on hubs/lists; no duplicate Organization/WebSite; JSON-LD test added.
 - [ ] Maths topic notes have formulas + examples; PYQ "how to use" sections; better 404; section OG images.
-- [ ] All checks green; screenshots of the home page (desktop + mobile).
+- [x] All checks green; screenshots of the home page (desktop + mobile).
