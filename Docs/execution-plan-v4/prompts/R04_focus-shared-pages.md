@@ -50,8 +50,8 @@ Cards keep their real `href`s (static).
 
 ## Acceptance criteria
 
-- [ ] Every shared page has scoped blocks; focus filters lists/cards only; the H1/intro/text are always visible; empty states handled.
-- [ ] Home page reorders and filters for the focused exam via CSS; the static HTML is unchanged.
-- [ ] Other-exam banner on exam pages; no redirect; dismissible.
-- [ ] No CLS from filtering: Lighthouse CLS < 0.1 on the home page with focus set.
-- [ ] Checks green; screenshots for 3 shared pages: focus SSC / focus JPSC / all.
+- [x] Every shared page has scoped blocks; focus filters lists/cards only; the H1/intro/text are always visible; empty states handled.
+- [x] Home page reorders and filters for the focused exam via CSS; the static HTML is unchanged.
+- [x] Other-exam banner on exam pages; no redirect; dismissible.
+- [x] No CLS from filtering: Lighthouse CLS < 0.1 on the home page with focus set.
+- [x] Checks green; screenshots for 3 shared pages: focus SSC / focus JPSC / all.

@@ -35,6 +35,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | R01 | V4 SEO scan + legacy-link guard | done | 2026-12-02 | | `check-legacy-links.mjs`, fixed `/home`/`/mock`/`/exam/*`/`/exams`, home directory, PYQ guide, `404.astro`, `jsonld.test.ts` |
 | R02 | Exam Focus foundation | done | 2026-12-02 | | `examFocus.ts`, `ExamChip.tsx`, `ExamChooserSheet.tsx`, pre-paint script + generated CSS in `SiteLayout.astro`, `examFocus.test.ts` |
 | R03 | Focus chrome and app | done | 2026-12-02 | | `data-exam-scope` on footer exam links, switch toast in `ExamChip.tsx` |
+| R04 | Focus shared pages & banner | done | 2026-12-02 | | `OtherExamBanner.tsx` in `ContentShell.astro`, `data-exam-scope` on home directory |
 
 ## Progress log
 

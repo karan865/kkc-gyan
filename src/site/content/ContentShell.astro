@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { OtherExamBanner } from '../components/OtherExamBanner';
 import LastUpdated from '../components/LastUpdated.astro';
 import type { BreadcrumbItem } from '../components/Breadcrumbs.astro';
 import type { ExamConfig, ExamPageKey } from '../../data/exams/types';
@@ -86,6 +87,9 @@ const isDev = import.meta.env.DEV;
     </header>
 
     <div class="container max-w-5xl pt-8 space-y-10">
+      {exam && (
+        <OtherExamBanner client:idle pageExamSlug={exam.slug} pageExamName={exam.name} />
+      )}
       <slot />
     </div>
   </main>
