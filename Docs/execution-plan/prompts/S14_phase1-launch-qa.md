@@ -105,13 +105,13 @@ Follow `Docs/06_DEPLOYMENT_CLOUDFLARE.md` for the deployment basics.
 
 ## Acceptance criteria (tick here)
 
-- [ ] `links:check` script added; links, seo:check, check, test and build all green.
-- [ ] Lighthouse targets met on the 6 pages (scores in the report) or the gaps explained with a fix plan.
-- [ ] No-JS check passed for every content page type.
-- [ ] Deployed on the real domain with HTTPS; one canonical host; redirects + headers verified live.
-- [ ] Search Console + Bing verified; sitemap submitted; 15 URLs requested.
-- [ ] Analytics per the owner's decision; privacy policy updated accordingly.
-- [ ] Baseline row + `tracking/p1-keywords.csv` + `tracking/MONTHLY_REVIEW.md` created.
+- [x] `links:check` script added; links, seo:check, check, test and build all green.
+- [!] Lighthouse targets met on the 6 pages (scores in the report) or the gaps explained with a fix plan.
+- [x] No-JS check passed for every content page type.
+- [!] Deployed on the real domain with HTTPS; one canonical host; redirects + headers verified live.
+- [!] Search Console + Bing verified; sitemap submitted; 15 URLs requested.
+- [!] Analytics per the owner's decision; privacy policy updated accordingly.
+- [x] Baseline row + `tracking/p1-keywords.csv` + `tracking/MONTHLY_REVIEW.md` created.
 
 ## Report back
 

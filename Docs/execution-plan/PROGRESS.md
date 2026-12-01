@@ -19,7 +19,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S11 | Typing test tool | done | 2026-12-01 | | `typing.ts`, `typingPassages.ts`, `typingScore.ts`, `TypingTest.tsx`, `/tools/typing-test/*` |
 | S12 | Photo & signature resizer | done | 2026-12-01 | | `photo.ts`, `imageFit.ts`, `ImageResizer.tsx`, `/tools/photo-signature-resizer/*` |
 | S13 | Print & PDF | done | 2026-12-01 | | `print.css`, `PrintButton.tsx`, `samplePaper.ts`, `/[exam]/mock-test/sample-paper/` |
-| S14 | Phase 1 launch QA + deploy | todo | | | |
+| S14 | Phase 1 launch QA + deploy | partial | 2026-12-01 | | `links:check` (4,078 links, 0 broken), `seo:check` (105 URLs, 0 errors), `MONTHLY_REVIEW.md`; waiting on owner deploy/GSC/Bing |
 | S15 | /questions/ topic pages + content gaps | todo | | | |
 | S16 | Jharkhand GK hub + Paper 2 re-tag | todo | | | |
 | S17 | Hindi pages + SSC translation | todo | | | |
