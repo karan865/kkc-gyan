@@ -1,0 +1,203 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../data/exams';
+import type { ExamConfig } from '../../data/exams/types';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { getTopicStats, getQuestions, isPyq } from '../../site/lib/bank';
+import { getExamProse } from '../../site/lib/examProse';
+import { examPagesFor } from '../../site/lib/examPages';
+import { examPageDecision } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import ExamSubnav from '../../site/content/ExamSubnav.astro';
+import FactTable, { type FactRow } from '../../site/content/FactTable.astro';
+import CtaPanel from '../../site/content/CtaPanel.astro';
+import FaqList from '../../site/content/FaqList.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+import StatPills from '../../site/content/StatPills.astro';
+import { ExamProgressIsland } from '../../site/components/ExamProgressIsland';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const lastUpdated = exam.pageDates?.hub || '2026-12-01';
+const prose = await getExamProse(exam.slug, 'hub');
+
+const allQuestions = exam.hierarchyExamId ? getQuestions({ exam: exam.hierarchyExamId }) : [];
+const pyqCount = allQuestions.filter((q) => isPyq(q)).length;
+const hindiCount = allQuestions.filter((q) => Boolean(q.questionText_hi?.trim())).length;
+const topicStats = exam.hierarchyExamId ? getTopicStats(exam.hierarchyExamId) : [];
+const topicCount = topicStats.length;
+
+const subjectMap = new Map<string, { slug: string; total: number }>();
+for (const t of topicStats) {
+  const prev = subjectMap.get(t.subject) || { slug: t.subject, total: 0 };
+  prev.total += t.total;
+  subjectMap.set(t.subject, prev);
+}
+
+const atAGlanceRows: FactRow[] = [
+  { label: 'Conducting Body', value: exam.body.name },
+  { label: 'Exam Level', value: exam.level },
+  { label: 'Full Name', value: exam.fullName },
+];
+if (exam.pattern.verified) {
+  atAGlanceRows.push({
+    label: 'Selection Stages',
+    value: exam.pattern.selectionProcess.join(' → '),
+  });
+}
+
+const existingPages = new Set(examPagesFor(exam).map((p) => p.key));
+const defaultPaperSlug = exam.slug === 'jpsc' ? 'paper-1' : 'tier-1';
+
+const decision = examPageDecision(exam, 'hub', [
+  [exam.summary.length > 40, 'summary present'],
+]);
+
+const pageTitle = titleWithBrand(`${exam.name} ${exam.cycleYear}: Syllabus, Mock Tests & PYQs`);
+const pageDesc = `${exam.fullName} (${exam.cycleYear}) preparation: ${allQuestions.length.toLocaleString('en-IN')}+ bilingual questions, topic practice, and free CBT mock tests.`;
+const h1 = `${exam.name} ${exam.cycleYear}: Exam Pattern, Syllabus, Eligibility & Free Mock Tests`;
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="hub"
+  title={pageTitle}
+  description={pageDesc}
+  h1={h1}
+  intro={`<p>${exam.summary}</p>`}
+  breadcrumbs={[
+    { label: 'Home', href: routes.home() },
+    { label: 'All Exams', href: routes.exams() },
+    { label: exam.name },
+  ]}
+  decision={decision}
+  lastUpdated={lastUpdated}
+>
+  <ExamSubnav exam={exam} current="hub" />
+
+  <StatPills
+    items={[
+      { label: 'Questions', value: allQuestions.length.toLocaleString('en-IN') },
+      { label: 'PYQs', value: pyqCount.toLocaleString('en-IN') },
+      { label: 'Topics', value: topicCount },
+      { label: 'Bilingual (HI)', value: hindiCount.toLocaleString('en-IN') },
+    ]}
+  />
+
+  <FactTable
+    caption={`${exam.name} ${exam.cycleYear} — At a Glance`}
+    rows={atAGlanceRows}
+    verified={exam.pattern.verified}
+    source={exam.pattern.source}
+  />
+
+  <CtaPanel
+    title={`Start ${exam.name} Practice & Mock Tests`}
+    subtitle="Attempt full-length CBT simulations or practice topic-wise with instant explanations."
+    buttons={[
+      {
+        label: 'Take Free Mock Test',
+        href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: defaultPaperSlug }),
+        primary: true,
+      },
+      { label: 'Daily Study Plan', href: routes.app.plan() },
+      { label: 'My Dashboard', href: routes.app.dashboard() },
+    ]}
+  />
+
+  {topicStats.length > 0 && (
+    <section class="space-y-4">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">
+        Practice by Subject
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {Array.from(subjectMap.values()).slice(0, 12).map((sub) => (
+          <a
+            href={routes.app.topics({ examSlug: exam.slug, subjectId: sub.slug })}
+            class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)] transition-colors flex items-center justify-between gap-3"
+          >
+            <span class="font-display text-sm font-bold text-[var(--text)] capitalize">
+              {sub.slug.replace(/-/g, ' ')}
+            </span>
+            <span class="text-xs font-semibold text-[var(--text-3)] shrink-0">
+              {sub.total} Qs
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold text-[var(--text)]">About {exam.name} {exam.cycleYear}</h2>
+    <p class="text-sm leading-relaxed text-[var(--text-2)]">
+      {exam.fullName} ({exam.name}) is conducted by {exam.body.name}. On this hub, you can browse subject-wise practice sets, attempt full-length CBT mock tests, track your topic-by-topic accuracy, and review past mistakes using spaced repetition. All practice history is saved locally on your device with no sign-up required.
+    </p>
+  </section>
+
+  <section class="space-y-3">
+    <h2 class="font-display text-xl font-bold text-[var(--text)]">Your {exam.name} Progress</h2>
+    <ExamProgressIsland client:visible examSlug={exam.slug} />
+  </section>
+
+  {prose && (
+    <section class="prose prose-sm max-w-3xl text-[var(--text-2)]">
+      <!-- Hub prose loaded from content collection -->
+    </section>
+  )}
+
+  {exam.faqs && exam.faqs.length > 0 && <FaqList items={exam.faqs} />}
+
+  <RelatedLinks
+    title={`${exam.name} Resources & Guides`}
+    items={[
+      {
+        title: `${exam.name} Syllabus`,
+        description: 'Topic-wise breakdown & PYQ weightage',
+        href: routes.examPage(exam.slug, 'syllabus'),
+        comingSoon: !existingPages.has('syllabus'),
+      },
+      {
+        title: `${exam.name} Exam Pattern`,
+        description: 'Marking scheme, sections & duration',
+        href: routes.examPage(exam.slug, 'exam-pattern'),
+        comingSoon: !existingPages.has('exam-pattern'),
+      },
+      {
+        title: `${exam.name} Eligibility`,
+        description: 'Age limit, relaxations & qualification',
+        href: routes.examPage(exam.slug, 'eligibility'),
+        comingSoon: !existingPages.has('eligibility'),
+      },
+      {
+        title: `${exam.name} Cut-off`,
+        description: 'Previous year category-wise cut-offs',
+        href: routes.examPage(exam.slug, 'cut-off'),
+        comingSoon: !existingPages.has('cut-off'),
+      },
+      {
+        title: `${exam.name} Previous Year Papers`,
+        description: 'Year-wise solved PYQ sets',
+        href: routes.examPage(exam.slug, 'previous-year-papers'),
+        comingSoon: !existingPages.has('previous-year-papers'),
+      },
+      {
+        title: `${exam.name} Mock Tests`,
+        description: 'Full-length & sectional CBT mocks',
+        href: routes.app.mocks(),
+        comingSoon: false,
+      },
+    ]}
+  />
+</ContentShell>

@@ -1,0 +1,92 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import LastUpdated from '../components/LastUpdated.astro';
+import type { BreadcrumbItem } from '../components/Breadcrumbs.astro';
+import type { ExamConfig, ExamPageKey } from '../../data/exams/types';
+import type { IndexDecision } from '../seo/indexing';
+
+interface Props {
+  exam?: ExamConfig;
+  pageKey: ExamPageKey | string;
+  title: string;
+  description: string;
+  h1: string;
+  intro?: string;
+  breadcrumbs: BreadcrumbItem[];
+  decision: IndexDecision;
+  lastUpdated: string;
+  lang?: 'en' | 'hi';
+  alternates?: { hreflang: 'en' | 'hi' | 'x-default'; href: string }[];
+  sourceLabel?: string;
+  sourceUrl?: string;
+}
+
+const {
+  exam,
+  title,
+  description,
+  h1,
+  intro,
+  breadcrumbs,
+  decision,
+  lastUpdated,
+  lang = 'en',
+  alternates = [],
+  sourceLabel,
+  sourceUrl,
+} = Astro.props;
+
+const isDev = import.meta.env.DEV;
+---
+
+<SiteLayout
+  title={title}
+  description={description}
+  noindex={!decision.index}
+  lang={lang}
+  alternates={alternates}
+  breadcrumbs={breadcrumbs}
+  lastUpdated={lastUpdated}
+  activePage="exams"
+>
+  {isDev && !decision.index && (
+    <Fragment set:html={`<!-- index: no — ${decision.reasons.join('; ')} -->`} />
+  )}
+
+  <main id="main-content" class="min-h-screen pb-14">
+    <header class="border-b border-[var(--border)] bg-gradient-to-br from-violet-50 via-white to-indigo-50 dark:from-violet-950/30 dark:via-[var(--surface)] dark:to-slate-950 py-8 sm:py-10">
+      <div class="container max-w-5xl space-y-3">
+        {exam && (
+          <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
+            {exam.body.name} · {exam.level}
+          </p>
+        )}
+        <h1 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-[var(--text)]">
+          {h1}
+        </h1>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-[var(--text-3)]">
+          <LastUpdated date={lastUpdated} />
+          {sourceLabel && (
+            <span>
+              Source:{' '}
+              {sourceUrl ? (
+                <a href={sourceUrl} target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--brand)]">
+                  {sourceLabel}
+                </a>
+              ) : (
+                sourceLabel
+              )}
+            </span>
+          )}
+        </div>
+        {intro && (
+          <div class="prose prose-sm max-w-3xl text-[var(--text-2)] pt-1" set:html={intro} />
+        )}
+      </div>
+    </header>
+
+    <div class="container max-w-5xl pt-8 space-y-10">
+      <slot />
+    </div>
+  </main>
+</SiteLayout>

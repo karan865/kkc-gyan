@@ -1,0 +1,67 @@
+---
+import { isPyq, renderMath, type BankQuestion } from '../lib/bank';
+import { BRAND } from '../lib/brand';
+
+interface Props {
+  q: BankQuestion;
+  index: number;
+  lang?: 'en' | 'hi';
+}
+
+const { q, index, lang = 'en' } = Astro.props;
+const text = lang === 'hi' && q.questionText_hi ? q.questionText_hi : q.questionText;
+const options = [
+  { key: 'A', val: lang === 'hi' && q.optionA_hi ? q.optionA_hi : q.optionA },
+  { key: 'B', val: lang === 'hi' && q.optionB_hi ? q.optionB_hi : q.optionB },
+  { key: 'C', val: lang === 'hi' && q.optionC_hi ? q.optionC_hi : q.optionC },
+  { key: 'D', val: lang === 'hi' && q.optionD_hi ? q.optionD_hi : q.optionD },
+];
+const explanation = lang === 'hi' && q.explanation_hi ? q.explanation_hi : q.explanation;
+const showPyq = isPyq(q);
+const reportEmail = BRAND.contactEmail || 'contact@kkcgyan.in';
+const reportHref = `mailto:${reportEmail}?subject=${encodeURIComponent(`Question error report: ${q._id}`)}`;
+---
+
+<article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+    <span class="font-bold text-[var(--brand)]">Q{index}</span>
+    <div class="flex flex-wrap items-center gap-2">
+      {showPyq && q.year && (
+        <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200 font-semibold">
+          PYQ {q.year}
+        </span>
+      )}
+      <span class="px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--text-3)] font-medium">
+        {q.topicId}
+      </span>
+    </div>
+  </div>
+
+  <div class="text-sm sm:text-base font-medium text-[var(--text)] leading-relaxed" set:html={renderMath(text)} />
+
+  <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+    {options.map((opt) => (
+      <li class="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[var(--text-2)]">
+        <strong class="text-[var(--text)] mr-1.5">{opt.key}.</strong>
+        <span set:html={renderMath(opt.val)} />
+      </li>
+    ))}
+  </ul>
+
+  <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+    <details class="flex-1 min-w-[220px]">
+      <summary class="cursor-pointer text-xs font-bold text-[var(--brand)] hover:underline">
+        Show answer &amp; explanation
+      </summary>
+      <div class="mt-2 rounded-xl bg-[var(--surface-2)] p-3.5 text-xs sm:text-sm space-y-1.5 text-[var(--text-2)]">
+        <p class="font-bold text-emerald-700 dark:text-emerald-400">
+          Correct Answer: {q.correctAnswer}
+        </p>
+        {explanation && <div set:html={renderMath(explanation)} />}
+      </div>
+    </details>
+    <a href={reportHref} class="text-xs text-[var(--text-3)] hover:text-[var(--brand)] underline">
+      Report an error
+    </a>
+  </div>
+</article>

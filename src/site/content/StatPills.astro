@@ -1,0 +1,23 @@
+---
+interface StatPill {
+  label: string;
+  value: string | number;
+}
+
+interface Props {
+  items: StatPill[];
+}
+
+const { items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <div class="flex flex-wrap items-center gap-2.5">
+    {items.map((item) => (
+      <div class="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3.5 py-1.5 text-xs">
+        <span class="font-bold text-[var(--text)]">{item.value}</span>
+        <span class="text-[var(--text-3)]">{item.label}</span>
+      </div>
+    ))}
+  </div>
+)}

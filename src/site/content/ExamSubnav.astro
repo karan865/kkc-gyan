@@ -1,0 +1,35 @@
+---
+import type { ExamConfig, ExamPageKey } from '../../data/exams/types';
+import { examPagesFor } from '../lib/examPages';
+
+interface Props {
+  exam: ExamConfig;
+  current: ExamPageKey;
+}
+
+const { exam, current } = Astro.props;
+const items = examPagesFor(exam);
+---
+
+<nav aria-label={`${exam.name} sections`} class="border-b border-[var(--border)] -mx-4 px-4 sm:mx-0 sm:px-0">
+  <ul class="flex items-center gap-1 overflow-x-auto whitespace-nowrap pb-2 text-sm">
+    {items.map((item) => {
+      const isActive = item.key === current;
+      return (
+        <li>
+          <a
+            href={item.href}
+            aria-current={isActive ? 'page' : undefined}
+            class={`inline-flex items-center px-3.5 py-2 rounded-lg font-medium transition-colors ${
+              isActive
+                ? 'bg-[var(--brand)] text-white font-semibold'
+                : 'text-[var(--text-2)] hover:bg-[var(--surface-2)] hover:text-[var(--text)]'
+            }`}
+          >
+            {item.label}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</nav>

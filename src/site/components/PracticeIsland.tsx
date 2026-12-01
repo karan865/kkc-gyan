@@ -1,10 +1,11 @@
-﻿import * as React from 'react';
+import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
 import { practiceApi } from '../../mobile/services/api/practiceApi';
 import { mockTestApi } from '../../mobile/services/api/mockTestApi';
-import { loadHierarchy, getTopicBySlug, getSubjectBySlug } from '../../engine/data';
+import { loadHierarchy, getTopicBySlug, getSubjectBySlug, getQuestionsByIds } from '../../engine/data';
+import { orderQuestionsByIds } from '../lib/setLoader';
 import { RichText } from './RichText';
 import { Breadcrumb } from './Breadcrumb';
 import { Button } from '@/components/ui/button';
@@ -63,8 +64,9 @@ function PracticeInner() {
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
+    const setId = params.get('set');
     const isMiniMock = params.get('mode') === 'mini-mock';
-    const topId = isMiniMock ? 'mixed' : params.get('topicId') || '';
+    const topId = setId ? setId : isMiniMock ? 'mixed' : params.get('topicId') || '';
     const rawDiff = params.get('difficulty');
     const diff: 'Easy' | 'Medium' | 'Hard' =
       rawDiff === 'Easy' || rawDiff === 'Hard' ? rawDiff : 'Medium';
@@ -80,7 +82,25 @@ function PracticeInner() {
     // Start practice test. Links from the plan, dashboard and analytics may only carry
     // a topicId, so the subject is resolved from the hierarchy (as mobile always passed it).
     loadHierarchy()
-      .then(() => {
+      .then(async () => {
+        if (setId) {
+          const resp = await fetch(`/data/sets/${encodeURIComponent(setId)}.json`);
+          if (!resp.ok) throw new Error('Question set not found.');
+          const setData = (await resp.json()) as {
+            id: string;
+            title: string;
+            questionIds: string[];
+            subjectHints?: string[];
+          };
+          setTopicName(setData.title || 'Practice Set');
+          setSubjectId(setData.subjectHints?.[0] || 'mixed');
+          const rawQs = await getQuestionsByIds(setData.questionIds, setData.subjectHints);
+          const ordered = orderQuestionsByIds(setData.questionIds, Array.from(rawQs.values()));
+          if (ordered.length === 0) {
+            throw new Error('No questions in this set are currently available.');
+          }
+          return { questions: ordered, selectionInfo: null };
+        }
         let subId = isMiniMock ? 'mini-mock' : params.get('subjectId') || '';
         if (!isMiniMock && topId) {
           const topic = getTopicBySlug(topId);

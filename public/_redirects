@@ -1,1 +1,3 @@
 /onboarding /         301
+/exam/:slug /:slug/    301
+/exam/:slug/ /:slug/   301

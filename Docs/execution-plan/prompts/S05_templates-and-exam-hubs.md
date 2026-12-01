@@ -94,12 +94,12 @@ Add a vitest test for any pure helper you extract (e.g. ordering + missing-ID ha
 
 ## Acceptance criteria (tick here)
 
-- [ ] Content components exist and render in light/dark at 1440 and 390 px (screenshot of a test page or the hub).
-- [ ] `/ssc-cgl/` and `/jpsc/` hubs are live, static HTML (view-source shows intro, facts, links), and pass `seo:check`.
-- [ ] `/exam/ssc-cgl/` and `/exam/jpsc/` redirect to the new hubs (stub + `_redirects`). Every site link points to `/<slug>/`.
-- [ ] Reserved-slug assertion in place.
-- [ ] `/app/practice/?set=sample-ssc-cgl-reasoning` runs the set; results and stats update; set-not-found handled.
-- [ ] check / test / build / seo:check pass. Screenshots: both hubs (desktop + mobile, light + dark), set practice run.
+- [x] Content components exist and render in light/dark at 1440 and 390 px (screenshot of a test page or the hub).
+- [x] `/ssc-cgl/` and `/jpsc/` hubs are live, static HTML (view-source shows intro, facts, links), and pass `seo:check`.
+- [x] `/exam/ssc-cgl/` and `/exam/jpsc/` redirect to the new hubs (stub + `_redirects`). Every site link points to `/<slug>/`.
+- [x] Reserved-slug assertion in place.
+- [x] `/app/practice/?set=sample-ssc-cgl-reasoning` runs the set; results and stats update; set-not-found handled.
+- [x] check / test / build / seo:check pass. Screenshots: both hubs (desktop + mobile, light + dark), set practice run.
 
 ## Report back
 

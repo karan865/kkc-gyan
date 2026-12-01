@@ -1,0 +1,44 @@
+---
+import type { SourceRef } from '../../data/exams/types';
+
+export interface FactRow {
+  label: string;
+  value: string;
+}
+
+interface Props {
+  caption: string;
+  rows: FactRow[];
+  verified?: boolean;
+  source?: SourceRef;
+}
+
+const { caption, rows, verified = false, source } = Astro.props;
+---
+
+{rows.length > 0 && (
+  <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <caption class="px-5 py-3.5 text-left font-display text-base font-bold text-[var(--text)] border-b border-[var(--border)] bg-[var(--surface-2)]">
+          {caption}
+        </caption>
+        <tbody class="divide-y divide-[var(--border)]">
+          {rows.map((row) => (
+            <tr>
+              <th scope="row" class="px-5 py-3 font-semibold text-[var(--text-2)] w-2/5 sm:w-1/3 align-top">
+                {row.label}
+              </th>
+              <td class="px-5 py-3 text-[var(--text)]">{row.value}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {verified && source && (
+      <p class="px-5 py-2.5 text-xs text-[var(--text-3)] border-t border-[var(--border)] bg-[var(--surface-2)]">
+        Source: {source.label}, checked on {source.checkedOn}
+      </p>
+    )}
+  </section>
+)}

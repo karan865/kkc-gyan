@@ -1,0 +1,44 @@
+---
+interface LinkCard {
+  title: string;
+  description?: string;
+  href?: string;
+  comingSoon?: boolean;
+}
+
+interface Props {
+  title?: string;
+  items: LinkCard[];
+}
+
+const { title = 'Explore More', items } = Astro.props;
+---
+
+{items.length > 0 && (
+  <section class="space-y-4">
+    <h2 class="font-display text-xl font-bold text-[var(--text)]">{title}</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {items.map((item) =>
+        item.href && !item.comingSoon ? (
+          <a
+            href={item.href}
+            class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)] transition-colors flex flex-col justify-between gap-2"
+          >
+            <span class="font-display text-sm font-bold text-[var(--text)]">{item.title}</span>
+            {item.description && <span class="text-xs text-[var(--text-2)]">{item.description}</span>}
+          </a>
+        ) : (
+          <div class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-4 opacity-75 flex flex-col justify-between gap-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-display text-sm font-bold text-[var(--text-2)]">{item.title}</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--surface)] text-[var(--text-3)]">
+                Coming soon
+              </span>
+            </div>
+            {item.description && <span class="text-xs text-[var(--text-3)]">{item.description}</span>}
+          </div>
+        ),
+      )}
+    </div>
+  </section>
+)}

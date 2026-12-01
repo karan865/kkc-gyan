@@ -1,0 +1,31 @@
+---
+import type { BankQuestion } from '../lib/bank';
+import { routes } from '../lib/routes';
+import QuestionPreview from './QuestionPreview.astro';
+
+interface Props {
+  questions: BankQuestion[];
+  setId?: string;
+  lang?: 'en' | 'hi';
+}
+
+const { questions, setId, lang = 'en' } = Astro.props;
+---
+
+{questions.length > 0 && (
+  <div class="space-y-4">
+    {questions.map((q, idx) => (
+      <QuestionPreview q={q} index={idx + 1} lang={lang} />
+    ))}
+    {setId && (
+      <div class="pt-2">
+        <a
+          href={routes.app.practice({ set: setId })}
+          class="inline-flex items-center px-5 py-2.5 rounded-xl text-sm font-bold bg-[var(--brand)] text-white hover:opacity-95 transition-opacity"
+        >
+          Practise these {questions.length} questions
+        </a>
+      </div>
+    )}
+  </div>
+)}

@@ -5,7 +5,7 @@ describe('routes helper', () => {
   it('always includes trailing slash before query or hash', () => {
     expect(routes.home()).toBe('/');
     expect(routes.exams()).toBe('/exams/');
-    expect(routes.examHub('ssc-cgl')).toBe('/exam/ssc-cgl/');
+    expect(routes.examHub('ssc-cgl')).toBe('/ssc-cgl/');
     expect(routes.examPage('ssc-cgl', 'syllabus')).toBe('/ssc-cgl/syllabus/');
     expect(routes.app.dashboard()).toBe('/app/');
     expect(routes.app.practice()).toBe('/app/practice/');
