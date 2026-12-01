@@ -1,0 +1,48 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LastUpdated from '../site/components/LastUpdated.astro';
+import { BRAND, titleWithBrand } from '../site/lib/brand';
+import { routes } from '../site/lib/routes';
+
+const lastUpdated = '2026-12-01';
+---
+
+<SiteLayout
+  title={titleWithBrand('Disclaimer')}
+  description={`Official disclaimer for ${BRAND.name}. Independent free exam preparation platform not affiliated with SSC, JPSC, or any government body.`}
+  breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Disclaimer' }]}
+  lastUpdated={lastUpdated}
+>
+  <main id="main-content" class="container py-10 max-w-3xl space-y-8">
+    <header class="space-y-3">
+      <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">
+        Disclaimer
+      </h1>
+      <LastUpdated date={lastUpdated} />
+      <p class="text-base leading-relaxed text-[var(--text-2)]">
+        {BRAND.name} is an independent educational and exam-practice platform. We are <strong>not affiliated with, endorsed by, or connected to</strong> the Staff Selection Commission (SSC), Jharkhand Public Service Commission (JPSC), or any central or state government body.
+      </p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Verify with Official Notices</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        While we strive to keep exam patterns, syllabi, eligibility criteria, age limits, and cut-off data accurate, official recruitment bodies may revise rules, dates, or vacancies at any time. Aspirants must always verify final details from the official websites (<code class="text-xs">ssc.gov.in</code>, <code class="text-xs">jpsc.gov.in</code>, etc.) and official PDF notifications before applying or appearing for an examination.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Practice &amp; Simulation</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Our CBT mock test interface and scoring calculators are practice simulations designed to help you manage time and identify weak topics. They are not official examination portals, and scores here do not reflect official normalization or merit lists. If you notice any discrepancy, please report it via our <a href={routes.contact()} class="text-[var(--brand)] underline font-medium">Contact page</a>.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Third-Party Links &amp; References</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Links to official government portals are provided purely for candidate convenience so you can verify notifications, syllabi, and answer keys directly from the source. {BRAND.name} does not control external government websites and is not responsible for their availability or changes. All practice content, explanations, and study tools on this site are provided as-is for educational self-study. We do not charge any fee for accessing mock tests or practice sets, and we never ask for bank details, OTPs, or government registration passwords. For full usage terms, please read our <a href={routes.terms()} class="text-[var(--brand)] underline font-medium">Terms of Use</a> and <a href={routes.privacyPolicy()} class="text-[var(--brand)] underline font-medium">Privacy Policy</a>.
+      </p>
+    </section>
+  </main>
+</SiteLayout>

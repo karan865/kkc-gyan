@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
-import sitemap from '@astrojs/sitemap';
+import htmlSitemap from './integrations/html-sitemap.mjs';
 import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -19,14 +19,7 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     react(),
-    sitemap({
-      filter: (page) =>
-        page.endsWith('/') &&
-        !page.includes('/app/') &&
-        (page.endsWith('.in/') ||
-          page.includes('/exams/') ||
-          page.includes('/exam/')),
-    }),
+    htmlSitemap(SITE_URL),
     AstroPWA({
       registerType: 'autoUpdate',
       injectRegister: 'script',

@@ -1,0 +1,20 @@
+---
+interface Props {
+  date: string; // ISO date, e.g. '2026-12-01'
+  class?: string;
+}
+
+const { date, class: className = '' } = Astro.props;
+const parsed = new Date(date);
+const formatted = Number.isNaN(parsed.getTime())
+  ? date
+  : parsed.toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+---
+
+<p class={`text-xs text-[var(--text-3)] ${className}`}>
+  Last updated: <time datetime={date}>{formatted}</time>
+</p>

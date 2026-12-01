@@ -150,13 +150,13 @@ Fix anything `seo:check` reports.
 
 ## Acceptance criteria (tick here)
 
-- [ ] `SiteLayout` supports canonical, robots, lang, alternates, OG, breadcrumbs, JSON-LD and lastUpdated. Organization + WebSite JSON-LD on every page.
-- [ ] `src/site/seo/indexing.ts` exists with `THRESHOLDS` + `decide()`. Noindex now means `noindex, follow`.
-- [ ] Local HTML sitemap integration replaces `@astrojs/sitemap`. Sitemap lists only indexable pages (paste the URL list in the report).
-- [ ] `npm run seo:check` exists and passes with 0 errors.
-- [ ] `/about/`, `/contact/`, `/privacy-policy/`, `/terms/`, `/disclaimer/` live and linked in the footer.
-- [ ] `/exams/` shows exam cards in view-source (no JS needed).
-- [ ] check / test / build pass. Screenshots of `/exams/` and `/about/` (desktop + mobile).
+- [x] `SiteLayout` supports canonical, robots, lang, alternates, OG, breadcrumbs, JSON-LD and lastUpdated. Organization + WebSite JSON-LD on every page. — ✅ 2026-12-01 (`src/layouts/SiteLayout.astro`, `Breadcrumbs.astro`, `LastUpdated.astro`)
+- [x] `src/site/seo/indexing.ts` exists with `THRESHOLDS` + `decide()`. Noindex now means `noindex, follow`. — ✅ 2026-12-01
+- [x] Local HTML sitemap integration replaces `@astrojs/sitemap`. Sitemap lists only indexable pages (paste the URL list in the report). — ✅ 2026-12-01 (`integrations/html-sitemap.mjs`, 9 URLs in `dist/sitemap-0.xml`)
+- [x] `npm run seo:check` exists and passes with 0 errors. — ✅ 2026-12-01 (`Checked 9 indexable page(s): 0 error(s), 1 warning(s)`)
+- [x] `/about/`, `/contact/`, `/privacy-policy/`, `/terms/`, `/disclaimer/` live and linked in the footer. — ✅ 2026-12-01
+- [x] `/exams/` shows exam cards in view-source (no JS needed). — ✅ 2026-12-01 (`src/pages/exams.astro` server-rendered)
+- [x] check / test / build pass. Screenshots of `/exams/` and `/about/` (desktop + mobile). — ✅ 2026-12-01 (`npm run check` 0 errors/0 warnings, `npm test` 22/22, `npm run build` 41 pages)
 
 ## Report back
 

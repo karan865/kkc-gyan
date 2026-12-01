@@ -65,9 +65,11 @@ try {
       <div>
         <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">About</h4>
         <ul class="space-y-2 text-xs text-slate-400">
-          <li><a href="/#why" class="hover:text-white transition-colors">Why prepare with us</a></li>
-          <li><a href="/#how" class="hover:text-white transition-colors">How the system works</a></li>
-          <li><a href={routes.app.settings('about')} class="hover:text-white transition-colors">About this app</a></li>
+          <li><a href={routes.about()} class="hover:text-white transition-colors">About {BRAND.name}</a></li>
+          <li><a href={routes.contact()} class="hover:text-white transition-colors">Contact us</a></li>
+          <li><a href={routes.privacyPolicy()} class="hover:text-white transition-colors">Privacy policy</a></li>
+          <li><a href={routes.terms()} class="hover:text-white transition-colors">Terms of use</a></li>
+          <li><a href={routes.disclaimer()} class="hover:text-white transition-colors">Disclaimer</a></li>
         </ul>
       </div>
     </div>

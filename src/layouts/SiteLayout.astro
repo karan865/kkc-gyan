@@ -7,52 +7,131 @@ import '../styles/colour-layer.css';
 import '../styles/vibrant.css';
 import { SiteHeader } from '../site/layout/SiteHeader';
 import SiteFooter from '../site/layout/SiteFooter.astro';
+import Breadcrumbs, { type BreadcrumbItem } from '../site/components/Breadcrumbs.astro';
 import { BRAND } from '../site/lib/brand';
+
+interface AlternateLink {
+  hreflang: 'en' | 'hi' | 'x-default';
+  href: string;
+}
 
 interface Props {
   title?: string;
   description?: string;
+  canonical?: string;
   noindex?: boolean;
+  lang?: 'en' | 'hi';
+  alternates?: AlternateLink[];
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: Record<string, unknown>[];
+  lastUpdated?: string;
   preloadHierarchy?: boolean;
   activePage?: string;
   hideChrome?: boolean;
 }
 
 const {
-  title = `${BRAND.name} — Free Mock Tests & Daily Practice for Govt Exams`,
-  description = 'Free mock tests, previous year questions and daily practice for SSC, JPSC and more. Bilingual questions, instant explanations, no sign-up required.',
+  title = `${BRAND.name} — Free Govt Exam Mock Tests & Practice`,
+  description = 'Free mock tests, previous year questions and daily practice for SSC, JPSC and more. Bilingual questions, instant explanations, no sign-up.',
+  canonical,
   noindex = false,
+  lang = 'en',
+  alternates = [],
+  ogImage = '/og-image.png',
+  ogType = 'website',
+  breadcrumbs = [],
+  jsonLd = [],
+  lastUpdated,
   preloadHierarchy = true,
   activePage = '',
   hideChrome = false,
 } = Astro.props;
 
-const canonicalUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
-const ogImageUrl = Astro.site ? new URL('/og-image.png', Astro.site).toString() : '/og-image.png';
+const rawPath = Astro.url.pathname;
+const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const canonicalUrl = canonical
+  ? canonical.endsWith('/')
+    ? canonical
+    : `${canonical}/`
+  : `${BRAND.siteUrl}${normalizedPath}`;
+const ogImageUrl = ogImage.startsWith('http')
+  ? ogImage
+  : `${BRAND.siteUrl}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`;
+
+const siteGraph: Record<string, unknown>[] = [
+  {
+    '@type': 'Organization',
+    '@id': `${BRAND.siteUrl}/#organization`,
+    name: BRAND.name,
+    url: `${BRAND.siteUrl}/`,
+    logo: `${BRAND.siteUrl}/pwa-512x512.png`,
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${BRAND.siteUrl}/#website`,
+    url: `${BRAND.siteUrl}/`,
+    name: BRAND.name,
+    inLanguage: ['en-IN', 'hi-IN'],
+  },
+];
+
+if (breadcrumbs.length > 0) {
+  siteGraph.push({
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((b, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: b.label,
+      ...(b.href
+        ? { item: b.href.startsWith('http') ? b.href : `${BRAND.siteUrl}${b.href}` }
+        : {}),
+    })),
+  });
+}
+
+for (const block of jsonLd) {
+  siteGraph.push(block);
+}
+
+const fullJsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': siteGraph,
+};
 ---
 
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang={lang} data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1220" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    {lastUpdated && <meta name="last-updated" content={lastUpdated} />}
+    {BRAND.googleSiteVerification && (
+      <meta name="google-site-verification" content={BRAND.googleSiteVerification} />
+    )}
+    <link rel="canonical" href={canonicalUrl} />
+    {alternates.map((alt) => (
+      <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
+    ))}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={BRAND.name} />
     <meta property="og:locale" content={BRAND.locale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(fullJsonLd)} />
 
     <link rel="manifest" href="/manifest.webmanifest" />
     {import.meta.env.PROD && <script is:inline src="/registerSW.js" />}
@@ -92,6 +171,11 @@ const ogImageUrl = Astro.site ? new URL('/og-image.png', Astro.site).toString() 
     {!hideChrome && <SiteHeader client:only="react" activePage={activePage} />}
 
     <div class="site-content flex-1">
+      {!hideChrome && breadcrumbs.length > 0 && (
+        <div class="container pt-5">
+          <Breadcrumbs items={breadcrumbs} />
+        </div>
+      )}
       <slot />
     </div>
 

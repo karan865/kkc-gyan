@@ -1,0 +1,55 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LastUpdated from '../site/components/LastUpdated.astro';
+import { BRAND, titleWithBrand } from '../site/lib/brand';
+import { routes } from '../site/lib/routes';
+
+const lastUpdated = '2026-12-01';
+---
+
+<SiteLayout
+  title={titleWithBrand('Terms of Use')}
+  description={`Terms of use for ${BRAND.name}. Free educational practice platform for government exam aspirants with no guarantee of exam outcomes.`}
+  breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Terms of Use' }]}
+  lastUpdated={lastUpdated}
+>
+  <main id="main-content" class="container py-10 max-w-3xl space-y-8">
+    <header class="space-y-3">
+      <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">
+        Terms of Use
+      </h1>
+      <LastUpdated date={lastUpdated} />
+      <p class="text-base leading-relaxed text-[var(--text-2)]">
+        By accessing and using {BRAND.name}, you agree to these simple terms of use.
+      </p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">1. Free Educational Use</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        {BRAND.name} is provided free of charge for personal, non-commercial exam preparation. You may use the practice sets, mock tests, syllabus guides, and study tools to prepare for competitive examinations. Automated scraping, bulk redistribution, or commercial resale of our content is not permitted.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">2. Content Accuracy</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        We work hard to verify every question, explanation, syllabus detail, and exam date against official sources. However, human and typographical errors can occur. Always cross-check critical dates, eligibility criteria, and official rules with the respective commission's official notification.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">3. No Guarantee of Results</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Mock test scores, readiness indicators, and cut-off comparisons on {BRAND.name} are estimation aids for self-assessment. They do not guarantee selection, rank, or qualification in any government examination, and final outcomes depend solely on your official exam performance.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">4. Changes to Terms &amp; Availability</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        We may update these terms as new features, exams, and study tools are added. Continued use of the site after updates constitutes acceptance of the revised terms. While we aim to keep {BRAND.name} available 24/7, we may perform occasional maintenance or content updates without prior notice. All trademarks, exam names, and commission abbreviations belong to their respective government bodies and are used strictly for educational identification. If you do not agree with these terms, please discontinue using the platform. For questions, see our <a href={routes.contact()} class="text-[var(--brand)] underline font-medium">Contact page</a>, <a href={routes.privacyPolicy()} class="text-[var(--brand)] underline font-medium">Privacy Policy</a>, or <a href={routes.disclaimer()} class="text-[var(--brand)] underline font-medium">Disclaimer</a>.
+      </p>
+    </section>
+  </main>
+</SiteLayout>

@@ -1,0 +1,62 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import LastUpdated from '../site/components/LastUpdated.astro';
+import { BRAND, titleWithBrand } from '../site/lib/brand';
+import { routes } from '../site/lib/routes';
+
+const lastUpdated = '2026-12-01';
+---
+
+<SiteLayout
+  title={titleWithBrand('Privacy Policy')}
+  description={`Read the ${BRAND.name} privacy policy. Your practice history and mock scores stay on your device with no account required and no data selling.`}
+  breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Privacy Policy' }]}
+  lastUpdated={lastUpdated}
+>
+  <main id="main-content" class="container py-10 max-w-3xl space-y-8">
+    <header class="space-y-3">
+      <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">
+        Privacy Policy
+      </h1>
+      <LastUpdated date={lastUpdated} />
+      <p class="text-base leading-relaxed text-[var(--text-2)]">
+        {BRAND.name} is designed around local-first privacy. You can practice questions, take full-length mock tests, and track your performance without creating an account or sharing personal details.
+      </p>
+    </header>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">1. Data Stored on Your Device</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Your practice attempts, mock test sessions, bookmarks, study plan progress, and theme/language preferences are stored locally in your browser using IndexedDB and localStorage. This data never leaves your device unless you manually export a backup file from the Settings page.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">2. No Account &amp; No Selling of Data</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        We do not require registration, phone numbers, or email sign-ins to use the platform. We do not sell, rent, or trade user data with third parties or advertisers.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">3. Browser Tools &amp; File Processing</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Utility tools on {BRAND.name} (such as photo/signature resizers or typing tests) process your files and inputs directly inside your browser. Your photos and signatures are not uploaded to any external server.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">4. Analytics</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        If privacy-friendly, cookieless web analytics are enabled in the future, they will only measure aggregate page views without tracking individual users across sites or storing personal identifiers.
+      </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">5. Questions &amp; Your Control</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        You can export, restore, or permanently clear your local practice data at any time from the Settings page. Clearing your browser site data will also remove all locally stored progress, so we recommend exporting a backup before switching devices. If you have questions about this policy or how local storage works, please visit our <a href={routes.contact()} class="text-[var(--brand)] underline font-medium">Contact page</a> or review our <a href={routes.terms()} class="text-[var(--brand)] underline font-medium">Terms of Use</a>.
+      </p>
+    </section>
+  </main>
+</SiteLayout>

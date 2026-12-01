@@ -15,6 +15,11 @@ const qs = (q?: Q): string => {
 export const routes = {
   home: () => '/',
   exams: () => '/exams/',
+  about: () => '/about/',
+  contact: () => '/contact/',
+  privacyPolicy: () => '/privacy-policy/',
+  terms: () => '/terms/',
+  disclaimer: () => '/disclaimer/',
   examHub: (exam: string) => `/exam/${exam}/`, // S05 changes this to `/${exam}/`
   examPage: (exam: string, page: string) => `/${exam}/${page}/`, // used from S06 on
   app: {

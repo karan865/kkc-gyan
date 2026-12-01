@@ -1,35 +1,114 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import LastUpdated from '../site/components/LastUpdated.astro';
 import { titleWithBrand } from '../site/lib/brand';
-import { Breadcrumb } from '../site/components/Breadcrumb';
-import { AllExamsView } from '../site/components/AllExamsView';
+import { routes } from '../site/lib/routes';
+import { getExamQuestionTotal, getTotalQuestions } from '../site/lib/siteData';
+import { decide, THRESHOLDS } from '../site/seo/indexing';
+import { ArrowRight, Award, Landmark } from 'lucide-react';
+
+const lastUpdated = '2026-12-01';
+const totalQuestions = getTotalQuestions();
+const sscQuestions = getExamQuestionTotal('ssc-cgl');
+const jpscQuestions = getExamQuestionTotal('jpsc');
+
+const exams = [
+  {
+    slug: 'ssc-cgl',
+    name: 'SSC CGL (Tier I & II)',
+    shortDesc:
+      'Staff Selection Commission Combined Graduate Level exam. Practice Quantitative Aptitude, General Intelligence & Reasoning, English Comprehension, and General Awareness with bilingual PYQs and full-length CBT mock tests.',
+    questions: sscQuestions,
+    papers: 'Tier I + Tier II',
+    href: routes.examHub('ssc-cgl'),
+  },
+  {
+    slug: 'jpsc',
+    name: 'JPSC Combined Civil Services',
+    shortDesc:
+      'Jharkhand Public Service Commission Prelims (Paper I General Studies & Paper II Jharkhand Specific GK). Practice state-specific history, geography, polity, economy, and current affairs with timed mock tests.',
+    questions: jpscQuestions,
+    papers: 'Prelims Paper I & II',
+    href: routes.examHub('jpsc'),
+  },
+];
+
+const indexDecision = decide([[exams.length >= 2, 'at least 2 exams'], [totalQuestions >= THRESHOLDS.subjectMinQuestions, 'enough questions']]);
 ---
 
 <SiteLayout
-  title={titleWithBrand('All Exams — Choose Your Exam Target')}
-  description="Select your target exam: SSC CGL (Tier I & II) or JPSC Combined Civil Services. View syllabus, modules, and full-length mock tests."
+  title={titleWithBrand('All Exams — Free Mock Tests & Syllabus')}
+  description="Browse all supported government exams: SSC CGL (Tier I & II) and JPSC Combined Civil Services. Access free bilingual practice, syllabus, and CBT mock tests."
   activePage="exams"
+  breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'All Exams' }]}
+  lastUpdated={lastUpdated}
+  noindex={!indexDecision.index}
   preloadHierarchy={true}
 >
   <main id="main-content" class="min-h-screen py-10">
-    <div class="container space-y-8">
-      <div>
-        <Breadcrumb
-          items={[
-            { label: 'Exams' },
-          ]}
-        />
-        <div class="mt-4">
-          <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text)]">
-            All exams
-          </h1>
-          <p class="mt-2 text-sm text-[var(--text-2)] max-w-xl">
-            Choose your target exam. Your daily study plan, mock test simulations, and topic practice will customize to your selection.
-          </p>
-        </div>
-      </div>
+    <div class="container space-y-10">
+      <header class="space-y-3 max-w-3xl">
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text)]">
+          All Government Exams
+        </h1>
+        <LastUpdated date={lastUpdated} />
+        <p class="text-base leading-relaxed text-[var(--text-2)]">
+          Choose your target examination below to explore the complete syllabus, subject-wise practice sets, and full-length Computer-Based Test (CBT) mock exams. Every exam module includes {totalQuestions.toLocaleString('en-IN')}+ bilingual questions with step-by-step explanations, spaced repetition revision, and local progress tracking stored directly on your device.
+        </p>
+      </header>
 
-      <AllExamsView client:only="react" />
+      <section aria-label="Supported examinations" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {exams.map((exam) => (
+          <article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-xs flex flex-col justify-between gap-6">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
+                  {exam.slug === 'jpsc' ? <Landmark className="size-4" /> : <Award className="size-4" />}
+                  {exam.papers}
+                </span>
+                <span class="text-xs font-semibold text-[var(--text-3)]">
+                  {exam.questions.toLocaleString('en-IN')} questions
+                </span>
+              </div>
+              <h2 class="font-display text-xl font-bold text-[var(--text)]">
+                <a href={exam.href} class="hover:text-[var(--brand)] transition-colors">
+                  {exam.name}
+                </a>
+              </h2>
+              <p class="text-sm leading-relaxed text-[var(--text-2)]">
+                {exam.shortDesc}
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2 border-t border-[var(--border)]">
+              <a
+                href={exam.href}
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-bold bg-[var(--brand)] text-white hover:opacity-95 transition-opacity"
+              >
+                Explore {exam.slug.toUpperCase()}
+                <ArrowRight className="size-4" />
+              </a>
+              <a
+                href={routes.app.mocks()}
+                class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-sm font-semibold text-[var(--text-2)] hover:text-[var(--brand)] transition-colors"
+              >
+                Take Mock Test
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
+
+      <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-6 space-y-3 max-w-3xl">
+        <h2 class="font-display text-lg font-bold text-[var(--text)]">
+          How to Use Each Exam Hub
+        </h2>
+        <p class="text-sm leading-relaxed text-[var(--text-2)]">
+          Inside each exam hub, you will find a structured breakdown of subjects and topics, difficulty-filtered practice modes (Easy, Medium, Hard), and timed mock tests that mirror the real exam interface. You can also generate a daily study plan or review your past mistakes using our built-in spaced repetition queue. No account or sign-up is required — your entire preparation history stays private on your device.
+        </p>
+        <p class="text-sm leading-relaxed text-[var(--text-2)]">
+          Each exam page is organized by tier or paper so you can focus on the exact syllabus you are preparing for. Whether you are building speed in Quantitative Aptitude and Reasoning for SSC CGL or mastering Jharkhand-specific General Knowledge for JPSC Prelims, you can switch exams at any time without losing your saved bookmarks or performance history.
+        </p>
+      </section>
     </div>
   </main>
 </SiteLayout>

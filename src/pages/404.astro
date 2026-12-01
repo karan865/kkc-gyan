@@ -1,9 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { titleWithBrand } from '../site/lib/brand';
+import { routes } from '../site/lib/routes';
 ---
 
 <SiteLayout
-  title="Page Not Found (404) | SSC CGL & JPSC Practice"
+  title={titleWithBrand('Page Not Found (404)')}
   description="The requested page could not be found."
   noindex={true}
 >
@@ -26,7 +28,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 
     <div class="flex flex-wrap items-center justify-center gap-3 pt-4">
       <a
-        href="/home"
+        href={routes.app.dashboard()}
         class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold bg-[var(--brand)] text-white hover:bg-[var(--brand-700)] shadow-xs transition-colors"
       >
         <span>🏠</span>
