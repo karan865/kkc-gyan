@@ -26,7 +26,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S18 | Info pages part 2 + /ssc/ hub + calendar | done | 2026-12-01 | | `salary.ts`, `SalaryCalculator.tsx`, `/[exam]/salary/`, `/[exam]/how-to-apply/`, `/[exam]/books/`, `/ssc/`, `/hi/ssc/`, `/ssc/exam-calendar/`, `/jpsc/exam-calendar/`, `/mobile-app/` |
 | S19 | Growth features | done | 2026-12-01 | | `shareCard.ts`, `ShareButton.tsx`, `CommunityCta.astro`, `InstallPrompt.tsx`, `/embed/daily-quiz/[exam]/`, `public/embed.js`, `/embed-quiz/` |
 | S20 | New exam playbook (SSC GD first) | todo | | | |
-| S21 | Update pages + calendar ops | todo | | | |
+| S21 | Update pages + calendar ops | done | 2026-12-01 | | `/[exam]/[update]/` (`notification`, `admit-card`, `answer-key`, `result`), `UPDATING.md`, stale protection, hub Latest Updates box |
 | S22 | Marks calculator | todo | | | |
 | S23 | Weekly live mock + leaderboard (optional) | todo | | | |
 | S24 | Current affairs | todo | | | |

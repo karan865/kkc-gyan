@@ -97,10 +97,10 @@ Include a copy-paste template message. Also add the event to `src/data/calendars
 
 ## Acceptance criteria (tick here)
 
-- [ ] Owner commitment recorded (PROGRESS Decisions log).
-- [ ] 4 update page types for SSC CGL + JPSC; status box, dates, steps, timeline, CTA; gates + stale protection work (demonstrate with an old `checkedOn`).
-- [ ] `UPDATING.md` + template message; hub "Latest updates" box; subnav link.
-- [ ] check / test / build / seo:check / links:check pass. Screenshots (desktop + mobile).
+- [x] Owner commitment recorded (PROGRESS Decisions log).
+- [x] 4 update page types for SSC CGL + JPSC; status box, dates, steps, timeline, CTA; gates + stale protection work (demonstrate with an old `checkedOn`).
+- [x] `UPDATING.md` + template message; hub "Latest updates" box; subnav link.
+- [x] check / test / build / seo:check / links:check pass. Screenshots (desktop + mobile).
 
 ## Report back
 

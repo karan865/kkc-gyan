@@ -1,0 +1,228 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../data/exams';
+import type { ExamConfig } from '../../data/exams/types';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { examPageDecision } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import ExamSubnav from '../../site/content/ExamSubnav.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+type UpdateSlug = 'notification' | 'admit-card' | 'answer-key' | 'result';
+
+const UPDATE_META: Record<
+  UpdateSlug,
+  { label: string; h1Suffix: string; descSuffix: string; steps: string[] }
+> = {
+  notification: {
+    label: 'Notification',
+    h1Suffix: 'Notification — Exam Date, Vacancies & Official PDF',
+    descSuffix: 'official notification PDF, important dates, vacancy breakdown, and apply window.',
+    steps: [
+      'Visit the official commission portal linked below.',
+      'Open the Latest News / Notices section and locate the official examination notice PDF.',
+      'Check eligibility, age cut-off date, and category-wise vacancy details before applying.',
+      'Save a copy of the official PDF and your submitted application form for future stages.',
+    ],
+  },
+  'admit-card': {
+    label: 'Admit Card',
+    h1Suffix: 'Admit Card — City Intimation, Release Date & Download Steps',
+    descSuffix: 'city intimation slip, tier-wise admit card download links, and exam-day instructions.',
+    steps: [
+      'Open the official commission portal (or your regional SSC portal) linked below.',
+      'Click on Admit Card / Status and select the relevant examination.',
+      'Enter your Registration Number / Roll Number and Date of Birth.',
+      'Download and print two copies of the admit card along with a valid photo ID.',
+    ],
+  },
+  'answer-key': {
+    label: 'Answer Key',
+    h1Suffix: 'Answer Key — Response Sheet, Objection Window & PDF',
+    descSuffix: 'tentative and final answer keys, response sheet login, and objection dates.',
+    steps: [
+      'Visit the official commission portal and open the Answer Key / Candidate Response section.',
+      'Log in using your Roll Number and Password (as printed on your admit card).',
+      'Download your response sheet PDF and compare your marked options against the official key.',
+      'Submit any valid representation within the official objection window before it closes.',
+    ],
+  },
+  result: {
+    label: 'Result',
+    h1Suffix: 'Result — Merit List PDF, Score Card & Cut-Off Marks',
+    descSuffix: 'tier-wise result PDF, category cut-off marks, and score card download steps.',
+    steps: [
+      'Open the official commission Result section linked below.',
+      'Download the merit list PDF for your post / category and search your Roll Number.',
+      'Log in to the candidate dashboard to view your normalised marks and section-wise scores.',
+      'Keep your score card saved for document verification and subsequent tiers.',
+    ],
+  },
+};
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const types: UpdateSlug[] = ['notification', 'admit-card', 'answer-key', 'result'];
+  return liveExams().flatMap((exam) =>
+    types.map((update) => ({
+      params: { exam: exam.slug, update },
+      props: { exam, update },
+    })),
+  );
+};
+
+interface Props {
+  exam: ExamConfig;
+  update: UpdateSlug;
+}
+
+const { exam, update } = Astro.props;
+const meta = UPDATE_META[update];
+const cycle = exam.cycle;
+const updates = cycle?.updates ?? [];
+const matchingUpdates = updates.filter((u) => u.type === update);
+const latest = matchingUpdates[0] ?? updates[0];
+
+const checkedOnStr = cycle?.source?.checkedOn || '2026-12-01';
+const checkedOnMs = Date.parse(checkedOnStr);
+const daysSinceChecked = checkedOnMs ? Math.floor((Date.now() - checkedOnMs) / 86400000) : 999;
+const isStale = daysSinceChecked > 45;
+
+const decision = examPageDecision(exam, update, [
+  [Boolean(cycle?.verified), 'cycle verified'],
+  [Boolean(latest), 'has official update or expected window'],
+  [!isStale, 'checkedOn <= 45 days'],
+]);
+
+const title = titleWithBrand(`${exam.name} ${exam.cycleYear} ${meta.label}`);
+const description = `${exam.fullName} (${exam.cycleYear}) ${meta.descSuffix}`;
+const h1 = `${exam.name} ${exam.cycleYear} ${meta.h1Suffix}`;
+const lastUpdated = checkedOnStr;
+const officialPortal = cycle?.source?.url || (exam.slug.startsWith('jpsc') ? 'https://www.jpsc.gov.in' : 'https://ssc.gov.in');
+---
+
+<ContentShell
+  exam={exam}
+  pageKey={update}
+  title={title}
+  description={description}
+  h1={h1}
+  intro={`<p>Evergreen ${exam.name} ${meta.label.toLowerCase()} tracker for the ${exam.cycleYear} cycle. Updated on official release day with verified links only.</p>`}
+  breadcrumbs={[
+    { label: 'Home', href: routes.home() },
+    { label: exam.name, href: routes.examHub(exam.slug) },
+    { label: meta.label },
+  ]}
+  decision={decision}
+  lastUpdated={lastUpdated}
+>
+  <ExamSubnav exam={exam} current={update} />
+
+  {isStale && (
+    <div class="p-4 rounded-[var(--r-md)] border border-amber-500/40 bg-amber-500/10 text-sm mb-4">
+      <strong>Information may be outdated:</strong> Last verified on {lastUpdated}. Please check the{' '}
+      <a href={officialPortal} target="_blank" rel="noopener noreferrer" class="underline font-semibold">
+        official {exam.body} portal
+      </a>{' '}
+      for the latest notice.
+    </div>
+  )}
+
+  <section class="p-4 rounded-[var(--r-lg)] border border-[var(--brand)] bg-[var(--surface-2)] mb-6">
+    <h2 class="text-base font-bold text-[var(--text)] mb-1">Latest Status</h2>
+    {latest ? (
+      <p class="text-sm text-[var(--text)]">
+        <strong>{latest.title}</strong> — {latest.date}
+        {latest.url && (
+          <>
+            {' · '}
+            <a href={latest.url} target="_blank" rel="noopener noreferrer" class="underline font-semibold text-[var(--brand)]">
+              Official Link →
+            </a>
+          </>
+        )}
+      </p>
+    ) : (
+      <p class="text-sm text-[var(--text-2)]">
+        Not released yet for the {exam.cycleYear} cycle. We will update this page on release day with the official {exam.body} link.
+      </p>
+    )}
+  </section>
+
+  {cycle && (
+    <section class="prose-section">
+      <h2>Key Dates ({exam.cycleYear} Cycle)</h2>
+      <ul>
+        {cycle.notificationDate && <li><strong>Notification:</strong> {cycle.notificationDate}</li>}
+        {(cycle.applyStart || cycle.applyEnd) && (
+          <li><strong>Apply Window:</strong> {cycle.applyStart || 'TBA'} to {cycle.applyEnd || 'TBA'}</li>
+        )}
+        {cycle.examWindows?.map((w) => (
+          <li><strong>{w.stage}:</strong> {w.from || 'TBA'}{w.to ? ` – ${w.to}` : ''}</li>
+        ))}
+        {cycle.vacancies && <li><strong>Vacancies:</strong> {cycle.vacancies}</li>}
+      </ul>
+    </section>
+  )}
+
+  <section class="prose-section">
+    <h2>How to Check &amp; Download</h2>
+    <ol>
+      {meta.steps.map((step) => (
+        <li>{step}</li>
+      ))}
+    </ol>
+    <p>
+      Official portal:{' '}
+      <a href={officialPortal} target="_blank" rel="noopener noreferrer">
+        {officialPortal}
+      </a>
+    </p>
+  </section>
+
+  {updates.length > 0 && (
+    <section class="prose-section">
+      <h2>{exam.name} {exam.cycleYear} Update Timeline</h2>
+      <ul>
+        {updates.map((u) => (
+          <li>
+            <strong>{u.date}:</strong> {u.title}
+            {u.url && (
+              <>
+                {' '}
+                (<a href={u.url} target="_blank" rel="noopener noreferrer">Official PDF</a>)
+              </>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] my-6">
+    <h2 class="text-base font-bold text-[var(--text)] mb-1">Meanwhile, Practise</h2>
+    <p class="text-sm text-[var(--text-2)] mb-3">
+      Keep your preparation sharp while waiting for the next official update.
+    </p>
+    <div class="flex flex-wrap gap-2">
+      <a href={routes.examPage(exam.slug, 'mock-test')} class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white">
+        Free Mock Tests
+      </a>
+      <a href={routes.examPage(exam.slug, 'daily-quiz')} class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--text)]">
+        Daily Quiz
+      </a>
+      <a href={routes.examPage(exam.slug, 'practice')} class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--text)]">
+        Topic Practice
+      </a>
+    </div>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: `${exam.name} Notification`, description: 'Official notice & vacancies', href: `/${exam.slug}/notification/` },
+      { title: `${exam.name} Admit Card`, description: 'City slip & download steps', href: `/${exam.slug}/admit-card/` },
+      { title: `${exam.name} Answer Key`, description: 'Response sheet & objections', href: `/${exam.slug}/answer-key/` },
+      { title: `${exam.name} Result`, description: 'Merit list & score card', href: `/${exam.slug}/result/` },
+    ]}
+  />
+</ContentShell>

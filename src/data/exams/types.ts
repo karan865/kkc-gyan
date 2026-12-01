@@ -137,7 +137,14 @@ export interface ExamConfig {
     applyEnd?: string;
     examWindows?: { stage: string; from?: string; to?: string; tentative?: boolean }[];
     vacancies?: number;
-    updates?: { date: string; title: string; url?: string }[];
+    updates?: {
+      type?: 'notification' | 'apply' | 'admit-card' | 'city-slip' | 'answer-key' | 'result' | 'calendar' | 'other';
+      date: string;
+      title: string;
+      url?: string;
+      stage?: string;
+      region?: string;
+    }[];
   };
   howToApply?: FactGroup & {
     steps: string[];
