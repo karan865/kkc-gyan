@@ -2,8 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import type { BankQuestion } from '../../site/lib/bank';
 import { isPyq, topicName } from '../../site/lib/bank';
-import { selectQuestionPages } from '../../site/lib/questionPages';
-import { titleWithBrand } from '../../site/lib/brand';
+import { buildQuestionTitles, fitWords, plainMath, selectQuestionPages } from '../../site/lib/questionPages';
 import { routes } from '../../site/lib/routes';
 import { decide } from '../../site/seo/indexing';
 import ContentShell from '../../site/content/ContentShell.astro';
@@ -11,6 +10,7 @@ import RelatedLinks from '../../site/content/RelatedLinks.astro';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const batch = selectQuestionPages(300);
+  const titles = buildQuestionTitles(batch);
   return batch.map((entry, idx) => {
     const related = batch
       .filter((other, oIdx) => oIdx !== idx && other.question.topicId === entry.question.topicId)
@@ -18,7 +18,7 @@ export const getStaticPaths: GetStaticPaths = () => {
       .map((r) => ({ slug: r.slug, text: r.question.questionText }));
     return {
       params: { slug: entry.slug },
-      props: { question: entry.question, related },
+      props: { question: entry.question, related, pageTitle: titles.get(entry.slug)! },
     };
   });
 };
@@ -26,9 +26,10 @@ export const getStaticPaths: GetStaticPaths = () => {
 interface Props {
   question: BankQuestion;
   related: Array<{ slug: string; text: string }>;
+  pageTitle: string;
 }
 
-const { question, related } = Astro.props;
+const { question, related, pageTitle } = Astro.props;
 const cleanText = question.questionText.replace(/\s+/g, ' ').replace(/["'<>]/g, '').trim();
 const shortId = (question._id || '').slice(-4);
 const topic = topicName(question.topicId);
@@ -49,15 +50,23 @@ const subjectLabels: Record<string, string> = {
 const subjectLabel = subjectLabels[question.subjectId] ?? (question.subjectId.startsWith('mains-p2-') ? 'JPSC Mains' : 'Exam Practice');
 const topicDescriptor = topic.length <= 24 ? topic : subjectLabel;
 const h1 = cleanText;
-const title = titleWithBrand(`${subjectLabel} Question ${shortId}`);
-const excerptBudget = Math.max(18, Math.min(42, 140 - topicDescriptor.length - 92));
-let stemExcerpt = '';
-for (const word of cleanText.replace(/[.!?;:]+/g, ',').split(/\s+/)) {
-  const candidate = `${stemExcerpt}${stemExcerpt ? ' ' : ''}${word}`;
-  if (candidate.length > excerptBudget) break;
-  stemExcerpt = candidate;
+// People search the question text itself, so the title and description must lead with it.
+// Whole words only (no mid-word cuts, no "…").
+const plainStem = plainMath(cleanText).replace(/[_]{2,}/g, '___');
+const title = pageTitle;
+const correctText = plainMath(String((question as unknown as Record<string, unknown>)[`option${question.correctAnswer}`] ?? ''));
+const answerPart = ` — Answer: ${fitWords(correctText, 40) || `option ${question.correctAnswer}`}, with explanation.`;
+const stemPart = fitWords(plainStem, 150 - answerPart.length);
+let description = `${stemPart}${answerPart}`.replace(/\s+—/, ' —');
+// Short questions: add the start of this question's own explanation (page-specific, never boilerplate).
+if (description.length < 120) {
+  const expl = plainMath(String(question.explanation ?? ''));
+  const extra = fitWords(expl, 154 - description.length);
+  if (extra) description = `${description} ${extra}${/[.!?]$/.test(extra) ? '' : '.'}`;
 }
-const description = `Solve ${topicDescriptor} question ${shortId}: ${stemExcerpt}; answer option ${question.correctAnswer} is correct, and the explanation shows why for revision.`;
+if (description.length < 120) description = `${description} ${topicDescriptor} practice question.`;
+if (description.length > 155) description = fitWords(description, 155);
+void shortId;
 const decision = decide([[true, 'selective explained question']]);
 const sourceLabel = isPyq(question) ? (question.source || 'Previous Year Question') : 'Practice Question';
 ---

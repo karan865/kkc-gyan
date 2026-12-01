@@ -6,6 +6,7 @@ import { practiceApi } from '../../mobile/services/api/practiceApi';
 import { mockTestApi } from '../../mobile/services/api/mockTestApi';
 import { loadHierarchy, getTopicBySlug, getSubjectBySlug, getQuestionsByIds } from '../../engine/data';
 import { orderQuestionsByIds } from '../lib/setLoader';
+import { routes } from '../lib/routes';
 import { RichText } from './RichText';
 import { Breadcrumb } from './Breadcrumb';
 import { Button } from '@/components/ui/button';
@@ -234,7 +235,7 @@ function PracticeInner() {
       setSelectedOption(null);
       setAnswerResult(null);
     } else {
-      // Test finished: save to sessionStorage and route to /result
+      // Test finished: save to sessionStorage and open the canonical result page.
       const total = questions.length;
       const finalMarks = correctCount * 2;
       const acc = total > 0 ? Math.round((correctCount / total) * 100) : 0;
@@ -260,7 +261,7 @@ function PracticeInner() {
         // Ignored
       }
 
-      window.location.href = '/result';
+      window.location.href = routes.app.result();
     }
   };
 

@@ -21,10 +21,15 @@ function walkHtml(dir, out = []) {
 }
 
 const getMeta = (html, name) => {
+  // Match the content value up to the SAME quote that opened it (an apostrophe inside a
+  // double-quoted value, e.g. "Company's", must not end the value).
   const m =
-    html.match(new RegExp(`<meta\\s+[^>]*name=["']${name}["'][^>]*content=["']([^"']*)["']`, 'i')) ||
-    html.match(new RegExp(`<meta\\s+[^>]*content=["']([^"']*)["'][^>]*name=["']${name}["']`, 'i'));
-  return m?.[1] ?? '';
+    html.match(new RegExp(`<meta\\s+[^>]*name=["']${name}["'][^>]*content=(["'])(.*?)\\1`, 'i')) ||
+    html.match(new RegExp(`<meta\\s+[^>]*content=(["'])(.*?)\\1[^>]*name=["']${name}["']`, 'i'));
+  return (m?.[2] ?? '')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&quot;/g, '"')
+    .replace(/&amp;/g, '&');
 };
 
 const getCanonical = (html) => {

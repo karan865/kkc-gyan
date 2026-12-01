@@ -72,3 +72,61 @@ export function selectQuestionPages(limit = 300): Array<{ question: BankQuestion
 
   return result;
 }
+
+/** Whole-word prefix of `text` that fits in `max` characters (no mid-word cut, no ellipsis). */
+export function fitWords(text: string, max: number): string {
+  let out = '';
+  for (const word of text.split(/\s+/)) {
+    const next = out ? `${out} ${word}` : word;
+    if (next.length > max) break;
+    out = next;
+  }
+  return (out || text.slice(0, max)).replace(/[\s,;:—–-]+$/, '');
+}
+
+/** Question text without generic openers like "Which of the following best explains …". */
+export function questionCore(text: string): string {
+  const clean = plainMath(text).replace(/\s+/g, ' ').replace(/["'<>]/g, '').trim();
+  const core = clean
+    .replace(/^(which|what)\s+(one\s+)?of\s+the\s+following\s+(statements?\s+)?((is|was|are|were|best|most|correctly)\s+)*/i, '')
+    .replace(/^./, (c) => c.toUpperCase());
+  return (core || clean).replace(/[?.!]+$/, '');
+}
+
+/**
+ * Unique <title> per question page (≤ 60 chars): "<question core> – Answer".
+ * When two pages would share a title, both use a longer core (up to 60 chars, no suffix).
+ */
+export function buildQuestionTitles(entries: Array<{ slug: string; question: BankQuestion }>): Map<string, string> {
+  const short = new Map(entries.map((e) => [e.slug, `${fitWords(questionCore(e.question.questionText), 50)} – Answer`]));
+  const counts = new Map<string, number>();
+  for (const t of short.values()) counts.set(t, (counts.get(t) ?? 0) + 1);
+  const out = new Map<string, string>();
+  for (const e of entries) {
+    const t = short.get(e.slug)!;
+    out.set(e.slug, (counts.get(t) ?? 0) > 1 ? fitWords(questionCore(e.question.questionText), 60) : t);
+  }
+  return out;
+}
+
+/** LaTeX → readable plain text for <title>/meta (e.g. "$x + \frac{1}{x}$" → "x + 1/x"). */
+export function plainMath(text: string): string {
+  let s = String(text ?? '');
+  for (let i = 0; i < 3; i++) s = s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '$1/$2');
+  return s
+    .replace(/\\sqrt\{([^{}]*)\}/g, '√$1')
+    .replace(/\\(times|cdot)/g, '×')
+    .replace(/\\div/g, '÷')
+    .replace(/\\(le|leq)\b/g, '≤')
+    .replace(/\\(ge|geq)\b/g, '≥')
+    .replace(/\\pi\b/g, 'π')
+    .replace(/\\theta\b/g, 'θ')
+    .replace(/\\alpha\b/g, 'α')
+    .replace(/\\beta\b/g, 'β')
+    .replace(/\\circ/g, '°')
+    .replace(/\\(left|right)/g, '')
+    .replace(/\\[a-zA-Z]+/g, '')
+    .replace(/[${}\\]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}

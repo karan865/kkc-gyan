@@ -14,6 +14,7 @@ V3 (this plan) makes the site **findable on Google** and **ready for many exams*
 
 ## 2. Read order for every stage
 
+0. **`Docs/seo-safety/01_NEVER_DO.md` and `02_MUST_DO.md`**. These SEO safety rules override anything else. Run `npm run seo:guard` (once it exists) with the other checks.
 1. This file.
 2. The stage file (`Docs/execution-plan/prompts/Sxx_*.md`), completely.
 3. Every file listed under **"Read before coding"** in the stage.
