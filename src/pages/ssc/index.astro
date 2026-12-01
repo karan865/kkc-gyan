@@ -1,0 +1,75 @@
+---
+import { liveExams } from '../../data/exams';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { alternatesFor } from '../../site/i18n';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+const sscExams = liveExams().filter((e) => e.slug.startsWith('ssc'));
+const decision = decide([[sscExams.length > 0, 'no live SSC exams']]);
+
+const title = titleWithBrand('SSC (Staff Selection Commission): Full Form & Exams');
+const h1 = 'SSC (Staff Selection Commission) — Full Form, Exams List & Free Mocks';
+const description = 'SSC full form (Staff Selection Commission), list of SSC exams (CGL, CHSL, MTS, GD, CPO, JE), exam calendar, and free online CBT mock tests.';
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'SSC' },
+];
+---
+
+<ContentShell
+  pageKey="ssc-hub"
+  alternates={alternatesFor('/ssc/', '/hi/ssc/')}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro="SSC stands for Staff Selection Commission (कर्मचारी चयन आयोग), which conducts national-level recruitment exams for Group B and Group C posts across central government ministries. (Note: In some Indian states, SSC also refers to the 10th-class Secondary School Certificate.)"
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8">
+    <h2 class="text-lg font-bold text-[var(--text)] mb-3">SSC Examinations</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      {sscExams.map((exam) => (
+        <a href={routes.examHub(exam.slug)} class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition">
+          <h3 class="text-base font-bold text-[var(--text)]">{exam.name}</h3>
+          <p class="text-xs text-[var(--text-2)] mt-1">{exam.summary}</p>
+          <span class="inline-block mt-2 text-xs font-semibold text-[var(--brand)]">Open {exam.name} →</span>
+        </a>
+      ))}
+      <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)]">
+        <h3 class="text-base font-bold text-[var(--text)]">SSC CHSL, GD, MTS, CPO &amp; JE</h3>
+        <p class="text-xs text-[var(--text-3)] mt-1">Dedicated exam hubs and mock series coming soon.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">Free SSC Preparation on KKC Gyan</h2>
+    <p>
+      Practise SSC CGL Tier 1 full-length CBT mocks, 25-question sectional tests, topic-wise previous-year questions (2023–2024), and daily 10-question quizzes — all free with no registration.
+    </p>
+    <p>
+      You can also use our free browser-based SSC Typing Test simulator (DEST / CHSL) with 20 exam-style passages and our Photo &amp; Signature Resizer to format your application documents to the exact KB limits before submitting your form. All tools run locally in your browser with zero ads or sign-ups, and work offline once installed as a PWA on mobile or desktop.
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'SSC Mock Tests', description: 'Free full-length and sectional SSC mocks', href: '/ssc/mock-test/' },
+      { title: 'SSC Exam Calendar', description: 'Upcoming notification and exam dates', href: '/ssc/exam-calendar/' },
+      { title: 'SSC (हिन्दी)', description: 'SSC क्या है? (हिन्दी में पढ़ें)', href: '/hi/ssc/' },
+    ]}
+  />
+
+  <section class="prose-section">
+    <h2>How to Use This SSC Hub</h2>
+    <p>
+      Start with the exam calendar to track upcoming notification and tier dates, then pick your target exam such as SSC CGL to access topic-wise practice, previous year papers, and full-length mock tests.
+    </p>
+  </section>
+</ContentShell>

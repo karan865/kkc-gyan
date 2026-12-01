@@ -1,0 +1,41 @@
+---
+import { JPSC_CALENDAR } from '../../data/calendars';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+const decision = decide([[JPSC_CALENDAR.length > 0, 'JPSC calendar rows not yet verified']]);
+const title = titleWithBrand('JPSC Exam Calendar 2026-27: Notification & Exam Dates');
+const h1 = 'JPSC Exam Calendar 2026-27 — Notification & Exam Dates';
+const description = 'Official JPSC examination calendar 2026-27 with notification dates, application deadlines, and exam windows.';
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'JPSC', href: '/jpsc/' },
+  { label: 'Exam Calendar' },
+];
+---
+
+<ContentShell
+  pageKey="jpsc-calendar"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro="Official JPSC examination calendar with notification dates, application deadlines, and exam windows."
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text-2)]">
+    Calendar rows are being updated from the latest official JPSC calendar. Check <a href="https://www.jpsc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">jpsc.gov.in</a> for live notices.
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'JPSC Hub', description: 'Syllabus, pattern, and mock tests', href: '/jpsc/' },
+      { title: 'Jharkhand GK', description: '1,000+ bilingual Jharkhand GK questions', href: '/jharkhand-gk/' },
+    ]}
+  />
+</ContentShell>

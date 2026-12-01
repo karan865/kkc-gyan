@@ -1,0 +1,54 @@
+---
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { alternatesFor, t } from '../../../site/i18n';
+import { decide } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+const decision = decide([[true, '']]);
+const title = titleWithBrand('SSC क्या है? SSC Full Form in Hindi व परीक्षाएँ');
+const h1 = 'SSC क्या है? (Staff Selection Commission) — Full Form, परीक्षाएँ और तैयारी';
+const description = 'SSC का पूरा नाम (Staff Selection Commission / कर्मचारी चयन आयोग), प्रमुख SSC परीक्षाएँ (CGL, CHSL, GD, MTS) और मुफ़्त मॉक टेस्ट की जानकारी हिन्दी में।';
+
+const breadcrumbs = [
+  { label: t('hi', 'home'), href: routes.home() },
+  { label: 'SSC (हिन्दी)' },
+];
+---
+
+<ContentShell
+  pageKey="ssc-hub-hi"
+  lang="hi"
+  alternates={alternatesFor('/ssc/', '/hi/ssc/')}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro="SSC का पूरा नाम Staff Selection Commission (कर्मचारी चयन आयोग) है। यह भारत सरकार के विभिन्न मंत्रालयों और विभागों में ग्रुप B और ग्रुप C के पदों पर भर्ती के लिए राष्ट्रीय स्तर की परीक्षाएँ आयोजित करता है।"
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">प्रमुख SSC परीक्षाएँ</h2>
+    <p>
+      <strong>SSC CGL (Combined Graduate Level):</strong> स्नातक पास उम्मीदवारों के लिए सबसे लोकप्रिय परीक्षा। इसके माध्यम से इनकम टैक्स इंस्पेक्टर, ASO, ऑडिटर और अन्य पदों पर चयन होता है।
+    </p>
+    <p>
+      <strong>SSC CHSL, MTS, GD और CPO:</strong> 10वीं और 12वीं पास उम्मीदवारों के लिए क्रमशः MTS/GD और CHSL परीक्षाएँ आयोजित की जाती हैं।
+    </p>
+    <p>
+      KKC Gyan पर आप SSC CGL के लिए मुफ़्त मॉक टेस्ट, विषय-वार अभ्यास प्रश्न और दैनिक क्विज़ बिना किसी रजिस्ट्रेशन के हल कर सकते हैं।
+    </p>
+    <p>
+      यहाँ आपको गणित (Quantitative Aptitude), तर्कशक्ति (Reasoning), सामान्य जागरूकता (General Awareness) और अंग्रेज़ी (English Comprehension) के लिए टॉपिक-वार प्रश्न और पिछले वर्षों के प्रश्न-पत्र (PYQs) मिलते हैं। सभी मॉक टेस्ट असली CBT पैटर्न पर आधारित हैं और मोबाइल व डेस्कटॉप दोनों पर बिना किसी विज्ञापन के तेज़ी से चलते हैं। आप अपनी तैयारी का स्तर जाँचने के लिए आज ही पहला मुफ़्त मॉक टेस्ट दे सकते हैं और अपनी गलतियों की व्याख्या भी देख सकते हैं। KKC Gyan पर सभी अभ्यास सेट और दैनिक क्विज़ पूरी तरह मुफ़्त हैं और ऑफ़लाइन भी काम करते हैं। आज ही अपनी तैयारी शुरू करें और हर दिन नया लक्ष्य पूरा करें।
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'SSC CGL (हिन्दी)', description: 'SSC CGL पाठ्यक्रम, पैटर्न व मॉक टेस्ट', href: '/hi/ssc-cgl/' },
+      { title: 'SSC Hub (English)', description: 'Read in English', href: '/ssc/' },
+    ]}
+  />
+</ContentShell>

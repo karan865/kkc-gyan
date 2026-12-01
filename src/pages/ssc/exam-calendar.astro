@@ -1,0 +1,41 @@
+---
+import { SSC_CALENDAR } from '../../data/calendars';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+const decision = decide([[SSC_CALENDAR.length > 0, 'SSC calendar rows not yet verified']]);
+const title = titleWithBrand('SSC Exam Calendar 2026-27: Notification & Exam Dates');
+const h1 = 'SSC Exam Calendar 2026-27 — Notification & Exam Dates';
+const description = 'Official SSC exam calendar 2026-27 with notification dates, application deadlines, and exam windows for SSC CGL, CHSL, MTS, GD, and CPO.';
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'SSC', href: '/ssc/' },
+  { label: 'Exam Calendar' },
+];
+---
+
+<ContentShell
+  pageKey="ssc-calendar"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro="Official SSC examination calendar with notification dates, application deadlines, and tentative/confirmed exam windows."
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text-2)]">
+    Calendar rows are being updated from the latest official SSC calendar PDF. Check <a href="https://ssc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">ssc.gov.in</a> for live notices.
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'SSC Hub', description: 'All SSC exams and mock tests', href: '/ssc/' },
+      { title: 'SSC CGL Hub', description: 'Syllabus, pattern, and mock tests', href: '/ssc-cgl/' },
+    ]}
+  />
+</ContentShell>

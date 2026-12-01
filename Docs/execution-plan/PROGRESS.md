@@ -23,7 +23,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S15 | /questions/ topic pages + content gaps | partial | 2026-12-01 | d51d06a | Topic pages done; 280 numeric drafts regenerated with 5–6 templates per topic; owner review pending; no generated questions in the bank |
 | S16 | Jharkhand GK hub + Paper 2 re-tag | done | 2026-12-01 | | `jharkhand-gs2.mjs` (454 clones), `bank.ts` dedupe, `/jharkhand-gk/*` |
 | S17 | Hindi pages + SSC translation | partial | 2026-12-01 | | `src/site/i18n/*`, `/hi/[exam]/*`, `/hi/jharkhand-gk/`, `GLOSSARY.md`; waiting on owner approval for Part B SSC translation batches |
-| S18 | Info pages part 2 + /ssc/ hub + calendar | todo | | | |
+| S18 | Info pages part 2 + /ssc/ hub + calendar | done | 2026-12-01 | | `salary.ts`, `SalaryCalculator.tsx`, `/[exam]/salary/`, `/[exam]/how-to-apply/`, `/[exam]/books/`, `/ssc/`, `/hi/ssc/`, `/ssc/exam-calendar/`, `/jpsc/exam-calendar/`, `/mobile-app/` |
 | S19 | Growth features | todo | | | |
 | S20 | New exam playbook (SSC GD first) | todo | | | |
 | S21 | Update pages + calendar ops | todo | | | |

@@ -1,0 +1,61 @@
+---
+import { titleWithBrand } from '../site/lib/brand';
+import { routes } from '../site/lib/routes';
+import { decide } from '../site/seo/indexing';
+import ContentShell from '../site/content/ContentShell.astro';
+import RelatedLinks from '../site/content/RelatedLinks.astro';
+
+const decision = decide([[true, '']]);
+const title = titleWithBrand('KKC Gyan App: Offline Practice & Mock Tests (PWA)');
+const h1 = 'KKC Gyan Mobile App — Install Free Offline PWA';
+const description = 'Install KKC Gyan on your Android or iOS phone as a fast, offline-ready Progressive Web App (PWA) for SSC CGL and JPSC mock tests and daily practice.';
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Mobile App' },
+];
+---
+
+<ContentShell
+  pageKey="mobile-app"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro="Use KKC Gyan on your phone like a native app — install our free Progressive Web App (PWA) in one tap, with offline support and zero ads."
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">How to Install on Android &amp; iOS</h2>
+    <p>
+      <strong>Android (Chrome):</strong> Open KKC Gyan in Chrome, tap the 3-dot menu, and select <em>"Add to Home screen"</em> or <em>"Install app"</em>.
+    </p>
+    <p>
+      <strong>iPhone / iPad (Safari):</strong> Tap the Share button at the bottom of Safari and choose <em>"Add to Home Screen"</em>.
+    </p>
+    <p>
+      Once installed, your practice sets, daily quizzes, and mock test history work offline and stay synced locally on your device.
+    </p>
+    <p>
+      Unlike heavy native apps that take up hundreds of megabytes of storage, the KKC Gyan PWA loads in seconds, uses minimal data, and works smoothly even on budget Android phones. You get full access to topic-wise practice questions, previous-year papers, full-length CBT mock tests, and our daily 10-question quiz.
+    </p>
+    <p>
+      Your progress, bookmarks, and revision queue are stored privately on your own device with no login or registration required. Whenever you are connected to the internet, new daily quizzes and updated question banks sync automatically in the background so you always have fresh material ready for your commute or study breaks. Works on Android, iOS, and desktop browsers with full offline support, instant loading, and zero distracting ads or popups.
+    </p>
+  </section>
+
+  <section class="prose-section">
+    <h2>Built for Low-Data &amp; Offline Revision</h2>
+    <p>
+      Once installed, your bookmarked questions, daily study plan, and recent mock test scores stay accessible on your phone. You can revise weak topics during your commute without needing a constant internet connection.
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'Start Practising', description: 'Open the practice app', href: routes.app.dashboard() },
+      { title: 'Free Mock Tests', description: 'Full-length CBT simulations', href: '/mock-test/' },
+    ]}
+  />
+</ContentShell>

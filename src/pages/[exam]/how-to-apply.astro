@@ -1,0 +1,83 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../data/exams';
+import type { ExamConfig } from '../../data/exams/types';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { examPageDecision } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import ExamSubnav from '../../site/content/ExamSubnav.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const decision = examPageDecision(exam, 'how-to-apply');
+const resizerHref = exam.slug === 'jpsc' ? '/tools/photo-signature-resizer/jpsc/' : '/tools/photo-signature-resizer/ssc/';
+
+const title = titleWithBrand(`How to Apply for ${exam.name} ${exam.cycleYear}: Steps & Photo`);
+const h1 = `How to Apply for ${exam.name} ${exam.cycleYear} — Step-by-Step Registration Guide`;
+const description = `Step-by-step ${exam.name} ${exam.cycleYear} application guide, documents required, fee details, and free photo & signature resizer tool.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'How to Apply' },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="how-to-apply"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Step-by-step registration guide for ${exam.name} ${exam.cycleYear} on the official portal.`}
+  lastUpdated={exam.pageDates?.['how-to-apply'] ?? ''}
+  sourceLabel={exam.howToApply?.source?.label ?? exam.body.name}
+  sourceUrl={exam.howToApply?.source?.url ?? exam.body.officialUrl}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="how-to-apply" />
+
+  {exam.howToApply?.steps && exam.howToApply.steps.length > 0 ? (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Registration Steps</h2>
+      <ol class="list-decimal list-inside space-y-2 text-sm text-[var(--text-2)]">
+        {exam.howToApply.steps.map((s) => <li>{s}</li>)}
+      </ol>
+    </section>
+  ) : (
+    <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text-2)]">
+      Official {exam.name} application steps and fee details will be published here once the {exam.cycleYear} notification is verified.
+    </section>
+  )}
+
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 class="text-base font-bold text-[var(--text)]">Need to resize your photo or signature?</h2>
+      <p class="text-xs text-[var(--text-2)]">Use our free browser-based resizer — your photo never leaves your device.</p>
+    </div>
+    <a href={resizerHref} class="px-4 py-2 rounded-[var(--r-md)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90">
+      Open Photo &amp; Signature Resizer →
+    </a>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: `${exam.name} Eligibility`, description: 'Check age limit and qualification', href: routes.examPage(exam.slug, 'eligibility') },
+      { title: 'Official Portal', description: exam.body.name, href: exam.body.officialUrl },
+    ]}
+  />
+</ContentShell>

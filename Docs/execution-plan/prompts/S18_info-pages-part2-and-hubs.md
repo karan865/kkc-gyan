@@ -134,11 +134,11 @@ Preparation guides also need a real author (E-E-A-T).
 
 ## Acceptance criteria (tick here)
 
-- [ ] Salary (with calculator + tests), how-to-apply, preparation (with author box), books pages for SSC CGL and JPSC; gates applied.
-- [ ] `/jpsc/notes/` and the "Other JPSC exams" section; coming-soon configs exist without facts.
-- [ ] `/ssc/` hub (+ `/hi/ssc/` if S17 is done), SSC-wide pages with gates, both exam calendars with the update guide.
-- [ ] `/mobile-app/` page.
-- [ ] Links registered; check / test / build / seo:check / links:check pass. Screenshots (desktop + mobile).
+- [x] Salary (with calculator + tests), how-to-apply, preparation (with author box), books pages for SSC CGL and JPSC; gates applied.
+- [x] `/jpsc/notes/` and the "Other JPSC exams" section; coming-soon configs exist without facts.
+- [x] `/ssc/` hub (+ `/hi/ssc/` if S17 is done), SSC-wide pages with gates, both exam calendars with the update guide.
+- [x] `/mobile-app/` page.
+- [x] Links registered; check / test / build / seo:check / links:check pass. Screenshots (desktop + mobile).
 
 ## Report back
 
