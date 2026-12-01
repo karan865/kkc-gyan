@@ -3,6 +3,7 @@ import type { GetStaticPaths } from 'astro';
 import { liveExams } from '../../data/exams';
 import type { ExamConfig } from '../../data/exams/types';
 import { titleWithBrand } from '../../site/lib/brand';
+import CommunityCta from '../../site/components/CommunityCta.astro';
 import { routes } from '../../site/lib/routes';
 import { getTopicStats, getQuestions, isPyq } from '../../site/lib/bank';
 import { getExamProse } from '../../site/lib/examProse';
@@ -85,6 +86,7 @@ const h1 = `${exam.name} ${exam.cycleYear}: Exam Pattern, Syllabus, Eligibility 
   lastUpdated={lastUpdated}
 >
   <ExamSubnav exam={exam} current="hub" />
+  <CommunityCta />
 
   <StatPills
     items={[

@@ -1,5 +1,8 @@
 import * as React from 'react';
 import { routes } from '../lib/routes';
+import { ShareButton } from './ShareButton';
+import { CommunityCtaIsland } from './CommunityCtaIsland';
+import { InstallPrompt } from './InstallPrompt';
 import { SiteProviders } from '../providers/SiteProviders';
 import { getSession } from '../../engine/mock';
 import { getMockSessions } from '../../engine/storage';
@@ -431,6 +434,18 @@ function MockResultInner() {
           </Button>
         </div>
       )}
+
+      <ShareButton
+        examName="Mock Test"
+        testName="Full-Length Mock"
+        score={`${sum.totalScore.toFixed(1)}`}
+        accuracy={`${Math.round(sum.accuracy)}%`}
+        time="Mock"
+        pagePath={typeof window !== 'undefined' ? window.location.pathname : '/app/mock/result/'}
+        campaign="mock"
+      />
+      <CommunityCtaIsland />
+      <InstallPrompt afterActivity />
     </div>
   );
 }

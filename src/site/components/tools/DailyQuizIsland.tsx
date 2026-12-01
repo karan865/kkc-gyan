@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { ShareButton } from '../ShareButton';
 import { practiceApi } from '../../../mobile/services/api/practiceApi';
 
 export interface DailyQuizQuestionProp {
@@ -175,6 +176,17 @@ export const DailyQuizIsland: React.FC<Props> = ({
             >
               {copied ? 'Link copied!' : 'Share score'}
             </button>
+          </div>
+          <div className="w-full">
+            <ShareButton
+              examName={examName}
+              testName={`Daily Quiz (${date})`}
+              score={`${correctCount}/${questions.length}`}
+              accuracy={`${Math.round((correctCount / Math.max(1, questions.length)) * 100)}%`}
+              time="Daily"
+              pagePath={typeof window !== 'undefined' ? window.location.pathname : '/daily-quiz/'}
+              campaign="quiz"
+            />
           </div>
         </div>
       )}

@@ -4,6 +4,7 @@ import { routes } from '../site/lib/routes';
 import { decide } from '../site/seo/indexing';
 import ContentShell from '../site/content/ContentShell.astro';
 import RelatedLinks from '../site/content/RelatedLinks.astro';
+import { InstallPrompt } from '../site/components/InstallPrompt';
 
 const decision = decide([[true, '']]);
 const title = titleWithBrand('KKC Gyan App: Offline Practice & Mock Tests (PWA)');
@@ -51,6 +52,8 @@ const breadcrumbs = [
       Once installed, your bookmarked questions, daily study plan, and recent mock test scores stay accessible on your phone. You can revise weak topics during your commute without needing a constant internet connection.
     </p>
   </section>
+
+  <InstallPrompt client:idle alwaysShow />
 
   <RelatedLinks
     items={[

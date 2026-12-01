@@ -13,7 +13,19 @@
 
 /ssc-cgl/daily-quiz/*
   Cache-Control: public, max-age=300, must-revalidate
+
+/embed/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
 /jpsc/daily-quiz/*
   Cache-Control: public, max-age=300, must-revalidate
+
+/embed/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *
 /daily-quiz/*
   Cache-Control: public, max-age=300, must-revalidate
+
+/embed/*
+  ! X-Frame-Options
+  Content-Security-Policy: frame-ancestors *

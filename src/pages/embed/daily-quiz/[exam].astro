@@ -1,0 +1,157 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { BRAND } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getDailyQuiz } from '../../../site/lib/dailyQuiz';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const quiz = getDailyQuiz(exam.slug);
+const questions = quiz.questions.slice(0, 5);
+const canonicalUrl = `${BRAND.siteUrl}${routes.examPage(exam.slug, 'daily-quiz')}`;
+const creditHref = `${routes.examPage(exam.slug, 'daily-quiz')}?utm_source=embed&utm_medium=widget&utm_campaign=daily-quiz`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <link rel="canonical" href={canonicalUrl} />
+    <title>{exam.name} Daily Quiz — {BRAND.name}</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --surface: #f8fafc;
+        --text: #0f172a;
+        --muted: #475569;
+        --border: #e2e8f0;
+        --brand: #6d28d9;
+      }
+      html[data-theme="dark"] {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --border: #334155;
+        --brand: #a78bfa;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 14px;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+      .q-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        margin-bottom: 10px;
+      }
+      .q-title { font-weight: 600; margin: 0 0 8px; }
+      .opts { display: grid; gap: 6px; }
+      .opt {
+        text-align: left;
+        padding: 7px 10px;
+        border-radius: 7px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        cursor: pointer;
+        font-size: 13px;
+      }
+      .opt.correct { border-color: #10b981; background: rgba(16, 185, 129, 0.14); font-weight: 600; }
+      .opt.wrong { border-color: #ef4444; background: rgba(239, 68, 68, 0.14); }
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 12px;
+        color: var(--muted);
+        padding-top: 6px;
+      }
+      .footer a { color: var(--brand); font-weight: 600; text-decoration: none; }
+      .footer a:hover { text-decoration: underline; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong style="font-size:15px;">{exam.name} Daily Quiz ({quiz.date})</strong>
+        <span style="font-size:12px;color:var(--muted);">5 Questions</span>
+      </div>
+
+      {questions.map((q, idx) => {
+        const opts = [q.optionA, q.optionB, q.optionC, q.optionD];
+        const correctIdx = ['A', 'B', 'C', 'D'].indexOf(q.correctAnswer);
+        return (
+          <div class="q-card" data-correct={correctIdx}>
+            <p class="q-title">Q{idx + 1}. {q.questionText}</p>
+            <div class="opts">
+              {opts.map((opt, optIdx) => (
+                <button type="button" class="opt" data-idx={optIdx}>{opt}</button>
+              ))}
+            </div>
+          </div>
+        );
+      })}
+
+      <div class="footer">
+        <span>Daily quiz by <a href={creditHref} target="_blank" rel="noopener">{BRAND.name}</a></span>
+        <a href={creditHref} target="_blank" rel="noopener">Full 10-question quiz →</a>
+      </div>
+    </main>
+
+    <script is:inline>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('theme') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+        document.querySelectorAll('.q-card').forEach(function (card) {
+          var correct = Number(card.getAttribute('data-correct'));
+          var buttons = card.querySelectorAll('.opt');
+          buttons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+              if (card.getAttribute('data-locked') === '1') return;
+              card.setAttribute('data-locked', '1');
+              var chosen = Number(btn.getAttribute('data-idx'));
+              buttons.forEach(function (b) {
+                var idx = Number(b.getAttribute('data-idx'));
+                if (idx === correct) b.classList.add('correct');
+                else if (idx === chosen) b.classList.add('wrong');
+              });
+              postHeight();
+            });
+          });
+        });
+        function postHeight() {
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage(
+              { type: 'kkc-embed-height', height: document.documentElement.scrollHeight },
+              '*'
+            );
+          }
+        }
+        postHeight();
+        window.addEventListener('resize', postHeight);
+      })();
+    </script>
+  </body>
+</html>

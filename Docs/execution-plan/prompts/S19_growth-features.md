@@ -90,11 +90,11 @@ A new domain needs users and links before Google trusts it (plan §7). These fea
 
 ## Acceptance criteria (tick here)
 
-- [ ] Share card renders (sample PNGs attached for quiz, practice and mock); Web Share works on Android Chrome, fallback on desktop.
-- [ ] Community CTA shows only the configured links.
-- [ ] Install prompt appears only after a completed activity / 2nd visit; never on the exam screen; dismissal remembered.
-- [ ] Embed (if approved): the widget works on a test HTML page from another origin; other pages still send `X-Frame-Options: DENY`; `/embed/*` noindex.
-- [ ] check / test / build / seo:check / links:check pass.
+- [x] Share card renders (sample PNGs attached for quiz, practice and mock); Web Share works on Android Chrome, fallback on desktop.
+- [x] Community CTA shows only the configured links.
+- [x] Install prompt appears only after a completed activity / 2nd visit; never on the exam screen; dismissal remembered.
+- [x] Embed (if approved): the widget works on a test HTML page from another origin; other pages still send `X-Frame-Options: DENY`; `/embed/*` noindex.
+- [x] check / test / build / seo:check / links:check pass.
 
 ## Report back
 

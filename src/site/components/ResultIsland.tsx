@@ -1,5 +1,8 @@
 import * as React from 'react';
 import { routes } from '../lib/routes';
+import { ShareButton } from './ShareButton';
+import { CommunityCtaIsland } from './CommunityCtaIsland';
+import { InstallPrompt } from './InstallPrompt';
 import { SiteProviders } from '../providers/SiteProviders';
 import { studyPlanApi } from '../../mobile/services/api/studyPlanApi';
 import { performanceApi } from '../../mobile/services/api/performanceApi';
@@ -363,6 +366,18 @@ function ResultInner() {
           </div>
         </div>
       )}
+
+      <ShareButton
+        examName="Practice"
+        testName={data.topicName || 'Topic Practice'}
+        score={`${data.correctCount}/${data.totalQuestions}`}
+        accuracy={`${data.accuracy}%`}
+        time="Practice"
+        pagePath={typeof window !== 'undefined' ? window.location.pathname : '/app/result/'}
+        campaign="practice"
+      />
+      <CommunityCtaIsland />
+      <InstallPrompt afterActivity />
     </div>
   );
 }
