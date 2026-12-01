@@ -1,0 +1,57 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { PHOTO_PRESETS, type PhotoPreset } from '../../../data/tools/photo';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { decide } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+import { ImageResizer } from '../../../site/components/tools/ImageResizer';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return PHOTO_PRESETS.map((preset) => ({
+    params: { preset: preset.id },
+    props: { preset },
+  }));
+};
+
+interface Props {
+  preset: PhotoPreset;
+}
+
+const { preset } = Astro.props;
+const decision = decide([[preset.verified, 'photo/signature preset not yet verified']]);
+
+const title = titleWithBrand(`${preset.label} Photo & Signature Resizer`);
+const h1 = `${preset.label} Photo & Signature Resizer — Resize to Exact KB`;
+const description = `Resize your ${preset.label} photo (${preset.photo.minKB}–${preset.photo.maxKB} KB) and signature (${preset.signature.minKB}–${preset.signature.maxKB} KB) in your browser.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Photo & Signature Resizer', href: '/tools/photo-signature-resizer/' },
+  { label: preset.id.toUpperCase() },
+];
+---
+
+<ContentShell
+  pageKey={`photo-${preset.id}`}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Resize your ${preset.label} photo and signature in your browser. Always verify exact dimensions and KB limits against the latest official notification.`}
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8">
+    <ImageResizer client:visible preset={preset} />
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'Custom Photo & Signature Resizer', description: 'Enter any custom KB or pixel size', href: '/tools/photo-signature-resizer/' },
+      { title: 'All Tools', description: 'Back to KKC Gyan tools', href: '/tools/' },
+    ]}
+  />
+</ContentShell>

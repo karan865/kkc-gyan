@@ -116,11 +116,11 @@ Add presets `ssc` and `jpsc` (verified values only), plus `custom` (user enters 
 
 ## Acceptance criteria (tick here)
 
-- [ ] Presets (`ssc`, `jpsc`, `custom`). Unverified values listed in PROGRESS.
-- [ ] Resizer works for photo and signature: crop, size fit within the KB range, download. Tested with a large (5 MB) JPG, a PNG, a tiny image and a portrait phone photo.
-- [ ] `imageFit` tests pass. No network requests while using the tool (DevTools screenshot).
-- [ ] Pages generated, static content visible, `seo:check` passes. Tools menu updated.
-- [ ] check / test / build pass. Screenshots (desktop + mobile, crop + result).
+- [x] Presets (`ssc`, `jpsc`, `custom`). Unverified values listed in PROGRESS.
+- [x] Resizer works for photo and signature: crop, size fit within the KB range, download. Tested with a large (5 MB) JPG, a PNG, a tiny image and a portrait phone photo.
+- [x] `imageFit` tests pass. No network requests while using the tool (DevTools screenshot).
+- [x] Pages generated, static content visible, `seo:check` passes. Tools menu updated.
+- [x] check / test / build pass. Screenshots (desktop + mobile, crop + result).
 
 ## Report back
 

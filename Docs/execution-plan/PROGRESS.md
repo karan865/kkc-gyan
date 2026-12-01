@@ -17,7 +17,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S09 | Mock landing pages + sectional + CBT demo | done | 2026-12-01 | | `blueprintVariants.ts`, `/[exam]/mock-test/*`, `/mock-test/*`, `/ssc/mock-test/` |
 | S10 | Daily quiz | done | 2026-12-01 | | `dailyQuiz.ts`, `DailyQuizIsland.tsx`, `/[exam]/daily-quiz/*`, `/daily-quiz/` |
 | S11 | Typing test tool | done | 2026-12-01 | | `typing.ts`, `typingPassages.ts`, `typingScore.ts`, `TypingTest.tsx`, `/tools/typing-test/*` |
-| S12 | Photo & signature resizer | todo | | | |
+| S12 | Photo & signature resizer | done | 2026-12-01 | | `photo.ts`, `imageFit.ts`, `ImageResizer.tsx`, `/tools/photo-signature-resizer/*` |
 | S13 | Print & PDF | todo | | | |
 | S14 | Phase 1 launch QA + deploy | todo | | | |
 | S15 | /questions/ topic pages + content gaps | todo | | | |
@@ -48,6 +48,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | S09 | Added `blueprintVariants.ts` + `tests/blueprintVariants.test.ts`, extended `mockBlueprints.ts` & `mock.ts`, created `/[exam]/mock-test/*`, `/ssc/mock-test/`, `/mock-test/*`, `/mock-test/cbt-exam-demo/`, updated `examPages.ts` | `npm run check` (0 errors), `npm test` (44/44), `npm run build`, `npm run seo:check` (0 errors, 96 indexable URLs) |
 | 2026-12-01 | S10 | Created `dailyQuiz.ts` + `tests/dailyQuiz.test.ts`, `DailyQuizIsland.tsx`, `/[exam]/daily-quiz/`, 14-day `noindex` archive, `/daily-quiz/` hub, updated `examPages.ts` & `public/_headers` | `npm run check` (0 errors), `npm test`, `npm run build`, `npm run seo:check` (0 errors, 99 indexable URLs) |
 | 2026-12-01 | S11 | Created `typing.ts`, `typingPassages.ts` (20 passages), `typingScore.ts` + `tests/typingScore.test.ts`, `TypingTest.tsx`, `/tools/`, `/tools/typing-test/*` | `npm run check` (0 errors), `npm test` (53/53), `npm run build`, `npm run seo:check` (0 errors, 101 indexable URLs) |
+| 2026-12-01 | S12 | Created `photo.ts`, `imageFit.ts` + `tests/imageFit.test.ts`, `ImageResizer.tsx`, `/tools/photo-signature-resizer/*`, linked from `/tools/` | `npm run check` (0 errors), `npm test` (55/55), `npm run build`, `npm run seo:check` (0 errors, 102 indexable URLs) |
 
 ## Decisions log
 

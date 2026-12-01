@@ -1,0 +1,73 @@
+---
+import { PHOTO_PRESETS } from '../../../data/tools/photo';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { decide } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+import { ImageResizer } from '../../../site/components/tools/ImageResizer';
+
+const decision = decide([[true, '']]);
+const title = titleWithBrand('Photo & Signature Resizer for Govt Exams (Free)');
+const h1 = 'Photo & Signature Resizer for Govt Exam Forms';
+const description = 'Resize and compress your exam photo and signature to exact KB and pixel dimensions in your browser — 100% private, no upload required.';
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Photo & Signature Resizer' },
+];
+---
+
+<ContentShell
+  pageKey="photo-resizer-hub"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro="Resize your passport photo and signature to exact KB limits directly in your browser. Your image never leaves your device."
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8">
+    <ImageResizer client:visible />
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Exam Presets</h2>
+    <div class="grid sm:grid-cols-2 gap-4">
+      {PHOTO_PRESETS.map((p) => (
+        <a
+          href={`/tools/photo-signature-resizer/${p.id}/`}
+          class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition"
+        >
+          <h3 class="text-base font-bold text-[var(--text)]">{p.label}</h3>
+          <p class="text-xs text-[var(--text-2)] mt-1">
+            Photo: {p.photo.minKB}–{p.photo.maxKB} KB · Signature: {p.signature.minKB}–{p.signature.maxKB} KB
+          </p>
+          <span class="inline-block mt-2 text-xs font-semibold text-[var(--brand)]">Open Preset →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">How to Use the Photo &amp; Signature Resizer</h2>
+    <p>
+      Select the Photo or Signature tab, enter your target dimensions and KB range (or pick an exam preset above), and choose an image from your device. The tool automatically adjusts JPEG quality and dimensions to fit within the required KB range.
+    </p>
+    <p>
+      For signatures, use black or dark blue ink on plain white paper and toggle "Clean background" to whiten the paper and sharpen the ink. Always verify the exact KB and pixel requirements in your official exam notification before uploading.
+    </p>
+    <p>
+      Common reasons exam forms reject uploads include blurry or cropped faces, dark shadows behind the head, signatures written on ruled paper, or files exceeding the maximum KB limit. Because this tool runs 100% locally in your browser using the HTML5 Canvas API, your personal photos and signatures are never uploaded to any server.
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'SSC Typing Test', description: 'Free online DEST & CHSL typing practice', href: '/tools/typing-test/' },
+      { title: 'All Tools', description: 'Back to KKC Gyan tools', href: '/tools/' },
+    ]}
+  />
+</ContentShell>
