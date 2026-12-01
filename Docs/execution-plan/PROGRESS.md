@@ -28,10 +28,10 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S20 | New exam playbook (SSC GD first) | todo | | | |
 | S21 | Update pages + calendar ops | done | 2026-12-01 | | `/[exam]/[update]/` (`notification`, `admit-card`, `answer-key`, `result`), `UPDATING.md`, stale protection, hub Latest Updates box |
 | S22 | Marks calculator | done | 2026-12-01 | | `responseSheet/ssc-cgl.ts`, `MarksCalculator.tsx`, `/tools/marks-calculator/*`, fixture tests (upload mode; URL mode skipped) |
-| S23 | Weekly live mock + leaderboard (optional) | todo | | | |
+| S23 | Weekly live mock + leaderboard (optional) | deferred (owner decision) | 2026-12-01 | | Deferred by owner |
 | S24 | Current affairs | done | 2026-12-01 | | `data-src/current-affairs/2026-11.json` (12 sourced MCQs), `currentAffairs.ts`, `/current-affairs/`, `/current-affairs/[month]/` |
 | S25 | Selective question pages | done | 2026-12-01 | | `questionPages.ts`, `/q/[slug]/` (300 pages), `questionPages.test.ts` |
-| S26 | Optional progress sync | todo | | | |
+| S26 | Optional progress sync | deferred (owner decision) | 2026-12-01 | | Deferred by owner |
 
 ## Progress log
 

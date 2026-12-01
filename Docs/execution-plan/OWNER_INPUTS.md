@@ -43,6 +43,6 @@ Put files in `Docs/execution-plan/sources/<exam>/` (e.g. `sources/ssc-cgl/notice
 | Embeddable quiz widget (allows framing of `/embed/*` only) | TBD | S19 |
 | Additive engine change for new exam blueprints | TBD | S20 |
 | Cloudflare Pages Function for the marks calculator (fetches official response sheets) | TBD | S22 |
-| Cloudflare D1 database for the weekly live mock leaderboard | TBD | S23 |
+| Cloudflare D1 database for the weekly live mock leaderboard | deferred (owner decision) | S23 |
 | Who writes/approves monthly current affairs | TBD | S24 |
-| Optional anonymous progress sync (Cloudflare KV) | TBD | S26 |
+| Optional anonymous progress sync (Cloudflare KV) | deferred (owner decision) | S26 |
