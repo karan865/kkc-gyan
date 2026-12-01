@@ -9,10 +9,10 @@ This folder turns `Docs/Keyword-research/WEBSITE_ARCHITECTURE_AND_TRAFFIC_PLAN.m
 
 ```text
 Read these files fully, in this order, then execute the stage completely:
-1. MrMatch Backlinks - files/Docs/execution-plan/00_RULES_FOR_ANTIGRAVITY.md
-2. MrMatch Backlinks - files/Docs/execution-plan/prompts/S01_brand-domain-config.md
+1. mrmatch-backlinks-files/Docs/execution-plan/00_RULES_FOR_ANTIGRAVITY.md
+2. mrmatch-backlinks-files/Docs/execution-plan/prompts/S01_brand-domain-config.md
 Follow every rule. Tick the acceptance checkboxes inside the stage file, update
-MrMatch Backlinks - files/Docs/execution-plan/PROGRESS.md, then stop and send me the stage report.
+mrmatch-backlinks-files/Docs/execution-plan/PROGRESS.md, then stop and send me the stage report.
 Do not start the next stage.
 ```
 

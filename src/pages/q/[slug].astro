@@ -78,7 +78,7 @@ const sourceLabel = isPyq(question) ? (question.source || 'Previous Year Questio
       <ul>
         {related.map((r) => (
           <li>
-            <a href={`/q/${r.slug}/`}>{r.text.slice(0, 95)}…</a>
+            <a href={`/q/${r.slug}/`} class="text-[var(--brand)] underline underline-offset-2 hover:no-underline">{r.text.slice(0, 95)}…</a>
           </li>
         ))}
       </ul>

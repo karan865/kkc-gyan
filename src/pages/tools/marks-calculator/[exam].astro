@@ -27,6 +27,9 @@ const isSupported = exam.slug === 'ssc-cgl';
 const decision = decide([
   [exam.status === 'live', 'exam live'],
   [isSupported, 'parser fixture verified'],
+  // The only fixture so far is a synthetic HTML file, not a real official response sheet.
+  // Keep the page noindex until a real (anonymised) response sheet is added as a fixture and passes.
+  [false, 'parser tested only on a synthetic fixture — needs a real official response sheet'],
 ]);
 
 const title = titleWithBrand(`${exam.name} Marks Calculator — Check Response Sheet Score`);

@@ -1,17 +1,12 @@
 ---
-import { getSiteStats } from '../../engine/insights';
+import { getTotalQuestions } from '../lib/siteData';
 import { LogoMark } from '../components/LogoMark';
 import { BRAND } from '../lib/brand';
 import { routes } from '../lib/routes';
 import CommunityCta from '../components/CommunityCta.astro';
 
-let totalQuestions = 4568;
-try {
-  const stats = await getSiteStats();
-  if (stats.totalQuestions) totalQuestions = stats.totalQuestions;
-} catch {
-  // build-time fallback
-}
+// Read at build time from public/data/manifest.json (the engine fetch is not available during the build)
+const totalQuestions = getTotalQuestions();
 ---
 
 <footer class="site-footer bg-[#14112e] text-slate-300 pt-14 pb-8 relative">

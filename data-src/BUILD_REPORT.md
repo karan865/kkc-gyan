@@ -1,6 +1,6 @@
 # Data Build Report
 
-- **Built at:** 2026-12-01T18:05:05.870Z
+- **Built at:** 2026-12-01T18:46:03.558Z
 - **Content version hash:** `cb1c8f903af9`
 - **Total valid unique questions:** **5022**
 - **Bilingual (Hindi) coverage:** 1892 / 5022 (37.7%)

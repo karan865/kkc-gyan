@@ -603,7 +603,7 @@ function SettingsInner() {
 
         {/* Footer info */}
         <p className="text-sm text-[var(--text-3)] text-center pt-2">
-          KKC Gyan · 4,568 bilingual questions · data version 15333c1127f4 · Independent exam-prep simulation, not affiliated with SSC or JPSC.
+          KKC Gyan · Independent exam-prep simulation, not affiliated with SSC or JPSC.
         </p>
       </div>
 

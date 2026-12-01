@@ -2,9 +2,9 @@
 import { JHARKHAND_TOPICS } from '../../../data/jharkhandTopics';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
-import { getQuestions } from '../../../site/lib/bank';
+import { getQuestions, isExplained } from '../../../site/lib/bank';
 import { alternatesFor, t } from '../../../site/i18n';
-import { decide } from '../../../site/seo/indexing';
+import { decide, THRESHOLDS } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
 
@@ -14,6 +14,12 @@ const decision = decide([[allJhQs.length >= 100, 'Jharkhand GK Hindi bank too sm
 const title = titleWithBrand(`झारखंड सामान्य ज्ञान (GK): ${allJhQs.length}+ प्रश्न उत्तर सहित`);
 const h1 = `झारखंड सामान्य ज्ञान (Jharkhand GK) — ${allJhQs.length}+ प्रश्न हिन्दी में`;
 const description = `JPSC, JSSC CGL और झारखंड पुलिस के लिए ${allJhQs.length}+ झारखंड GK प्रश्न उत्तर और व्याख्या सहित हिन्दी में।`;
+
+// Link only topics whose (English) topic page passes its index gate
+const liveTopic = (subjectIds: string[]) => {
+  const qs = getQuestions({ exam: 'jpsc', dedupeClones: false }).filter((q) => subjectIds.includes(q.subjectId));
+  return qs.length >= THRESHOLDS.topicMinQuestions && qs.filter((q) => isExplained(q)).length >= THRESHOLDS.topicMinExplained;
+};
 
 const breadcrumbs = [
   { label: t('hi', 'home'), href: routes.home() },
@@ -35,15 +41,22 @@ const breadcrumbs = [
   lastUpdated="2026-12-01"
 >
   <section class="mb-8 grid sm:grid-cols-2 gap-3">
-    {JHARKHAND_TOPICS.map((topic) => (
-      <a
-        href={`/jharkhand-gk/${topic.slug}/`}
-        class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition"
-      >
-        <h2 class="text-sm font-bold text-[var(--text)]">{topic.title}</h2>
-        <p class="text-xs text-[var(--text-2)] mt-1">{topic.description}</p>
-      </a>
-    ))}
+    {JHARKHAND_TOPICS.map((topic) =>
+      liveTopic(topic.subjectIds) ? (
+        <a
+          href={`/jharkhand-gk/${topic.slug}/`}
+          class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition"
+        >
+          <h2 class="text-sm font-bold text-[var(--text)]">{topic.title}</h2>
+          <p class="text-xs text-[var(--text-2)] mt-1">{topic.description}</p>
+        </a>
+      ) : (
+        <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] opacity-70" aria-disabled="true">
+          <h2 class="text-sm font-bold text-[var(--text)]">{topic.title} <span class="text-xs font-semibold text-[var(--brand)]">· जल्द आ रहा है</span></h2>
+          <p class="text-xs text-[var(--text-2)] mt-1">{topic.description}</p>
+        </div>
+      ),
+    )}
   </section>
 
   <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">

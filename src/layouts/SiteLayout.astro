@@ -10,6 +10,8 @@ import { SiteHeader } from '../site/layout/SiteHeader';
 import SiteFooter from '../site/layout/SiteFooter.astro';
 import Breadcrumbs, { type BreadcrumbItem } from '../site/components/Breadcrumbs.astro';
 import { BRAND } from '../site/lib/brand';
+import { alternatesFor, hindiTwinPath } from '../site/i18n';
+import { liveExams } from '../data/exams';
 
 interface AlternateLink {
   hreflang: 'en' | 'hi' | 'x-default';
@@ -39,7 +41,7 @@ const {
   canonical,
   noindex = false,
   lang = 'en',
-  alternates = [],
+  alternates: alternatesProp = [],
   ogImage = '/og-image.png',
   ogType = 'website',
   breadcrumbs = [],
@@ -52,6 +54,9 @@ const {
 
 const rawPath = Astro.url.pathname;
 const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+// English pages that have a Hindi twin get hreflang links automatically (both directions are required).
+const hiTwin = lang === 'en' && alternatesProp.length === 0 ? hindiTwinPath(normalizedPath, liveExams().map((e) => e.slug)) : null;
+const alternates = hiTwin ? alternatesFor(normalizedPath, hiTwin, BRAND.siteUrl) : alternatesProp;
 const canonicalUrl = canonical
   ? canonical.endsWith('/')
     ? canonical

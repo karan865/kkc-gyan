@@ -2,8 +2,8 @@
 import { JHARKHAND_TOPICS } from '../../data/jharkhandTopics';
 import { titleWithBrand } from '../../site/lib/brand';
 import { routes } from '../../site/lib/routes';
-import { getQuestions, getSample } from '../../site/lib/bank';
-import { decide } from '../../site/seo/indexing';
+import { getQuestions, getSample, isExplained } from '../../site/lib/bank';
+import { decide, THRESHOLDS } from '../../site/seo/indexing';
 import ContentShell from '../../site/content/ContentShell.astro';
 import QuestionPreviewList from '../../site/content/QuestionPreviewList.astro';
 import RelatedLinks from '../../site/content/RelatedLinks.astro';
@@ -16,7 +16,10 @@ const topicCards = JHARKHAND_TOPICS.map((t) => {
   const qs = getQuestions({ exam: 'jpsc', dedupeClones: false }).filter((q) =>
     t.subjectIds.includes(q.subjectId),
   );
-  return { ...t, count: qs.length };
+  const explained = qs.filter((q) => isExplained(q)).length;
+  // Same gate as the topic page: only link topics that are indexable; others show "Coming soon"
+  const live = qs.length >= THRESHOLDS.topicMinQuestions && explained >= THRESHOLDS.topicMinExplained;
+  return { ...t, count: qs.length, live };
 });
 
 const samples = getSample({ exam: 'jpsc', subject: 'prelims-gs1-jharkhand', explainedOnly: true }, 10, 'jh-hub');
@@ -53,18 +56,25 @@ const breadcrumbs = [
   <section class="mb-8">
     <h2 class="text-lg font-bold text-[var(--text)] mb-3">Jharkhand GK Topics</h2>
     <div class="grid sm:grid-cols-2 gap-3">
-      {topicCards.map((t) => (
-        <a
-          href={`/jharkhand-gk/${t.slug}/`}
-          class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition"
-        >
+      {topicCards.map((t) =>
+        t.live ? (
+          <a href={`/jharkhand-gk/${t.slug}/`} class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition">
           <div class="flex items-center justify-between gap-2">
             <h3 class="text-sm font-bold text-[var(--text)]">{t.title}</h3>
             <span class="text-xs font-semibold text-[var(--brand)]">{t.count} Qs</span>
           </div>
           <p class="text-xs text-[var(--text-2)] mt-1">{t.description}</p>
-        </a>
-      ))}
+          </a>
+        ) : (
+          <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] transition opacity-70" aria-disabled="true">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-[var(--text)]">{t.title}</h3>
+            <span class="text-xs font-semibold text-[var(--brand)]">Coming soon</span>
+          </div>
+          <p class="text-xs text-[var(--text-2)] mt-1">{t.description}</p>
+          </div>
+        ),
+      )}
     </div>
   </section>
 

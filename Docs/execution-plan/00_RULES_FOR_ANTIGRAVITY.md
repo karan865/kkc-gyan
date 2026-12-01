@@ -8,7 +8,7 @@ V3 (this plan) makes the site **findable on Google** and **ready for many exams*
 
 ## 1. Workspace and paths
 
-- The workspace root contains `MrMatch Backlinks - files/`. **All paths in the stage files are relative to `MrMatch Backlinks - files/`** unless they start with `MrMatch Backlinks - files/`.
+- The workspace root contains `mrmatch-backlinks-files/`. **All paths in the stage files are relative to `mrmatch-backlinks-files/`** unless they start with `mrmatch-backlinks-files/`.
 - Package scripts: `npm run dev`, `npm run build` (runs `build:data` first), `npm run preview`, `npm test` (vitest), `npm run check` (astro check + tsc). For the dev server use `npx astro dev --background` (see `AGENTS.md`).
 - Astro docs: https://docs.astro.build. Check them when touching routing, content collections, endpoints or i18n.
 
@@ -22,7 +22,7 @@ V3 (this plan) makes the site **findable on Google** and **ready for many exams*
 
 ## 3. Never touch
 
-- `../mobile/` and `../backend/` (outside `MrMatch Backlinks - files/`): read only.
+- `../mobile/` and `../backend/` (outside `mrmatch-backlinks-files/`): read only.
 - `Docs/00_*` … `Docs/06_*`, `Docs/website/*` (unless a stage explicitly says to add a note), `Docs/Keyword-research/all Exported keywords/`.
 - Files under `Docs/execution-plan/prompts/` other than **ticking checkboxes** in the current stage file.
 
