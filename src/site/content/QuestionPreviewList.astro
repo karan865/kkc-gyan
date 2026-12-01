@@ -7,15 +7,16 @@ interface Props {
   questions: BankQuestion[];
   setId?: string;
   lang?: 'en' | 'hi';
+  startIndex?: number;
 }
 
-const { questions, setId, lang = 'en' } = Astro.props;
+const { questions, setId, lang = 'en', startIndex = 1 } = Astro.props;
 ---
 
 {questions.length > 0 && (
   <div class="space-y-4">
     {questions.map((q, idx) => (
-      <QuestionPreview q={q} index={idx + 1} lang={lang} />
+      <QuestionPreview q={q} index={startIndex + idx} lang={lang} />
     ))}
     {setId && (
       <div class="pt-2">

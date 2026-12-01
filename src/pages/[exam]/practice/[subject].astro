@@ -11,6 +11,7 @@ import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
 import StatPills from '../../../site/content/StatPills.astro';
 import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
+import { PrintButton } from '../../../site/components/PrintButton';
 import CtaPanel from '../../../site/content/CtaPanel.astro';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
 
@@ -139,6 +140,9 @@ const relatedLinks = [
         >
           Practise these 10 →
         </a>
+      </div>
+      <div class="mb-4">
+        <PrintButton client:idle label={`${exam.name} ${subjectEntry.label}`} />
       </div>
       <QuestionPreviewList questions={sampleQs} />
     </section>

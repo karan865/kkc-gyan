@@ -1,0 +1,219 @@
+/* =====================================================================
+   PRINT STYLESHEET (S13)
+   Imported in SiteLayout after the colour layers. Only active for print.
+   Goal: a clean A4 "Save as PDF" with no server and no PDF library.
+   ===================================================================== */
+
+/* The fixed footer line is hidden on screen, shown only when printing. */
+.print-footer {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  /* ---- Force light, black-on-white (dark theme must print as light) ---- */
+  :root,
+  [data-theme="dark"] {
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #ffffff;
+    --surface-3: #ffffff;
+    --border: #999999;
+    --border-strong: #666666;
+    --text: #000000;
+    --text-2: #1a1a1a;
+    --text-3: #555555;
+    --brand: #000000;
+    --brand-hover: #000000;
+    --brand-50: #ffffff;
+    --brand-100: #ffffff;
+    --brand-200: #ffffff;
+    --cta: #000000;
+    --navy: #000000;
+    --grad-brand: none;
+    --grad-cta: none;
+  }
+
+  html,
+  body,
+  body.site {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 11pt;
+    line-height: 1.45;
+    overflow: visible;
+    padding-bottom: 16pt;
+  }
+
+  /* ---- Hide site chrome, subnav, buttons and interactive controls ---- */
+  .site-header,
+  .site-footer,
+  .print-hide {
+    display: none !important;
+  }
+
+  /* Exam section subnav (ExamSubnav renders nav[aria-label$="sections"]) */
+  nav[aria-label$="sections"] {
+    display: none !important;
+  }
+
+  /* Buttons (print controls, island buttons, etc.) */
+  button {
+    display: none !important;
+  }
+
+  /* Cookie / storage / install banners */
+  aside[aria-label="Storage status warning"] {
+    display: none !important;
+  }
+
+  /* ---- Keep a small text breadcrumb ---- */
+  nav[aria-label="Breadcrumb"] {
+    margin-bottom: 6pt !important;
+    font-size: 8pt !important;
+    color: #555555 !important;
+  }
+  nav[aria-label="Breadcrumb"] svg {
+    display: none !important;
+  }
+
+  /* ---- Links: plain text, no URL expansion (source link is the exception) ---- */
+  a,
+  a[href] {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
+  a[href]::after {
+    content: "" !important;
+  }
+  a.print-source-link[href]::after {
+    content: " (" attr(href) ")" !important;
+    font-size: 8pt;
+    color: #555555;
+  }
+
+  /* ---- Main / content header ---- */
+  main {
+    padding: 0 !important;
+  }
+  main > header {
+    background: #ffffff !important;
+    border-bottom: 0.5pt solid #999999 !important;
+    padding: 0 0 6pt 0 !important;
+    margin-bottom: 8pt;
+  }
+  h1 strong {
+    color: #000000 !important;
+    background: none !important;
+    -webkit-background-clip: border-box !important;
+    background-clip: border-box !important;
+  }
+
+  /* Headings should not be orphaned at a page bottom */
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  /* ---- Tables: full width, borders, repeat header row on each page ---- */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 9.5pt;
+  }
+  thead {
+    display: table-header-group;
+  }
+  th,
+  td {
+    border: 0.5pt solid #666666 !important;
+    padding: 3pt 5pt !important;
+    text-align: left;
+  }
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* ---- Question preview cards ---- */
+  article {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    border: 0.5pt solid #999999 !important;
+    background: #ffffff !important;
+    margin-bottom: 8pt;
+    padding: 6pt 8pt;
+  }
+  article ul {
+    display: block !important;
+  }
+  article li {
+    border: 0.5pt solid #bbbbbb !important;
+    background: #ffffff !important;
+    margin-bottom: 2pt;
+  }
+  article details {
+    border: none !important;
+    padding: 0 !important;
+  }
+
+  /* ---- Answer visibility controlled by the selected print mode ---- */
+  /* "Questions only" and "Answer key at the end": hide the answer toggles */
+  html[data-print-mode="questions"] article details,
+  html[data-print-mode="key"] article details {
+    display: none !important;
+  }
+  /* The on-page answer key & explanations block is hidden in questions/key modes
+     (the PrintButton builds its own compact key in "key" mode). */
+  html[data-print-mode="questions"] .answer-key-block,
+  html[data-print-mode="key"] .answer-key-block {
+    display: none !important;
+  }
+  /* "Questions + answers": reveal the (opened) details content */
+  html[data-print-mode="answers"] article details > * {
+    display: block !important;
+  }
+  /* Without a mode (plain Ctrl+P), show answers as open for a useful PDF */
+  html:not([data-print-mode]) article details > * {
+    display: block !important;
+  }
+
+  /* ---- Answer key table, printed at the end in "key" mode ---- */
+  #print-answer-key {
+    display: none !important;
+  }
+  html[data-print-mode="key"] #print-answer-key {
+    display: block !important;
+    margin-top: 12pt;
+    break-before: page;
+    page-break-before: always;
+  }
+  #print-answer-key h2 {
+    font-size: 13pt;
+    margin-bottom: 6pt;
+  }
+  #print-answer-key table {
+    width: auto !important;
+    min-width: 55%;
+  }
+
+  /* ---- Fixed footer line repeated on every printed page ---- */
+  .print-footer {
+    display: block !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    font-size: 7.5pt;
+    color: #555555;
+    background: #ffffff;
+    border-top: 0.5pt solid #999999;
+    padding-top: 2pt;
+  }
+}

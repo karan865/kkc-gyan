@@ -18,7 +18,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S10 | Daily quiz | done | 2026-12-01 | | `dailyQuiz.ts`, `DailyQuizIsland.tsx`, `/[exam]/daily-quiz/*`, `/daily-quiz/` |
 | S11 | Typing test tool | done | 2026-12-01 | | `typing.ts`, `typingPassages.ts`, `typingScore.ts`, `TypingTest.tsx`, `/tools/typing-test/*` |
 | S12 | Photo & signature resizer | done | 2026-12-01 | | `photo.ts`, `imageFit.ts`, `ImageResizer.tsx`, `/tools/photo-signature-resizer/*` |
-| S13 | Print & PDF | todo | | | |
+| S13 | Print & PDF | done | 2026-12-01 | | `print.css`, `PrintButton.tsx`, `samplePaper.ts`, `/[exam]/mock-test/sample-paper/` |
 | S14 | Phase 1 launch QA + deploy | todo | | | |
 | S15 | /questions/ topic pages + content gaps | todo | | | |
 | S16 | Jharkhand GK hub + Paper 2 re-tag | todo | | | |
@@ -49,6 +49,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | S10 | Created `dailyQuiz.ts` + `tests/dailyQuiz.test.ts`, `DailyQuizIsland.tsx`, `/[exam]/daily-quiz/`, 14-day `noindex` archive, `/daily-quiz/` hub, updated `examPages.ts` & `public/_headers` | `npm run check` (0 errors), `npm test`, `npm run build`, `npm run seo:check` (0 errors, 99 indexable URLs) |
 | 2026-12-01 | S11 | Created `typing.ts`, `typingPassages.ts` (20 passages), `typingScore.ts` + `tests/typingScore.test.ts`, `TypingTest.tsx`, `/tools/`, `/tools/typing-test/*` | `npm run check` (0 errors), `npm test` (53/53), `npm run build`, `npm run seo:check` (0 errors, 101 indexable URLs) |
 | 2026-12-01 | S12 | Created `photo.ts`, `imageFit.ts` + `tests/imageFit.test.ts`, `ImageResizer.tsx`, `/tools/photo-signature-resizer/*`, linked from `/tools/` | `npm run check` (0 errors), `npm test` (55/55), `npm run build`, `npm run seo:check` (0 errors, 102 indexable URLs) |
+| 2026-12-01 | S13 | Added `print.css`, `PrintButton.tsx` (3 modes), `samplePaper.ts` + `tests/samplePaper.test.ts`, `SamplePaperView.astro`, `/[exam]/mock-test/sample-paper/` | `npm run check` (0 errors), `npm test`, `npm run build`, `npm run seo:check` (0 errors, 105 indexable URLs) |
 
 ## Decisions log
 

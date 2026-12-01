@@ -1,5 +1,6 @@
 import { EXAMS } from '../../data/exams';
 import { getPyqYears, getQuestions, getSample } from './bank';
+import { buildSamplePaper, samplePaperSetId } from './samplePaper';
 
 export interface QuestionSet {
   id: string;
@@ -62,6 +63,23 @@ export function getAllQuestionSets(): QuestionSet[] {
             subjectHints: [subjectSlug],
           });
         }
+      }
+    }
+
+    // 3. Sample paper sets per mock paper (full-mock blueprint quotas)
+    for (const stage of exam.pattern.stages) {
+      for (const paper of stage.papers) {
+        if (!paper.mockBlueprint) continue;
+        const sample = buildSamplePaper(exam.slug, paper.slug);
+        if (sample.totalQuestions === 0) continue;
+        sets.push({
+          id: samplePaperSetId(exam.slug, paper.slug),
+          title: `${exam.name} ${paper.name} — Sample Paper`,
+          exam: exam.slug,
+          kind: 'paper',
+          questionIds: sample.sections.flatMap((s) => s.questions.map((q) => q._id)),
+          subjectHints: sample.sections.map((s) => s.subjectSlug),
+        });
       }
     }
   }

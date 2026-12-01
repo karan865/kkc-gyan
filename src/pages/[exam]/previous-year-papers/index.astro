@@ -53,6 +53,7 @@ const breadcrumbs = [
 const relatedLinks = [
   { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
   { title: `${exam.name} Syllabus`, description: 'Topic-wise syllabus with PYQ weightage', href: routes.examPage(exam.slug, 'syllabus') },
+  { title: `${exam.name} Sample Paper`, description: 'Printable sample paper with answer key', href: routes.samplePaper(exam.slug) },
   { title: `Start ${exam.name} Mock Test`, description: 'Timed full-length CBT simulation', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }) },
 ];
 ---
@@ -106,6 +107,22 @@ const relatedLinks = [
         </div>
       ))}
     </div>
+  </section>
+
+  {/* Sample paper (print / PDF) */}
+  <section class="mb-8">
+    <a
+      href={routes.samplePaper(exam.slug)}
+      class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--brand)] flex flex-wrap items-center justify-between gap-3 transition"
+    >
+      <div>
+        <h2 class="text-base font-bold text-[var(--text)]">{exam.name} Sample Paper (with Answer Key)</h2>
+        <p class="text-xs text-[var(--text-2)] mt-0.5">
+          A printable model paper with answers and explanations — save it as a PDF.
+        </p>
+      </div>
+      <span class="text-xs font-semibold text-[var(--brand)]">Open Sample Paper →</span>
+    </a>
   </section>
 
   {exam.slug === 'jpsc' && (

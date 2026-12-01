@@ -1,0 +1,89 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../../data/exams';
+import type { ExamConfig } from '../../../../data/exams/types';
+import { titleWithBrand } from '../../../../site/lib/brand';
+import { routes } from '../../../../site/lib/routes';
+import { decide } from '../../../../site/seo/indexing';
+import {
+  buildSamplePaper,
+  examMockPapers,
+  primaryMockPaperSlug,
+} from '../../../../site/lib/samplePaper';
+import ContentShell from '../../../../site/content/ContentShell.astro';
+import ExamSubnav from '../../../../site/content/ExamSubnav.astro';
+import SamplePaperView from '../../../../site/content/SamplePaperView.astro';
+import RelatedLinks from '../../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const paths: { params: { exam: string; paper: string }; props: { exam: ExamConfig; paperSlug: string } }[] = [];
+  for (const exam of liveExams()) {
+    const primary = primaryMockPaperSlug(exam);
+    for (const paper of examMockPapers(exam)) {
+      if (paper.slug === primary) continue;
+      paths.push({
+        params: { exam: exam.slug, paper: paper.slug },
+        props: { exam, paperSlug: paper.slug },
+      });
+    }
+  }
+  return paths;
+};
+
+interface Props {
+  exam: ExamConfig;
+  paperSlug: string;
+}
+
+const { exam, paperSlug } = Astro.props;
+const built = buildSamplePaper(exam.slug, paperSlug);
+
+const PAPER_LABELS: Record<string, string> = {
+  'tier-1': 'Tier 1',
+  'paper-1': 'Paper 1',
+  'paper-2': 'Paper 2',
+};
+const paperLabel = PAPER_LABELS[paperSlug] ?? paperSlug;
+
+const decision = decide([
+  [exam.status === 'live', 'exam not live'],
+  [built.totalQuestions > 0, 'no explained questions in bank'],
+]);
+
+const title = titleWithBrand(`${exam.name} Sample Paper (${paperLabel}) with Answer Key`);
+const h1 = `${exam.name} Sample Paper (${paperLabel}) with Answer Key — Free PDF`;
+const description = `Free ${exam.name} ${paperLabel} sample paper with answer key and step-by-step explanations. Print or save as PDF, then attempt it as a timed CBT mock.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Mock Tests', href: routes.examPage(exam.slug, 'mock-test') },
+  { label: 'Sample Paper', href: routes.samplePaper(exam.slug) },
+  { label: paperLabel },
+];
+
+const relatedLinks = [
+  { title: `${exam.name} Mock Tests`, description: 'Full-length and sectional CBT mocks', href: routes.examPage(exam.slug, 'mock-test') },
+  { title: `${exam.name} Syllabus`, description: 'Topic-wise syllabus with PYQ weightage', href: routes.examPage(exam.slug, 'syllabus') },
+  { title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="mock-test"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`A complete ${exam.name} ${paperLabel} sample paper built from our free question bank, with a full answer key and explanations. Use the print button to save a clean PDF, or attempt it online as a timed mock.`}
+  lastUpdated={exam.pageDates?.['mock-test'] ?? ''}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="mock-test" />
+
+  <SamplePaperView exam={exam} paperSlug={paperSlug} />
+
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>

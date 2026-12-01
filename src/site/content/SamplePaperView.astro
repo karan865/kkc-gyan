@@ -1,0 +1,172 @@
+---
+import type { ExamConfig } from '../../data/exams/types';
+import { routes } from '../lib/routes';
+import { getPaperConfig } from '../lib/paperConfig';
+import { buildSamplePaper, samplePaperSetId } from '../lib/samplePaper';
+import { renderMath } from '../lib/bank';
+import QuestionPreviewList from './QuestionPreviewList.astro';
+import { PrintButton } from '../components/PrintButton';
+
+interface Props {
+  exam: ExamConfig;
+  paperSlug: string;
+}
+
+const { exam, paperSlug } = Astro.props;
+
+const paper = buildSamplePaper(exam.slug, paperSlug);
+const config = getPaperConfig(exam.slug, paperSlug);
+const setId = samplePaperSetId(exam.slug, paperSlug);
+
+const PAPER_LABELS: Record<string, string> = {
+  'tier-1': 'Tier 1',
+  'paper-1': 'Paper 1',
+  'paper-2': 'Paper 2',
+};
+const paperLabel = PAPER_LABELS[paperSlug] ?? paperSlug;
+
+const mockHref = routes.app.mockInstructions({ examSlug: exam.slug, paperSlug });
+const practiseHref = routes.app.practice({ set: setId });
+
+// Running question number across sections (continuous, like a real paper).
+let runningIndex = 1;
+const sectionsWithIndex = paper.sections.map((section) => {
+  const start = runningIndex;
+  runningIndex += section.questions.length;
+  return { ...section, start };
+});
+
+const answerRows = sectionsWithIndex.flatMap((section) =>
+  section.questions.map((q, i) => ({
+    qnum: section.start + i,
+    answer: q.correctAnswer,
+    explanation: q.explanation ?? '',
+  })),
+);
+---
+
+<section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3">
+  <div>
+    <h2 class="text-lg font-bold text-[var(--text)]">Instructions</h2>
+    <p class="text-sm text-[var(--text-2)]">{config.subtitle}</p>
+  </div>
+  <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm text-[var(--text-2)]">
+    <li><strong class="text-[var(--text)]">Questions:</strong> {config.totalQuestions}</li>
+    <li><strong class="text-[var(--text)]">Duration:</strong> {config.durationText}</li>
+    <li><strong class="text-[var(--text)]">Correct answer:</strong> +{config.correctMarks} marks</li>
+    <li>
+      <strong class="text-[var(--text)]">Negative marking:</strong>
+      {config.hasNegative ? ` −${config.wrongMarks} marks` : 'None'}
+    </li>
+  </ul>
+
+  {config.sections.length > 0 && (
+    <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-md)]">
+      <table class="w-full text-sm text-left">
+        <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+          <tr>
+            <th class="px-4 py-2.5">Section</th>
+            <th class="px-4 py-2.5">Questions</th>
+            <th class="px-4 py-2.5">Marks</th>
+            <th class="px-4 py-2.5">Time</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-[var(--border)]">
+          {config.sections.map((s) => (
+            <tr>
+              <td class="px-4 py-2.5 font-medium text-[var(--text)]">{s.name}</td>
+              <td class="px-4 py-2.5 text-[var(--text-2)]">{s.qs}</td>
+              <td class="px-4 py-2.5 text-[var(--text-2)]">{s.marks}</td>
+              <td class="px-4 py-2.5 text-[var(--text-2)]">{s.time}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+
+  {config.rules.length > 0 && (
+    <ol class="list-decimal list-inside space-y-1 text-sm text-[var(--text-2)]">
+      {config.rules.map((rule) => <li>{rule}</li>)}
+    </ol>
+  )}
+
+  <p class="text-xs text-[var(--text-3)]">
+    This sample paper is generated from our free question bank and contains
+    {' '}{paper.totalQuestions} explained questions. It is for practice only and is not an
+    official {exam.name} paper.
+  </p>
+
+  <div class="flex flex-wrap gap-2 print-hide">
+    <a
+      href={mockHref}
+      class="inline-flex items-center px-4 py-2 rounded-[var(--r-md)] text-sm font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+    >
+      Attempt online as a timed mock →
+    </a>
+    <a
+      href={practiseHref}
+      class="inline-flex items-center px-4 py-2 rounded-[var(--r-md)] text-sm font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand)]"
+    >
+      Practise this paper
+    </a>
+  </div>
+</section>
+
+<div class="mb-8">
+  <PrintButton client:idle label={`${exam.name} ${paperLabel}`} />
+</div>
+
+<div class="space-y-10">
+  {sectionsWithIndex.map((section) => (
+    section.questions.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="text-lg font-bold text-[var(--text)]">
+          {section.name}
+          <span class="text-xs font-medium text-[var(--text-3)] ml-2">
+            ({section.questions.length} questions)
+          </span>
+        </h2>
+        <QuestionPreviewList questions={section.questions} startIndex={section.start} />
+      </section>
+    )
+  ))}
+</div>
+
+{answerRows.length > 0 && (
+  <details class="answer-key-block mt-10 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
+    <summary class="text-sm font-bold text-[var(--text)] cursor-pointer">
+      Answer Key &amp; Explanations
+    </summary>
+    <div class="mt-4 space-y-4">
+      <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-md)]">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-4 py-2.5">Q</th>
+              <th class="px-4 py-2.5">Answer</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            {answerRows.map((row) => (
+              <tr>
+                <td class="px-4 py-2 font-medium text-[var(--text)]">Q{row.qnum}</td>
+                <td class="px-4 py-2 text-[var(--text-2)]">{row.answer}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="space-y-3">
+        {answerRows.map((row) => (
+          row.explanation && (
+            <div class="text-sm text-[var(--text-2)]">
+              <p class="font-bold text-[var(--text)]">Q{row.qnum}</p>
+              <div set:html={renderMath(row.explanation)} />
+            </div>
+          )
+        ))}
+      </div>
+    </div>
+  </details>
+)}

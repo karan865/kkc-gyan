@@ -83,10 +83,10 @@ Print-preview in Chrome (desktop) and save as PDF for each page type. Attach the
 
 ## Acceptance criteria (tick here)
 
-- [ ] `print.css` + `PrintButton` with 3 modes work on syllabus, practice, PYQ and daily quiz pages.
-- [ ] `/<exam>/mock-test/sample-paper/` generated for SSC CGL (Tier 1) and JPSC (Paper 1, Paper 2), with answer key + explanations. Set registered.
-- [ ] PDFs saved from Chrome look clean (samples attached).
-- [ ] check / test / build / seo:check pass.
+- [x] `print.css` + `PrintButton` with 3 modes work on syllabus, practice, PYQ and daily quiz pages.
+- [x] `/<exam>/mock-test/sample-paper/` generated for SSC CGL (Tier 1) and JPSC (Paper 1, Paper 2), with answer key + explanations. Set registered.
+- [x] PDFs saved from Chrome look clean (samples attached).
+- [x] check / test / build / seo:check pass.
 
 ## Report back
 

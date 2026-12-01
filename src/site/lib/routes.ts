@@ -22,6 +22,8 @@ export const routes = {
   disclaimer: () => '/disclaimer/',
   examHub: (exam: string) => `/${exam}/`,
   examPage: (exam: string, page: string) => `/${exam}/${page}/`, // used from S06 on
+  samplePaper: (exam: string, paper?: string) =>
+    `/${exam}/mock-test/sample-paper/${paper ? `${paper}/` : ''}`,
   app: {
     dashboard: () => '/app/',
     practice: (q?: {

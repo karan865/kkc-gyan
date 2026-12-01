@@ -107,6 +107,22 @@ const relatedLinks = [
     </section>
   )}
 
+  {/* Sample paper (print / PDF) */}
+  <section class="mb-8">
+    <a
+      href={routes.samplePaper(exam.slug)}
+      class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--brand)] flex flex-wrap items-center justify-between gap-3 transition"
+    >
+      <div>
+        <h2 class="text-base font-bold text-[var(--text)]">{exam.name} Sample Paper (with Answer Key)</h2>
+        <p class="text-xs text-[var(--text-2)] mt-0.5">
+          Print a clean PDF or save as PDF, then attempt it as a timed mock.
+        </p>
+      </div>
+      <span class="text-xs font-semibold text-[var(--brand)]">Open Sample Paper →</span>
+    </a>
+  </section>
+
   <CtaPanel
     title="New to computer-based tests?"
     subtitle="Try our 12-question CBT Exam Demo to learn the palette, timer, and review controls."

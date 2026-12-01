@@ -9,6 +9,7 @@ import { decide } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
 import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
+import { PrintButton } from '../../../site/components/PrintButton';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
 import { DailyQuizIsland } from '../../../site/components/tools/DailyQuizIsland';
 
@@ -71,7 +72,7 @@ const relatedLinks = [
 >
   <ExamSubnav slot="subnav" exam={exam} current="daily-quiz" />
 
-  <section class="mb-8">
+  <section class="mb-8 print-hide">
     <DailyQuizIsland
       client:visible
       examSlug={exam.slug}
@@ -81,6 +82,10 @@ const relatedLinks = [
       practiceHref={routes.app.practice({ set: quiz.setId })}
     />
   </section>
+
+  <div class="mb-4">
+    <PrintButton client:idle label={`${exam.name} Daily Quiz (${today})`} />
+  </div>
 
   {/* Static HTML fallback for crawlers & no-JS */}
   <details class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">

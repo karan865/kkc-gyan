@@ -10,6 +10,7 @@ import { decide, THRESHOLDS } from '../../../../../site/seo/indexing';
 import ContentShell from '../../../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../../../site/content/ExamSubnav.astro';
 import QuestionPreviewList from '../../../../../site/content/QuestionPreviewList.astro';
+import { PrintButton } from '../../../../../site/components/PrintButton';
 import RelatedLinks from '../../../../../site/content/RelatedLinks.astro';
 
 export const getStaticPaths: GetStaticPaths = ({ paginate }) => {
@@ -89,6 +90,9 @@ const relatedLinks = [
   <ExamSubnav slot="subnav" exam={exam} current="previous-year-papers" />
 
   <section class="mb-8">
+    <div class="mb-4">
+      <PrintButton client:idle label={`${exam.name} ${year} ${subjectEntry.label}`} />
+    </div>
     <QuestionPreviewList questions={page.data} />
   </section>
 

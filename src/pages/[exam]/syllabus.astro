@@ -13,6 +13,7 @@ import ExamSubnav from '../../site/content/ExamSubnav.astro';
 import CtaPanel from '../../site/content/CtaPanel.astro';
 import FaqList from '../../site/content/FaqList.astro';
 import RelatedLinks from '../../site/content/RelatedLinks.astro';
+import { PrintButton } from '../../site/components/PrintButton';
 
 export const getStaticPaths: GetStaticPaths = () => {
   return liveExams().map((exam) => ({
@@ -203,19 +204,15 @@ const relatedLinks = [
   </section>
 
   {/* Download / Print block */}
-  <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] flex flex-wrap items-center justify-between gap-3 print:hidden">
-    <div>
-      <h2 class="text-sm font-bold text-[var(--text)]">Save or Print {exam.name} Syllabus</h2>
-      <p class="text-xs text-[var(--text-2)]">Print this page as a clean PDF or check the official notification.</p>
-    </div>
-    <div class="flex items-center gap-2">
-      <button
-        type="button"
-        onclick="window.print()"
-        class="px-3 py-1.5 rounded-[var(--r-md)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90 cursor-pointer"
+  <section class="mb-8 space-y-3 print-hide">
+    <PrintButton client:idle label={`${exam.name} Syllabus`} />
+    <div class="flex flex-wrap items-center gap-2">
+      <a
+        href={routes.samplePaper(exam.slug)}
+        class="px-3 py-1.5 rounded-[var(--r-md)] text-xs font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand)]"
       >
-        Print / Save as PDF
-      </button>
+        {exam.name} Sample Paper (with answer key) →
+      </a>
       <a
         href={exam.syllabus.source?.url ?? exam.body.officialUrl}
         target="_blank"
