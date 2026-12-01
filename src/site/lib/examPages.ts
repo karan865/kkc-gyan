@@ -34,5 +34,19 @@ export function examPagesFor(exam: ExamConfig): ExamSubnavItem[] {
       href: routes.examPage(exam.slug, 'exam-pattern'),
     });
   }
+  if (examPageDecision(exam, 'eligibility').index) {
+    items.push({
+      key: 'eligibility',
+      label: 'Eligibility',
+      href: routes.examPage(exam.slug, 'eligibility'),
+    });
+  }
+  if (examPageDecision(exam, 'cut-off').index) {
+    items.push({
+      key: 'cut-off',
+      label: 'Cut-off',
+      href: routes.examPage(exam.slug, 'cut-off'),
+    });
+  }
   return items;
 }

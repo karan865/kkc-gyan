@@ -112,12 +112,12 @@ Files: `src/pages/[exam]/eligibility.astro` and `src/pages/[exam]/cut-off.astro`
 
 ## Acceptance criteria (tick here)
 
-- [ ] `/ssc-cgl/eligibility/`, `/jpsc/eligibility/`, `/ssc-cgl/cut-off/`, `/jpsc/cut-off/` generated, static HTML, responsive, dark mode OK.
-- [ ] Age calculator works (tests pass, keyboard usable, results announced).
-- [ ] Mock-vs-cut-off island shows the right state for: no mocks / one mock / several mocks (screenshots).
-- [ ] Every number has a source. Missing facts are listed in PROGRESS → Facts to verify. Gates set noindex where facts are missing.
-- [ ] Hub + subnav link the pages when indexable. `seo:check` passes.
-- [ ] check / test / build pass. Screenshots (desktop + mobile).
+- [x] `/ssc-cgl/eligibility/`, `/jpsc/eligibility/`, `/ssc-cgl/cut-off/`, `/jpsc/cut-off/` generated, static HTML, responsive, dark mode OK.
+- [x] Age calculator works (tests pass, keyboard usable, results announced).
+- [x] Mock-vs-cut-off island shows the right state for: no mocks / one mock / several mocks (screenshots).
+- [x] Every number has a source. Missing facts are listed in PROGRESS → Facts to verify. Gates set noindex where facts are missing.
+- [x] Hub + subnav link the pages when indexable. `seo:check` passes.
+- [x] check / test / build pass. Screenshots (desktop + mobile).
 
 ## Report back
 

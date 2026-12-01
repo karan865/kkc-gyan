@@ -1,0 +1,202 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../data/exams';
+import type { ExamConfig } from '../../data/exams/types';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { getExamProse } from '../../site/lib/examProse';
+import { examPageDecision } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import ExamSubnav from '../../site/content/ExamSubnav.astro';
+import CtaPanel from '../../site/content/CtaPanel.astro';
+import FaqList from '../../site/content/FaqList.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+import { AgeEligibility } from '../../site/components/tools/AgeEligibility';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const decision = examPageDecision(exam, 'eligibility');
+const prose = await getExamProse(exam.slug, 'eligibility');
+const elig = exam.eligibility;
+const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
+
+const title = titleWithBrand(`${exam.name} Age Limit & Eligibility ${exam.cycleYear}: Qualification & Relaxation`);
+const h1 = `${exam.name} Age Limit & Eligibility ${exam.cycleYear} — Post-wise Age, Qualification, Attempts`;
+const description = `Check ${exam.name} ${exam.cycleYear} age limit, category-wise relaxation, educational qualification, attempts, and calculate your exact eligibility.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Eligibility' },
+];
+
+const relatedLinks = [
+  { title: `${exam.name} Overview`, description: 'Exam summary, dates, and quick links', href: routes.examHub(exam.slug) },
+  { title: `${exam.name} Syllabus`, description: 'Topic-wise syllabus with PYQ weightage', href: routes.examPage(exam.slug, 'syllabus') },
+  { title: `${exam.name} Exam Pattern`, description: 'Marks, negative marking, and selection stages', href: routes.examPage(exam.slug, 'exam-pattern') },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="eligibility"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={prose?.body ?? `${exam.name} ${exam.cycleYear} age limit, category-wise age relaxation, educational qualification, and eligibility criteria.`}
+  lastUpdated={exam.pageDates?.eligibility ?? ''}
+  sourceLabel={elig?.source?.label ?? exam.body.name}
+  sourceUrl={elig?.source?.url ?? exam.body.officialUrl}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="eligibility" />
+
+  {/* Age Eligibility Calculator */}
+  <section class="mb-8">
+    <AgeEligibility
+      client:visible
+      examName={exam.name}
+      ageCutoffDate={elig?.ageCutoffDate}
+      ageGroups={elig?.ageGroups ?? []}
+      relaxations={elig?.relaxations ?? []}
+    />
+  </section>
+
+  {/* Age limit table */}
+  {elig?.ageGroups && elig.ageGroups.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">
+        Age Limit {elig.ageCutoffDate ? `(as on ${elig.ageCutoffDate})` : ''}
+      </h2>
+      <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-4 py-2.5">Age Group</th>
+              <th class="px-4 py-2.5">Min–Max Age</th>
+              <th class="px-4 py-2.5">Posts</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            {elig.ageGroups.map((g) => (
+              <tr>
+                <td class="px-4 py-2.5 font-medium text-[var(--text)]">{g.label}</td>
+                <td class="px-4 py-2.5 text-[var(--text-2)]">{g.minAge}–{g.maxAge} years</td>
+                <td class="px-4 py-2.5 text-[var(--text-2)]">{g.posts?.join(', ') ?? 'As per official notice'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {/* Relaxation table */}
+  {elig?.relaxations && elig.relaxations.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Category-wise Age Relaxation</h2>
+      <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-4 py-2.5">Category</th>
+              <th class="px-4 py-2.5">Relaxation</th>
+              <th class="px-4 py-2.5">Notes</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            {elig.relaxations.map((r) => (
+              <tr>
+                <td class="px-4 py-2.5 font-medium text-[var(--text)]">{r.category}</td>
+                <td class="px-4 py-2.5 text-[var(--text-2)]">{r.years} years</td>
+                <td class="px-4 py-2.5 text-[var(--text-2)]">{r.note ?? '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {/* Qualification */}
+  {elig?.qualification && elig.qualification.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Educational Qualification</h2>
+      <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-4 py-2.5">Posts</th>
+              <th class="px-4 py-2.5">Required Qualification</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            {elig.qualification.map((q) => (
+              <tr>
+                <td class="px-4 py-2.5 font-medium text-[var(--text)]">{q.posts}</td>
+                <td class="px-4 py-2.5 text-[var(--text-2)]">{q.text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+
+  {/* Physical & Medical */}
+  {elig?.physical && elig.physical.length > 0 && (
+    <section id="physical-medical" class="mb-8 space-y-4 scroll-mt-20">
+      <h2 class="text-lg font-bold text-[var(--text)]">Physical &amp; Medical Standards</h2>
+      {elig.physical.map((p) => (
+        <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
+          <div class="px-4 py-2.5 bg-[var(--surface-2)] border-b border-[var(--border)] text-sm font-bold text-[var(--text)]">
+            {p.title}
+          </div>
+          <table class="w-full text-sm text-left">
+            <thead class="text-xs text-[var(--text-3)] uppercase tracking-wider border-b border-[var(--border)]">
+              <tr>
+                <th class="px-4 py-2">Standard</th>
+                <th class="px-4 py-2">Male</th>
+                <th class="px-4 py-2">Female</th>
+                <th class="px-4 py-2">Note</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)]">
+              {p.rows.map((row) => (
+                <tr>
+                  <td class="px-4 py-2 font-medium text-[var(--text)]">{row.label}</td>
+                  <td class="px-4 py-2 text-[var(--text-2)]">{row.male ?? '—'}</td>
+                  <td class="px-4 py-2 text-[var(--text-2)]">{row.female ?? '—'}</td>
+                  <td class="px-4 py-2 text-[var(--text-2)]">{row.note ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
+    </section>
+  )}
+
+  <CtaPanel
+    title={`Eligible for ${exam.name}? Start preparing free`}
+    subtitle="Practise topic-wise PYQs or take a timed full-length CBT mock test."
+    buttons={[
+      { label: 'Start Free Mock Test', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }), primary: true },
+    ]}
+  />
+
+  {exam.faqs && exam.faqs.length > 0 && <FaqList items={exam.faqs.slice(0, 4)} />}
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>

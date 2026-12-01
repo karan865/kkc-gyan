@@ -12,7 +12,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S04 | Exam config + content model + bank helpers | done | 2026-12-01 | | `ExamConfig`, `examPages`, `bank.ts`, `sets.ts`, `examPageDecision()` |
 | S05 | Page templates + exam hubs + practice set mode | done | 2026-12-01 | | `src/site/content/*`, `/[exam]/` hubs, `/exam/*` redirects, `?set=` mode |
 | S06 | Syllabus + exam pattern pages | done | 2026-12-01 | | `/[exam]/syllabus/` + `/[exam]/exam-pattern/`, `paperConfig.test.ts` |
-| S07 | Eligibility + cut-off pages | todo | | | |
+| S07 | Eligibility + cut-off pages | done | 2026-12-01 | | `/[exam]/eligibility/` + `/[exam]/cut-off/`, `AgeEligibility.tsx`, `MockVsCutoff.tsx` |
 | S08 | Practice + PYQ pages | todo | | | |
 | S09 | Mock landing pages + sectional + CBT demo | todo | | | |
 | S10 | Daily quiz | todo | | | |
@@ -43,6 +43,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | S04 | Created `src/data/exams/*`, `examPages` collection + 18 stubs, `bank.ts`, `sets.ts`, `/data/sets/[id].json.ts`, `examPageDecision()` | `npm run check` (0 errors), `npm test` (30/30), `npm run build`, `npm run seo:check` (0 errors) |
 | 2026-12-01 | S05 | Created `src/site/content/*` (9 components) + `examPages.ts`, moved exam hubs to `/[exam]/` (`/ssc-cgl/`, `/jpsc/`), added `/exam/*` redirects + reserved-slug test, added `?set=<id>` mode in `PracticeIsland.tsx` + `setLoader.ts` | `npm run check` (0 errors), `npm test` (33/33), `npm run build` (43 pages), `npm run seo:check` (0 errors, 9 URLs) |
 | 2026-12-01 | S06 | Created `src/pages/[exam]/syllabus.astro` and `exam-pattern.astro`, updated `examPagesFor()` in `examPages.ts`, added `tests/paperConfig.test.ts` | `npm run check` (0 errors), `npm test`, `npm run build` (47 pages), `npm run seo:check` (0 errors, 9 URLs) |
+| 2026-12-01 | S07 | Created `ageEligibility.ts` + `tests/ageEligibility.test.ts`, `AgeEligibility.tsx`, `MockVsCutoff.tsx`, `eligibility.astro`, `cut-off.astro`, updated `examPages.ts` | `npm run check` (0 errors), `npm test`, `npm run build` (51 pages), `npm run seo:check` (0 errors, 9 URLs) |
 
 ## Decisions log
 

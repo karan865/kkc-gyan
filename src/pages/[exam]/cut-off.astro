@@ -1,0 +1,153 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../data/exams';
+import type { ExamConfig } from '../../data/exams/types';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { getExamProse } from '../../site/lib/examProse';
+import { examPageDecision } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import ExamSubnav from '../../site/content/ExamSubnav.astro';
+import CtaPanel from '../../site/content/CtaPanel.astro';
+import FaqList from '../../site/content/FaqList.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+import { MockVsCutoff } from '../../site/components/tools/MockVsCutoff';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const decision = examPageDecision(exam, 'cut-off');
+const prose = await getExamProse(exam.slug, 'cut-off');
+const rows = exam.cutoffs?.rows ?? [];
+const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
+
+const stages = Array.from(new Set(rows.map((r) => r.stage)));
+const urRows = rows
+  .filter((r) => r.category.toUpperCase() === 'UR' || r.category.toUpperCase() === 'GENERAL')
+  .sort((a, b) => a.year - b.year);
+
+const title = titleWithBrand(`${exam.name} Cut Off: Year-wise & Category-wise Marks`);
+const h1 = `${exam.name} Cut Off — Category-wise & Year-wise Marks`;
+const description = `Official ${exam.name} cut-off marks across years and categories, plus compare your mock test score against past cut-offs.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Cut-off' },
+];
+
+const relatedLinks = [
+  { title: `${exam.name} Overview`, description: 'Exam summary, dates, and quick links', href: routes.examHub(exam.slug) },
+  { title: `${exam.name} Exam Pattern`, description: 'Marks, negative marking, and selection stages', href: routes.examPage(exam.slug, 'exam-pattern') },
+  { title: `${exam.name} Eligibility`, description: 'Age limit, relaxation, and qualification', href: routes.examPage(exam.slug, 'eligibility') },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="cut-off"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={prose?.body ?? `${exam.name} previous-year official cut-off marks by stage and category, with a tool to compare your mock test score.`}
+  lastUpdated={exam.pageDates?.['cut-off'] ?? ''}
+  sourceLabel={exam.cutoffs?.source?.label ?? exam.body.name}
+  sourceUrl={exam.cutoffs?.source?.url ?? exam.body.officialUrl}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="cut-off" />
+
+  {/* Mock vs Cut-off island */}
+  <section class="mb-8">
+    <MockVsCutoff
+      client:visible
+      examSlug={exam.slug}
+      examName={exam.name}
+      mockHref={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug })}
+      rows={rows}
+    />
+  </section>
+
+  {/* Static UR trend bars */}
+  {urRows.length > 0 && (
+    <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">UR / General Cut-off Trend</h2>
+      <div class="space-y-2">
+        {urRows.map((r) => {
+          const pct = r.outOf > 0 ? Math.min(100, Math.round((r.marks / r.outOf) * 100)) : 0;
+          return (
+            <div class="flex items-center gap-3 text-xs">
+              <span class="w-24 font-medium text-[var(--text)]">{r.year} ({r.stage})</span>
+              <div class="flex-1 h-2.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
+                <div class="h-full bg-[var(--brand)]" style={`width: ${pct}%`} />
+              </div>
+              <span class="w-20 text-right font-semibold text-[var(--text-2)]">{r.marks}/{r.outOf}</span>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  {/* Cut-off tables */}
+  {stages.length > 0 ? (
+    <section class="space-y-6 mb-8">
+      {stages.map((stage) => {
+        const stageRows = rows.filter((r) => r.stage === stage).sort((a, b) => b.year - a.year);
+        return (
+          <div>
+            <h2 class="text-lg font-bold text-[var(--text)] mb-3">{stage} Cut-off</h2>
+            <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
+              <table class="w-full text-sm text-left">
+                <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+                  <tr>
+                    <th class="px-4 py-2.5">Year</th>
+                    <th class="px-4 py-2.5">Category</th>
+                    <th class="px-4 py-2.5">Cut-off Marks</th>
+                    <th class="px-4 py-2.5">Out Of</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  {stageRows.map((r) => (
+                    <tr>
+                      <td class="px-4 py-2.5 font-medium text-[var(--text)]">{r.year}</td>
+                      <td class="px-4 py-2.5 text-[var(--text-2)]">{r.category}</td>
+                      <td class="px-4 py-2.5 font-semibold text-[var(--text)]">{r.marks}</td>
+                      <td class="px-4 py-2.5 text-[var(--text-2)]">{r.outOf}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  ) : (
+    <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text-2)]">
+      Official {exam.name} cut-off tables will be published here once verified from official result PDFs.
+    </section>
+  )}
+
+  <CtaPanel
+    title={`Target the ${exam.name} cut-off with free mocks`}
+    subtitle="Take a timed CBT mock test and track how your score compares."
+    buttons={[
+      { label: 'Start Free Mock Test', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }), primary: true },
+    ]}
+  />
+
+  {exam.faqs && exam.faqs.length > 0 && <FaqList items={exam.faqs.slice(0, 4)} />}
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>
