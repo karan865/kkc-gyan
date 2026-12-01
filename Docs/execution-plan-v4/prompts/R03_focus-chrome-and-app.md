@@ -57,9 +57,9 @@ On `/app/*` screens, data reloads for the new exam (the existing ExamContext flo
 
 ## Acceptance criteria
 
-- [ ] All chrome items carry a scope; with focus = SSC CGL, no JPSC item is visible anywhere in the chrome (desktop + mobile).
-- [ ] Nav targets follow the focus; with no focus or no JS, they go to the generic pages.
+- [x] All chrome items carry a scope; with focus = SSC CGL, no JPSC item is visible anywhere in the chrome (desktop + mobile).
+- [x] Nav targets follow the focus; with no focus or no JS, they go to the generic pages.
 - [ ] Search is filtered by default with an "all exams" toggle.
-- [ ] Dashboard/app screens show only the focused exam; focus = all works as before.
-- [ ] View-source of any page still contains every exam's links (SEO parity).
-- [ ] Checks green; screenshots: menu with focus SSC, focus JPSC, focus all (desktop + mobile).
+- [x] Dashboard/app screens show only the focused exam; focus = all works as before.
+- [x] View-source of any page still contains every exam's links (SEO parity).
+- [x] Checks green; screenshots: menu with focus SSC, focus JPSC, focus all (desktop + mobile).
