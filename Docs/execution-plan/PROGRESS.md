@@ -20,7 +20,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S12 | Photo & signature resizer | done | 2026-12-01 | | `photo.ts`, `imageFit.ts`, `ImageResizer.tsx`, `/tools/photo-signature-resizer/*` |
 | S13 | Print & PDF | done | 2026-12-01 | | `print.css`, `PrintButton.tsx`, `samplePaper.ts`, `/[exam]/mock-test/sample-paper/` |
 | S14 | Phase 1 launch QA + deploy | partial | 2026-12-01 | | `links:check` (4,078 links, 0 broken), `seo:check` (105 URLs, 0 errors), `MONTHLY_REVIEW.md`; waiting on owner deploy/GSC/Bing |
-| S15 | /questions/ topic pages + content gaps | partial | 2026-12-01 | | Topic pages and 261 numeric drafts prepared; waiting for owner review before any generated questions enter the bank |
+| S15 | /questions/ topic pages + content gaps | partial | 2026-12-01 | d51d06a | Topic pages done; 280 numeric drafts regenerated with 5–6 templates per topic; owner review pending; no generated questions in the bank |
 | S16 | Jharkhand GK hub + Paper 2 re-tag | todo | | | |
 | S17 | Hindi pages + SSC translation | todo | | | |
 | S18 | Info pages part 2 + /ssc/ hub + calendar | todo | | | |
@@ -51,6 +51,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | S12 | Created `photo.ts`, `imageFit.ts` + `tests/imageFit.test.ts`, `ImageResizer.tsx`, `/tools/photo-signature-resizer/*`, linked from `/tools/` | `npm run check` (0 errors), `npm test` (55/55), `npm run build`, `npm run seo:check` (0 errors, 102 indexable URLs) |
 | 2026-12-01 | S13 | Added `print.css`, `PrintButton.tsx` (3 modes), `samplePaper.ts` + `tests/samplePaper.test.ts`, `SamplePaperView.astro`, `/[exam]/mock-test/sample-paper/` | `npm run check` (0 errors), `npm test`, `npm run build`, `npm run seo:check` (0 errors, 105 indexable URLs) |
 | 2026-12-01 | S15 | Added shared `/questions/` hub, 8 subject hubs and static topic routes with explanation/count gates; linked ready topics from syllabus/subject pages and footer. Added 10 curated concept notes. Prepared a 7-topic numeric plan, deterministic generators, QA and 261 review drafts across 7 owner review files. No generated question entered the bank. | `npm run check` (0 errors, 0 warnings), `npm test` (62/62), `npm run build` (253 pages; bank hash unchanged), `npm run seo:check` (0 errors; 117 indexable URLs), `npm run links:check` (5,822 links, 0 broken), `node scripts/qa-generated.mjs` (261 pass); screenshots unavailable |
+| 2026-12-01 | S15 | Rewrote the seven numeric generators with exact answers, mistake-based distractors, 5–6 SSC-style types per topic, and a 16/16/8 difficulty mix. Regenerated 280 review drafts with TYPE/difficulty labels and `reviewedOn: null`; independently recomputed all 40 answers per topic during audit, with seeded 10-question summaries in each review header. No generated record entered the bank. | `npm run check` (0 errors, 0 warnings), `npm test` (62/62), `npm run build` (253 pages; bank hash unchanged), `npm run seo:check` (0 errors), `npm run links:check` (5,822 links, 0 broken), `node scripts/qa-generated.mjs` (280 pass); screenshots unavailable |
 
 ## Decisions log
 
@@ -66,6 +67,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | Review | Typing passages rewritten as 20 original one-topic paragraphs. Before: 5 paragraphs rotated, and titles didn't match the text | S11 required 20 original passages |
 | 2026-12-01 | S15 | The specific General Science topic uses `/questions/general-science-basics/` because `/questions/general-science/` is reserved for the subject hub. Topic pages require a curated note as well as the numeric threshold, leaving thin or unreviewed pages noindex and unlinked as ready content. | Avoid a route collision and prevent thin topic pages from being published |
 | 2026-12-01 | S15 | Stopped before parser S9 and before adding generated items to the bank. The owner must review the per-topic markdown batches and approve/correct items first, as required by S15 Part B step 6. | Preserve question quality and user progress; generated questions remain outside the built bank |
+| 2026-12-01 | S15 review | Replaced the owner-rejected 261-draft batch with 280 regenerated questions across seven topics. Added a separate exact-arithmetic solver for independent checks; left `reviewedOn` null and kept drafts outside parser S9 and the public bank. | Owner feedback required plausible mistake-based distractors, varied SSC-style question types, exam-style exact answers, and a verified difficulty mix |
 
 ## Facts to verify
 

@@ -1,405 +1,489 @@
 # Owner review: data interpretation
 
-Draft batch: 40 original generated practice questions. Existing bank count: 0; target total: 40. Nothing in this file is included in the public bank yet.
+**Independent recheck:** 10/10 seeded random samples independently recomputed with `scripts/independent-solver.mjs`; every result matches the keyed option.
 
-For each item, mark **APPROVE**, **REJECT**, or provide the corrected question/options/answer/explanation. Approved items will be marked with a review date only after your direction.
+Sample results: #4 (Easy, TYPE: bar_ratio_and_percent_change) = 2 times, option D; #6 (Easy, TYPE: table_total_and_growth) = 525 candidates, option C; #15 (Easy, TYPE: table_percentage_and_combined_count) = 16 ⅔%, option C; #16 (Easy, TYPE: table_total_and_growth) = 675 candidates, option A; #17 (Medium, TYPE: bar_data_average_and_difference) = 100 units, option A; #18 (Medium, TYPE: table_difference_and_share) = 120 students, option D; #24 (Medium, TYPE: bar_ratio_and_percent_change) = 1 ⅓ times, option B; #27 (Medium, TYPE: bar_data_average_and_difference) = 120 units, option C; #29 (Medium, TYPE: bar_ratio_and_percent_change) = 1 2/7 times, option B; #35 (Hard, TYPE: table_percentage_and_combined_count) = 2100 items, option C.
 
-## 1. A table shows registered candidates at three centres. In 2024 the counts were Centre A 120, Centre B 180, Centre C 240. In 2025 the counts increased by 20, 30, and 40 respectively. What was the combined 2025 count?
+This review batch contains 40 original generated practice questions: 16 Easy, 16 Medium, 8 Hard. None is included in the public bank. Every item remains `reviewedOn: null` until owner approval.
 
-- A. 630
-- B. 90
-- C. 140
-- D. 540
-- Proposed answer: **A**
-- Explanation: First update each centre: 120 + 20 = 140, 180 + 30 = 210, and 240 + 40 = 280. Add the 2025 counts: 140 + 210 + 280 = 630.
-- Owner decision: _pending_
+For each item, mark **APPROVE**, **REJECT**, or provide a correction to the stem/options/answer/explanation. Approved items will be marked with a review date only after owner direction.
 
-## 2. A table shows registered candidates at three centres. In 2024 the counts were Centre A 127, Centre B 187, Centre C 247. In 2025 the counts increased by 21, 31, and 41 respectively. What was the combined 2025 count?
+## 01. Easy · TYPE: table_total_and_growth
 
-- A. 561
-- B. 93
-- C. 148
-- D. 654
-- Proposed answer: **D**
-- Explanation: First update each centre: 127 + 21 = 148, 187 + 31 = 218, and 247 + 41 = 288. Add the 2025 counts: 148 + 218 + 288 = 654.
-- Owner decision: _pending_
+A table lists candidates at three centres. 2025: A 80, B 120, C 160. 2026: A 100, B 150, C 200. Find the combined 2026 count.
 
-## 3. A table shows registered candidates at three centres. In 2024 the counts were Centre A 134, Centre B 194, Centre C 254. In 2025 the counts increased by 22, 32, and 42 respectively. What was the combined 2025 count?
-
-- A. 96
-- B. 582
-- C. 156
-- D. 678
-- Proposed answer: **D**
-- Explanation: First update each centre: 134 + 22 = 156, 194 + 32 = 226, and 254 + 42 = 296. Add the 2025 counts: 156 + 226 + 296 = 678.
-- Owner decision: _pending_
-
-## 4. A table shows registered candidates at three centres. In 2024 the counts were Centre A 141, Centre B 201, Centre C 261. In 2025 the counts increased by 23, 33, and 43 respectively. What was the combined 2025 count?
-
-- A. 99
-- B. 603
-- C. 164
-- D. 702
-- Proposed answer: **D**
-- Explanation: First update each centre: 141 + 23 = 164, 201 + 33 = 234, and 261 + 43 = 304. Add the 2025 counts: 164 + 234 + 304 = 702.
-- Owner decision: _pending_
-
-## 5. A table shows registered candidates at three centres. In 2024 the counts were Centre A 148, Centre B 208, Centre C 268. In 2025 the counts increased by 24, 34, and 44 respectively. What was the combined 2025 count?
-
-- A. 624
-- B. 726
-- C. 102
-- D. 172
-- Proposed answer: **B**
-- Explanation: First update each centre: 148 + 24 = 172, 208 + 34 = 242, and 268 + 44 = 312. Add the 2025 counts: 172 + 242 + 312 = 726.
-- Owner decision: _pending_
-
-## 6. A table shows registered candidates at three centres. In 2024 the counts were Centre A 155, Centre B 215, Centre C 275. In 2025 the counts increased by 25, 35, and 45 respectively. What was the combined 2025 count?
-
-- A. 105
-- B. 645
-- C. 180
-- D. 750
-- Proposed answer: **D**
-- Explanation: First update each centre: 155 + 25 = 180, 215 + 35 = 250, and 275 + 45 = 320. Add the 2025 counts: 180 + 250 + 320 = 750.
-- Owner decision: _pending_
-
-## 7. A table shows registered candidates at three centres. In 2024 the counts were Centre A 162, Centre B 222, Centre C 282. In 2025 the counts increased by 26, 36, and 46 respectively. What was the combined 2025 count?
-
-- A. 666
-- B. 188
-- C. 108
-- D. 774
-- Proposed answer: **D**
-- Explanation: First update each centre: 162 + 26 = 188, 222 + 36 = 258, and 282 + 46 = 328. Add the 2025 counts: 188 + 258 + 328 = 774.
-- Owner decision: _pending_
-
-## 8. A table shows registered candidates at three centres. In 2024 the counts were Centre A 169, Centre B 229, Centre C 289. In 2025 the counts increased by 27, 37, and 47 respectively. What was the combined 2025 count?
-
-- A. 798
-- B. 111
-- C. 196
-- D. 687
-- Proposed answer: **A**
-- Explanation: First update each centre: 169 + 27 = 196, 229 + 37 = 266, and 289 + 47 = 336. Add the 2025 counts: 196 + 266 + 336 = 798.
-- Owner decision: _pending_
-
-## 9. A table shows registered candidates at three centres. In 2024 the counts were Centre A 176, Centre B 236, Centre C 296. In 2025 the counts increased by 28, 38, and 48 respectively. What was the combined 2025 count?
-
-- A. 708
-- B. 204
-- C. 114
-- D. 822
-- Proposed answer: **D**
-- Explanation: First update each centre: 176 + 28 = 204, 236 + 38 = 274, and 296 + 48 = 344. Add the 2025 counts: 204 + 274 + 344 = 822.
-- Owner decision: _pending_
-
-## 10. A table shows registered candidates at three centres. In 2024 the counts were Centre A 183, Centre B 243, Centre C 303. In 2025 the counts increased by 29, 39, and 49 respectively. What was the combined 2025 count?
-
-- A. 846
-- B. 117
-- C. 212
-- D. 729
-- Proposed answer: **A**
-- Explanation: First update each centre: 183 + 29 = 212, 243 + 39 = 282, and 303 + 49 = 352. Add the 2025 counts: 212 + 282 + 352 = 846.
-- Owner decision: _pending_
-
-## 11. A table shows registered candidates at three centres. In 2024 the counts were Centre A 190, Centre B 250, Centre C 310. In 2025 the counts increased by 30, 40, and 50 respectively. What was the combined 2025 count?
-
-- A. 120
-- B. 870
-- C. 750
-- D. 220
-- Proposed answer: **B**
-- Explanation: First update each centre: 190 + 30 = 220, 250 + 40 = 290, and 310 + 50 = 360. Add the 2025 counts: 220 + 290 + 360 = 870.
-- Owner decision: _pending_
-
-## 12. A table shows registered candidates at three centres. In 2024 the counts were Centre A 197, Centre B 257, Centre C 317. In 2025 the counts increased by 31, 41, and 51 respectively. What was the combined 2025 count?
-
-- A. 123
-- B. 771
-- C. 894
-- D. 228
+- A. 250 candidates
+- B. 360 candidates
+- C. 450 candidates
+- D. 90 candidates
 - Proposed answer: **C**
-- Explanation: First update each centre: 197 + 31 = 228, 257 + 41 = 298, and 317 + 51 = 368. Add the 2025 counts: 228 + 298 + 368 = 894.
+- Explanation: The 2025 total is 360; the 2026 total is 450. Add the three 2026 entries: 100 + 150 + 200 = 450 candidates. Therefore, the answer is 450 candidates.
 - Owner decision: _pending_
 
-## 13. A table shows registered candidates at three centres. In 2024 the counts were Centre A 204, Centre B 264, Centre C 324. In 2025 the counts increased by 32, 42, and 52 respectively. What was the combined 2025 count?
+## 02. Easy · TYPE: bar_data_average_and_difference
 
-- A. 126
-- B. 918
-- C. 792
-- D. 236
+A bar chart gives sales for four shops: A 40, B 60, C 80, D 100 units. Find the average sales per shop.
+
+- A. 100 units
+- B. 140 units
+- C. 70 units
+- D. 120 units
+- Proposed answer: **C**
+- Explanation: Total sales are 40 + 60 + 80 + 100 = 280. Divide by 4 shops to get an average of 70/1 units. Therefore, the answer is 70 units.
+- Owner decision: _pending_
+
+## 03. Easy · TYPE: table_difference_and_share
+
+A school table shows students choosing subjects in 2025 and 2026. Maths 120 → 150, Science 180 → 210, English 240 → 270. How many more chose English than Maths in 2026?
+
+- A. 300 students
+- B. 120 students
+- C. 630 students
+- D. 60 students
 - Proposed answer: **B**
-- Explanation: First update each centre: 204 + 32 = 236, 264 + 42 = 306, and 324 + 52 = 376. Add the 2025 counts: 236 + 306 + 376 = 918.
+- Explanation: Use the 2026 column: English has 270 and Maths has 150. Difference = 270 − 150 = 120 students. Therefore, the answer is 120 students.
 - Owner decision: _pending_
 
-## 14. A table shows registered candidates at three centres. In 2024 the counts were Centre A 211, Centre B 271, Centre C 331. In 2025 the counts increased by 33, 43, and 53 respectively. What was the combined 2025 count?
+## 04. Easy · TYPE: bar_ratio_and_percent_change
 
-- A. 813
-- B. 942
-- C. 129
-- D. 244
+A bar chart shows monthly production: January 30, February 45, March 60 units. How many times January’s production was March’s production?
+
+- A. 30 times
+- B. 1 ⅓ times
+- C. ½ times
+- D. 2 times
+- Proposed answer: **D**
+- Explanation: March:January = 60:30. Divide both terms by their greatest common factor to get 2:1. Therefore, the answer is 2 times.
+- Owner decision: _pending_
+
+## 05. Easy · TYPE: table_percentage_and_combined_count
+
+A table shows books issued by three libraries: North 100, Central 200, South 300. What percent of all listed books came from North?
+
+- A. 16 ⅔%
+- B. 25%
+- C. 20%
+- D. 33 ⅓%
+- Proposed answer: **A**
+- Explanation: All books total 100 + 200 + 300 = 600. North’s share is 100/600 × 100 = 50/3%. Therefore, the answer is 16 ⅔%.
+- Owner decision: _pending_
+
+## 06. Easy · TYPE: table_total_and_growth
+
+A table lists candidates at three centres. 2025: A 100, B 140, C 180. 2026: A 125, B 175, C 225. Find the combined 2026 count.
+
+- A. 105 candidates
+- B. 420 candidates
+- C. 525 candidates
+- D. 300 candidates
+- Proposed answer: **C**
+- Explanation: The 2025 total is 420; the 2026 total is 525. Add the three 2026 entries: 125 + 175 + 225 = 525 candidates. Therefore, the answer is 525 candidates.
+- Owner decision: _pending_
+
+## 07. Easy · TYPE: bar_data_average_and_difference
+
+A bar chart gives sales for four shops: A 50, B 70, C 90, D 110 units. Find the average sales per shop.
+
+- A. 160 units
+- B. 110 units
+- C. 140 units
+- D. 80 units
+- Proposed answer: **D**
+- Explanation: Total sales are 50 + 70 + 90 + 110 = 320. Divide by 4 shops to get an average of 80/1 units. Therefore, the answer is 80 units.
+- Owner decision: _pending_
+
+## 08. Easy · TYPE: table_difference_and_share
+
+A school table shows students choosing subjects in 2025 and 2026. Maths 140 → 170, Science 200 → 230, English 260 → 290. How many more chose English than Maths in 2026?
+
+- A. 60 students
+- B. 120 students
+- C. 340 students
+- D. 690 students
 - Proposed answer: **B**
-- Explanation: First update each centre: 211 + 33 = 244, 271 + 43 = 314, and 331 + 53 = 384. Add the 2025 counts: 244 + 314 + 384 = 942.
+- Explanation: Use the 2026 column: English has 290 and Maths has 170. Difference = 290 − 170 = 120 students. Therefore, the answer is 120 students.
 - Owner decision: _pending_
 
-## 15. A table shows registered candidates at three centres. In 2024 the counts were Centre A 218, Centre B 278, Centre C 338. In 2025 the counts increased by 34, 44, and 54 respectively. What was the combined 2025 count?
+## 09. Easy · TYPE: bar_ratio_and_percent_change
 
-- A. 966
-- B. 132
-- C. 252
-- D. 834
-- Proposed answer: **A**
-- Explanation: First update each centre: 218 + 34 = 252, 278 + 44 = 322, and 338 + 54 = 392. Add the 2025 counts: 252 + 322 + 392 = 966.
-- Owner decision: _pending_
+A bar chart shows monthly production: January 45, February 60, March 75 units. How many times January’s production was March’s production?
 
-## 16. A table shows registered candidates at three centres. In 2024 the counts were Centre A 225, Centre B 285, Centre C 345. In 2025 the counts increased by 35, 45, and 55 respectively. What was the combined 2025 count?
-
-- A. 260
-- B. 855
-- C. 990
-- D. 135
-- Proposed answer: **C**
-- Explanation: First update each centre: 225 + 35 = 260, 285 + 45 = 330, and 345 + 55 = 400. Add the 2025 counts: 260 + 330 + 400 = 990.
-- Owner decision: _pending_
-
-## 17. A table shows registered candidates at three centres. In 2024 the counts were Centre A 232, Centre B 292, Centre C 352. In 2025 the counts increased by 36, 46, and 56 respectively. What was the combined 2025 count?
-
-- A. 1014
-- B. 138
-- C. 268
-- D. 876
-- Proposed answer: **A**
-- Explanation: First update each centre: 232 + 36 = 268, 292 + 46 = 338, and 352 + 56 = 408. Add the 2025 counts: 268 + 338 + 408 = 1014.
-- Owner decision: _pending_
-
-## 18. A table shows registered candidates at three centres. In 2024 the counts were Centre A 239, Centre B 299, Centre C 359. In 2025 the counts increased by 37, 47, and 57 respectively. What was the combined 2025 count?
-
-- A. 141
-- B. 276
-- C. 1038
-- D. 897
-- Proposed answer: **C**
-- Explanation: First update each centre: 239 + 37 = 276, 299 + 47 = 346, and 359 + 57 = 416. Add the 2025 counts: 276 + 346 + 416 = 1038.
-- Owner decision: _pending_
-
-## 19. A table shows registered candidates at three centres. In 2024 the counts were Centre A 246, Centre B 306, Centre C 366. In 2025 the counts increased by 38, 48, and 58 respectively. What was the combined 2025 count?
-
-- A. 284
-- B. 1062
-- C. 144
-- D. 918
+- A. 30 times
+- B. 1 ⅔ times
+- C. ⅗ times
+- D. 1 ¼ times
 - Proposed answer: **B**
-- Explanation: First update each centre: 246 + 38 = 284, 306 + 48 = 354, and 366 + 58 = 424. Add the 2025 counts: 284 + 354 + 424 = 1062.
+- Explanation: March:January = 75:45. Divide both terms by their greatest common factor to get 5:3. Therefore, the answer is 1 ⅔ times.
 - Owner decision: _pending_
 
-## 20. A table shows registered candidates at three centres. In 2024 the counts were Centre A 253, Centre B 313, Centre C 373. In 2025 the counts increased by 39, 49, and 59 respectively. What was the combined 2025 count?
+## 10. Easy · TYPE: table_percentage_and_combined_count
 
-- A. 1086
-- B. 939
-- C. 147
-- D. 292
-- Proposed answer: **A**
-- Explanation: First update each centre: 253 + 39 = 292, 313 + 49 = 362, and 373 + 59 = 432. Add the 2025 counts: 292 + 362 + 432 = 1086.
+A table shows books issued by three libraries: North 200, Central 400, South 600. What percent of all listed books came from North?
+
+- A. 20%
+- B. 25%
+- C. 16 ⅔%
+- D. 33 ⅓%
+- Proposed answer: **C**
+- Explanation: All books total 200 + 400 + 600 = 1200. North’s share is 200/1200 × 100 = 50/3%. Therefore, the answer is 16 ⅔%.
 - Owner decision: _pending_
 
-## 21. A table shows registered candidates at three centres. In 2024 the counts were Centre A 260, Centre B 320, Centre C 380. In 2025 the counts increased by 40, 50, and 60 respectively. What was the combined 2025 count?
+## 11. Easy · TYPE: table_total_and_growth
 
-- A. 1110
-- B. 150
-- C. 960
-- D. 300
-- Proposed answer: **A**
-- Explanation: First update each centre: 260 + 40 = 300, 320 + 50 = 370, and 380 + 60 = 440. Add the 2025 counts: 300 + 370 + 440 = 1110.
+A table lists candidates at three centres. 2025: A 120, B 160, C 200. 2026: A 150, B 200, C 250. Find the combined 2026 count.
+
+- A. 350 candidates
+- B. 120 candidates
+- C. 480 candidates
+- D. 600 candidates
+- Proposed answer: **D**
+- Explanation: The 2025 total is 480; the 2026 total is 600. Add the three 2026 entries: 150 + 200 + 250 = 600 candidates. Therefore, the answer is 600 candidates.
 - Owner decision: _pending_
 
-## 22. A table shows registered candidates at three centres. In 2024 the counts were Centre A 267, Centre B 327, Centre C 387. In 2025 the counts increased by 41, 51, and 61 respectively. What was the combined 2025 count?
+## 12. Easy · TYPE: bar_data_average_and_difference
 
-- A. 1134
-- B. 308
-- C. 981
-- D. 153
-- Proposed answer: **A**
-- Explanation: First update each centre: 267 + 41 = 308, 327 + 51 = 378, and 387 + 61 = 448. Add the 2025 counts: 308 + 378 + 448 = 1134.
+A bar chart gives sales for four shops: A 60, B 80, C 100, D 120 units. Find the average sales per shop.
+
+- A. 180 units
+- B. 160 units
+- C. 120 units
+- D. 90 units
+- Proposed answer: **D**
+- Explanation: Total sales are 60 + 80 + 100 + 120 = 360. Divide by 4 shops to get an average of 90/1 units. Therefore, the answer is 90 units.
 - Owner decision: _pending_
 
-## 23. A table shows registered candidates at three centres. In 2024 the counts were Centre A 274, Centre B 334, Centre C 394. In 2025 the counts increased by 42, 52, and 62 respectively. What was the combined 2025 count?
+## 13. Easy · TYPE: table_difference_and_share
 
-- A. 156
-- B. 1158
-- C. 316
-- D. 1002
+A school table shows students choosing subjects in 2025 and 2026. Maths 160 → 190, Science 220 → 250, English 280 → 310. How many more chose English than Maths in 2026?
+
+- A. 380 students
+- B. 120 students
+- C. 750 students
+- D. 60 students
 - Proposed answer: **B**
-- Explanation: First update each centre: 274 + 42 = 316, 334 + 52 = 386, and 394 + 62 = 456. Add the 2025 counts: 316 + 386 + 456 = 1158.
+- Explanation: Use the 2026 column: English has 310 and Maths has 190. Difference = 310 − 190 = 120 students. Therefore, the answer is 120 students.
 - Owner decision: _pending_
 
-## 24. A table shows registered candidates at three centres. In 2024 the counts were Centre A 281, Centre B 341, Centre C 401. In 2025 the counts increased by 43, 53, and 63 respectively. What was the combined 2025 count?
+## 14. Easy · TYPE: bar_ratio_and_percent_change
 
-- A. 324
-- B. 159
-- C. 1023
-- D. 1182
+A bar chart shows monthly production: January 60, February 75, March 90 units. How many times January’s production was March’s production?
+
+- A. 30 times
+- B. 1 ⅕ times
+- C. ⅔ times
+- D. 1 ½ times
 - Proposed answer: **D**
-- Explanation: First update each centre: 281 + 43 = 324, 341 + 53 = 394, and 401 + 63 = 464. Add the 2025 counts: 324 + 394 + 464 = 1182.
+- Explanation: March:January = 90:60. Divide both terms by their greatest common factor to get 3:2. Therefore, the answer is 1 ½ times.
 - Owner decision: _pending_
 
-## 25. A table shows registered candidates at three centres. In 2024 the counts were Centre A 288, Centre B 348, Centre C 408. In 2025 the counts increased by 44, 54, and 64 respectively. What was the combined 2025 count?
+## 15. Easy · TYPE: table_percentage_and_combined_count
 
-- A. 1206
-- B. 162
-- C. 1044
-- D. 332
-- Proposed answer: **A**
-- Explanation: First update each centre: 288 + 44 = 332, 348 + 54 = 402, and 408 + 64 = 472. Add the 2025 counts: 332 + 402 + 472 = 1206.
-- Owner decision: _pending_
+A table shows books issued by three libraries: North 300, Central 600, South 900. What percent of all listed books came from North?
 
-## 26. A table shows registered candidates at three centres. In 2024 the counts were Centre A 295, Centre B 355, Centre C 415. In 2025 the counts increased by 45, 55, and 65 respectively. What was the combined 2025 count?
-
-- A. 1230
-- B. 165
-- C. 1065
-- D. 340
-- Proposed answer: **A**
-- Explanation: First update each centre: 295 + 45 = 340, 355 + 55 = 410, and 415 + 65 = 480. Add the 2025 counts: 340 + 410 + 480 = 1230.
-- Owner decision: _pending_
-
-## 27. A table shows registered candidates at three centres. In 2024 the counts were Centre A 302, Centre B 362, Centre C 422. In 2025 the counts increased by 46, 56, and 66 respectively. What was the combined 2025 count?
-
-- A. 168
-- B. 1086
-- C. 1254
-- D. 348
+- A. 25%
+- B. 20%
+- C. 16 ⅔%
+- D. 33 ⅓%
 - Proposed answer: **C**
-- Explanation: First update each centre: 302 + 46 = 348, 362 + 56 = 418, and 422 + 66 = 488. Add the 2025 counts: 348 + 418 + 488 = 1254.
+- Explanation: All books total 300 + 600 + 900 = 1800. North’s share is 300/1800 × 100 = 50/3%. Therefore, the answer is 16 ⅔%.
 - Owner decision: _pending_
 
-## 28. A table shows registered candidates at three centres. In 2024 the counts were Centre A 309, Centre B 369, Centre C 429. In 2025 the counts increased by 47, 57, and 67 respectively. What was the combined 2025 count?
+## 16. Easy · TYPE: table_total_and_growth
 
-- A. 1278
-- B. 356
-- C. 171
-- D. 1107
+A table lists candidates at three centres. 2025: A 140, B 180, C 220. 2026: A 175, B 225, C 275. Find the combined 2026 count.
+
+- A. 675 candidates
+- B. 400 candidates
+- C. 135 candidates
+- D. 540 candidates
 - Proposed answer: **A**
-- Explanation: First update each centre: 309 + 47 = 356, 369 + 57 = 426, and 429 + 67 = 496. Add the 2025 counts: 356 + 426 + 496 = 1278.
+- Explanation: The 2025 total is 540; the 2026 total is 675. Add the three 2026 entries: 175 + 225 + 275 = 675 candidates. Therefore, the answer is 675 candidates.
 - Owner decision: _pending_
 
-## 29. A table shows registered candidates at three centres. In 2024 the counts were Centre A 316, Centre B 376, Centre C 436. In 2025 the counts increased by 48, 58, and 68 respectively. What was the combined 2025 count?
+## 17. Medium · TYPE: bar_data_average_and_difference
 
-- A. 1128
-- B. 174
-- C. 364
-- D. 1302
-- Proposed answer: **D**
-- Explanation: First update each centre: 316 + 48 = 364, 376 + 58 = 434, and 436 + 68 = 504. Add the 2025 counts: 364 + 434 + 504 = 1302.
-- Owner decision: _pending_
+A bar chart gives sales for four shops: A 70, B 90, C 110, D 130 units. Find the average sales per shop.
 
-## 30. A table shows registered candidates at three centres. In 2024 the counts were Centre A 323, Centre B 383, Centre C 443. In 2025 the counts increased by 49, 59, and 69 respectively. What was the combined 2025 count?
-
-- A. 372
-- B. 177
-- C. 1149
-- D. 1326
-- Proposed answer: **D**
-- Explanation: First update each centre: 323 + 49 = 372, 383 + 59 = 442, and 443 + 69 = 512. Add the 2025 counts: 372 + 442 + 512 = 1326.
-- Owner decision: _pending_
-
-## 31. A table shows registered candidates at three centres. In 2024 the counts were Centre A 330, Centre B 390, Centre C 450. In 2025 the counts increased by 50, 60, and 70 respectively. What was the combined 2025 count?
-
-- A. 380
-- B. 1170
-- C. 1350
-- D. 180
-- Proposed answer: **C**
-- Explanation: First update each centre: 330 + 50 = 380, 390 + 60 = 450, and 450 + 70 = 520. Add the 2025 counts: 380 + 450 + 520 = 1350.
-- Owner decision: _pending_
-
-## 32. A table shows registered candidates at three centres. In 2024 the counts were Centre A 337, Centre B 397, Centre C 457. In 2025 the counts increased by 51, 61, and 71 respectively. What was the combined 2025 count?
-
-- A. 388
-- B. 183
-- C. 1374
-- D. 1191
-- Proposed answer: **C**
-- Explanation: First update each centre: 337 + 51 = 388, 397 + 61 = 458, and 457 + 71 = 528. Add the 2025 counts: 388 + 458 + 528 = 1374.
-- Owner decision: _pending_
-
-## 33. A table shows registered candidates at three centres. In 2024 the counts were Centre A 344, Centre B 404, Centre C 464. In 2025 the counts increased by 52, 62, and 72 respectively. What was the combined 2025 count?
-
-- A. 1398
-- B. 396
-- C. 186
-- D. 1212
+- A. 100 units
+- B. 200 units
+- C. 130 units
+- D. 180 units
 - Proposed answer: **A**
-- Explanation: First update each centre: 344 + 52 = 396, 404 + 62 = 466, and 464 + 72 = 536. Add the 2025 counts: 396 + 466 + 536 = 1398.
+- Explanation: Total sales are 70 + 90 + 110 + 130 = 400. Divide by 4 shops to get an average of 100/1 units. Therefore, the answer is 100 units.
 - Owner decision: _pending_
 
-## 34. A table shows registered candidates at three centres. In 2024 the counts were Centre A 351, Centre B 411, Centre C 471. In 2025 the counts increased by 53, 63, and 73 respectively. What was the combined 2025 count?
+## 18. Medium · TYPE: table_difference_and_share
 
-- A. 189
-- B. 1233
-- C. 404
-- D. 1422
+A school table shows students choosing subjects in 2025 and 2026. Maths 180 → 210, Science 240 → 270, English 300 → 330. How many more chose English than Maths in 2026?
+
+- A. 60 students
+- B. 420 students
+- C. 810 students
+- D. 120 students
 - Proposed answer: **D**
-- Explanation: First update each centre: 351 + 53 = 404, 411 + 63 = 474, and 471 + 73 = 544. Add the 2025 counts: 404 + 474 + 544 = 1422.
+- Explanation: Use the 2026 column: English has 330 and Maths has 210. Difference = 330 − 210 = 120 students. Therefore, the answer is 120 students.
 - Owner decision: _pending_
 
-## 35. A table shows registered candidates at three centres. In 2024 the counts were Centre A 358, Centre B 418, Centre C 478. In 2025 the counts increased by 54, 64, and 74 respectively. What was the combined 2025 count?
+## 19. Medium · TYPE: bar_ratio_and_percent_change
 
-- A. 1254
-- B. 412
-- C. 192
-- D. 1446
-- Proposed answer: **D**
-- Explanation: First update each centre: 358 + 54 = 412, 418 + 64 = 482, and 478 + 74 = 552. Add the 2025 counts: 412 + 482 + 552 = 1446.
+A bar chart shows monthly production: January 75, February 90, March 105 units. How many times January’s production was March’s production?
+
+- A. 30 times
+- B. 5/7 times
+- C. 1 ⅖ times
+- D. 1 ⅙ times
+- Proposed answer: **C**
+- Explanation: March:January = 105:75. Divide both terms by their greatest common factor to get 7:5. Therefore, the answer is 1 ⅖ times.
 - Owner decision: _pending_
 
-## 36. A table shows registered candidates at three centres. In 2024 the counts were Centre A 365, Centre B 425, Centre C 485. In 2025 the counts increased by 55, 65, and 75 respectively. What was the combined 2025 count?
+## 20. Medium · TYPE: table_percentage_and_combined_count
 
-- A. 420
-- B. 1470
-- C. 1275
-- D. 195
+A table shows books issued by three libraries: North 400, Central 800, South 1200. What percent of all listed books came from North?
+
+- A. 20%
+- B. 25%
+- C. 16 ⅔%
+- D. 33 ⅓%
+- Proposed answer: **C**
+- Explanation: All books total 400 + 800 + 1200 = 2400. North’s share is 400/2400 × 100 = 50/3%. Therefore, the answer is 16 ⅔%.
+- Owner decision: _pending_
+
+## 21. Medium · TYPE: table_total_and_growth
+
+A table lists candidates at three centres. 2025: A 160, B 200, C 240. 2026: A 200, B 250, C 300. Find the combined 2026 count.
+
+- A. 150 candidates
+- B. 750 candidates
+- C. 600 candidates
+- D. 450 candidates
 - Proposed answer: **B**
-- Explanation: First update each centre: 365 + 55 = 420, 425 + 65 = 490, and 485 + 75 = 560. Add the 2025 counts: 420 + 490 + 560 = 1470.
+- Explanation: The 2025 total is 600; the 2026 total is 750. Add the three 2026 entries: 200 + 250 + 300 = 750 candidates. Therefore, the answer is 750 candidates.
 - Owner decision: _pending_
 
-## 37. A table shows registered candidates at three centres. In 2024 the counts were Centre A 372, Centre B 432, Centre C 492. In 2025 the counts increased by 56, 66, and 76 respectively. What was the combined 2025 count?
+## 22. Medium · TYPE: bar_data_average_and_difference
 
-- A. 198
-- B. 428
-- C. 1296
-- D. 1494
-- Proposed answer: **D**
-- Explanation: First update each centre: 372 + 56 = 428, 432 + 66 = 498, and 492 + 76 = 568. Add the 2025 counts: 428 + 498 + 568 = 1494.
+A bar chart gives sales for four shops: A 80, B 100, C 120, D 140 units. Find the average sales per shop.
+
+- A. 140 units
+- B. 110 units
+- C. 220 units
+- D. 200 units
+- Proposed answer: **B**
+- Explanation: Total sales are 80 + 100 + 120 + 140 = 440. Divide by 4 shops to get an average of 110/1 units. Therefore, the answer is 110 units.
 - Owner decision: _pending_
 
-## 38. A table shows registered candidates at three centres. In 2024 the counts were Centre A 379, Centre B 439, Centre C 499. In 2025 the counts increased by 57, 67, and 77 respectively. What was the combined 2025 count?
+## 23. Medium · TYPE: table_difference_and_share
 
-- A. 436
-- B. 201
-- C. 1518
-- D. 1317
-- Proposed answer: **C**
-- Explanation: First update each centre: 379 + 57 = 436, 439 + 67 = 506, and 499 + 77 = 576. Add the 2025 counts: 436 + 506 + 576 = 1518.
-- Owner decision: _pending_
+A school table shows students choosing subjects in 2025 and 2026. Maths 200 → 230, Science 260 → 290, English 320 → 350. How many more chose English than Maths in 2026?
 
-## 39. A table shows registered candidates at three centres. In 2024 the counts were Centre A 386, Centre B 446, Centre C 506. In 2025 the counts increased by 58, 68, and 78 respectively. What was the combined 2025 count?
-
-- A. 1542
-- B. 204
-- C. 444
-- D. 1338
+- A. 120 students
+- B. 60 students
+- C. 870 students
+- D. 460 students
 - Proposed answer: **A**
-- Explanation: First update each centre: 386 + 58 = 444, 446 + 68 = 514, and 506 + 78 = 584. Add the 2025 counts: 444 + 514 + 584 = 1542.
+- Explanation: Use the 2026 column: English has 350 and Maths has 230. Difference = 350 − 230 = 120 students. Therefore, the answer is 120 students.
 - Owner decision: _pending_
 
-## 40. A table shows registered candidates at three centres. In 2024 the counts were Centre A 393, Centre B 453, Centre C 513. In 2025 the counts increased by 59, 69, and 79 respectively. What was the combined 2025 count?
+## 24. Medium · TYPE: bar_ratio_and_percent_change
 
-- A. 207
-- B. 1359
-- C. 452
-- D. 1566
-- Proposed answer: **D**
-- Explanation: First update each centre: 393 + 59 = 452, 453 + 69 = 522, and 513 + 79 = 592. Add the 2025 counts: 452 + 522 + 592 = 1566.
+A bar chart shows monthly production: January 90, February 105, March 120 units. How many times January’s production was March’s production?
+
+- A. 30 times
+- B. 1 ⅓ times
+- C. ¾ times
+- D. 1 1/7 times
+- Proposed answer: **B**
+- Explanation: March:January = 120:90. Divide both terms by their greatest common factor to get 4:3. Therefore, the answer is 1 ⅓ times.
+- Owner decision: _pending_
+
+## 25. Medium · TYPE: table_percentage_and_combined_count
+
+A table shows books issued by three libraries: North 500, Central 1000, South 1500. What percent of all listed books came from North?
+
+- A. 20%
+- B. 16 ⅔%
+- C. 33 ⅓%
+- D. 25%
+- Proposed answer: **B**
+- Explanation: All books total 500 + 1000 + 1500 = 3000. North’s share is 500/3000 × 100 = 50/3%. Therefore, the answer is 16 ⅔%.
+- Owner decision: _pending_
+
+## 26. Medium · TYPE: table_total_and_growth
+
+A table lists candidates at three centres. 2025: A 180, B 220, C 260. 2026: A 225, B 275, C 325. Find the combined 2026 count.
+
+- A. 825 candidates
+- B. 165 candidates
+- C. 500 candidates
+- D. 660 candidates
+- Proposed answer: **A**
+- Explanation: The 2025 total is 660; the 2026 total is 825. Add the three 2026 entries: 225 + 275 + 325 = 825 candidates. Therefore, the answer is 825 candidates.
+- Owner decision: _pending_
+
+## 27. Medium · TYPE: bar_data_average_and_difference
+
+A bar chart gives sales for four shops: A 90, B 110, C 130, D 150 units. Find the average sales per shop.
+
+- A. 150 units
+- B. 240 units
+- C. 120 units
+- D. 220 units
+- Proposed answer: **C**
+- Explanation: Total sales are 90 + 110 + 130 + 150 = 480. Divide by 4 shops to get an average of 120/1 units. Therefore, the answer is 120 units.
+- Owner decision: _pending_
+
+## 28. Medium · TYPE: table_difference_and_share
+
+A school table shows students choosing subjects in 2025 and 2026. Maths 220 → 250, Science 280 → 310, English 340 → 370. How many more chose English than Maths in 2026?
+
+- A. 500 students
+- B. 60 students
+- C. 120 students
+- D. 930 students
+- Proposed answer: **C**
+- Explanation: Use the 2026 column: English has 370 and Maths has 250. Difference = 370 − 250 = 120 students. Therefore, the answer is 120 students.
+- Owner decision: _pending_
+
+## 29. Medium · TYPE: bar_ratio_and_percent_change
+
+A bar chart shows monthly production: January 105, February 120, March 135 units. How many times January’s production was March’s production?
+
+- A. 1 ⅛ times
+- B. 1 2/7 times
+- C. 7/9 times
+- D. 30 times
+- Proposed answer: **B**
+- Explanation: March:January = 135:105. Divide both terms by their greatest common factor to get 9:7. Therefore, the answer is 1 2/7 times.
+- Owner decision: _pending_
+
+## 30. Medium · TYPE: table_percentage_and_combined_count
+
+A table shows books issued by three libraries: North 600, Central 1200, South 1800. What percent of all listed books came from North?
+
+- A. 25%
+- B. 16 ⅔%
+- C. 33 ⅓%
+- D. 20%
+- Proposed answer: **B**
+- Explanation: All books total 600 + 1200 + 1800 = 3600. North’s share is 600/3600 × 100 = 50/3%. Therefore, the answer is 16 ⅔%.
+- Owner decision: _pending_
+
+## 31. Medium · TYPE: table_total_and_growth
+
+A table lists candidates at three centres. 2025: A 200, B 240, C 280. 2026: A 250, B 300, C 350. Find the combined 2026 count.
+
+- A. 180 candidates
+- B. 720 candidates
+- C. 900 candidates
+- D. 550 candidates
+- Proposed answer: **C**
+- Explanation: The 2025 total is 720; the 2026 total is 900. Add the three 2026 entries: 250 + 300 + 350 = 900 candidates. Therefore, the answer is 900 candidates.
+- Owner decision: _pending_
+
+## 32. Medium · TYPE: bar_data_average_and_difference
+
+A bar chart gives sales for four shops: A 100, B 120, C 140, D 160 units. Find the average sales per shop.
+
+- A. 240 units
+- B. 260 units
+- C. 130 units
+- D. 160 units
+- Proposed answer: **C**
+- Explanation: Total sales are 100 + 120 + 140 + 160 = 520. Divide by 4 shops to get an average of 130/1 units. Therefore, the answer is 130 units.
+- Owner decision: _pending_
+
+## 33. Hard · TYPE: table_difference_and_share
+
+A school table shows students choosing subjects: Maths 270, Science 330, English 390. What percent of all students chose Science?
+
+- A. 33 ⅓%
+- B. 45 ⅚%
+- C. 50%
+- D. 330%
+- Proposed answer: **A**
+- Explanation: Total students = 270 + 330 + 390 = 990. Science’s share is 330/990 × 100 = 100/3%. Therefore, the answer is 33 ⅓%.
+- Owner decision: _pending_
+
+## 34. Hard · TYPE: bar_ratio_and_percent_change
+
+A bar chart shows monthly production: January 120, February 135, March 150 units. By what percent did production rise from January to March?
+
+- A. 125%
+- B. 25%
+- C. 50%
+- D. 20%
+- Proposed answer: **B**
+- Explanation: The increase is 150 − 120 = 30. Divide by January’s 120 and multiply by 100: 25/1%. Therefore, the answer is 25%.
+- Owner decision: _pending_
+
+## 35. Hard · TYPE: table_percentage_and_combined_count
+
+A table shows books issued by three libraries: North 700, Central 1400, South 2100. By how many books did Central and South together exceed twice North’s count?
+
+- A. 4200 items
+- B. 1400 items
+- C. 2100 items
+- D. 3500 items
+- Proposed answer: **C**
+- Explanation: Central and South total 1400 + 2100 = 3500. Twice North is 1400. The difference is 3500 − 1400 = 2100 items. Therefore, the answer is 2100 items.
+- Owner decision: _pending_
+
+## 36. Hard · TYPE: table_total_and_growth
+
+A table lists candidates at three centres. 2025: A 220, B 260, C 300. 2026: A 275, B 325, C 375. By what percent did the combined count grow?
+
+- A. 125%
+- B. 20%
+- C. 25%
+- D. 30%
+- Proposed answer: **C**
+- Explanation: The 2025 total is 780; the 2026 total is 975. Increase = 975 − 780 = 195. Divide by the 2025 total and multiply by 100: 195/780 × 100 = 25%. Therefore, the answer is 25%.
+- Owner decision: _pending_
+
+## 37. Hard · TYPE: bar_data_average_and_difference
+
+A bar chart gives sales for four shops: A 110, B 130, C 150, D 170 units. How much do B and C sell together above A’s sales?
+
+- A. 280 units
+- B. 170 units
+- C. 40 units
+- D. 390 units
+- Proposed answer: **B**
+- Explanation: Add B and C: 130 + 150 = 280. Subtract A’s 110 units to get 170 units. Therefore, the answer is 170 units.
+- Owner decision: _pending_
+
+## 38. Hard · TYPE: table_difference_and_share
+
+A school table shows students choosing subjects: Maths 290, Science 350, English 410. What percent of all students chose Science?
+
+- A. 350%
+- B. 33 ⅓%
+- C. 50%
+- D. 46 1/19%
+- Proposed answer: **B**
+- Explanation: Total students = 290 + 350 + 410 = 1050. Science’s share is 350/1050 × 100 = 100/3%. Therefore, the answer is 33 ⅓%.
+- Owner decision: _pending_
+
+## 39. Hard · TYPE: bar_ratio_and_percent_change
+
+A bar chart shows monthly production: January 135, February 150, March 165 units. By what percent did production rise from January to March?
+
+- A. 18 2/11%
+- B. 22 2/9%
+- C. 122 2/9%
+- D. 50%
+- Proposed answer: **B**
+- Explanation: The increase is 165 − 135 = 30. Divide by January’s 135 and multiply by 100: 200/9%. Therefore, the answer is 22 2/9%.
+- Owner decision: _pending_
+
+## 40. Hard · TYPE: table_percentage_and_combined_count
+
+A table shows books issued by three libraries: North 800, Central 1600, South 2400. By how many books did Central and South together exceed twice North’s count?
+
+- A. 4800 items
+- B. 4000 items
+- C. 2400 items
+- D. 1600 items
+- Proposed answer: **C**
+- Explanation: Central and South total 1600 + 2400 = 4000. Twice North is 1600. The difference is 4000 − 1600 = 2400 items. Therefore, the answer is 2400 items.
 - Owner decision: _pending_

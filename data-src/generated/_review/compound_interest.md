@@ -1,395 +1,489 @@
 # Owner review: compound interest
 
-Draft batch: 39 original generated practice questions. Existing bank count: 1; target total: 40. Nothing in this file is included in the public bank yet.
+**Independent recheck:** 10/10 seeded random samples independently recomputed with `scripts/independent-solver.mjs`; every result matches the keyed option.
 
-For each item, mark **APPROVE**, **REJECT**, or provide the corrected question/options/answer/explanation. Approved items will be marked with a review date only after your direction.
+Sample results: #2 (Easy, TYPE: two_year_ci_si_difference) = ₹100, option D; #6 (Easy, TYPE: rate_from_one_year_amount) = 10%, option C; #11 (Easy, TYPE: principal_from_compound_amount) = ₹2000, option C; #12 (Easy, TYPE: rate_from_one_year_amount) = 20%, option D; #23 (Medium, TYPE: principal_from_compound_amount) = ₹4000, option C; #29 (Medium, TYPE: principal_from_compound_amount) = ₹5000, option A; #33 (Hard, TYPE: three_year_ci_si_difference) = ₹1860, option D; #35 (Hard, TYPE: principal_from_compound_amount) = ₹7986, option C; #36 (Hard, TYPE: rate_from_one_year_amount) = ₹14400, option D; #40 (Hard, TYPE: half_yearly_compounding) = ₹102487, option D.
 
-## 1. What is the amount after 2 years on ₹1000 at 5% per year, compounded annually?
+This review batch contains 40 original generated practice questions: 16 Easy, 16 Medium, 8 Hard. None is included in the public bank. Every item remains `reviewedOn: null` until owner approval.
 
-- A. 1152.5
-- B. 1100
-- C. 1102.5
-- D. 102.5
+For each item, mark **APPROVE**, **REJECT**, or provide a correction to the stem/options/answer/explanation. Approved items will be marked with a review date only after owner direction.
+
+## 01. Easy · TYPE: annual_compound_amount
+
+Find the amount on ₹10000 compounded annually at 10% for 2 years.
+
+- A. ₹12000
+- B. ₹13100
+- C. ₹12100
+- D. ₹11000
 - Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 1000 × (1 + 5 ÷ 100)² = 1102.5. Therefore the amount after two years is ₹1102.5.
+- Explanation: For annual compounding, A = P(1 + r/100)^t = 10000 × 1.1² = ₹12100. The compound interest is ₹2100. Therefore, the answer is ₹12100.
 - Owner decision: _pending_
 
-## 2. What is the amount after 2 years on ₹1250 at 10% per year, compounded annually?
+## 02. Easy · TYPE: two_year_ci_si_difference
 
-- A. 1637.5
-- B. 1500
-- C. 1512.5
-- D. 262.5
-- Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 1250 × (1 + 10 ÷ 100)² = 1512.5. Therefore the amount after two years is ₹1512.5.
-- Owner decision: _pending_
+For ₹10000 at 10% per year for 2 years, calculate compound interest and simple interest, then state CI − SI.
 
-## 3. What is the amount after 2 years on ₹1500 at 20% per year, compounded annually?
-
-- A. 2460
-- B. 660
-- C. 2100
-- D. 2160
+- A. ₹2000
+- B. ₹200
+- C. ₹2100
+- D. ₹100
 - Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 1500 × (1 + 20 ÷ 100)² = 2160. Therefore the amount after two years is ₹2160.
+- Explanation: Annual CI is ₹2100; SI = PRT/100 = ₹2000. Their difference is ₹2100 − ₹2000 = ₹100. For two years, the difference comes from interest on the first year’s interest. Therefore, the answer is ₹100.
 - Owner decision: _pending_
 
-## 4. What is the amount after 2 years on ₹1750 at 25% per year, compounded annually?
+## 03. Easy · TYPE: three_year_ci_si_difference
 
-- A. 2625
-- B. 2734.38
-- C. 3171.88
-- D. 984.38
+A ₹10000 deposit earns 10% annually for 3 years. How much extra interest comes from compounding compared with simple interest?
+
+- A. ₹620
+- B. ₹310
+- C. ₹3310
+- D. ₹3000
 - Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 1750 × (1 + 25 ÷ 100)² = 2734.38. Therefore the amount after two years is ₹2734.38.
+- Explanation: Annual CI is ₹3310; SI = PRT/100 = ₹3000. Their difference is ₹3310 − ₹3000 = ₹310. The extra third-year compounding is included in CI. Therefore, the answer is ₹310.
 - Owner decision: _pending_
 
-## 5. What is the amount after 2 years on ₹2000 at 5% per year, compounded annually?
+## 04. Easy · TYPE: half_yearly_compounding
 
-- A. 205
-- B. 2305
-- C. 2205
-- D. 2200
-- Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 2000 × (1 + 5 ÷ 100)² = 2205. Therefore the amount after two years is ₹2205.
-- Owner decision: _pending_
+₹10000 is compounded half-yearly at a nominal annual rate of 20% for 1 year. Find the amount.
 
-## 6. What is the amount after 2 years on ₹2250 at 10% per year, compounded annually?
-
-- A. 2947.5
-- B. 2722.5
-- C. 2700
-- D. 472.5
-- Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 2250 × (1 + 10 ÷ 100)² = 2722.5. Therefore the amount after two years is ₹2722.5.
-- Owner decision: _pending_
-
-## 7. What is the amount after 2 years on ₹2500 at 20% per year, compounded annually?
-
-- A. 1100
-- B. 3600
-- C. 3500
-- D. 4100
-- Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 2500 × (1 + 20 ÷ 100)² = 3600. Therefore the amount after two years is ₹3600.
-- Owner decision: _pending_
-
-## 8. What is the amount after 2 years on ₹2750 at 25% per year, compounded annually?
-
-- A. 4984.38
-- B. 4296.88
-- C. 1546.88
-- D. 4125
-- Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 2750 × (1 + 25 ÷ 100)² = 4296.88. Therefore the amount after two years is ₹4296.88.
-- Owner decision: _pending_
-
-## 9. What is the amount after 2 years on ₹3000 at 5% per year, compounded annually?
-
-- A. 3307.5
-- B. 3300
-- C. 3457.5
-- D. 307.5
+- A. ₹12100
+- B. ₹11000
+- C. ₹12000
+- D. ₹13100
 - Proposed answer: **A**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 3000 × (1 + 5 ÷ 100)² = 3307.5. Therefore the amount after two years is ₹3307.5.
+- Explanation: The rate per half-year is 10%, and there are 2 compounding periods. The amount is ₹10000 × 1.1^2 = ₹12100. Therefore, the answer is ₹12100.
 - Owner decision: _pending_
 
-## 10. What is the amount after 2 years on ₹3250 at 10% per year, compounded annually?
+## 05. Easy · TYPE: principal_from_compound_amount
 
-- A. 3932.5
-- B. 3900
-- C. 4257.5
-- D. 682.5
+An amount of ₹1210 is obtained after 2 years at 10% compounded annually. Find the original principal.
+
+- A. ₹1100
+- B. ₹1000
+- C. ₹1210
+- D. ₹1110
+- Proposed answer: **B**
+- Explanation: The two-year growth factor is 1.1² = 1.21. Divide ₹1210 by 1.21 to recover principal ₹1000. Therefore, the answer is ₹1000.
+- Owner decision: _pending_
+
+## 06. Easy · TYPE: rate_from_one_year_amount
+
+₹5000 becomes ₹5500 after one year with annual compounding. Find the annual rate.
+
+- A. 20%
+- B. 25%
+- C. 10%
+- D. 15%
+- Proposed answer: **C**
+- Explanation: In one year, compound interest is ₹5500 − ₹5000 = ₹500. Divide by principal and multiply by 100: the rate is 10%.  Therefore, the answer is 10%.
+- Owner decision: _pending_
+
+## 07. Easy · TYPE: annual_compound_amount
+
+Find the amount on ₹20000 compounded annually at 10% for 2 years.
+
+- A. ₹24000
+- B. ₹26200
+- C. ₹22000
+- D. ₹24200
+- Proposed answer: **D**
+- Explanation: For annual compounding, A = P(1 + r/100)^t = 20000 × 1.1² = ₹24200. The compound interest is ₹4200. Therefore, the answer is ₹24200.
+- Owner decision: _pending_
+
+## 08. Easy · TYPE: two_year_ci_si_difference
+
+For ₹20000 at 10% per year for 2 years, calculate compound interest and simple interest, then state CI − SI.
+
+- A. ₹4200
+- B. ₹200
+- C. ₹400
+- D. ₹4000
+- Proposed answer: **B**
+- Explanation: Annual CI is ₹4200; SI = PRT/100 = ₹4000. Their difference is ₹4200 − ₹4000 = ₹200. For two years, the difference comes from interest on the first year’s interest. Therefore, the answer is ₹200.
+- Owner decision: _pending_
+
+## 09. Easy · TYPE: three_year_ci_si_difference
+
+A ₹20000 deposit earns 10% annually for 3 years. How much extra interest comes from compounding compared with simple interest?
+
+- A. ₹6620
+- B. ₹620
+- C. ₹1240
+- D. ₹6000
+- Proposed answer: **B**
+- Explanation: Annual CI is ₹6620; SI = PRT/100 = ₹6000. Their difference is ₹6620 − ₹6000 = ₹620. The extra third-year compounding is included in CI. Therefore, the answer is ₹620.
+- Owner decision: _pending_
+
+## 10. Easy · TYPE: half_yearly_compounding
+
+₹20000 is compounded half-yearly at a nominal annual rate of 20% for 1 year. Find the amount.
+
+- A. ₹24200
+- B. ₹24000
+- C. ₹22000
+- D. ₹26200
 - Proposed answer: **A**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 3250 × (1 + 10 ÷ 100)² = 3932.5. Therefore the amount after two years is ₹3932.5.
+- Explanation: The rate per half-year is 10%, and there are 2 compounding periods. The amount is ₹20000 × 1.1^2 = ₹24200. Therefore, the answer is ₹24200.
 - Owner decision: _pending_
 
-## 11. What is the amount after 2 years on ₹3500 at 20% per year, compounded annually?
+## 11. Easy · TYPE: principal_from_compound_amount
 
-- A. 4900
-- B. 5740
-- C. 1540
-- D. 5040
-- Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 3500 × (1 + 20 ÷ 100)² = 5040. Therefore the amount after two years is ₹5040.
-- Owner decision: _pending_
+An amount of ₹2420 is obtained after 2 years at 10% compounded annually. Find the original principal.
 
-## 12. What is the amount after 2 years on ₹3750 at 25% per year, compounded annually?
-
-- A. 2109.38
-- B. 6796.88
-- C. 5859.38
-- D. 5625
+- A. ₹2420
+- B. ₹2220
+- C. ₹2000
+- D. ₹2200
 - Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 3750 × (1 + 25 ÷ 100)² = 5859.38. Therefore the amount after two years is ₹5859.38.
+- Explanation: The two-year growth factor is 1.1² = 1.21. Divide ₹2420 by 1.21 to recover principal ₹2000. Therefore, the answer is ₹2000.
 - Owner decision: _pending_
 
-## 13. What is the amount after 2 years on ₹4000 at 5% per year, compounded annually?
+## 12. Easy · TYPE: rate_from_one_year_amount
 
-- A. 4400
-- B. 410
-- C. 4610
-- D. 4410
+₹6000 becomes ₹7200 after one year with annual compounding. Find the annual rate.
+
+- A. 25%
+- B. 40%
+- C. 35%
+- D. 20%
 - Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 4000 × (1 + 5 ÷ 100)² = 4410. Therefore the amount after two years is ₹4410.
+- Explanation: In one year, compound interest is ₹7200 − ₹6000 = ₹1200. Divide by principal and multiply by 100: the rate is 20%.  Therefore, the answer is 20%.
 - Owner decision: _pending_
 
-## 14. What is the amount after 2 years on ₹4250 at 10% per year, compounded annually?
+## 13. Easy · TYPE: annual_compound_amount
 
-- A. 5142.5
-- B. 5567.5
-- C. 5100
-- D. 892.5
+Find the amount on ₹30000 compounded annually at 10% for 2 years.
+
+- A. ₹33000
+- B. ₹36300
+- C. ₹39300
+- D. ₹36000
+- Proposed answer: **B**
+- Explanation: For annual compounding, A = P(1 + r/100)^t = 30000 × 1.1² = ₹36300. The compound interest is ₹6300. Therefore, the answer is ₹36300.
+- Owner decision: _pending_
+
+## 14. Easy · TYPE: two_year_ci_si_difference
+
+For ₹30000 at 10% per year for 2 years, calculate compound interest and simple interest, then state CI − SI.
+
+- A. ₹600
+- B. ₹6000
+- C. ₹300
+- D. ₹6300
+- Proposed answer: **C**
+- Explanation: Annual CI is ₹6300; SI = PRT/100 = ₹6000. Their difference is ₹6300 − ₹6000 = ₹300. For two years, the difference comes from interest on the first year’s interest. Therefore, the answer is ₹300.
+- Owner decision: _pending_
+
+## 15. Easy · TYPE: three_year_ci_si_difference
+
+A ₹30000 deposit earns 10% annually for 3 years. How much extra interest comes from compounding compared with simple interest?
+
+- A. ₹1860
+- B. ₹930
+- C. ₹9930
+- D. ₹9000
+- Proposed answer: **B**
+- Explanation: Annual CI is ₹9930; SI = PRT/100 = ₹9000. Their difference is ₹9930 − ₹9000 = ₹930. The extra third-year compounding is included in CI. Therefore, the answer is ₹930.
+- Owner decision: _pending_
+
+## 16. Easy · TYPE: half_yearly_compounding
+
+₹30000 is compounded half-yearly at a nominal annual rate of 20% for 1 year. Find the amount.
+
+- A. ₹36300
+- B. ₹39300
+- C. ₹33000
+- D. ₹36000
 - Proposed answer: **A**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 4250 × (1 + 10 ÷ 100)² = 5142.5. Therefore the amount after two years is ₹5142.5.
+- Explanation: The rate per half-year is 10%, and there are 2 compounding periods. The amount is ₹30000 × 1.1^2 = ₹36300. Therefore, the answer is ₹36300.
 - Owner decision: _pending_
 
-## 15. What is the amount after 2 years on ₹4500 at 20% per year, compounded annually?
+## 17. Medium · TYPE: principal_from_compound_amount
 
-- A. 6480
-- B. 1980
-- C. 7380
-- D. 6300
+An amount of ₹3630 is obtained after 2 years at 10% compounded annually. Find the original principal.
+
+- A. ₹3300
+- B. ₹3330
+- C. ₹3630
+- D. ₹3000
+- Proposed answer: **D**
+- Explanation: The two-year growth factor is 1.1² = 1.21. Divide ₹3630 by 1.21 to recover principal ₹3000. Therefore, the answer is ₹3000.
+- Owner decision: _pending_
+
+## 18. Medium · TYPE: rate_from_one_year_amount
+
+₹7000 becomes ₹7700 after one year with annual compounding. Find the annual rate.
+
+- A. 25%
+- B. 15%
+- C. 20%
+- D. 10%
+- Proposed answer: **D**
+- Explanation: In one year, compound interest is ₹7700 − ₹7000 = ₹700. Divide by principal and multiply by 100: the rate is 10%.  Therefore, the answer is 10%.
+- Owner decision: _pending_
+
+## 19. Medium · TYPE: annual_compound_amount
+
+Find the amount on ₹40000 compounded annually at 10% for 2 years.
+
+- A. ₹48400
+- B. ₹52400
+- C. ₹48000
+- D. ₹44000
 - Proposed answer: **A**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 4500 × (1 + 20 ÷ 100)² = 6480. Therefore the amount after two years is ₹6480.
+- Explanation: For annual compounding, A = P(1 + r/100)^t = 40000 × 1.1² = ₹48400. The compound interest is ₹8400. Therefore, the answer is ₹48400.
 - Owner decision: _pending_
 
-## 16. What is the amount after 2 years on ₹4750 at 25% per year, compounded annually?
+## 20. Medium · TYPE: two_year_ci_si_difference
 
-- A. 8609.38
-- B. 2671.88
-- C. 7125
-- D. 7421.88
-- Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 4750 × (1 + 25 ÷ 100)² = 7421.88. Therefore the amount after two years is ₹7421.88.
+For ₹40000 at 10% per year for 2 years, calculate compound interest and simple interest, then state CI − SI.
+
+- A. ₹8400
+- B. ₹8000
+- C. ₹400
+- D. ₹800
+- Proposed answer: **C**
+- Explanation: Annual CI is ₹8400; SI = PRT/100 = ₹8000. Their difference is ₹8400 − ₹8000 = ₹400. For two years, the difference comes from interest on the first year’s interest. Therefore, the answer is ₹400.
 - Owner decision: _pending_
 
-## 17. What is the amount after 2 years on ₹5000 at 5% per year, compounded annually?
+## 21. Medium · TYPE: three_year_ci_si_difference
 
-- A. 5512.5
-- B. 5762.5
-- C. 5500
-- D. 512.5
+A ₹40000 deposit earns 10% annually for 3 years. How much extra interest comes from compounding compared with simple interest?
+
+- A. ₹2480
+- B. ₹13240
+- C. ₹1240
+- D. ₹12000
+- Proposed answer: **C**
+- Explanation: Annual CI is ₹13240; SI = PRT/100 = ₹12000. Their difference is ₹13240 − ₹12000 = ₹1240. The extra third-year compounding is included in CI. Therefore, the answer is ₹1240.
+- Owner decision: _pending_
+
+## 22. Medium · TYPE: half_yearly_compounding
+
+₹40000 is compounded half-yearly at a nominal annual rate of 20% for 1 year. Find the amount.
+
+- A. ₹52400
+- B. ₹48400
+- C. ₹48000
+- D. ₹44000
+- Proposed answer: **B**
+- Explanation: The rate per half-year is 10%, and there are 2 compounding periods. The amount is ₹40000 × 1.1^2 = ₹48400. Therefore, the answer is ₹48400.
+- Owner decision: _pending_
+
+## 23. Medium · TYPE: principal_from_compound_amount
+
+An amount of ₹4840 is obtained after 2 years at 10% compounded annually. Find the original principal.
+
+- A. ₹4400
+- B. ₹4840
+- C. ₹4000
+- D. ₹4440
+- Proposed answer: **C**
+- Explanation: The two-year growth factor is 1.1² = 1.21. Divide ₹4840 by 1.21 to recover principal ₹4000. Therefore, the answer is ₹4000.
+- Owner decision: _pending_
+
+## 24. Medium · TYPE: rate_from_one_year_amount
+
+₹8000 becomes ₹9600 after one year with annual compounding. Find the annual rate.
+
+- A. 20%
+- B. 25%
+- C. 40%
+- D. 35%
 - Proposed answer: **A**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 5000 × (1 + 5 ÷ 100)² = 5512.5. Therefore the amount after two years is ₹5512.5.
+- Explanation: In one year, compound interest is ₹9600 − ₹8000 = ₹1600. Divide by principal and multiply by 100: the rate is 20%.  Therefore, the answer is 20%.
 - Owner decision: _pending_
 
-## 18. What is the amount after 2 years on ₹5250 at 10% per year, compounded annually?
+## 25. Medium · TYPE: annual_compound_amount
 
-- A. 6352.5
-- B. 1102.5
-- C. 6877.5
-- D. 6300
+Find the amount on ₹50000 compounded annually at 10% for 2 years.
+
+- A. ₹60000
+- B. ₹55000
+- C. ₹65500
+- D. ₹60500
+- Proposed answer: **D**
+- Explanation: For annual compounding, A = P(1 + r/100)^t = 50000 × 1.1² = ₹60500. The compound interest is ₹10500. Therefore, the answer is ₹60500.
+- Owner decision: _pending_
+
+## 26. Medium · TYPE: two_year_ci_si_difference
+
+For ₹50000 at 10% per year for 2 years, calculate compound interest and simple interest, then state CI − SI.
+
+- A. ₹1000
+- B. ₹500
+- C. ₹10000
+- D. ₹10500
+- Proposed answer: **B**
+- Explanation: Annual CI is ₹10500; SI = PRT/100 = ₹10000. Their difference is ₹10500 − ₹10000 = ₹500. For two years, the difference comes from interest on the first year’s interest. Therefore, the answer is ₹500.
+- Owner decision: _pending_
+
+## 27. Medium · TYPE: three_year_ci_si_difference
+
+A ₹50000 deposit earns 10% annually for 3 years. How much extra interest comes from compounding compared with simple interest?
+
+- A. ₹3100
+- B. ₹16550
+- C. ₹15000
+- D. ₹1550
+- Proposed answer: **D**
+- Explanation: Annual CI is ₹16550; SI = PRT/100 = ₹15000. Their difference is ₹16550 − ₹15000 = ₹1550. The extra third-year compounding is included in CI. Therefore, the answer is ₹1550.
+- Owner decision: _pending_
+
+## 28. Medium · TYPE: half_yearly_compounding
+
+₹50000 is compounded half-yearly at a nominal annual rate of 20% for 1 year. Find the amount.
+
+- A. ₹65500
+- B. ₹60500
+- C. ₹60000
+- D. ₹55000
+- Proposed answer: **B**
+- Explanation: The rate per half-year is 10%, and there are 2 compounding periods. The amount is ₹50000 × 1.1^2 = ₹60500. Therefore, the answer is ₹60500.
+- Owner decision: _pending_
+
+## 29. Medium · TYPE: principal_from_compound_amount
+
+An amount of ₹6050 is obtained after 2 years at 10% compounded annually. Find the original principal.
+
+- A. ₹5000
+- B. ₹6050
+- C. ₹5550
+- D. ₹5500
 - Proposed answer: **A**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 5250 × (1 + 10 ÷ 100)² = 6352.5. Therefore the amount after two years is ₹6352.5.
+- Explanation: The two-year growth factor is 1.1² = 1.21. Divide ₹6050 by 1.21 to recover principal ₹5000. Therefore, the answer is ₹5000.
 - Owner decision: _pending_
 
-## 19. What is the amount after 2 years on ₹5500 at 20% per year, compounded annually?
+## 30. Medium · TYPE: rate_from_one_year_amount
 
-- A. 2420
-- B. 7700
-- C. 9020
-- D. 7920
+₹9000 becomes ₹9900 after one year with annual compounding. Find the annual rate.
+
+- A. 20%
+- B. 15%
+- C. 25%
+- D. 10%
 - Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 5500 × (1 + 20 ÷ 100)² = 7920. Therefore the amount after two years is ₹7920.
+- Explanation: In one year, compound interest is ₹9900 − ₹9000 = ₹900. Divide by principal and multiply by 100: the rate is 10%.  Therefore, the answer is 10%.
 - Owner decision: _pending_
 
-## 20. What is the amount after 2 years on ₹5750 at 25% per year, compounded annually?
+## 31. Medium · TYPE: annual_compound_amount
 
-- A. 10421.88
-- B. 8625
-- C. 8984.38
-- D. 3234.38
+Find the amount on ₹60000 compounded annually at 10% for 2 years.
+
+- A. ₹72000
+- B. ₹72600
+- C. ₹66000
+- D. ₹78600
+- Proposed answer: **B**
+- Explanation: For annual compounding, A = P(1 + r/100)^t = 60000 × 1.1² = ₹72600. The compound interest is ₹12600. Therefore, the answer is ₹72600.
+- Owner decision: _pending_
+
+## 32. Medium · TYPE: two_year_ci_si_difference
+
+For ₹60000 at 10% per year for 2 years, calculate compound interest and simple interest, then state CI − SI.
+
+- A. ₹12600
+- B. ₹600
+- C. ₹12000
+- D. ₹1200
+- Proposed answer: **B**
+- Explanation: Annual CI is ₹12600; SI = PRT/100 = ₹12000. Their difference is ₹12600 − ₹12000 = ₹600. For two years, the difference comes from interest on the first year’s interest. Therefore, the answer is ₹600.
+- Owner decision: _pending_
+
+## 33. Hard · TYPE: three_year_ci_si_difference
+
+A ₹60000 deposit earns 10% annually for 3 years. How much extra interest comes from compounding compared with simple interest?
+
+- A. ₹18000
+- B. ₹3720
+- C. ₹19860
+- D. ₹1860
+- Proposed answer: **D**
+- Explanation: Annual CI is ₹19860; SI = PRT/100 = ₹18000. Their difference is ₹19860 − ₹18000 = ₹1860. The extra third-year compounding is included in CI. Therefore, the answer is ₹1860.
+- Owner decision: _pending_
+
+## 34. Hard · TYPE: half_yearly_compounding
+
+₹60000 is compounded half-yearly at a nominal annual rate of 20% for 2 years. Find the amount.
+
+- A. ₹84000
+- B. ₹93846
+- C. ₹72600
+- D. ₹87846
+- Proposed answer: **D**
+- Explanation: The rate per half-year is 10%, and there are 4 compounding periods. The amount is ₹60000 × 1.1^4 = ₹87846. Therefore, the answer is ₹87846.
+- Owner decision: _pending_
+
+## 35. Hard · TYPE: principal_from_compound_amount
+
+An amount of ₹7260 is obtained after 2 years at 10% compounded annually. Recover the principal, then find the amount after one more year at the same rate.
+
+- A. ₹6000
+- B. ₹8586
+- C. ₹7986
+- D. ₹7260
 - Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 5750 × (1 + 25 ÷ 100)² = 8984.38. Therefore the amount after two years is ₹8984.38.
+- Explanation: The two-year growth factor is 1.1² = 1.21. Divide ₹7260 by 1.21 to recover principal ₹6000. Compound for one more year: ₹6000 × 1.1³ = ₹7986. Therefore, the answer is ₹7986.
 - Owner decision: _pending_
 
-## 21. What is the amount after 2 years on ₹6000 at 5% per year, compounded annually?
+## 36. Hard · TYPE: rate_from_one_year_amount
 
-- A. 6600
-- B. 6615
-- C. 6915
-- D. 615
-- Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 6000 × (1 + 5 ÷ 100)² = 6615. Therefore the amount after two years is ₹6615.
-- Owner decision: _pending_
+₹10000 becomes ₹12000 after one year with annual compounding. Find the rate, then calculate the amount after 2 years in total.
 
-## 22. What is the amount after 2 years on ₹6250 at 10% per year, compounded annually?
-
-- A. 7500
-- B. 7562.5
-- C. 1312.5
-- D. 8187.5
-- Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 6250 × (1 + 10 ÷ 100)² = 7562.5. Therefore the amount after two years is ₹7562.5.
-- Owner decision: _pending_
-
-## 23. What is the amount after 2 years on ₹6500 at 20% per year, compounded annually?
-
-- A. 10660
-- B. 9360
-- C. 9100
-- D. 2860
-- Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 6500 × (1 + 20 ÷ 100)² = 9360. Therefore the amount after two years is ₹9360.
-- Owner decision: _pending_
-
-## 24. What is the amount after 2 years on ₹6750 at 25% per year, compounded annually?
-
-- A. 3796.88
-- B. 10546.88
-- C. 12234.38
-- D. 10125
-- Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 6750 × (1 + 25 ÷ 100)² = 10546.88. Therefore the amount after two years is ₹10546.88.
-- Owner decision: _pending_
-
-## 25. What is the amount after 2 years on ₹7000 at 5% per year, compounded annually?
-
-- A. 7700
-- B. 7717.5
-- C. 8067.5
-- D. 717.5
-- Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 7000 × (1 + 5 ÷ 100)² = 7717.5. Therefore the amount after two years is ₹7717.5.
-- Owner decision: _pending_
-
-## 26. What is the amount after 2 years on ₹7250 at 10% per year, compounded annually?
-
-- A. 8700
-- B. 9497.5
-- C. 1522.5
-- D. 8772.5
+- A. ₹16000
+- B. ₹14000
+- C. ₹12000
+- D. ₹14400
 - Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 7250 × (1 + 10 ÷ 100)² = 8772.5. Therefore the amount after two years is ₹8772.5.
+- Explanation: In one year, compound interest is ₹12000 − ₹10000 = ₹2000. Divide by principal and multiply by 100: the rate is 20%. Apply the rate for a second year: ₹10000 × (1 + 20/100)² = ₹14400. Therefore, the answer is ₹14400.
 - Owner decision: _pending_
 
-## 27. What is the amount after 2 years on ₹7500 at 20% per year, compounded annually?
+## 37. Hard · TYPE: annual_compound_amount
 
-- A. 10500
-- B. 3300
-- C. 12300
-- D. 10800
-- Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 7500 × (1 + 20 ÷ 100)² = 10800. Therefore the amount after two years is ₹10800.
-- Owner decision: _pending_
+₹70000 is compounded annually at 10% for 2 years. Find the compound interest, then add it to the principal to state the amount.
 
-## 28. What is the amount after 2 years on ₹7750 at 25% per year, compounded annually?
-
-- A. 11625
-- B. 4359.38
-- C. 14046.88
-- D. 12109.38
-- Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 7750 × (1 + 25 ÷ 100)² = 12109.38. Therefore the amount after two years is ₹12109.38.
-- Owner decision: _pending_
-
-## 29. What is the amount after 2 years on ₹8000 at 5% per year, compounded annually?
-
-- A. 820
-- B. 8800
-- C. 8820
-- D. 9220
+- A. ₹84000
+- B. ₹77000
+- C. ₹84700
+- D. ₹91700
 - Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 8000 × (1 + 5 ÷ 100)² = 8820. Therefore the amount after two years is ₹8820.
+- Explanation: For annual compounding, A = P(1 + r/100)^t = 70000 × 1.1² = ₹84700. The compound interest is ₹14700. Adding it to principal confirms the amount ₹84700. Therefore, the answer is ₹84700.
 - Owner decision: _pending_
 
-## 30. What is the amount after 2 years on ₹8250 at 10% per year, compounded annually?
+## 38. Hard · TYPE: two_year_ci_si_difference
 
-- A. 10807.5
-- B. 1732.5
-- C. 9900
-- D. 9982.5
-- Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 8250 × (1 + 10 ÷ 100)² = 9982.5. Therefore the amount after two years is ₹9982.5.
-- Owner decision: _pending_
+For ₹70000 at 10% per year for 2 years, calculate compound interest and simple interest, then state CI − SI.
 
-## 31. What is the amount after 2 years on ₹8500 at 20% per year, compounded annually?
-
-- A. 11900
-- B. 12240
-- C. 3740
-- D. 13940
+- A. ₹14000
+- B. ₹700
+- C. ₹1400
+- D. ₹14700
 - Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 8500 × (1 + 20 ÷ 100)² = 12240. Therefore the amount after two years is ₹12240.
+- Explanation: Annual CI is ₹14700; SI = PRT/100 = ₹14000. Their difference is ₹14700 − ₹14000 = ₹700. For two years, the difference comes from interest on the first year’s interest. Therefore, the answer is ₹700.
 - Owner decision: _pending_
 
-## 32. What is the amount after 2 years on ₹8750 at 25% per year, compounded annually?
+## 39. Hard · TYPE: three_year_ci_si_difference
 
-- A. 13125
-- B. 15859.38
-- C. 4921.88
-- D. 13671.88
+A ₹70000 deposit earns 10% annually for 3 years. How much extra interest comes from compounding compared with simple interest?
+
+- A. ₹4340
+- B. ₹21000
+- C. ₹2170
+- D. ₹23170
+- Proposed answer: **C**
+- Explanation: Annual CI is ₹23170; SI = PRT/100 = ₹21000. Their difference is ₹23170 − ₹21000 = ₹2170. The extra third-year compounding is included in CI. Therefore, the answer is ₹2170.
+- Owner decision: _pending_
+
+## 40. Hard · TYPE: half_yearly_compounding
+
+₹70000 is compounded half-yearly at a nominal annual rate of 20% for 2 years. Find the amount.
+
+- A. ₹84700
+- B. ₹109487
+- C. ₹98000
+- D. ₹102487
 - Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 8750 × (1 + 25 ÷ 100)² = 13671.88. Therefore the amount after two years is ₹13671.88.
-- Owner decision: _pending_
-
-## 33. What is the amount after 2 years on ₹9000 at 5% per year, compounded annually?
-
-- A. 9900
-- B. 10372.5
-- C. 9922.5
-- D. 922.5
-- Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 9000 × (1 + 5 ÷ 100)² = 9922.5. Therefore the amount after two years is ₹9922.5.
-- Owner decision: _pending_
-
-## 34. What is the amount after 2 years on ₹9250 at 10% per year, compounded annually?
-
-- A. 1942.5
-- B. 11100
-- C. 12117.5
-- D. 11192.5
-- Proposed answer: **D**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 9250 × (1 + 10 ÷ 100)² = 11192.5. Therefore the amount after two years is ₹11192.5.
-- Owner decision: _pending_
-
-## 35. What is the amount after 2 years on ₹9500 at 20% per year, compounded annually?
-
-- A. 4180
-- B. 15580
-- C. 13680
-- D. 13300
-- Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 9500 × (1 + 20 ÷ 100)² = 13680. Therefore the amount after two years is ₹13680.
-- Owner decision: _pending_
-
-## 36. What is the amount after 2 years on ₹9750 at 25% per year, compounded annually?
-
-- A. 5484.38
-- B. 14625
-- C. 15234.38
-- D. 17671.88
-- Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 9750 × (1 + 25 ÷ 100)² = 15234.38. Therefore the amount after two years is ₹15234.38.
-- Owner decision: _pending_
-
-## 37. What is the amount after 2 years on ₹10000 at 5% per year, compounded annually?
-
-- A. 11025
-- B. 1025
-- C. 11000
-- D. 11525
-- Proposed answer: **A**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 10000 × (1 + 5 ÷ 100)² = 11025. Therefore the amount after two years is ₹11025.
-- Owner decision: _pending_
-
-## 38. What is the amount after 2 years on ₹10250 at 10% per year, compounded annually?
-
-- A. 2152.5
-- B. 13427.5
-- C. 12402.5
-- D. 12300
-- Proposed answer: **C**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 10250 × (1 + 10 ÷ 100)² = 12402.5. Therefore the amount after two years is ₹12402.5.
-- Owner decision: _pending_
-
-## 39. What is the amount after 2 years on ₹10500 at 20% per year, compounded annually?
-
-- A. 17220
-- B. 15120
-- C. 14700
-- D. 4620
-- Proposed answer: **B**
-- Explanation: For annual compounding, amount = principal × (1 + rate ÷ 100)². Here it is 10500 × (1 + 20 ÷ 100)² = 15120. Therefore the amount after two years is ₹15120.
+- Explanation: The rate per half-year is 10%, and there are 4 compounding periods. The amount is ₹70000 × 1.1^4 = ₹102487. Therefore, the answer is ₹102487.
 - Owner decision: _pending_
