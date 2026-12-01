@@ -1,0 +1,108 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getQuestions, isPyq } from '../../../site/lib/bank';
+import { alternatesFor, t } from '../../../site/i18n';
+import { examPageDecision } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import CtaPanel from '../../../site/content/CtaPanel.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const decision = examPageDecision(exam, 'hub');
+const qs = getQuestions({ exam: exam.slug });
+const pyqCount = qs.filter(isPyq).length;
+const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
+const examNameHi = exam.nameHi ?? exam.name;
+
+const title = titleWithBrand(`${examNameHi} ${exam.cycleYear} — मुफ़्त मॉक टेस्ट व अभ्यास`);
+const h1 = `${examNameHi} ${exam.cycleYear} — मुफ़्त मॉक टेस्ट, पाठ्यक्रम व पिछले वर्ष के प्रश्न`;
+const description = `${examNameHi} ${exam.cycleYear} के लिए मुफ़्त मॉक टेस्ट, विषय-वार अभ्यास प्रश्न (${qs.length}+ प्रश्न, ${pyqCount} PYQs), पाठ्यक्रम और परीक्षा पैटर्न।`;
+
+const breadcrumbs = [
+  { label: t('hi', 'home'), href: routes.home() },
+  { label: t('hi', 'exams'), href: routes.exams() },
+  { label: examNameHi },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="hub-hi"
+  lang="hi"
+  alternates={alternatesFor(`/${exam.slug}/`, `/hi/${exam.slug}/`)}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={exam.summaryHi ?? `${examNameHi} ${exam.cycleYear} की तैयारी के लिए मुफ़्त मॉक टेस्ट, विषय-वार प्रश्न और नवीनतम पाठ्यक्रम।`}
+  lastUpdated={exam.pageDates?.hub ?? '2026-12-01'}
+>
+  <div class="mb-6 flex items-center justify-between text-xs">
+    <a href={`/${exam.slug}/`} class="px-3 py-1 rounded border border-[var(--border)] text-[var(--text-2)] hover:border-[var(--brand)]">
+      {t('hi', 'readInEnglish')} →
+    </a>
+  </div>
+
+  <section class="mb-8 grid sm:grid-cols-2 gap-3">
+    <a href={`/hi/${exam.slug}/syllabus/`} class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)]">
+      <h2 class="text-sm font-bold text-[var(--text)]">{t('hi', 'syllabus')}</h2>
+      <p class="text-xs text-[var(--text-2)] mt-1">विषय-वार पाठ्यक्रम और प्रश्नों की संख्या</p>
+    </a>
+    <a href={`/hi/${exam.slug}/exam-pattern/`} class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)]">
+      <h2 class="text-sm font-bold text-[var(--text)]">{t('hi', 'examPattern')}</h2>
+      <p class="text-xs text-[var(--text-2)] mt-1">अंक, समय और नेगेटिव मार्किंग</p>
+    </a>
+    <a href={`/hi/${exam.slug}/eligibility/`} class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)]">
+      <h2 class="text-sm font-bold text-[var(--text)]">{t('hi', 'eligibility')}</h2>
+      <p class="text-xs text-[var(--text-2)] mt-1">आयु सीमा, छूट और शैक्षणिक योग्यता</p>
+    </a>
+    <a href={`/hi/${exam.slug}/cut-off/`} class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)]">
+      <h2 class="text-sm font-bold text-[var(--text)]">{t('hi', 'cutOff')}</h2>
+      <p class="text-xs text-[var(--text-2)] mt-1">पिछले वर्षों के श्रेणी-वार कट-ऑफ अंक</p>
+    </a>
+  </section>
+
+  <CtaPanel
+    title={`${examNameHi} ${t('hi', 'mockTests')}`}
+    subtitle="असली CBT इंटरफ़ेस में मुफ़्त मॉक टेस्ट दें — बिना किसी रजिस्ट्रेशन के।"
+    buttons={[
+      { label: t('hi', 'startMock'), href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }), primary: true },
+    ]}
+  />
+
+  <section class="my-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">{examNameHi} की तैयारी KKC Gyan पर क्यों करें?</h2>
+    <p>
+      KKC Gyan पर {examNameHi} {exam.cycleYear} के लिए सभी मॉक टेस्ट, विषय-वार अभ्यास प्रश्न और पिछले वर्षों के प्रश्न-पत्र पूरी तरह मुफ़्त हैं। आपको किसी भी प्रकार का अकाउंट बनाने या शुल्क देने की आवश्यकता नहीं है।
+    </p>
+    <p>
+      हर मॉक टेस्ट असली परीक्षा के CBT इंटरफ़ेस पर आधारित है, जिसमें सेक्शन-वार टाइमर, नेगेटिव मार्किंग, प्रश्न पैलेट और तुरंत स्कोरकार्ड मिलता है। आपकी सभी प्रैक्टिस और मॉक टेस्ट का रिकॉर्ड आपके ब्राउज़र में सुरक्षित रहता है, और आप ऑफ़लाइन (PWA) भी अभ्यास कर सकते हैं।
+    </p>
+    <p>
+      आप विषय-वार प्रश्नों का अभ्यास कर सकते हैं, पिछले वर्षों के प्रश्नों (PYQs) को हल कर सकते हैं, और रोज़ाना 10 नए प्रश्नों की दैनिक क्विज़ के साथ अपनी तैयारी को मज़बूत बना सकते हैं। किसी भी प्रश्न में त्रुटि दिखने पर आप सीधे रिपोर्ट भी कर सकते हैं। सभी प्रश्न और मॉक टेस्ट मोबाइल व डेस्कटॉप दोनों पर तेज़ी से चलते हैं।
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: `${exam.name} (English)`, description: 'Switch to English hub', href: `/${exam.slug}/` },
+      ...(exam.slug === 'jpsc' ? [{ title: 'झारखंड GK (हिन्दी)', description: '1,000+ झारखंड सामान्य ज्ञान प्रश्न', href: '/hi/jharkhand-gk/' }] : []),
+    ]}
+  />
+</ContentShell>

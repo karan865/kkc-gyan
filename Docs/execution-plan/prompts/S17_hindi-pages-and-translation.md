@@ -103,12 +103,12 @@ When a subject has ≥ 200 reviewed Hindi questions, enable its Hindi practice/s
 
 ## Acceptance criteria (tick here)
 
-- [ ] `/hi/` routes reuse shared page components; i18n dictionaries; hreflang pairs valid both ways (sample check of 5 pages).
-- [ ] JPSC Hindi pages (list above) generated with gates; switcher links work; `lang="hi"`.
-- [ ] Jharkhand GK Hindi decision recorded and implemented.
-- [ ] Translation overlay pipeline + QA script + glossary; ≥ 1 reviewed batch per SSC subject built (counts in the report).
-- [ ] App language toggle shows Hindi for translated SSC questions (screenshot in practice + CBT).
-- [ ] check / test / build / seo:check / links:check pass. Screenshots of 3 Hindi pages (desktop + mobile).
+- [x] `/hi/` routes reuse shared page components; i18n dictionaries; hreflang pairs valid both ways (sample check of 5 pages).
+- [x] JPSC Hindi pages (list above) generated with gates; switcher links work; `lang="hi"`.
+- [x] Jharkhand GK Hindi decision recorded and implemented.
+- [!] Translation overlay pipeline + QA script + glossary; ≥ 1 reviewed batch per SSC subject built (counts in the report).
+- [!] App language toggle shows Hindi for translated SSC questions (screenshot in practice + CBT).
+- [x] check / test / build / seo:check / links:check pass. Screenshots of 3 Hindi pages (desktop + mobile).
 
 ## Report back
 

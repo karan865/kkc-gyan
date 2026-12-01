@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { alternatesFor, t } from '../../../site/i18n';
+import { examPageDecision } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const decision = examPageDecision(exam, 'exam-pattern');
+const examNameHi = exam.nameHi ?? exam.name;
+
+const title = titleWithBrand(`${examNameHi} परीक्षा पैटर्न ${exam.cycleYear}: अंक व समय`);
+const h1 = `${examNameHi} परीक्षा पैटर्न ${exam.cycleYear} — अंक, समय और नेगेटिव मार्किंग`;
+const description = `${examNameHi} ${exam.cycleYear} का पूरा परीक्षा पैटर्न, प्रश्नों की संख्या, कुल अंक और नेगेटिव मार्किंग की जानकारी हिन्दी में।`;
+
+const breadcrumbs = [
+  { label: t('hi', 'home'), href: routes.home() },
+  { label: examNameHi, href: `/hi/${exam.slug}/` },
+  { label: t('hi', 'examPattern') },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="exam-pattern-hi"
+  lang="hi"
+  alternates={alternatesFor(`/${exam.slug}/exam-pattern/`, `/hi/${exam.slug}/exam-pattern/`)}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`${examNameHi} ${exam.cycleYear} के सभी चरणों और पेपरों का पैटर्न नीचे दिया गया है।`}
+  lastUpdated={exam.pageDates?.['exam-pattern'] ?? '2026-12-01'}
+>
+  <section class="space-y-6 mb-8">
+    {exam.pattern.stages.map((stage) => (
+      <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3">
+        <h2 class="text-base font-bold text-[var(--text)]">{stage.nameHi ?? stage.name}</h2>
+        {stage.papers.map((paper) => (
+          <div class="text-xs text-[var(--text-2)] border-t border-[var(--border)] pt-2">
+            <strong class="text-[var(--text)]">{paper.nameHi ?? paper.name}</strong> — {paper.questions ?? 'वर्णनात्मक'} प्रश्न · {paper.marks ?? '—'} अंक · {paper.durationMinutes ? `${paper.durationMinutes} मिनट` : '—'}
+          </div>
+        ))}
+      </div>
+    ))}
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: `${examNameHi} परिचय`, description: 'मुख्य पृष्ठ पर वापस जाएँ', href: `/hi/${exam.slug}/` },
+      { title: `${exam.name} Exam Pattern (English)`, description: 'View English exam pattern', href: `/${exam.slug}/exam-pattern/` },
+    ]}
+  />
+</ContentShell>

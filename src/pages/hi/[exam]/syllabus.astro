@@ -1,0 +1,70 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../../data/exams';
+import type { ExamConfig } from '../../../data/exams/types';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { alternatesFor, t } from '../../../site/i18n';
+import { examPageDecision } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const decision = examPageDecision(exam, 'syllabus');
+const examNameHi = exam.nameHi ?? exam.name;
+
+const title = titleWithBrand(`${examNameHi} पाठ्यक्रम (सिलेबस) ${exam.cycleYear}`);
+const h1 = `${examNameHi} पाठ्यक्रम (सिलेबस) ${exam.cycleYear} — विषय-वार विवरण`;
+const description = `${examNameHi} ${exam.cycleYear} का पूरा विषय-वार पाठ्यक्रम (सिलेबस) हिन्दी में, अभ्यास लिंक और आधिकारिक सूचना के साथ।`;
+
+const breadcrumbs = [
+  { label: t('hi', 'home'), href: routes.home() },
+  { label: examNameHi, href: `/hi/${exam.slug}/` },
+  { label: t('hi', 'syllabus') },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="syllabus-hi"
+  lang="hi"
+  alternates={alternatesFor(`/${exam.slug}/syllabus/`, `/hi/${exam.slug}/syllabus/`)}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`${examNameHi} ${exam.cycleYear} के सभी चरणों और विषयों का पाठ्यक्रम नीचे दिया गया है।`}
+  lastUpdated={exam.pageDates?.syllabus ?? '2026-12-01'}
+>
+  <section class="space-y-4 mb-8">
+    {exam.syllabus.items.map((group) => (
+      <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
+        <h2 class="text-base font-bold text-[var(--text)] mb-2">{group.subjectHi ?? group.subject}</h2>
+        <ul class="list-disc list-inside text-xs text-[var(--text-2)] space-y-1">
+          {group.topics.map((topic) => (
+            <li>{topic.nameHi ?? topic.name}</li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: `${examNameHi} परिचय`, description: 'मुख्य पृष्ठ पर वापस जाएँ', href: `/hi/${exam.slug}/` },
+      { title: `${exam.name} Syllabus (English)`, description: 'View English syllabus with PYQ share', href: `/${exam.slug}/syllabus/` },
+    ]}
+  />
+</ContentShell>

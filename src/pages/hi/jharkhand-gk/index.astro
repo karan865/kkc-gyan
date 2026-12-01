@@ -1,0 +1,65 @@
+---
+import { JHARKHAND_TOPICS } from '../../../data/jharkhandTopics';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { getQuestions } from '../../../site/lib/bank';
+import { alternatesFor, t } from '../../../site/i18n';
+import { decide } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+
+const allJhQs = getQuestions({ exam: 'jpsc', subject: 'prelims-gs1-jharkhand', withHindi: true });
+const decision = decide([[allJhQs.length >= 100, 'Jharkhand GK Hindi bank too small']]);
+
+const title = titleWithBrand(`झारखंड सामान्य ज्ञान (GK): ${allJhQs.length}+ प्रश्न उत्तर सहित`);
+const h1 = `झारखंड सामान्य ज्ञान (Jharkhand GK) — ${allJhQs.length}+ प्रश्न हिन्दी में`;
+const description = `JPSC, JSSC CGL और झारखंड पुलिस के लिए ${allJhQs.length}+ झारखंड GK प्रश्न उत्तर और व्याख्या सहित हिन्दी में।`;
+
+const breadcrumbs = [
+  { label: t('hi', 'home'), href: routes.home() },
+  { label: 'JPSC', href: '/hi/jpsc/' },
+  { label: 'झारखंड GK' },
+];
+---
+
+<ContentShell
+  pageKey="jharkhand-gk-hi"
+  lang="hi"
+  alternates={alternatesFor('/jharkhand-gk/', '/hi/jharkhand-gk/')}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`झारखंड के इतिहास, जनजातीय शासन व्यवस्था, CNT/SPT कानून, भूगोल, खनिज और योजनाओं पर ${allJhQs.length}+ प्रश्न हिन्दी में।`}
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8 grid sm:grid-cols-2 gap-3">
+    {JHARKHAND_TOPICS.map((topic) => (
+      <a
+        href={`/jharkhand-gk/${topic.slug}/`}
+        class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition"
+      >
+        <h2 class="text-sm font-bold text-[var(--text)]">{topic.title}</h2>
+        <p class="text-xs text-[var(--text-2)] mt-1">{topic.description}</p>
+      </a>
+    ))}
+  </section>
+
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">झारखंड GK की संपूर्ण तैयारी (हिन्दी व अंग्रेज़ी)</h2>
+    <p>
+      झारखंड लोक सेवा आयोग (JPSC), JSSC CGL, झारखंड पुलिस और JPSC CDPO जैसी सभी राज्य-स्तरीय परीक्षाओं में झारखंड सामान्य ज्ञान से सबसे अधिक प्रश्न पूछे जाते हैं। यहाँ आपको झारखंड के इतिहास, मुंडा-मानकी और पड़हा शासन व्यवस्था, CNT/SPT कानून, जनजातीय संस्कृति, खनिज-उद्योग और सरकारी योजनाओं पर आधारित {allJhQs.length}+ प्रामाणिक प्रश्न उत्तर और व्याख्या सहित मिलते हैं।
+    </p>
+    <p>
+      आप ऊपर दिए गए किसी भी विषय को चुनकर सीधे अभ्यास शुरू कर सकते हैं या JPSC प्रारंभिक परीक्षा के पेपर 1 और पेपर 2 के मुफ़्त CBT मॉक टेस्ट दे सकते हैं।
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'Jharkhand GK (English & Hindi)', description: 'View bilingual Jharkhand GK hub', href: '/jharkhand-gk/' },
+      { title: 'JPSC (हिन्दी)', description: 'JPSC मुख्य पृष्ठ', href: '/hi/jpsc/' },
+    ]}
+  />
+</ContentShell>
