@@ -1,0 +1,84 @@
+---
+import { JHARKHAND_TOPICS } from '../../data/jharkhandTopics';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { getQuestions, getSample } from '../../site/lib/bank';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import QuestionPreviewList from '../../site/content/QuestionPreviewList.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+const allJhQs = getQuestions({ exam: 'jpsc', subject: 'prelims-gs1-jharkhand' });
+const hindiCount = allJhQs.filter((q) => Boolean(q.questionText_hi?.trim())).length;
+const decision = decide([[allJhQs.length >= 100, 'Jharkhand GK bank too small']]);
+
+const topicCards = JHARKHAND_TOPICS.map((t) => {
+  const qs = getQuestions({ exam: 'jpsc', dedupeClones: false }).filter((q) =>
+    t.subjectIds.includes(q.subjectId),
+  );
+  return { ...t, count: qs.length };
+});
+
+const samples = getSample({ exam: 'jpsc', subject: 'prelims-gs1-jharkhand', explainedOnly: true }, 10, 'jh-hub');
+
+const title = titleWithBrand(`Jharkhand GK: ${allJhQs.length}+ Questions (Hindi & English)`);
+const h1 = `Jharkhand GK — ${allJhQs.length}+ Questions with Answers (Hindi & English)`;
+const description = `Practise ${allJhQs.length}+ bilingual Jharkhand GK questions (${hindiCount} in Hindi & English) for JPSC, JSSC CGL, Jharkhand Police, and CDPO.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'JPSC', href: routes.examHub('jpsc') },
+  { label: 'Jharkhand GK' },
+];
+---
+
+<ContentShell
+  pageKey="jharkhand-gk-hub"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Our bilingual Jharkhand GK bank covers ${allJhQs.length}+ questions (${hindiCount} with Hindi translation) across Jharkhand history, tribal governance, CNT/SPT land laws, geography, minerals, and state schemes.`}
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-6 flex flex-wrap items-center gap-2 text-xs">
+    <span class="font-semibold text-[var(--text-3)]">Used for:</span>
+    <a href="/jpsc/" class="px-2.5 py-1 rounded bg-[var(--surface-2)] border border-[var(--border)] text-[var(--text)] hover:border-[var(--brand)]">JPSC</a>
+    <span class="px-2.5 py-1 rounded bg-[var(--surface-2)] text-[var(--text-3)]">JSSC CGL</span>
+    <span class="px-2.5 py-1 rounded bg-[var(--surface-2)] text-[var(--text-3)]">Jharkhand Police</span>
+    <span class="px-2.5 py-1 rounded bg-[var(--surface-2)] text-[var(--text-3)]">JPSC CDPO</span>
+  </section>
+
+  <section class="mb-8">
+    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Jharkhand GK Topics</h2>
+    <div class="grid sm:grid-cols-2 gap-3">
+      {topicCards.map((t) => (
+        <a
+          href={`/jharkhand-gk/${t.slug}/`}
+          class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-[var(--text)]">{t.title}</h3>
+            <span class="text-xs font-semibold text-[var(--brand)]">{t.count} Qs</span>
+          </div>
+          <p class="text-xs text-[var(--text-2)] mt-1">{t.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {samples.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">10 Sample Jharkhand GK Questions</h2>
+      <QuestionPreviewList questions={samples} />
+    </section>
+  )}
+
+  <RelatedLinks
+    items={[
+      { title: 'JPSC Overview', description: 'Syllabus, pattern, and cut-offs', href: routes.examHub('jpsc') },
+      { title: 'JPSC Mock Tests', description: 'Paper 1 & Paper 2 CBT simulations', href: routes.examPage('jpsc', 'mock-test') },
+    ]}
+  />
+</ContentShell>

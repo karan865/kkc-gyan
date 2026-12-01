@@ -1016,6 +1016,42 @@ function main() {
     }
   }
 
+  // S16: clone mapped GS1 Jharkhand GK questions into JPSC Prelims Paper 2 (GS2) topics
+  let retagClonesCount = 0;
+  const retagPath = path.join(DATA_SRC, 'jpsc', 'retag', 'jharkhand-gk-to-gs2.json');
+  if (fs.existsSync(retagPath)) {
+    const retagMap = JSON.parse(fs.readFileSync(retagPath, 'utf8'));
+    const gs1List = questionsBySubject.get('prelims-gs1-jharkhand') || [];
+    const gs1ById = new Map(gs1List.map((q) => [q._id, q]));
+    const topicBySlug = new Map(hierarchy.topics.map((t) => [t.slug, t]));
+    const subjectById = new Map(hierarchy.subjects.map((s) => [s._id, s]));
+
+    for (const [origId, targetTopicSlug] of Object.entries(retagMap)) {
+      if (!targetTopicSlug) continue;
+      const orig = gs1ById.get(origId);
+      const targetTopic = topicBySlug.get(targetTopicSlug);
+      if (!orig || !targetTopic) continue;
+      const targetSubId = typeof targetTopic.subjectId === 'object' ? targetTopic.subjectId._id : targetTopic.subjectId;
+      const targetSub = subjectById.get(targetSubId);
+      if (!targetSub) continue;
+
+      const cloneId = 'q_' + sha1Hex(`clone|gs2|${origId}`).slice(0, 12);
+      const clone = {
+        ...orig,
+        _id: cloneId,
+        cloneOf: origId,
+        subjectId: targetSub.slug,
+        topicId: targetTopic.slug,
+        paperId: 'paper-2',
+      };
+      if (!questionsBySubject.has(targetSub.slug)) {
+        questionsBySubject.set(targetSub.slug, []);
+      }
+      questionsBySubject.get(targetSub.slug).push(clone);
+      retagClonesCount++;
+    }
+  }
+
   const perSubject = {};
   let totalQuestions = 0;
   for (const sub of hierarchy.subjects) {
@@ -1116,6 +1152,7 @@ function main() {
     `- **Bilingual (Hindi) coverage:** ${bilingualCount} / ${totalQuestions} (${((bilingualCount / Math.max(1, totalQuestions)) * 100).toFixed(1)}%)`,
     `- **Difficulty distribution:** Easy ${diffCounts.Easy} · Medium ${diffCounts.Medium} · Hard ${diffCounts.Hard}`,
     `- **Unanswered legacy export check:** ${missingFromS1Note}`,
+    `- **Re-tag clones:** ${retagClonesCount}`,
     '',
     '## Per-Source Summary',
     '',

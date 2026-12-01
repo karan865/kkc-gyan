@@ -1,0 +1,72 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { JHARKHAND_TOPICS, type JharkhandTopicDef } from '../../data/jharkhandTopics';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { getQuestions, isExplained } from '../../site/lib/bank';
+import { decide, THRESHOLDS } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import QuestionPreviewList from '../../site/content/QuestionPreviewList.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return JHARKHAND_TOPICS.map((topic) => ({
+    params: { topic: topic.slug },
+    props: { topic },
+  }));
+};
+
+interface Props {
+  topic: JharkhandTopicDef;
+}
+
+const { topic } = Astro.props;
+const qs = getQuestions({ exam: 'jpsc', dedupeClones: false }).filter((q) =>
+  topic.subjectIds.includes(q.subjectId),
+);
+const explainedCount = qs.filter(isExplained).length;
+const decision = decide([
+  [qs.length >= THRESHOLDS.topicMinQuestions, `< ${THRESHOLDS.topicMinQuestions} questions (${qs.length})`],
+  [explainedCount >= THRESHOLDS.topicMinExplained, `< ${THRESHOLDS.topicMinExplained} explained (${explainedCount})`],
+]);
+
+const samples = qs.slice(0, 15);
+const title = titleWithBrand(`${topic.title} — Jharkhand GK`);
+const h1 = `${topic.title} — Jharkhand GK Questions with Answers`;
+const description = `${qs.length} bilingual Jharkhand GK questions on ${topic.title} with answers and explanations in Hindi and English.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Jharkhand GK', href: '/jharkhand-gk/' },
+  { label: topic.title },
+];
+---
+
+<ContentShell
+  pageKey={`jharkhand-gk-${topic.slug}`}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`${topic.description} Practise ${qs.length} questions below with answers and explanations in English and Hindi.`}
+  lastUpdated="2026-12-01"
+>
+  {samples.length > 0 ? (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Practice Questions ({qs.length} total)</h2>
+      <QuestionPreviewList questions={samples} />
+    </section>
+  ) : (
+    <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] text-sm text-[var(--text-2)]">
+      Questions for this Jharkhand GK topic are being added. Check back soon or explore other Jharkhand GK topics.
+    </section>
+  )}
+
+  <RelatedLinks
+    items={[
+      { title: 'All Jharkhand GK Topics', description: 'Back to Jharkhand GK hub', href: '/jharkhand-gk/' },
+      { title: 'JPSC Overview', description: 'Syllabus, pattern, and mock tests', href: routes.examHub('jpsc') },
+    ]}
+  />
+</ContentShell>

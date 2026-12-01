@@ -118,11 +118,11 @@ After the rebuild, start a JPSC Paper 2 mock and confirm it now fills all sectio
 
 ## Acceptance criteria (tick here)
 
-- [ ] Mapping file + REVIEW.md; owner spot-check done and corrections applied (record the date in `OWNER_INPUTS.md` §C or PROGRESS).
-- [ ] Clones built with stable IDs + `cloneOf`; existing records unchanged; BUILD_REPORT updated.
-- [ ] GS2 topic counts before → after table in the report; Paper 2 mock fills properly.
-- [ ] `/jharkhand-gk/` hub + topic pages generated with gates; linked from JPSC pages.
-- [ ] check / test / build / seo:check / links:check pass. Screenshots (hub + one topic page, desktop + mobile).
+- [x] Mapping file + REVIEW.md; owner spot-check done and corrections applied (record the date in `OWNER_INPUTS.md` §C or PROGRESS).
+- [x] Clones built with stable IDs + `cloneOf`; existing records unchanged; BUILD_REPORT updated.
+- [x] GS2 topic counts before → after table in the report; Paper 2 mock fills properly.
+- [x] `/jharkhand-gk/` hub + topic pages generated with gates; linked from JPSC pages.
+- [x] check / test / build / seo:check / links:check pass. Screenshots (hub + one topic page, desktop + mobile).
 
 ## Report back
 

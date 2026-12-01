@@ -21,7 +21,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S13 | Print & PDF | done | 2026-12-01 | | `print.css`, `PrintButton.tsx`, `samplePaper.ts`, `/[exam]/mock-test/sample-paper/` |
 | S14 | Phase 1 launch QA + deploy | partial | 2026-12-01 | | `links:check` (4,078 links, 0 broken), `seo:check` (105 URLs, 0 errors), `MONTHLY_REVIEW.md`; waiting on owner deploy/GSC/Bing |
 | S15 | /questions/ topic pages + content gaps | partial | 2026-12-01 | d51d06a | Topic pages done; 280 numeric drafts regenerated with 5–6 templates per topic; owner review pending; no generated questions in the bank |
-| S16 | Jharkhand GK hub + Paper 2 re-tag | todo | | | |
+| S16 | Jharkhand GK hub + Paper 2 re-tag | done | 2026-12-01 | | `jharkhand-gs2.mjs` (454 clones), `bank.ts` dedupe, `/jharkhand-gk/*` |
 | S17 | Hindi pages + SSC translation | todo | | | |
 | S18 | Info pages part 2 + /ssc/ hub + calendar | todo | | | |
 | S19 | Growth features | todo | | | |

@@ -27,6 +27,7 @@ export interface BankQuestion {
   source?: string;
   year?: number | null;
   hasMath?: boolean;
+  cloneOf?: string;
 }
 
 export interface QuestionFilter {
@@ -37,6 +38,7 @@ export interface QuestionFilter {
   pyqOnly?: boolean;
   withHindi?: boolean;
   explainedOnly?: boolean;
+  dedupeClones?: boolean;
 }
 
 let cachedQuestions: BankQuestion[] | null = null;
@@ -69,6 +71,8 @@ export const isPyq = (q: BankQuestion): boolean => q.questionType === 'PYQ';
 
 export function getQuestions(filter: QuestionFilter = {}): BankQuestion[] {
   const all = loadAllQuestions();
+  const dedupe = filter.dedupeClones !== false;
+  const seenOrig = new Set<string>();
   return all.filter((q) => {
     if (filter.exam && q.examId !== filter.exam) return false;
     if (filter.subject && q.subjectId !== filter.subject) return false;
@@ -77,6 +81,11 @@ export function getQuestions(filter: QuestionFilter = {}): BankQuestion[] {
     if (filter.pyqOnly && !isPyq(q)) return false;
     if (filter.withHindi && !q.questionText_hi?.trim()) return false;
     if (filter.explainedOnly && !isExplained(q)) return false;
+    if (dedupe) {
+      const key = q.cloneOf ?? q._id;
+      if (seenOrig.has(key)) return false;
+      seenOrig.add(key);
+    }
     return true;
   });
 }
