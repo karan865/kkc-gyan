@@ -1,0 +1,18 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { titleWithBrand } from "../../site/lib/brand";
+import { SettingsIsland } from "../../site/components/SettingsIsland";
+---
+
+<SiteLayout
+  title={titleWithBrand('Settings & Data')}
+  description="Manage theme, language, answer mode, and backup/restore progress."
+  noindex={true}
+  activePage="more"
+>
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <SettingsIsland client:only="react" />
+    </div>
+  </main>
+</SiteLayout>

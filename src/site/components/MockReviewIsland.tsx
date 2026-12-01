@@ -1,4 +1,5 @@
-﻿import * as React from 'react';
+import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useLanguage } from '../../mobile/context/LanguageContext';
 import { mockTestApi } from '../../mobile/services/api/mockTestApi';
@@ -182,7 +183,7 @@ function MockReviewInner() {
         items={[
           { label: 'Home', href: '/home' },
           { label: 'Mock Tests', href: '/mock' },
-          { label: 'Scorecard', href: `/mock/result?session=${sessionId}` },
+          { label: 'Scorecard', href: routes.app.mockResult(sessionId) },
           { label: 'Solutions' },
         ]}
       />
@@ -202,7 +203,7 @@ function MockReviewInner() {
           <Button
             variant="outline"
             size="sm"
-            onClick={() => (window.location.href = `/mock/result?session=${sessionId}`)}
+            onClick={() => (window.location.href = routes.app.mockResult(sessionId))}
             className="gap-1.5 text-xs font-semibold"
           >
             <ChevronLeft className="size-4" />

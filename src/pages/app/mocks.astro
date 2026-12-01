@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { MockTestsIsland } from '../../site/components/MockTestsIsland';
+---
+
+<SiteLayout noindex={true}
+  title="Full-Length Mock Tests | SSC CGL & JPSC Practice"
+  description="Full-length papers in a real computer-based test interface with sectional timers, colour-coded question palette, and instant scorecard with bilingual solutions."
+>
+  <main id="main-content">
+    <MockTestsIsland client:only="react" />
+  </main>
+</SiteLayout>

@@ -1,12 +1,5 @@
 ---
-import ExamLayout from '../../layouts/ExamLayout.astro';
-import { CbtExamIsland } from '../../site/components/CbtExamIsland';
+import LegacyRedirect from '../../site/components/LegacyRedirect.astro';
+import { routes } from '../../site/lib/routes';
 ---
-
-<ExamLayout
-  title="CBT Mock Exam Arena | Practice Simulation"
-  description="Computer-based timed mock test interface with sectional timers and question palette."
-  noindex={true}
->
-  <CbtExamIsland client:only="react" />
-</ExamLayout>
+<LegacyRedirect to={routes.app.mockTest()} />

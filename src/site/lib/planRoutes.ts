@@ -3,6 +3,8 @@
  * revision gets `initialLimit`, practice items carry subject, topic, difficulty and the
  * remaining question count, and the mini mock runs as a mixed practice sprint.
  */
+import { routes } from './routes';
+
 export interface PlanItemLike {
   id: string;
   type: string;
@@ -24,27 +26,29 @@ function remaining(item: PlanItemLike): number | undefined {
 }
 
 export function planItemHref(item: PlanItemLike): string {
-  const p = new URLSearchParams();
   const count = remaining(item);
 
   if (item.type === 'REVISION') {
-    if (count) p.set('initialLimit', String(count));
-    p.set('studyPlanItemId', item.id);
-    return `/revision?${p.toString()}`;
+    return routes.app.revision({
+      initialLimit: count,
+      studyPlanItemId: item.id,
+    });
   }
 
   if (item.type === 'MINI_MOCK') {
-    p.set('mode', 'mini-mock');
-    if (count) p.set('count', String(count));
-    p.set('studyPlanItemId', item.id);
-    return `/practice?${p.toString()}`;
+    return routes.app.practice({
+      mode: 'mini-mock',
+      count,
+      studyPlanItemId: item.id,
+    });
   }
 
-  if (!item.topicId) return '/plan';
-  if (item.subjectId) p.set('subjectId', item.subjectId);
-  p.set('topicId', item.topicId);
-  p.set('difficulty', item.difficulty || 'Medium');
-  if (count) p.set('count', String(count));
-  p.set('studyPlanItemId', item.id);
-  return `/practice?${p.toString()}`;
+  if (!item.topicId) return routes.app.plan();
+  return routes.app.practice({
+    subjectId: item.subjectId,
+    topicId: item.topicId,
+    difficulty: item.difficulty || 'Medium',
+    count,
+    studyPlanItemId: item.id,
+  });
 }

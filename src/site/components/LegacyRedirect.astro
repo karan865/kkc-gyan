@@ -1,0 +1,23 @@
+---
+interface Props {
+  to: string;
+}
+const { to } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={to} />
+    <title>Redirecting…</title>
+    <script is:inline define:vars={{ to }}>
+      location.replace(to + location.search + location.hash);
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p><a href={to}>Continue to the new page</a></p>
+    </noscript>
+  </body>
+</html>

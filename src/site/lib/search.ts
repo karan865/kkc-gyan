@@ -1,4 +1,5 @@
 import { loadHierarchy } from '../../engine/data';
+import { routes } from './routes';
 
 export interface SearchResultItem {
   id: string;
@@ -11,22 +12,22 @@ export interface SearchResultItem {
 }
 
 const STATIC_PAGES: SearchResultItem[] = [
-  { id: 'p-home', type: 'page', title: 'Home', subtitle: 'Marketing & overview', url: '/', icon: 'home' },
-  { id: 'p-dash', type: 'page', title: 'My Dashboard', subtitle: 'Daily goal, streak & overview', url: '/home', icon: 'layout-dashboard' },
-  { id: 'p-mock', type: 'page', title: 'Mock Tests', subtitle: 'Full-length CBT mock tests', url: '/mock', icon: 'timer' },
-  { id: 'p-plan', type: 'page', title: "Today's Study Plan", subtitle: 'Targeted daily checklist', url: '/plan', icon: 'calendar-check-2' },
-  { id: 'p-rev', type: 'page', title: 'Revision Queue', subtitle: 'Spaced repetition mistakes', url: '/revision', icon: 'rotate-ccw' },
-  { id: 'p-perf', type: 'page', title: 'Performance Analytics', subtitle: 'Topic mastery & accuracy', url: '/performance', icon: 'chart-column' },
-  { id: 'p-bm', type: 'page', title: 'Bookmarks & Marked Questions', subtitle: 'Saved question notebook', url: '/bookmarks', icon: 'bookmark' },
-  { id: 'p-set', type: 'page', title: 'Settings', subtitle: 'Theme, language & backups', url: '/settings', icon: 'settings' },
+  { id: 'p-home', type: 'page', title: 'Home', subtitle: 'Marketing & overview', url: routes.home(), icon: 'home' },
+  { id: 'p-dash', type: 'page', title: 'My Dashboard', subtitle: 'Daily goal, streak & overview', url: routes.app.dashboard(), icon: 'layout-dashboard' },
+  { id: 'p-mock', type: 'page', title: 'Mock Tests', subtitle: 'Full-length CBT mock tests', url: routes.app.mocks(), icon: 'timer' },
+  { id: 'p-plan', type: 'page', title: "Today's Study Plan", subtitle: 'Targeted daily checklist', url: routes.app.plan(), icon: 'calendar-check-2' },
+  { id: 'p-rev', type: 'page', title: 'Revision Queue', subtitle: 'Spaced repetition mistakes', url: routes.app.revision(), icon: 'rotate-ccw' },
+  { id: 'p-perf', type: 'page', title: 'Performance Analytics', subtitle: 'Topic mastery & accuracy', url: routes.app.performance(), icon: 'chart-column' },
+  { id: 'p-bm', type: 'page', title: 'Bookmarks & Marked Questions', subtitle: 'Saved question notebook', url: routes.app.bookmarks(), icon: 'bookmark' },
+  { id: 'p-set', type: 'page', title: 'Settings', subtitle: 'Theme, language & backups', url: routes.app.settings(), icon: 'settings' },
 ];
 
 const STATIC_ACTIONS: SearchResultItem[] = [
-  { id: 'a-plan', type: 'action', title: "Start today's plan", subtitle: 'Resume or generate daily goal', url: '/plan', icon: 'play' },
-  { id: 'a-rev', type: 'action', title: 'Start revision session', subtitle: 'Review due mistakes', url: '/revision', icon: 'rotate-ccw' },
-  { id: 'a-mock', type: 'action', title: 'Take a mock test', subtitle: 'Launch real CBT test interface', url: '/mock', icon: 'timer' },
-  { id: 'a-sw-ssc', type: 'action', title: 'Switch to SSC CGL', subtitle: 'Set active exam', url: '/exam/ssc-cgl/', icon: 'award' },
-  { id: 'a-sw-jpsc', type: 'action', title: 'Switch to JPSC CCE', subtitle: 'Set active exam', url: '/exam/jpsc/', icon: 'landmark' },
+  { id: 'a-plan', type: 'action', title: "Start today's plan", subtitle: 'Resume or generate daily goal', url: routes.app.plan(), icon: 'play' },
+  { id: 'a-rev', type: 'action', title: 'Start revision session', subtitle: 'Review due mistakes', url: routes.app.revision(), icon: 'rotate-ccw' },
+  { id: 'a-mock', type: 'action', title: 'Take a mock test', subtitle: 'Launch real CBT test interface', url: routes.app.mocks(), icon: 'timer' },
+  { id: 'a-sw-ssc', type: 'action', title: 'Switch to SSC CGL', subtitle: 'Set active exam', url: routes.examHub('ssc-cgl'), icon: 'award' },
+  { id: 'a-sw-jpsc', type: 'action', title: 'Switch to JPSC CCE', subtitle: 'Set active exam', url: routes.examHub('jpsc'), icon: 'landmark' },
 ];
 
 export async function searchContent(query: string): Promise<SearchResultItem[]> {
@@ -55,7 +56,7 @@ export async function searchContent(query: string): Promise<SearchResultItem[]> 
           type: 'exam',
           title: exam.name,
           subtitle: 'Exam syllabus & mock tests',
-          url: `/exam/${exam.slug}/`,
+          url: routes.examHub(exam.slug),
           icon: exam.icon || 'award',
         });
       }
@@ -69,7 +70,7 @@ export async function searchContent(query: string): Promise<SearchResultItem[]> 
           type: 'subject',
           title: sub.name,
           subtitle: `Subject (${typeof sub.examId === 'string' ? sub.examId : sub.examId?.slug || ''})`,
-          url: `/topics?subjectId=${encodeURIComponent(sub.slug)}&subjectName=${encodeURIComponent(sub.name)}`,
+          url: routes.app.topics({ subjectId: sub.slug, subjectName: sub.name }),
           icon: 'book-open',
         });
       }
@@ -83,7 +84,7 @@ export async function searchContent(query: string): Promise<SearchResultItem[]> 
           type: 'topic',
           title: top.name,
           subtitle: `Topic in ${top.subjectId}`,
-          url: `/topics?subjectId=${encodeURIComponent(top.subjectId)}&subjectName=${encodeURIComponent(top.subjectId)}&topicId=${encodeURIComponent(top.slug)}`,
+          url: routes.app.topics({ subjectId: top.subjectId, subjectName: top.subjectId, topicId: top.slug }),
           icon: 'list-checks',
         });
       }

@@ -1,4 +1,5 @@
-﻿import * as React from 'react';
+import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { studyPlanApi } from '../../mobile/services/api/studyPlanApi';
 import { performanceApi } from '../../mobile/services/api/performanceApi';
@@ -91,7 +92,7 @@ function RightRailInner({ examSlug }: ExamRightRailProps) {
             {weakTopics.map((t) => (
               <a
                 key={t.topicId}
-                href={`/practice?topicId=${encodeURIComponent(t.topicId)}`}
+                href={routes.app.practice({ topicId: t.topicId })}
                 className="flex items-center justify-between gap-2 text-xs font-medium text-[var(--text)] hover:text-[var(--brand)] transition-colors"
               >
                 <span className="truncate">{t.topicName}</span>

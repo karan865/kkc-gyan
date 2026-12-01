@@ -5,6 +5,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { routes } from './routes';
 import { SUBJECT_METAS, getDefaultMeta, type SubjectMeta } from './subjectMeta';
 
 interface RawRef {
@@ -113,7 +114,7 @@ export function getExamSyllabus(examSlug: string): SyllabusStage[] {
               questions: s.totalQuestions ?? 0,
               topics: topicCount(s.slug),
               meta: SUBJECT_METAS[s.slug] ?? getDefaultMeta(examName),
-              href: `/topics?examSlug=${examSlug}&subjectId=${encodeURIComponent(s.slug)}&subjectName=${encodeURIComponent(s.name)}`,
+              href: routes.app.topics({ examSlug, subjectId: s.slug, subjectName: s.name }),
             }));
           return {
             slug: p.slug,

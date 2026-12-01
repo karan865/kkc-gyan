@@ -33,6 +33,7 @@ import {
 } from 'lucide-react';
 import { LogoMark } from '../components/LogoMark';
 import { BRAND } from '../lib/brand';
+import { routes } from '../lib/routes';
 
 interface SiteHeaderProps {
   activePage?: string;
@@ -113,11 +114,11 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
                 Practice
               </a>
 
-              <a href="/mock" className={navClass('mock')}>
+              <a href={routes.app.mocks()} className={navClass('mock')}>
                 Mock Tests
               </a>
 
-              <a href="/plan" className={`${navClass('plan')} gap-1.5`}>
+              <a href={routes.app.plan()} className={`${navClass('plan')} gap-1.5`}>
                 <span>Study Plan</span>
                 {counts.streak > 0 && (
                   <Badge variant="brand" className="h-5 px-1.5 text-xs">
@@ -127,7 +128,7 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
                 )}
               </a>
 
-              <a href="/revision" className={`${navClass('revision')} gap-1.5`}>
+              <a href={routes.app.revision()} className={`${navClass('revision')} gap-1.5`}>
                 <span>Revision</span>
                 {counts.revisionDue > 0 && (
                   <Badge variant="danger" className="h-5 px-1.5 text-xs">
@@ -136,7 +137,7 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
                 )}
               </a>
 
-              <a href="/performance" className={navClass('analytics')}>
+              <a href={routes.app.performance()} className={navClass('analytics')}>
                 Analytics
               </a>
 
@@ -150,17 +151,17 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end" className="w-52 rounded-[16px] p-1.5">
                   <DropdownMenuItem asChild>
-                    <a href="/bookmarks" className="flex cursor-pointer items-center gap-2">
+                    <a href={routes.app.bookmarks()} className="flex cursor-pointer items-center gap-2">
                       <Bookmark className="size-4 text-amber-500" /> Bookmarks
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <a href="/settings" className="flex cursor-pointer items-center gap-2">
+                    <a href={routes.app.settings()} className="flex cursor-pointer items-center gap-2">
                       <Settings className="size-4 text-slate-500" /> Settings
                     </a>
                   </DropdownMenuItem>
                   <DropdownMenuItem asChild>
-                    <a href="/settings#data" className="flex cursor-pointer items-center gap-2">
+                    <a href={routes.app.settings('data')} className="flex cursor-pointer items-center gap-2">
                       <Download className="size-4 text-blue-500" /> Backup progress
                     </a>
                   </DropdownMenuItem>
@@ -248,7 +249,7 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
 
             {/* Primary Action Button: My Dashboard */}
             <a
-              href="/home"
+              href={routes.app.dashboard()}
               onClick={handleDashboardClick}
               className="btn-primary hidden sm:inline-flex shrink-0"
             >
@@ -286,7 +287,7 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
         open={examPickerOpen}
         onOpenChange={setExamPickerOpen}
         onSelectExam={() => {
-          window.location.href = '/home';
+          window.location.href = routes.app.dashboard();
         }}
       />
     </>

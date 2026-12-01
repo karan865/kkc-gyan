@@ -29,6 +29,7 @@ import {
 } from 'lucide-react';
 import { LogoMark } from '../site/components/LogoMark';
 import { BRAND } from '../site/lib/brand';
+import { routes } from '../site/lib/routes';
 
 const totalQuestions = getTotalQuestions();
 const sscQuestions = getExamQuestionTotal('ssc-cgl');
@@ -380,7 +381,7 @@ const jsonLd = {
               'Reasoning, GA, Quant, English',
               'Unlimited attempts, fresh questions',
             ]}
-            href="/mock?examSlug=ssc-cgl&paperSlug=tier-1"
+            href={routes.app.mockInstructions({ examSlug: 'ssc-cgl', paperSlug: 'tier-1' })}
           />
 
           <SeriesCard
@@ -398,7 +399,7 @@ const jsonLd = {
               'Single continuous timer',
               'Bilingual solutions',
             ]}
-            href="/mock?examSlug=jpsc&paperSlug=paper-1"
+            href={routes.app.mockInstructions({ examSlug: 'jpsc', paperSlug: 'paper-1' })}
           />
 
           <SeriesCard
@@ -416,7 +417,7 @@ const jsonLd = {
               'Quotas balanced to the question bank',
               'Instant scorecard',
             ]}
-            href="/mock?examSlug=jpsc&paperSlug=paper-2"
+            href={routes.app.mockInstructions({ examSlug: 'jpsc', paperSlug: 'paper-2' })}
           />
         </div>
       </div>

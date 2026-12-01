@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { PlanIsland } from '../../site/components/PlanIsland';
+---
+
+<SiteLayout noindex={true}
+  title="Today's Smart Study Plan — SSC CGL & JPSC Practice"
+  description="Personalized daily study plan combining spaced revision, weak topics, and targeted syllabus practice. 20, 35, or 50 questions."
+  activePage="plan"
+  preloadHierarchy={true}
+>
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <PlanIsland client:only="react" />
+    </div>
+  </main>
+</SiteLayout>

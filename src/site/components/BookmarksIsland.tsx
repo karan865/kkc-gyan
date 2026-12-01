@@ -1,4 +1,5 @@
-﻿import * as React from 'react';
+import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
@@ -387,7 +388,7 @@ function BookmarksInner() {
               {/* Practise Button */}
               <div className="pt-2 flex justify-end">
                 <a
-                  href={`/difficulty?topicId=${selectedQ.topicId}&subjectId=${selectedQ.subjectSlug}`}
+                  href={routes.app.difficulty({ topicId: selectedQ.topicId, subjectId: selectedQ.subjectSlug })}
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-[var(--brand)] text-white hover:bg-[var(--brand-700)] shadow-xs transition-colors"
                 >
                   <span>Practise This Topic</span>

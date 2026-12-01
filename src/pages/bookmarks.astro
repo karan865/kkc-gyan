@@ -1,18 +1,5 @@
 ---
-import SiteLayout from "../layouts/SiteLayout.astro";
-import { titleWithBrand } from "../site/lib/brand";
-import { BookmarksIsland } from "../site/components/BookmarksIsland";
+import LegacyRedirect from '../site/components/LegacyRedirect.astro';
+import { routes } from '../site/lib/routes';
 ---
-
-<SiteLayout
-  title={titleWithBrand('Bookmarks & Marked Questions')}
-  description="Review all bookmarked questions and marked mock test solutions."
-  noindex={true}
-  activePage="more"
->
-  <main id="main-content" class="min-h-screen py-10">
-    <div class="container">
-      <BookmarksIsland client:only="react" />
-    </div>
-  </main>
-</SiteLayout>
+<LegacyRedirect to={routes.app.bookmarks()} />

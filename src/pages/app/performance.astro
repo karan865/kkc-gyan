@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { titleWithBrand } from '../../site/lib/brand';
+import { PerformanceIsland } from '../../site/components/PerformanceIsland';
+---
+
+<SiteLayout noindex={true}
+  title={titleWithBrand('Performance Analytics & Readiness')}
+  description="Track accuracy, weakness status, difficulty breakdown, study streak, and topic mastery."
+  activePage="performance"
+>
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <PerformanceIsland client:only="react" />
+    </div>
+  </main>
+</SiteLayout>

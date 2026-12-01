@@ -1,16 +1,5 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
-import { MockResultIsland } from '../../site/components/MockResultIsland';
+import LegacyRedirect from '../../site/components/LegacyRedirect.astro';
+import { routes } from '../../site/lib/routes';
 ---
-
-<SiteLayout
-  title="Mock Test Scorecard & Analytics | SSC CGL & JPSC Practice"
-  description="Comprehensive scorecard with net marks, negative penalties, section breakdowns and accuracy rings."
-  noindex={true}
->
-  <main id="main-content" class="min-h-screen py-10">
-    <div class="container">
-      <MockResultIsland client:only="react" />
-    </div>
-  </main>
-</SiteLayout>
+<LegacyRedirect to={routes.app.mockResult("")} />

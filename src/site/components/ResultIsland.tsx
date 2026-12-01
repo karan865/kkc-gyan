@@ -1,4 +1,5 @@
-﻿import * as React from 'react';
+import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { studyPlanApi } from '../../mobile/services/api/studyPlanApi';
 import { performanceApi } from '../../mobile/services/api/performanceApi';
@@ -187,7 +188,7 @@ function ResultInner() {
               Back to today's plan
             </Button>
           </a>
-          <a href={`/practice?topicId=${encodeURIComponent(data.topicId)}&difficulty=${data.difficulty}&count=${data.totalQuestions}`}>
+          <a href={routes.app.practice({ topicId: data.topicId, difficulty: data.difficulty, count: data.totalQuestions })}>
             <Button variant="glass" size="default" className="w-full gap-2">
               <Repeat className="size-4" />
               Retry this topic

@@ -1,4 +1,5 @@
-﻿import * as React from 'react';
+import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { getMockSessions, setMockSessions } from '../../engine/storage';
@@ -133,13 +134,16 @@ function MockTestsInner() {
       setConfirmExamSwitch({ examSlug, paperSlug });
       return;
     }
-    window.location.href = `/mock/instructions?examSlug=${examSlug}&paperSlug=${paperSlug}`;
+    window.location.href = routes.app.mockInstructions({ examSlug, paperSlug });
   };
 
   const handleConfirmSwitch = () => {
     if (!confirmExamSwitch) return;
     setActiveExam(confirmExamSwitch.examSlug);
-    window.location.href = `/mock/instructions?examSlug=${confirmExamSwitch.examSlug}&paperSlug=${confirmExamSwitch.paperSlug}`;
+    window.location.href = routes.app.mockInstructions({
+      examSlug: confirmExamSwitch.examSlug,
+      paperSlug: confirmExamSwitch.paperSlug,
+    });
   };
 
   return (
@@ -226,7 +230,7 @@ function MockTestsInner() {
             </Button>
             <Button
               size="sm"
-              onClick={() => (window.location.href = `/mock/test?session=${activeSession.sessionId}`)}
+              onClick={() => (window.location.href = routes.app.mockTest({ session: activeSession.sessionId }))}
               className="text-xs bg-amber-600 hover:bg-amber-700 text-white shadow-xs"
             >
               Resume test
@@ -367,7 +371,7 @@ function MockTestsInner() {
 
                       {lastAttempt && lastAttempt.scoreSummary && (
                         <a
-                          href={`/mock/result?session=${lastAttempt.sessionId}`}
+                          href={routes.app.mockResult(lastAttempt.sessionId)}
                           className="text-xs text-[var(--brand)] hover:underline font-semibold text-center sm:text-right"
                         >
                           Last: {lastAttempt.scoreSummary.totalScore}/{lastAttempt.scoreSummary.maxMarks} · Analysis
@@ -437,13 +441,13 @@ function MockTestsInner() {
                             </td>
                             <td className="py-3.5 px-4 text-right space-x-2 whitespace-nowrap">
                               <a
-                                href={`/mock/result?session=${s.sessionId}`}
+                                href={routes.app.mockResult(s.sessionId)}
                                 className="inline-block px-2.5 py-1 text-xs font-semibold rounded-lg bg-[var(--surface-2)] text-[var(--text)] hover:bg-[var(--surface-3)]"
                               >
                                 Scorecard
                               </a>
                               <a
-                                href={`/mock/review?session=${s.sessionId}`}
+                                href={routes.app.mockReview(s.sessionId)}
                                 className="inline-block px-2.5 py-1 text-xs font-semibold rounded-lg bg-[var(--brand-50)] text-[var(--brand)] hover:bg-[var(--brand-100)]"
                               >
                                 Solutions

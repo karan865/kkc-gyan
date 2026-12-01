@@ -1,19 +1,5 @@
 ---
-import SiteLayout from '../layouts/SiteLayout.astro';
-import { titleWithBrand } from '../site/lib/brand';
-import { ResultIsland } from '../site/components/ResultIsland';
+import LegacyRedirect from '../site/components/LegacyRedirect.astro';
+import { routes } from '../site/lib/routes';
 ---
-
-<SiteLayout
-  title={titleWithBrand('Practice Result — Test Summary')}
-  description="Practice test score summary, accuracy metrics, and study plan progress."
-  activePage="exams"
-  noindex={true}
-  preloadHierarchy={true}
->
-  <main id="main-content" class="min-h-screen py-10">
-    <div class="container">
-      <ResultIsland client:only="react" />
-    </div>
-  </main>
-</SiteLayout>
+<LegacyRedirect to={routes.app.result()} />

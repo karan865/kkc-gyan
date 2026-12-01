@@ -1,4 +1,5 @@
-﻿import * as React from 'react';
+import * as React from 'react';
+import { routes } from '../lib/routes';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { Topic } from '../../mobile/types/topic';
@@ -48,7 +49,7 @@ export function PracticeSetupPanel({
     if (studyPlanItemId) {
       params.set('studyPlanItemId', studyPlanItemId);
     }
-    window.location.href = `/practice?${params.toString()}`;
+    window.location.href = `${routes.app.practice()}?${params.toString()}`;
   };
 
   if (!topic) {

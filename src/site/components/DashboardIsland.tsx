@@ -1,6 +1,7 @@
-﻿import { planItemHref } from '../lib/planRoutes';
+import { planItemHref } from '../lib/planRoutes';
 import { getTopicsForSubjectSync } from '../../engine/data';
 import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { studyPlanApi } from '../../mobile/services/api/studyPlanApi';
@@ -373,7 +374,7 @@ function DashboardInner() {
           </div>
 
           <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-            <a href={`/mock/instructions?examSlug=${activeExam.slug}&paperSlug=${defaultPaperSlug}`}>
+            <a href={routes.app.mockInstructions({ examSlug: activeExam.slug, paperSlug: defaultPaperSlug })}>
               <Button variant="white" size="sm" className="gap-2 font-bold text-slate-900">
                 <Timer className="size-4" />
                 Take 100-question mock
@@ -533,7 +534,7 @@ function DashboardInner() {
                       {perf.weakTopics.slice(0, 3).map((w) => (
                         <a
                           key={w.topicId}
-                          href={`/practice?topicId=${encodeURIComponent(w.topicId)}`}
+                          href={routes.app.practice({ topicId: w.topicId })}
                           className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] p-2.5 text-xs transition-colors hover:border-[var(--brand)] hover:bg-[var(--surface-2)]"
                         >
                           <div className="flex items-center gap-2 truncate">
@@ -618,7 +619,7 @@ function DashboardInner() {
                   {rec.reason}
                 </p>
                 <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between">
-                  <a href={`/practice?topicId=${encodeURIComponent(rec.topicId)}&difficulty=${rec.difficulty}`}>
+                  <a href={routes.app.practice({ topicId: rec.topicId, difficulty: rec.difficulty })}>
                     <Button size="sm" variant="secondary" className="gap-1.5">
                       <Zap className="size-3.5" />
                       Practice 10 Qs
@@ -683,7 +684,7 @@ function DashboardInner() {
                 questionCount={sub.totalQuestions ?? 0}
                 topicCount={getTopicsForSubjectSync(sub.slug).filter((tp) => (tp.totalQuestions ?? 0) > 0).length}
                 accuracy={accuracy}
-                href={`/topics?examSlug=${activeExam.slug}&subjectId=${sub.slug}`}
+                href={routes.app.topics({ examSlug: activeExam.slug, subjectId: sub.slug })}
                 isSoon={isSoon}
               />
             );
@@ -713,7 +714,7 @@ function DashboardInner() {
               {recentMocks.map((m) => (
                 <a
                   key={m.sessionId}
-                  href={`/mock/result?session=${m.sessionId}`}
+                  href={routes.app.mockResult(m.sessionId)}
                   className="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] p-3 text-xs hover:bg-[var(--surface-2)] transition-colors"
                 >
                   <div>
@@ -753,7 +754,7 @@ function DashboardInner() {
               {markedPreview.map((q) => (
                 <a
                   key={q.questionId}
-                  href={`/bookmarks?q=${q.questionId}`}
+                  href={`${routes.app.bookmarks()}?q=${q.questionId}`}
                   className="block rounded-xl border border-[var(--border)] p-3 text-xs hover:bg-[var(--surface-2)] transition-colors truncate"
                 >
                   <div className="truncate font-medium text-[var(--text)]">

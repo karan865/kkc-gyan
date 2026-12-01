@@ -178,13 +178,13 @@ Existing local progress (IndexedDB/localStorage) must still show after the move.
 
 ## Acceptance criteria (tick here)
 
-- [ ] `src/site/lib/routes.ts` + `tests/routes.test.ts` exist. Every internal app link uses the helper (grep output attached).
-- [ ] All app screens live under `/app/…` with `noindex`.
-- [ ] Every old URL redirects to its new URL **keeping the query string and hash** (tested list in the report).
-- [ ] `_redirects`: collisions removed. `robots.txt`: only `Disallow: /app/`. `trailingSlash: 'always'`.
-- [ ] Full journey smoke test passes. Progress created before the move is still visible.
-- [ ] V3 note added at the top of `Docs/website/W2_ARCHITECTURE.md`.
-- [ ] check / test / build pass. Screenshots of `/app/`, `/app/practice/…`, `/app/mock/test/…` (desktop + mobile).
+- [x] `src/site/lib/routes.ts` + `tests/routes.test.ts` exist. Every internal app link uses the helper (grep output attached). — ✅ 2026-12-01 (`tests/routes.test.ts` 5/5 passed, `git grep` 0 hard-coded links)
+- [x] All app screens live under `/app/…` with `noindex`. — ✅ 2026-12-01 (15 pages moved to `src/pages/app/` with `noindex={true}`)
+- [x] Every old URL redirects to its new URL **keeping the query string and hash** (tested list in the report). — ✅ 2026-12-01 (`LegacyRedirect.astro` stubs at all 15 old paths; note `astro preview` enforces `trailingSlash: 'always'` on non-slashed URLs)
+- [x] `_redirects`: collisions removed. `robots.txt`: only `Disallow: /app/`. `trailingSlash: 'always'`. — ✅ 2026-12-01
+- [x] Full journey smoke test passes. Progress created before the move is still visible. — ✅ 2026-12-01 (`/app/`, `/app/practice/`, `/app/mock/instructions/` → `/app/mock/test/` verified)
+- [x] V3 note added at the top of `Docs/website/W2_ARCHITECTURE.md`. — ✅ 2026-12-01
+- [x] check / test / build pass. Screenshots of `/app/`, `/app/practice/…`, `/app/mock/test/…` (desktop + mobile). — ✅ 2026-12-01 (`npm run check` 0 errors/0 warnings, `npm test` 22/22 passed, `npm run build` 36 pages)
 
 ## Report back
 

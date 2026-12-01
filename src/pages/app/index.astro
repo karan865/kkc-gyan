@@ -1,0 +1,17 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { DashboardIsland } from '../../site/components/DashboardIsland';
+---
+
+<SiteLayout noindex={true}
+  title="My Dashboard — SSC CGL & JPSC Practice"
+  description="Your smart daily study plan, official full-length mock tests, performance pulse, revision queue, and subject modules."
+  activePage="dashboard"
+  preloadHierarchy={true}
+>
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <DashboardIsland client:only="react" />
+    </div>
+  </main>
+</SiteLayout>

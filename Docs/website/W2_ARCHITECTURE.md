@@ -1,3 +1,5 @@
+> **V3 update:** app screens moved under `/app/` and all links go through `src/site/lib/routes.ts`. See `Docs/execution-plan/prompts/S02_app-routes-move.md`. The route table in §4 below is historical.
+
 # W2 — Architecture (website)
 
 Starting point: branch `desktop-ui` in `Astro-App/` with phase 1 complete and the tooling from the cancelled Stage D1 (Tailwind v4 via `@tailwindcss/vite`, the `@` alias, shadcn/ui in `src/components/ui`, `src/lib/utils.ts`, lucide-react, motion, recharts, sonner, cmdk, Fontsource fonts, the rewritten `global.css` and `AppLayout.astro`, and `/dev/kitchen-sink`). Read `03_ARCHITECTURE.md` for the phase-1 basics (static Astro, React islands, engine, navigation shim).

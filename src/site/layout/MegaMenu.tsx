@@ -1,4 +1,5 @@
-﻿import * as React from 'react';
+import * as React from 'react';
+import { routes } from '../lib/routes';
 import { useExam } from '../../mobile/context/ExamContext';
 import { ChevronRight, Clock, Sparkles } from 'lucide-react';
 
@@ -90,7 +91,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
         {subjects.map((sub) => (
           <a
             key={sub.slug}
-            href={`/topics?subjectId=${encodeURIComponent(sub.slug)}&subjectName=${encodeURIComponent(sub.name)}`}
+            href={routes.app.topics({ subjectId: sub.slug, subjectName: sub.name })}
             onClick={onClose}
             className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--text-2)] transition-colors hover:bg-[var(--brand-50)] hover:text-[var(--brand)]"
           >
@@ -119,21 +120,21 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
           Syllabus &amp; modules
         </a>
         <a
-          href="/mock"
+          href={routes.app.mocks()}
           onClick={onClose}
           className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--text-2)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]"
         >
           Full mock tests
         </a>
         <a
-          href="/performance"
+          href={routes.app.performance()}
           onClick={onClose}
           className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--text-2)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]"
         >
           My analytics
         </a>
         <a
-          href="/plan"
+          href={routes.app.plan()}
           onClick={onClose}
           className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--text-2)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]"
         >

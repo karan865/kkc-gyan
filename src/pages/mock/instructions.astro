@@ -1,14 +1,5 @@
 ---
-import ExamLayout from "../../layouts/ExamLayout.astro";
-import { CbtInstructions } from "../../site/components/CbtInstructions";
+import LegacyRedirect from '../../site/components/LegacyRedirect.astro';
+import { routes } from '../../site/lib/routes';
 ---
-
-<ExamLayout
-  title="CBT Mock Test Instructions | Practice Simulation"
-  description="Computer-based test simulation instructions for candidates."
-  noindex={true}
->
-  <main id="main-content" class="min-h-screen bg-[linear-gradient(180deg,#efe9ff_0%,#eef2ff_45%,#ecf9f3_100%)] dark:bg-none">
-    <CbtInstructions client:only="react" />
-  </main>
-</ExamLayout>
+<LegacyRedirect to={routes.app.mockInstructions({ examSlug: "", paperSlug: "" })} />

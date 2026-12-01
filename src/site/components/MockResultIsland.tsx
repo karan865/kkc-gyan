@@ -1,4 +1,5 @@
-﻿import * as React from 'react';
+import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { getSession } from '../../engine/mock';
 import { getMockSessions } from '../../engine/storage';
@@ -215,7 +216,7 @@ function MockResultInner() {
         <div className="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3">
           <Button
             size="lg"
-            onClick={() => (window.location.href = `/mock/review?session=${session.sessionId}`)}
+            onClick={() => (window.location.href = routes.app.mockReview(session.sessionId))}
             className="bg-white hover:bg-slate-100 text-slate-900 font-bold gap-2 shadow-sm"
           >
             <Eye className="size-4 text-[var(--brand)]" />

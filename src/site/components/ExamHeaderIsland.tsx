@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { routes } from '../lib/routes';
 import { useExam } from '../../mobile/context/ExamContext';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -27,7 +28,7 @@ function HeaderIslandInner({ examSlug, name, defaultPaperSlug }: ExamHeaderIslan
 
   return (
     <div className="flex w-full flex-col gap-2.5 md:w-[230px]">
-      <a href={`/mock/instructions?examSlug=${examSlug}&paperSlug=${defaultPaperSlug}`} className="block">
+      <a href={routes.app.mockInstructions({ examSlug, paperSlug: defaultPaperSlug })} className="block">
         <Button size="lg" className="w-full gap-2 shadow-[var(--sh-cta)]">
           <Timer className="size-4" />
           Start full mock test

@@ -7,7 +7,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | Stage | Name | Status | Date | Commit | Notes |
 |---|---|---|---|---|---|
 | S01 | Brand, domain, brand config | done | 2026-12-01 | | KKC Gyan + https://kkcgyan.in |
-| S02 | Route helper + app screens → /app/ | todo | | | |
+| S02 | Route helper + app screens → /app/ | done | 2026-12-01 | | `routes.ts`, 15 `/app/*` pages, legacy stubs, `robots.txt` |
 | S03 | SEO foundation | todo | | | |
 | S04 | Exam config + content model + bank helpers | todo | | | |
 | S05 | Page templates + exam hubs + practice set mode | todo | | | |
@@ -38,6 +38,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | Date | Stage | What was done | Evidence (checks, screenshots) |
 |---|---|---|---|
 | 2026-12-01 | S01 | Created `brand.ts` + `brand-config.mjs`, replaced all "SSC CGL Practice" & `YOUR-DOMAIN` references with "KKC Gyan" & `https://kkcgyan.in`, generated 1200×630 `public/og-image.png` | `npm run check` (0 errors, 0 warnings), `npm test` (17/17), `npm run build` (21 pages), `git grep` (0 leftovers), desktop & mobile screenshots |
+| 2026-12-01 | S02 | Created `routes.ts` + `tests/routes.test.ts`, moved 15 app pages to `/app/*` (`noindex`), added `LegacyRedirect.astro` stubs, updated `_redirects`, `robots.txt`, `astro.config.mjs`, `W2_ARCHITECTURE.md` | `npm run check` (0 errors, 0 warnings), `npm test` (22/22), `npm run build` (36 pages), `git grep` (0 hard-coded links), browser smoke test & screenshots |
 
 ## Decisions log
 

@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /mock/test
-Disallow: /mock/result
-Disallow: /mock/review
-Disallow: /result
-Disallow: /practice
+Disallow: /app/
 Sitemap: https://kkcgyan.in/sitemap-index.xml

@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
 import { AVAILABLE_EXAMS } from '../../mobile/types/exam';
 import { Breadcrumb } from '../../site/components/Breadcrumb';
 import { AnchorTabs } from '../../site/sections/AnchorTabs';
@@ -360,7 +361,7 @@ const navTabs = [
                 title="SSC CGL Tier-I Full Mock Test"
                 meta="100 Questions · 200 Marks · 60 Minutes · English, Hindi"
                 badges={[{ text: 'Full test', variant: 'brand' }]}
-                startHref="/mock/instructions?examSlug=ssc-cgl&paperSlug=tier-1"
+                startHref={routes.app.mockInstructions({ examSlug: 'ssc-cgl', paperSlug: 'tier-1' })}
               />
             ) : (
               <>
@@ -371,7 +372,7 @@ const navTabs = [
                   title="JPSC Prelims Paper I — General Studies"
                   meta="100 Questions · 200 Marks · 120 Minutes · English, Hindi"
                   badges={[{ text: 'Full test', variant: 'brand' }]}
-                  startHref="/mock/instructions?examSlug=jpsc&paperSlug=paper-1"
+                  startHref={routes.app.mockInstructions({ examSlug: 'jpsc', paperSlug: 'paper-1' })}
                 />
                 <TestRow
                   examLogo="🌳"
@@ -380,7 +381,7 @@ const navTabs = [
                   title="JPSC Prelims Paper II — Jharkhand Special"
                   meta="100 Questions · 200 Marks · 120 Minutes · English, Hindi"
                   badges={[{ text: 'Full test', variant: 'brand' }]}
-                  startHref="/mock/instructions?examSlug=jpsc&paperSlug=paper-2"
+                  startHref={routes.app.mockInstructions({ examSlug: 'jpsc', paperSlug: 'paper-2' })}
                 />
               </>
             )}

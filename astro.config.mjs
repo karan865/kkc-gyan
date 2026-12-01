@@ -15,21 +15,17 @@ export default defineConfig({
   site: SITE_URL,
   output: 'static',
   devToolbar: { enabled: false },
-  trailingSlash: 'ignore',
+  trailingSlash: 'always',
   build: { format: 'directory' },
   integrations: [
     react(),
     sitemap({
       filter: (page) =>
         page.endsWith('/') &&
+        !page.includes('/app/') &&
         (page.endsWith('.in/') ||
           page.includes('/exams/') ||
-          page.includes('/exam/') ||
-          (page.includes('/mock/') &&
-            !page.includes('/mock/test/') &&
-            !page.includes('/mock/result/') &&
-            !page.includes('/mock/review/') &&
-            !page.includes('/mock/instructions/'))),
+          page.includes('/exam/')),
     }),
     AstroPWA({
       registerType: 'autoUpdate',

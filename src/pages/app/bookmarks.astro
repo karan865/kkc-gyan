@@ -1,0 +1,18 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { titleWithBrand } from "../../site/lib/brand";
+import { BookmarksIsland } from "../../site/components/BookmarksIsland";
+---
+
+<SiteLayout
+  title={titleWithBrand('Bookmarks & Marked Questions')}
+  description="Review all bookmarked questions and marked mock test solutions."
+  noindex={true}
+  activePage="more"
+>
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <BookmarksIsland client:only="react" />
+    </div>
+  </main>
+</SiteLayout>

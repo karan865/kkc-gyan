@@ -1,4 +1,5 @@
-﻿import * as React from 'react';
+import * as React from 'react';
+import { routes } from '../lib/routes';
 import { getPaperConfig } from '../lib/paperConfig';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
@@ -113,7 +114,7 @@ function CbtInstructionsInner() {
         }
       } catch {}
 
-      window.location.replace(`/mock/test?session=${startRes.sessionId}`);
+      window.location.replace(routes.app.mockTest({ session: startRes.sessionId }));
     } catch (err: any) {
       setError(err?.message || 'Failed to start mock test. Please try again.');
       setLoading(false);
@@ -178,7 +179,7 @@ function CbtInstructionsInner() {
               <Button variant="outline" onClick={handleDiscardAndStartNew}>
                 Start New Attempt
               </Button>
-              <Button onClick={() => (window.location.href = `/mock/test?session=${existingSession.sessionId}`)}>
+              <Button onClick={() => (window.location.href = routes.app.mockTest({ session: existingSession.sessionId }))}>
                 Resume Attempt
               </Button>
             </div>

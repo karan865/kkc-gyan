@@ -1,0 +1,18 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { titleWithBrand } from '../../site/lib/brand';
+import { SubjectIsland } from '../../site/components/SubjectIsland';
+---
+
+<SiteLayout noindex={true}
+  title={titleWithBrand('Practice Setup — Choose Test Size & Difficulty')}
+  description="Customize your practice session: select 5, 10, or 25 questions and choose Easy, Medium, or Hard difficulty tier."
+  activePage="exams"
+  preloadHierarchy={true}
+>
+  <main id="main-content" class="min-h-screen py-10">
+    <div class="container">
+      <SubjectIsland client:only="react" />
+    </div>
+  </main>
+</SiteLayout>

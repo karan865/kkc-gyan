@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
@@ -139,7 +140,7 @@ function CbtExamInner() {
         }
 
         if (res.session.status === 'COMPLETED') {
-          window.location.replace(`/mock/result?session=${sessionId}`);
+          window.location.replace(routes.app.mockResult(sessionId));
           return;
         }
 
@@ -390,7 +391,7 @@ function CbtExamInner() {
         // Final submit
         const summary = await mockTestApi.submitMockTest(session.sessionId);
         cleanupSessionStorage();
-        leaveTo(`/mock/result?session=${session.sessionId}`, true);
+        leaveTo(routes.app.mockResult(session.sessionId), true);
       } else {
         // Advance section
         const res = await mockTestApi.advanceSection(session.sessionId, currentSecIndex);
@@ -675,7 +676,7 @@ function CbtExamInner() {
         } catch {}
       }
 
-      leaveTo(`/mock/result?session=${session.sessionId}`, true);
+      leaveTo(routes.app.mockResult(session.sessionId), true);
     } catch (err: any) {
       toast.error(err?.message || 'Failed to submit test');
       setIsSubmitting(false);

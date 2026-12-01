@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { performanceApi } from '../../mobile/services/api/performanceApi';
@@ -584,7 +585,11 @@ function PerformanceInner() {
                       </td>
                       <td className="py-3.5 px-4 text-right">
                         <a
-                          href={`/practice?topicId=${topic.topicSlug || topic.topicId}&subjectId=${topic.subjectSlug || topic.subjectId}&difficulty=${topic.status === 'CRITICAL' ? 'Easy' : 'Medium'}`}
+                          href={routes.app.practice({
+                            topicId: topic.topicSlug || topic.topicId,
+                            subjectId: topic.subjectSlug || topic.subjectId,
+                            difficulty: topic.status === 'CRITICAL' ? 'Easy' : 'Medium',
+                          })}
                           className="inline-block px-3 py-1 rounded-lg text-xs font-bold bg-[var(--brand-50)] text-[var(--brand)] hover:bg-[var(--brand-100)] transition-colors"
                         >
                           Practise
