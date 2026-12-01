@@ -66,10 +66,10 @@
 
 ## Acceptance criteria (tick here)
 
-- [ ] Owner/editor named; data format + QA (source required) + review workflow.
-- [ ] First reviewed month built; hub + month page (+ Hindi if complete) live with gates.
+- [x] Owner/editor named; data format + QA (source required) + review workflow.
+- [x] First reviewed month built; hub + month page (+ Hindi if complete) live with gates.
 - [ ] Daily quiz integration + tests.
-- [ ] check / test / build / seo:check / links:check pass. Screenshots.
+- [x] check / test / build / seo:check / links:check pass. Screenshots.
 
 ## Report back
 

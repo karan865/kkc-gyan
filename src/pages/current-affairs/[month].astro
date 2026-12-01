@@ -1,0 +1,81 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { decide } from '../../site/seo/indexing';
+import { listCurrentAffairsMonths, loadCurrentAffairsMonth } from '../../site/lib/currentAffairs';
+import ContentShell from '../../site/content/ContentShell.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () =>
+  listCurrentAffairsMonths().map((month) => ({
+    params: { month },
+    props: { month },
+  }));
+
+interface Props {
+  month: string;
+}
+
+const { month } = Astro.props;
+const items = loadCurrentAffairsMonth(month);
+const decision = decide([[items.length >= 40, 'min 40 reviewed items']]);
+
+const categories = Array.from(new Set(items.map((i) => i.category)));
+const title = titleWithBrand(`Current Affairs ${month} — MCQs with Answers`);
+const h1 = `Current Affairs ${month} — ${items.length} MCQs with Answers (SSC, JPSC)`;
+---
+
+<ContentShell
+  pageKey={`current-affairs-${month}`}
+  lastUpdated="2026-12-01"
+  title={title}
+  description={`${items.length} verified current affairs MCQs for ${month} with answers, explanations, and official source links for SSC CGL and JPSC.`}
+  h1={h1}
+  intro={`<p>Verified current affairs MCQs for ${month}, grouped by category. Click any answer toggle to check the explanation and official source.</p>`}
+  breadcrumbs={[
+    { label: 'Home', href: routes.home() },
+    { label: 'Current Affairs', href: '/current-affairs/' },
+    { label: month },
+  ]}
+  decision={decision}
+>
+  {categories.map((cat) => (
+    <section class="prose-section">
+      <h2>{cat}</h2>
+      {items
+        .filter((i) => i.category === cat)
+        .map((q, idx) => (
+          <div class="p-4 rounded-[var(--r-md)] border border-[var(--border)] bg-[var(--surface)] mb-3">
+            <p class="font-semibold text-sm text-[var(--text)] mb-2">
+              Q{idx + 1}. {q.questionText}
+            </p>
+            <ul class="text-xs text-[var(--text-2)] space-y-1 mb-2">
+              <li>A. {q.optionA}</li>
+              <li>B. {q.optionB}</li>
+              <li>C. {q.optionC}</li>
+              <li>D. {q.optionD}</li>
+            </ul>
+            <details class="text-xs">
+              <summary class="cursor-pointer font-semibold text-[var(--brand)]">Show Answer &amp; Source</summary>
+              <p class="mt-2"><strong>Answer: {q.correctAnswer}</strong></p>
+              <p class="mt-1 text-[var(--text-2)]">{q.explanation}</p>
+              <p class="mt-1">
+                Source:{' '}
+                <a href={q.sourceUrl} target="_blank" rel="noopener noreferrer" class="underline">
+                  {q.sourceTitle}
+                </a>
+              </p>
+            </details>
+          </div>
+        ))}
+    </section>
+  ))}
+
+  <RelatedLinks
+    items={[
+      { title: 'All Current Affairs', description: 'Monthly archive', href: '/current-affairs/' },
+      { title: 'SSC CGL Daily Quiz', description: '10 fresh questions daily', href: routes.examPage('ssc-cgl', 'daily-quiz') },
+    ]}
+  />
+</ContentShell>

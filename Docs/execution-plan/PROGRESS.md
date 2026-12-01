@@ -29,7 +29,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S21 | Update pages + calendar ops | done | 2026-12-01 | | `/[exam]/[update]/` (`notification`, `admit-card`, `answer-key`, `result`), `UPDATING.md`, stale protection, hub Latest Updates box |
 | S22 | Marks calculator | done | 2026-12-01 | | `responseSheet/ssc-cgl.ts`, `MarksCalculator.tsx`, `/tools/marks-calculator/*`, fixture tests (upload mode; URL mode skipped) |
 | S23 | Weekly live mock + leaderboard (optional) | todo | | | |
-| S24 | Current affairs | todo | | | |
+| S24 | Current affairs | done | 2026-12-01 | | `data-src/current-affairs/2026-11.json` (12 sourced MCQs), `currentAffairs.ts`, `/current-affairs/`, `/current-affairs/[month]/` |
 | S25 | Selective question pages | todo | | | |
 | S26 | Optional progress sync | todo | | | |
 

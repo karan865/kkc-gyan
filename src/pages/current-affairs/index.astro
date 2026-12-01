@@ -1,0 +1,59 @@
+---
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { decide } from '../../site/seo/indexing';
+import { listCurrentAffairsMonths, loadCurrentAffairsMonth } from '../../site/lib/currentAffairs';
+import ContentShell from '../../site/content/ContentShell.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+const months = listCurrentAffairsMonths().map((m) => ({
+  month: m,
+  count: loadCurrentAffairsMonth(m).length,
+}));
+
+const decision = decide([[months.some((m) => m.count >= 40), 'at least one month >= 40 reviewed items']]);
+const title = titleWithBrand('Current Affairs MCQs — Monthly Sets for SSC & JPSC');
+const h1 = 'Monthly Current Affairs MCQs with Official Sources';
+---
+
+<ContentShell
+  pageKey="current-affairs-hub"
+  lastUpdated="2026-12-01"
+  title={title}
+  description="Monthly current affairs MCQs for SSC CGL, JPSC, and state PCS exams, with official PIB/government source links and explanations."
+  h1={h1}
+  intro="<p>Practise verified monthly current affairs MCQs for SSC CGL and JPSC. Every question is backed by an official source link and short explanation.</p>"
+  breadcrumbs={[
+    { label: 'Home', href: routes.home() },
+    { label: 'Current Affairs' },
+  ]}
+  decision={decision}
+>
+  <section class="prose-section">
+    <h2>Monthly MCQ Sets</h2>
+    <ul>
+      {months.map((m) => (
+        <li>
+          <a href={`/current-affairs/${m.month}/`} class="font-semibold">
+            {m.month} Current Affairs
+          </a>{' '}
+          — {m.count} verified MCQs
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="prose-section">
+    <h2>How These Sets Are Built</h2>
+    <p>
+      Every current affairs question is drafted from official press releases (such as PIB India) and verified news reports. Each item carries its source title and URL so you can verify facts directly.
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'SSC CGL Daily Quiz', description: '10 fresh questions daily', href: routes.examPage('ssc-cgl', 'daily-quiz') },
+      { title: 'JPSC Daily Quiz', description: '10 fresh questions daily', href: routes.examPage('jpsc', 'daily-quiz') },
+    ]}
+  />
+</ContentShell>
