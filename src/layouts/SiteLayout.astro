@@ -12,6 +12,8 @@ import Breadcrumbs, { type BreadcrumbItem } from '../site/components/Breadcrumbs
 import { BRAND } from '../site/lib/brand';
 import { alternatesFor, hindiTwinPath } from '../site/i18n';
 import { liveExams } from '../data/exams';
+import { EXAM_PREF_KEY, generateFocusCss } from '../site/lib/examFocus';
+import { ExamChooserSheet } from '../site/components/ExamChooserSheet';
 
 interface AlternateLink {
   hreflang: 'en' | 'hi' | 'x-default';
@@ -105,6 +107,9 @@ const fullJsonLd = {
   '@context': 'https://schema.org',
   '@graph': siteGraph,
 };
+
+const examOptions = liveExams().map((e) => ({ slug: e.slug, name: e.name }));
+const focusCss = generateFocusCss(examOptions.map((e) => e.slug));
 ---
 
 <!doctype html>
@@ -165,6 +170,17 @@ const fullJsonLd = {
         }
       })();
     </script>
+    <script is:inline define:vars={{ examPrefKey: EXAM_PREF_KEY }}>
+      (function () {
+        try {
+          var v = localStorage.getItem(examPrefKey);
+          document.documentElement.dataset.exam = v && v !== 'all' ? v : 'all';
+        } catch (e) {
+          document.documentElement.dataset.exam = 'all';
+        }
+      })();
+    </script>
+    <style is:inline set:html={focusCss}></style>
   </head>
   <body class="site min-h-screen flex flex-col">
     <a
@@ -189,5 +205,6 @@ const fullJsonLd = {
     <div class="print-footer" aria-hidden="true">
       {BRAND.name} · {normalizedPath} · Free practice: {BRAND.siteUrl}
     </div>
+    {!hideChrome && <ExamChooserSheet client:idle exams={examOptions} />}
   </body>
 </html>

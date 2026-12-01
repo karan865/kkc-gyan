@@ -85,8 +85,8 @@ and the same for `jpsc`, etc. Put them in one small generated `<style>` in `Site
 
 ## Acceptance criteria
 
-- [ ] One source of truth (existing pref key) synced with `ExamContext` across tabs.
-- [ ] Pre-paint script + generated CSS; with JS off, nothing is hidden (verified).
-- [ ] Header chip works on desktop and mobile; "Show all exams" works.
-- [ ] Chooser sheet follows the timing rules, never on the exam screen, dismissible, remembered for 7 days.
-- [ ] Tests pass; check / test / build / seo:check / links:check green; screenshots (sheet mobile + desktop, chip menu).
+- [x] One source of truth (existing pref key) synced with `ExamContext` across tabs.
+- [x] Pre-paint script + generated CSS; with JS off, nothing is hidden (verified).
+- [x] Header chip works on desktop and mobile; "Show all exams" works.
+- [x] Chooser sheet follows the timing rules, never on the exam screen, dismissible, remembered for 7 days.
+- [x] Tests pass; check / test / build / seo:check / links:check green; screenshots (sheet mobile + desktop, chip menu).

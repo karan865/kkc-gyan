@@ -8,6 +8,7 @@ import { MegaMenu } from './MegaMenu';
 import { MobileMenu } from './MobileMenu';
 import { CommandPalette } from './CommandPalette';
 import { ExamPickerDialog } from './ExamPickerDialog';
+import { ExamChip } from '../components/ExamChip';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -246,6 +247,13 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
                 </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
+
+            <ExamChip
+              exams={[
+                { slug: 'ssc-cgl', name: 'SSC CGL' },
+                { slug: 'jpsc', name: 'JPSC' },
+              ]}
+            />
 
             {/* Primary Action Button: My Dashboard */}
             <a
