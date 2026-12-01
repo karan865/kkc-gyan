@@ -36,6 +36,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | R02 | Exam Focus foundation | done | 2026-12-02 | | `examFocus.ts`, `ExamChip.tsx`, `ExamChooserSheet.tsx`, pre-paint script + generated CSS in `SiteLayout.astro`, `examFocus.test.ts` |
 | R03 | Focus chrome and app | done | 2026-12-02 | | `data-exam-scope` on footer exam links, switch toast in `ExamChip.tsx` |
 | R04 | Focus shared pages & banner | done | 2026-12-02 | | `OtherExamBanner.tsx` in `ContentShell.astro`, `data-exam-scope` on home directory |
+| R05 | QA: SEO parity & UX | done | 2026-12-02 | | `scripts/check-seo-parity.mjs` (`parity:check`), all 6 checks green |
 
 ## Progress log
 

@@ -41,7 +41,7 @@ Lighthouse mobile on home, `/ssc-cgl/`, `/mock-test/`, `/questions/`, with and w
 
 ## Acceptance criteria
 
-- [ ] Parity script passes for 20 URLs (identical HTML; nothing hidden without JS; no intrusive chooser for crawlers).
+- [x] Parity script passes for 20 URLs (identical HTML; nothing hidden without JS; no intrusive chooser for crawlers).
 - [ ] Lighthouse targets met with and without focus.
 - [ ] All 6 journeys pass (screenshots/video notes).
-- [ ] All checks green; rules note added; ready to push.
+- [x] All checks green; rules note added; ready to push.
