@@ -530,6 +530,19 @@ const jsonLd = {
             });
           });
         });
+
+        // Exam Focus: open the focused exam's subjects and hide the exam pills (client-side only;
+        // the static HTML keeps every exam for crawlers and no-JS users).
+        const applyFocus = () => {
+          const focus = document.documentElement.dataset.exam;
+          document.querySelectorAll<HTMLElement>('[data-subject-pills]').forEach((bar) => {
+            const target = focus && focus !== 'all' ? bar.querySelector<HTMLButtonElement>(`button[data-exam="${focus}"]`) : null;
+            bar.style.display = target ? 'none' : '';
+            if (target) target.click();
+          });
+        };
+        applyFocus();
+        window.addEventListener('examfocus:change', applyFocus);
       </script>
     </section>
 

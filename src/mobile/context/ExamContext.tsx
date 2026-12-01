@@ -70,6 +70,26 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
   }, []);
 
+  // Stay in sync with Exam Focus (header chip / chooser sheet) and with other tabs.
+  useEffect(() => {
+    const sync = () => {
+      const stored = getItem(STORAGE_KEY);
+      if (stored && getExamBySlug(stored)) {
+        setExamSlug(stored);
+        setIsFirstTime(false);
+      }
+    };
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) sync();
+    };
+    window.addEventListener('examfocus:change', sync);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener('examfocus:change', sync);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
+
   const setActiveExam = useCallback(async (slug: string) => {
     const exam = getExamBySlug(slug);
     if (!exam) return;
@@ -77,6 +97,8 @@ export const ExamProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setExamSlug(slug);
     setIsFirstTime(false);
     setItem(STORAGE_KEY, slug);
+    // Choosing an exam in the app is also an Exam Focus choice: apply the CSS filter immediately.
+    if (typeof document !== 'undefined') document.documentElement.dataset.exam = slug;
   }, []);
 
   const activeExam = getExamBySlug(examSlug) || AVAILABLE_EXAMS[0];

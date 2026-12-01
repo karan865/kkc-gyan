@@ -17,5 +17,7 @@ export const BRAND = {
     'Independent free practice platform. Not affiliated with SSC, JPSC or any government body.',
 } as const;
 
-export const titleWithBrand = (t: string) =>
-  t.length + BRAND.name.length + 3 <= 65 ? `${t} | ${BRAND.name}` : t;
+export const titleWithBrand = (t: string) => {
+  if (t.length + BRAND.name.length + 3 <= 60) return `${t} | ${BRAND.name}`;
+  return t.length <= 60 ? t : `${t.slice(0, 57).trimEnd()}…`;
+};

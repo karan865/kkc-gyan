@@ -9,6 +9,8 @@ export interface SearchResultItem {
   url: string;
   badge?: string;
   icon?: string;
+  /** Exam this result belongs to (exams/subjects/topics); undefined = common page or action */
+  exam?: string;
 }
 
 const STATIC_PAGES: SearchResultItem[] = [
@@ -30,7 +32,8 @@ const STATIC_ACTIONS: SearchResultItem[] = [
   { id: 'a-sw-jpsc', type: 'action', title: 'Switch to JPSC CCE', subtitle: 'Set active exam', url: routes.examHub('jpsc'), icon: 'landmark' },
 ];
 
-export async function searchContent(query: string): Promise<SearchResultItem[]> {
+/** `exam` = Exam Focus slug: exam-specific results are limited to it. null/undefined = all exams. */
+export async function searchContent(query: string, exam?: string | null): Promise<SearchResultItem[]> {
   const q = query.trim().toLowerCase();
   if (!q) {
     return [...STATIC_PAGES.slice(0, 4), ...STATIC_ACTIONS.slice(0, 3)];
@@ -58,8 +61,14 @@ export async function searchContent(query: string): Promise<SearchResultItem[]> 
           subtitle: 'Exam syllabus & mock tests',
           url: routes.examHub(exam.slug),
           icon: exam.icon || 'award',
+          exam: exam.slug,
         });
       }
+    }
+
+    const examOfSubject = new Map<string, string>();
+    for (const sub of hierarchy.subjects) {
+      examOfSubject.set(sub.slug, typeof sub.examId === 'string' ? sub.examId : sub.examId?.slug || '');
     }
 
     for (const sub of hierarchy.subjects) {
@@ -72,6 +81,7 @@ export async function searchContent(query: string): Promise<SearchResultItem[]> 
           subtitle: `Subject (${typeof sub.examId === 'string' ? sub.examId : sub.examId?.slug || ''})`,
           url: routes.app.topics({ subjectId: sub.slug, subjectName: sub.name }),
           icon: 'book-open',
+          exam: examOfSubject.get(sub.slug),
         });
       }
     }
@@ -86,6 +96,7 @@ export async function searchContent(query: string): Promise<SearchResultItem[]> 
           subtitle: `Topic in ${top.subjectId}`,
           url: routes.app.topics({ subjectId: top.subjectId, subjectName: top.subjectId, topicId: top.slug }),
           icon: 'list-checks',
+          exam: examOfSubject.get(top.subjectId),
         });
       }
     }
@@ -93,5 +104,6 @@ export async function searchContent(query: string): Promise<SearchResultItem[]> 
     // If hierarchy isn't loaded yet, return matching static items
   }
 
-  return results.slice(0, 15);
+  const focused = exam ? results.filter((r) => !r.exam || r.exam === exam) : results;
+  return focused.slice(0, 15);
 }

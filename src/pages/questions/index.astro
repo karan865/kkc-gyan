@@ -2,12 +2,21 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { routes } from '../../site/lib/routes';
 import { SUBJECT_HUBS } from '../../data/topics';
-import { titleWithBrand } from '../../site/lib/brand';
+import { titleWithBrand, BRAND } from '../../site/lib/brand';
 
 const title = titleWithBrand('SSC Practice Sets and Topic Questions');
 const description = 'Explore free SSC and JPSC practice sets by subject and topic. Read explanations, review question counts and start focused practice.';
+const itemListJsonLd = {
+  '@type': 'ItemList',
+  itemListElement: SUBJECT_HUBS.map((hub, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: `${hub.name} questions`,
+    url: `${BRAND.siteUrl}${routes.questionTopic(hub.slug)}`,
+  })),
+};
 ---
-<SiteLayout title={title} description={description} breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Questions' }]} activePage="exams">
+<SiteLayout title={title} description={description} jsonLd={[itemListJsonLd]} breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Questions' }]} activePage="exams">
   <main id="main-content" class="container max-w-5xl py-10 space-y-8">
     <header class="space-y-3">
       <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">Shared question bank</p>

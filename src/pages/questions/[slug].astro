@@ -91,10 +91,12 @@ const intro = kind === 'hub'
           <div class="grid sm:grid-cols-2 gap-3">
             {hubTopics.map((item) => {
               const qs = getTopicQuestions(item.sources);
+              // Exam Focus: a topic card belongs to every exam that has questions in it
+              const scope = [...new Set(qs.map((q) => q.examId))].join(' ') || 'common';
               const enough = qs.length >= THRESHOLDS.topicMinQuestions && qs.filter(isExplained).length >= THRESHOLDS.topicMinExplained && notedTopics.has(item.slug);
               return enough
-                ? <a href={routes.questionTopic(item.slug)} class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)]"><span class="font-semibold text-[var(--text)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">{qs.length} questions →</span></a>
-                : <div class="flex items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-4"><span class="font-semibold text-[var(--text-2)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">Coming soon · {qs.length}</span></div>;
+                ? <a data-exam-scope={scope} href={routes.questionTopic(item.slug)} class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)]"><span class="font-semibold text-[var(--text)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">{qs.length} questions →</span></a>
+                  : <div data-exam-scope={scope} class="flex items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-4"><span class="font-semibold text-[var(--text-2)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">Coming soon · {qs.length}</span></div>;
             })}
           </div>
         </section>

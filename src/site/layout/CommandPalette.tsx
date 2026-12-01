@@ -9,6 +9,7 @@ import {
   CommandSeparator,
 } from '@/components/ui/command';
 import { searchContent, type SearchResultItem } from '../lib/search';
+import { getFocusExam } from '../lib/examFocus';
 import {
   Award,
   BookOpen,
@@ -37,17 +38,23 @@ interface CommandPaletteProps {
 export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   const [query, setQuery] = React.useState('');
   const [items, setItems] = React.useState<SearchResultItem[]>([]);
+  // Exam Focus: search only the chosen exam by default; the toggle searches all exams.
+  const [focusExam, setFocusExamState] = React.useState<string | null>(null);
+  const [allExams, setAllExams] = React.useState(false);
+  React.useEffect(() => {
+    if (open) setFocusExamState(getFocusExam());
+  }, [open]);
   const { toggleTheme } = useTheme();
 
   React.useEffect(() => {
     let active = true;
-    void searchContent(query).then((res) => {
+    void searchContent(query, allExams ? null : focusExam).then((res) => {
       if (active) setItems(res);
     });
     return () => {
       active = false;
     };
-  }, [query]);
+  }, [query, focusExam, allExams]);
 
   // Global shortcut listeners for Ctrl/Cmd K and /
   React.useEffect(() => {
@@ -111,6 +118,12 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
         value={query}
         onValueChange={setQuery}
       />
+      {focusExam && (
+        <label className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-2 text-xs text-[var(--text-3)]">
+          <input type="checkbox" checked={allExams} onChange={(e) => setAllExams(e.target.checked)} />
+          Search all exams (now: only your exam)
+        </label>
+      )}
       <CommandList className="max-h-[380px] p-2">
         <CommandEmpty>No results found for &ldquo;{query}&rdquo;.</CommandEmpty>
 

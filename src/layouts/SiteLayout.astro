@@ -56,6 +56,13 @@ const {
 
 const rawPath = Astro.url.pathname;
 const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const resolvedTitle = title.length <= 60 ? title : `${title.slice(0, 57).trimEnd()}…`;
+const resolvedDesc =
+  description.length < 120
+    ? `${description.replace(/\.$/, '')}. Free bilingual practice, mock tests & explanations — no login.`.slice(0, 155)
+    : description.length > 155
+      ? `${description.slice(0, 152).trimEnd()}…`
+      : description;
 // English pages that have a Hindi twin get hreflang links automatically (both directions are required).
 const hiTwin = lang === 'en' && alternatesProp.length === 0 ? hindiTwinPath(normalizedPath, liveExams().map((e) => e.slug)) : null;
 const alternates = hiTwin ? alternatesFor(normalizedPath, hiTwin, BRAND.siteUrl) : alternatesProp;
@@ -118,8 +125,8 @@ const focusCss = generateFocusCss(examOptions.map((e) => e.slug));
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#0b1220" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
+    <title>{resolvedTitle}</title>
+    <meta name="description" content={resolvedDesc} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     {lastUpdated && <meta name="last-updated" content={lastUpdated} />}
     {BRAND.googleSiteVerification && (
@@ -133,13 +140,13 @@ const focusCss = generateFocusCss(examOptions.map((e) => e.slug));
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={BRAND.name} />
     <meta property="og:locale" content={BRAND.locale} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:title" content={resolvedTitle} />
+    <meta property="og:description" content={resolvedDesc} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:title" content={resolvedTitle} />
+    <meta name="twitter:description" content={resolvedDesc} />
     <meta name="twitter:image" content={ogImageUrl} />
 
     <script type="application/ld+json" set:html={JSON.stringify(fullJsonLd)} />

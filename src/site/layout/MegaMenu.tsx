@@ -50,7 +50,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
               onMouseEnter={() => setHoveredExamSlug(e.slug)}
               onClick={() => {
                 void setActiveExam(e.slug);
-                window.location.href = `/exam/${e.slug}/`;
+                window.location.href = routes.examHub(e.slug);
               }}
               className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold transition-colors duration-150 ${
                 isSelected

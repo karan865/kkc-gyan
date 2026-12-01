@@ -34,4 +34,10 @@ describe('JSON-LD structured data on built pages', () => {
       expect(b).not.toBeNull();
     }
   });
+
+  it('questions/index.html includes ItemList in @graph', () => {
+    const blocks = extractJsonLd('questions/index.html') as Array<{ '@type'?: string; '@graph'?: Array<{ '@type'?: string }> }>;
+    const graph: Array<{ '@type'?: string }> = blocks.flatMap((b) => b['@graph'] ?? [b]);
+    expect(graph.some((node) => node['@type'] === 'ItemList')).toBe(true);
+  });
 });

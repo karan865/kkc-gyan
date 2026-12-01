@@ -38,7 +38,7 @@ const breadcrumbs = [
 >
   <section class="space-y-8 mb-8">
     {quizzes.map(({ exam, quiz }) => (
-      <div class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-4">
+      <div data-exam-scope={exam.slug} class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="text-lg font-bold text-[var(--text)]">{exam.name} Daily Quiz ({today})</h2>
