@@ -4,6 +4,7 @@ import {
   SESSION_PV_KEY,
   dismissChooser,
   getChooserDelayMs,
+  isSearchEngineReferrer,
   hasExplicitFocusPref,
   isChooserDismissed,
   setFocusExam,
@@ -34,7 +35,7 @@ export const ExamChooserSheet: React.FC<ExamChooserSheetProps> = ({ exams }) => 
       // ignore
     }
 
-    const delay = getChooserDelayMs(path, pv);
+    const delay = getChooserDelayMs(path, pv, isSearchEngineReferrer(document.referrer));
     if (delay === null) return;
 
     const timer = window.setTimeout(() => setVisible(true), delay);
@@ -72,7 +73,7 @@ export const ExamChooserSheet: React.FC<ExamChooserSheetProps> = ({ exams }) => 
       role="dialog"
       aria-modal="false"
       aria-label="Which exam are you preparing for?"
-      className="fixed bottom-0 inset-x-0 md:inset-x-auto md:right-4 md:bottom-4 md:w-80 max-h-[45vh] overflow-y-auto z-40 rounded-t-2xl md:rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl p-4 space-y-3"
+      className="fixed bottom-0 inset-x-0 md:inset-x-auto md:right-4 md:bottom-4 md:w-80 max-h-[30vh] md:max-h-[24vh] overflow-y-auto z-40 rounded-t-2xl md:rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl p-4 space-y-3"
     >
       <div className="flex items-start justify-between gap-2">
         <div>

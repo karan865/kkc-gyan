@@ -1556,7 +1556,7 @@ function CbtExamInner() {
               <Button
                 variant="destructive"
                 onClick={() => {
-                  leaveTo('/mock');
+                  leaveTo(routes.app.mocks());
                 }}
               >
                 Leave Test
@@ -1703,7 +1703,7 @@ function CbtExamInner() {
               To keep your answers consistent, only one tab can run the test. This tab is read-only now.
             </p>
             <div className="flex justify-end gap-3">
-              <Button variant="outline" onClick={() => leaveTo('/mock')}>
+              <Button variant="outline" onClick={() => leaveTo(routes.app.mocks())}>
                 Back to Mock Tests
               </Button>
               <Button onClick={() => claimRef.current()}>Use here</Button>

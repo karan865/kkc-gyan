@@ -4,6 +4,7 @@ import {
   FOCUS_CHANGE_EVENT,
   generateFocusCss,
   getChooserDelayMs,
+  isSearchEngineReferrer,
   getFocusExam,
   setFocusExam,
   dismissChooser,
@@ -68,10 +69,19 @@ describe('examFocus', () => {
 
   it('computes chooser delay by page type and session views', () => {
     expect(getChooserDelayMs('/app/mock/test/', 1)).toBeNull();
-    expect(getChooserDelayMs('/', 1)).toBe(1500);
+    expect(getChooserDelayMs('/', 1)).toBe(4000);
+    expect(getChooserDelayMs('/', 1, true)).toBeNull();
+    expect(getChooserDelayMs('/ssc-cgl/', 2, true)).toBe(0);
     expect(getChooserDelayMs('/app/dashboard/', 1)).toBe(1500);
     expect(getChooserDelayMs('/ssc-cgl/syllabus/', 1)).toBe(8000);
     expect(getChooserDelayMs('/ssc-cgl/syllabus/', 2)).toBe(0);
+  });
+
+  it('recognizes supported search engines for landing-view protection', () => {
+    expect(isSearchEngineReferrer('https://www.google.com/search?q=ssc')).toBe(true);
+    expect(isSearchEngineReferrer('https://duckduckgo.com/?q=jpsc')).toBe(true);
+    expect(isSearchEngineReferrer('https://example.com/')).toBe(false);
+    expect(isSearchEngineReferrer('not a URL')).toBe(false);
   });
 
   it('generates CSS rules for live exams', () => {

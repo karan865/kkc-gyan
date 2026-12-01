@@ -9,8 +9,8 @@ const { to } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="robots" content="noindex" />
-    <link rel="canonical" href={to} />
     <title>Redirecting…</title>
+    <meta http-equiv="refresh" content={`0;url=${to}`} />
     <script is:inline define:vars={{ to }}>
       location.replace(to + location.search + location.hash);
     </script>

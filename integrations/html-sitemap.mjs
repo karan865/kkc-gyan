@@ -38,7 +38,6 @@ export default function htmlSitemap(siteUrl) {
     hooks: {
       'astro:build:done': ({ dir }) => {
         const distDir = fileURLToPath(dir);
-        const today = new Date().toISOString().slice(0, 10);
         const pages = walkHtml(distDir, distDir);
         const entries = [];
 
@@ -50,8 +49,8 @@ export default function htmlSitemap(siteUrl) {
           const canonical = getCanonical(html);
           const expected = `${cleanSite}${urlPath}`;
           if (canonical !== expected) continue;
-          const lastmod = getMeta(html, 'last-updated') || today;
-          entries.push({ loc: expected, lastmod });
+          const lastmod = getMeta(html, 'last-updated');
+          entries.push({ loc: expected, lastmod: /^\d{4}-\d{2}-\d{2}$/.test(lastmod) ? lastmod : '' });
         }
 
         entries.sort((a, b) => a.loc.localeCompare(b.loc));
@@ -65,7 +64,7 @@ export default function htmlSitemap(siteUrl) {
           const xml = [
             '<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-            ...slice.map((e) => `  <url><loc>${e.loc}</loc><lastmod>${e.lastmod}</lastmod></url>`),
+            ...slice.map((e) => `  <url><loc>${e.loc}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ''}</url>`),
             '</urlset>',
           ].join('\n');
           fs.writeFileSync(path.join(distDir, filename), xml, 'utf8');
@@ -76,7 +75,7 @@ export default function htmlSitemap(siteUrl) {
           '<?xml version="1.0" encoding="UTF-8"?>',
           '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           ...sitemapFiles.map(
-            (f) => `  <sitemap><loc>${cleanSite}/${f}</loc><lastmod>${today}</lastmod></sitemap>`,
+            (f) => `  <sitemap><loc>${cleanSite}/${f}</loc></sitemap>`,
           ),
           '</sitemapindex>',
         ].join('\n');

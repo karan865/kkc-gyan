@@ -43,7 +43,7 @@
 
 ### Deploy-time (after the first preview deploy, before Search Console)
 
-- [ ] Every legacy URL returns a **server 301** to its new URL with the query string kept (tested with `curl -I` on the preview URL).
+- [ ] Every legacy URL returns a **server 301** to its new URL with the query string kept (tested with `curl -I` on the preview URL). [Cloudflare Pages `_redirects` docs](https://developers.cloudflare.com/pages/configuration/redirects/) list query-parameter matching as unsupported and do not explicitly guarantee incoming query retention, so verify `curl -I "<preview>/practice?topicId=x"` on the first preview deploy and confirm the destination retains the query.
 - [ ] One canonical host (apex or www); the other 301s to it.
 - [ ] `robots.txt` and `sitemap-index.xml` are reachable and correct on the live host.
 - [ ] Lighthouse mobile on 6 key pages: CLS < 0.1, Performance ≥ 90, SEO = 100. PageSpeed Insights shows no intrusive-interstitial issue.

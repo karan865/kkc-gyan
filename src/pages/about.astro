@@ -7,6 +7,11 @@ import { EXAMS } from '../data/exams';
 import { getQuestions, getPyqYears } from '../site/lib/bank';
 
 const lastUpdated = '2026-12-02';
+const formatOwnerSince = (iso: string) => {
+  const [year, month, day] = iso.split('-');
+  const monthName = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(month) - 1];
+  return `${Number(day)} ${monthName} ${year}`;
+};
 const coverage = EXAMS.map((exam) => {
   const questions = getQuestions({ exam: exam.slug });
   return {
@@ -32,7 +37,7 @@ const description = `Meet ${BRAND.owner.name}, learn how ${BRAND.name} separates
       <p class="text-base leading-relaxed text-[var(--text-2)]">
         {BRAND.owner.name} is a {BRAND.owner.role.toLowerCase()} and runs {BRAND.name}. The site provides question practice and CBT-format mocks for SSC CGL and JPSC preparation.
       </p>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">{BRAND.owner.name} has worked on {BRAND.name} since {new Date(`${BRAND.owner.since}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}.</p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">{BRAND.owner.name} has worked on {BRAND.name} since {formatOwnerSince(BRAND.owner.since)}.</p>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">The site is an independent preparation resource. It brings together question records, subject practice, timed mock interfaces and locally stored progress so learners can choose a short drill or a longer session without an account.</p>
     </header>
 

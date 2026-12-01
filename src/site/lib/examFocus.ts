@@ -63,15 +63,25 @@ export function isChooserDismissed(now = Date.now()): boolean {
   }
 }
 
-export function getChooserDelayMs(pathname: string, sessionPageViews: number): number | null {
+export function getChooserDelayMs(pathname: string, sessionPageViews: number, isSearchLanding = false): number | null {
   if (pathname.includes('/app/mock/test')) return null;
-  if (pathname === '/' || pathname.startsWith('/app/')) {
-    return 1500;
-  }
+  if (isSearchLanding && sessionPageViews === 1) return null;
   if (sessionPageViews >= 2) {
     return 0;
   }
+  if (pathname === '/') return 4000;
+  if (pathname.startsWith('/app/')) return 1500;
   return 8000;
+}
+
+export function isSearchEngineReferrer(referrer: string): boolean {
+  if (!referrer) return false;
+  try {
+    const host = new URL(referrer).hostname.toLowerCase();
+    return /(^|\.)(google|bing|duckduckgo|yahoo|yandex)\./.test(host);
+  } catch {
+    return false;
+  }
 }
 
 export function generateFocusCss(examSlugs: string[]): string {
