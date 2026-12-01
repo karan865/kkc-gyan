@@ -1,0 +1,63 @@
+---
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+
+const decision = decide([[true, '']]);
+const title = titleWithBrand('Free Exam Tools: Typing Test & Photo Resizer');
+const h1 = 'Free Exam Preparation Tools';
+const description = 'Free browser-based tools for SSC and government exam aspirants: online typing test simulator (DEST/CHSL) and upcoming photo & signature resizer.';
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Tools' },
+];
+---
+
+<ContentShell
+  pageKey="tools-hub"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro="Free, privacy-friendly exam tools that run directly in your browser with no sign-up required."
+  lastUpdated="2026-12-01"
+>
+  <section class="grid sm:grid-cols-2 gap-4 mb-8">
+    <a
+      href="/tools/typing-test/"
+      class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition"
+    >
+      <h2 class="text-base font-bold text-[var(--text)]">SSC Typing Test Simulator</h2>
+      <p class="text-xs text-[var(--text-2)] mt-1">
+        Practise with 20 original passages, live WPM &amp; key-depression counter, and word-level error calculation.
+      </p>
+      <span class="inline-block mt-3 text-xs font-semibold text-[var(--brand)]">Open Typing Test →</span>
+    </a>
+
+    <div class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)]">
+      <h2 class="text-base font-bold text-[var(--text)]">Photo &amp; Signature Resizer</h2>
+      <p class="text-xs text-[var(--text-3)] mt-1">
+        Resize and compress exam application photos and signatures to exact KB limits. Coming soon.
+      </p>
+    </div>
+  </section>
+
+  <section class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">Built for Speed &amp; Privacy</h2>
+    <p>
+      Every tool on KKC Gyan runs 100% locally in your browser. Your typing attempts and scores are saved only on your device, and you can practise offline anytime once the app is loaded.
+    </p>
+    <p>
+      Whether you are preparing for the SSC CGL Data Entry Speed Test (DEST), SSC CHSL typing skill test, or upcoming form-filling utilities, our tools are free with no registration or paywall.
+    </p>
+    <p>
+      Our typing test simulator includes 20 original government-exam-style passages covering Indian geography, constitutional framework, public administration, renewable energy, and digital infrastructure. You can choose custom durations from 1 to 15 minutes, track live WPM and key depressions, and review word-level errors (both full errors and half errors for capitalisation or punctuation) immediately after submitting.
+    </p>
+    <p>
+      In addition to typing practice, you can jump directly into full-length CBT mock tests, 25-question sectional tests, topic-wise previous-year questions, and our daily 10-question quiz — all designed to work seamlessly on desktop and mobile devices. Bookmark this page to access new exam utilities as they launch throughout the year for SSC CGL, SSC CHSL, and JPSC aspirants across India, completely free forever with zero ads.
+    </p>
+  </section>
+</ContentShell>

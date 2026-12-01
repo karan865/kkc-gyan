@@ -125,12 +125,12 @@ Add a preset for `ssc-cgl-dest` and one for `ssc-chsl-en`. Values only from the 
 
 ## Acceptance criteria (tick here)
 
-- [ ] Presets + ≥ 20 original passages.
-- [ ] `typingScore.ts` + tests pass.
-- [ ] Typing tool works end-to-end on desktop (timer, stats, result, mistakes list, history). Mobile shows the notice.
-- [ ] Verdicts appear only for verified presets. Unverified facts are listed in PROGRESS.
-- [ ] `/tools/`, `/tools/typing-test/`, `/tools/typing-test/ssc-cgl/`, `/tools/typing-test/ssc-chsl/` generated. Header/footer links added. `seo:check` passes.
-- [ ] check / test / build pass. Screenshots (typing in progress + result, desktop + mobile).
+- [x] Presets + ≥ 20 original passages.
+- [x] `typingScore.ts` + tests pass.
+- [x] Typing tool works end-to-end on desktop (timer, stats, result, mistakes list, history). Mobile shows the notice.
+- [x] Verdicts appear only for verified presets. Unverified facts are listed in PROGRESS.
+- [x] `/tools/`, `/tools/typing-test/`, `/tools/typing-test/ssc-cgl/`, `/tools/typing-test/ssc-chsl/` generated. Header/footer links added. `seo:check` passes.
+- [x] check / test / build pass. Screenshots (typing in progress + result, desktop + mobile).
 
 ## Report back
 

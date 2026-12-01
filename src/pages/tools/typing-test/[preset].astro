@@ -1,0 +1,68 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { TYPING_PRESETS, type TypingPreset } from '../../../data/tools/typing';
+import { TYPING_PASSAGES } from '../../../data/tools/typingPassages';
+import { titleWithBrand } from '../../../site/lib/brand';
+import { routes } from '../../../site/lib/routes';
+import { decide } from '../../../site/seo/indexing';
+import ContentShell from '../../../site/content/ContentShell.astro';
+import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+import { TypingTest } from '../../../site/components/tools/TypingTest';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return TYPING_PRESETS.map((preset) => ({
+    params: { preset: preset.urlSlug },
+    props: { preset },
+  }));
+};
+
+interface Props {
+  preset: TypingPreset;
+}
+
+const { preset } = Astro.props;
+const decision = decide([[preset.verified, 'typing preset rules not yet verified']]);
+
+const title = titleWithBrand(`${preset.title} — Free Online Practice`);
+const h1 = `${preset.title} — Free Online Practice`;
+const description = `Practise ${preset.title} online with 20 exam-style passages, live WPM, key depressions, and approximate error % calculation.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Tools', href: '/tools/' },
+  { label: 'Typing Test', href: '/tools/typing-test/' },
+  { label: preset.exam },
+];
+---
+
+<ContentShell
+  pageKey={`typing-${preset.urlSlug}`}
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={`Practise ${preset.title} online with 20 original passages. Always verify exact duration, speed, and category-wise error limits with the official ${preset.exam} notification.`}
+  lastUpdated="2026-12-01"
+>
+  <section class="mb-8">
+    <TypingTest client:visible preset={preset} passages={TYPING_PASSAGES} />
+  </section>
+
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">How We Calculate Errors (Approximation)</h2>
+    <p>
+      We align your typed words against the passage segment using word-level edit distance. Substitutions, omissions, and extra words count as <strong>full errors</strong>, while differences only in capitalisation or punctuation count as <strong>half errors</strong>.
+    </p>
+    <p>
+      Error % = (Full errors + 0.5 × Half errors) / Passage words × 100.
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'All Typing Presets', description: 'Choose another exam typing test', href: '/tools/typing-test/' },
+      { title: 'SSC CGL Overview', description: 'Syllabus, pattern, and mock tests', href: '/ssc-cgl/' },
+    ]}
+  />
+</ContentShell>

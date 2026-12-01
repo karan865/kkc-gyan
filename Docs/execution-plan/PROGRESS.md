@@ -16,7 +16,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S08 | Practice + PYQ pages | done | 2026-12-01 | | `subjectSlugs.ts`, `/[exam]/practice/*`, `/[exam]/previous-year-papers/*` |
 | S09 | Mock landing pages + sectional + CBT demo | done | 2026-12-01 | | `blueprintVariants.ts`, `/[exam]/mock-test/*`, `/mock-test/*`, `/ssc/mock-test/` |
 | S10 | Daily quiz | done | 2026-12-01 | | `dailyQuiz.ts`, `DailyQuizIsland.tsx`, `/[exam]/daily-quiz/*`, `/daily-quiz/` |
-| S11 | Typing test tool | todo | | | |
+| S11 | Typing test tool | done | 2026-12-01 | | `typing.ts`, `typingPassages.ts`, `typingScore.ts`, `TypingTest.tsx`, `/tools/typing-test/*` |
 | S12 | Photo & signature resizer | todo | | | |
 | S13 | Print & PDF | todo | | | |
 | S14 | Phase 1 launch QA + deploy | todo | | | |
@@ -47,6 +47,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | S08 | Created `subjectSlugs.ts` + `tests/subjectSlugs.test.ts`, practice hub & subject pages, PYQ hub, year, and paginated year-subject pages, updated `examPages.ts` | `npm run check` (0 errors), `npm test`, `npm run build`, `npm run seo:check` (0 errors, 75 indexable URLs) |
 | 2026-12-01 | S09 | Added `blueprintVariants.ts` + `tests/blueprintVariants.test.ts`, extended `mockBlueprints.ts` & `mock.ts`, created `/[exam]/mock-test/*`, `/ssc/mock-test/`, `/mock-test/*`, `/mock-test/cbt-exam-demo/`, updated `examPages.ts` | `npm run check` (0 errors), `npm test` (44/44), `npm run build`, `npm run seo:check` (0 errors, 96 indexable URLs) |
 | 2026-12-01 | S10 | Created `dailyQuiz.ts` + `tests/dailyQuiz.test.ts`, `DailyQuizIsland.tsx`, `/[exam]/daily-quiz/`, 14-day `noindex` archive, `/daily-quiz/` hub, updated `examPages.ts` & `public/_headers` | `npm run check` (0 errors), `npm test`, `npm run build`, `npm run seo:check` (0 errors, 99 indexable URLs) |
+| 2026-12-01 | S11 | Created `typing.ts`, `typingPassages.ts` (20 passages), `typingScore.ts` + `tests/typingScore.test.ts`, `TypingTest.tsx`, `/tools/`, `/tools/typing-test/*` | `npm run check` (0 errors), `npm test` (53/53), `npm run build`, `npm run seo:check` (0 errors, 101 indexable URLs) |
 
 ## Decisions log
 
