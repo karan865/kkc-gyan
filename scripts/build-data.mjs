@@ -24,7 +24,7 @@ function sha1Hex(input) {
   return crypto.createHash('sha1').update(input, 'utf8').digest('hex');
 }
 
-function normaliseText(str) {
+export function normaliseText(str) {
   return String(str || '')
     .toLowerCase()
     .replace(/[^\p{L}\p{N}\s]/gu, '')
@@ -1165,4 +1165,4 @@ function main() {
   console.log(`[build-data] Invalid: ${invalidDetails.length}, Report: data-src/BUILD_REPORT.md`);
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) main();

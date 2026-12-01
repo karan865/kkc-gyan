@@ -20,7 +20,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | S12 | Photo & signature resizer | done | 2026-12-01 | | `photo.ts`, `imageFit.ts`, `ImageResizer.tsx`, `/tools/photo-signature-resizer/*` |
 | S13 | Print & PDF | done | 2026-12-01 | | `print.css`, `PrintButton.tsx`, `samplePaper.ts`, `/[exam]/mock-test/sample-paper/` |
 | S14 | Phase 1 launch QA + deploy | partial | 2026-12-01 | | `links:check` (4,078 links, 0 broken), `seo:check` (105 URLs, 0 errors), `MONTHLY_REVIEW.md`; waiting on owner deploy/GSC/Bing |
-| S15 | /questions/ topic pages + content gaps | todo | | | |
+| S15 | /questions/ topic pages + content gaps | partial | 2026-12-01 | | Topic pages and 261 numeric drafts prepared; waiting for owner review before any generated questions enter the bank |
 | S16 | Jharkhand GK hub + Paper 2 re-tag | todo | | | |
 | S17 | Hindi pages + SSC translation | todo | | | |
 | S18 | Info pages part 2 + /ssc/ hub + calendar | todo | | | |
@@ -50,6 +50,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | S11 | Created `typing.ts`, `typingPassages.ts` (20 passages), `typingScore.ts` + `tests/typingScore.test.ts`, `TypingTest.tsx`, `/tools/`, `/tools/typing-test/*` | `npm run check` (0 errors), `npm test` (53/53), `npm run build`, `npm run seo:check` (0 errors, 101 indexable URLs) |
 | 2026-12-01 | S12 | Created `photo.ts`, `imageFit.ts` + `tests/imageFit.test.ts`, `ImageResizer.tsx`, `/tools/photo-signature-resizer/*`, linked from `/tools/` | `npm run check` (0 errors), `npm test` (55/55), `npm run build`, `npm run seo:check` (0 errors, 102 indexable URLs) |
 | 2026-12-01 | S13 | Added `print.css`, `PrintButton.tsx` (3 modes), `samplePaper.ts` + `tests/samplePaper.test.ts`, `SamplePaperView.astro`, `/[exam]/mock-test/sample-paper/` | `npm run check` (0 errors), `npm test`, `npm run build`, `npm run seo:check` (0 errors, 105 indexable URLs) |
+| 2026-12-01 | S15 | Added shared `/questions/` hub, 8 subject hubs and static topic routes with explanation/count gates; linked ready topics from syllabus/subject pages and footer. Added 10 curated concept notes. Prepared a 7-topic numeric plan, deterministic generators, QA and 261 review drafts across 7 owner review files. No generated question entered the bank. | `npm run check` (0 errors, 0 warnings), `npm test` (62/62), `npm run build` (253 pages; bank hash unchanged), `npm run seo:check` (0 errors; 117 indexable URLs), `npm run links:check` (5,822 links, 0 broken), `node scripts/qa-generated.mjs` (261 pass); screenshots unavailable |
 
 ## Decisions log
 
@@ -63,6 +64,8 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-01 | Review | `build-data.mjs` strips internal source tags like "[Q12]" and "[OWS-3]" from 695 question stems for display, **after** computing `_id`. All 4,568 IDs verified unchanged, so saved progress is safe | Tags were visible on every page and in the app |
 | 2026-12-01 | Review | Topic tables show hierarchy names (`bank.topicName()`), not raw slugs like `general_science`. `LastUpdated` hides when empty. `pageDates` filled. Hub hides "0 Bilingual (HI)". Daily-quiz titles/H1 use "1 December 2026" | Display quality |
 | 2026-12-01 | Review | Typing passages rewritten as 20 original one-topic paragraphs. Before: 5 paragraphs rotated, and titles didn't match the text | S11 required 20 original passages |
+| 2026-12-01 | S15 | The specific General Science topic uses `/questions/general-science-basics/` because `/questions/general-science/` is reserved for the subject hub. Topic pages require a curated note as well as the numeric threshold, leaving thin or unreviewed pages noindex and unlinked as ready content. | Avoid a route collision and prevent thin topic pages from being published |
+| 2026-12-01 | S15 | Stopped before parser S9 and before adding generated items to the bank. The owner must review the per-topic markdown batches and approve/correct items first, as required by S15 Part B step 6. | Preserve question quality and user progress; generated questions remain outside the built bank |
 
 ## Facts to verify
 
@@ -74,6 +77,8 @@ Every fact that could not be confirmed from an official source. The page that ne
 | 2 | All | Organisation / owner name (`OWNER_INPUTS.md` §A) | `/about/` (S03) | Owner | open |
 | 3 | SSC CGL | `pattern`, `syllabus`, `eligibility`, `posts`, `cutoffs`, `cycle`, `howToApply` (`verified: false`) | `/ssc-cgl/*` (S06–S07) | `ssc.gov.in` official notice | open |
 | 4 | JPSC | `pattern`, `syllabus`, `eligibility`, `posts`, `cutoffs`, `cycle`, `howToApply` (`verified: false`) | `/jpsc/*` (S06–S07) | `jpsc.gov.in` official notice | open |
+| 5 | SSC CGL | Tier 2 official syllabus mapping and section quotas before generating Tier 2 practice/mocks | Future Tier 2 content | Current official notice at `ssc.gov.in` | open |
+| 6 | JPSC | GS1 subtopic mapping and count reconciliation before filling identified gaps | JPSC GS1 question/topic pages | Official JPSC syllabus/notification | open |
 
 ## Indexing snapshot (fill from S14 onwards, monthly)
 

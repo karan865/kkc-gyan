@@ -1,0 +1,130 @@
+---
+import type { GetStaticPaths } from 'astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { getCollection, render } from 'astro:content';
+import { SUBJECT_HUBS, SUBJECT_ID_BY_HUB, publicTopics, RESERVED_TOPIC_SLUGS, type PublicTopic } from '../../data/topics';
+import { getTopicQuestions, isExplained, isPyq } from '../../site/lib/bank';
+import { routes } from '../../site/lib/routes';
+import { titleWithBrand } from '../../site/lib/brand';
+import { THRESHOLDS } from '../../site/seo/indexing';
+import StatPills from '../../site/content/StatPills.astro';
+import QuestionPreviewList from '../../site/content/QuestionPreviewList.astro';
+
+type PageKind = 'hub' | 'topic';
+interface Props { kind: PageKind; slug: string; topic?: PublicTopic }
+
+export const getStaticPaths: GetStaticPaths = async () => {
+  const topics = publicTopics();
+  const reserved = new Set(RESERVED_TOPIC_SLUGS);
+  const seen = new Set<string>();
+  for (const hub of SUBJECT_HUBS) seen.add(hub.slug);
+  for (const topic of topics) {
+    if (reserved.has(topic.slug) || seen.has(topic.slug)) throw new Error(`Question route slug collision: ${topic.slug}`);
+    seen.add(topic.slug);
+  }
+  const paths = SUBJECT_HUBS.map((hub) => ({ params: { slug: hub.slug }, props: { kind: 'hub' as const, slug: hub.slug } }));
+  return [...paths, ...topics.map((topic) => ({ params: { slug: topic.slug }, props: { kind: 'topic' as const, slug: topic.slug, topic } }))];
+};
+
+const { kind, slug, topic } = Astro.props;
+const allNotes = await getCollection('topicNotes');
+const notedTopics = new Set(allNotes.map((entry) => entry.data.topic));
+const hub = SUBJECT_HUBS.find((item) => item.slug === (kind === 'hub' ? slug : topic?.subject))!;
+const allTopics = publicTopics();
+const hubTopics = allTopics.filter((item) => item.subject === (kind === 'hub' ? slug : topic?.subject));
+const topicIds = topic?.sources ?? [];
+const questions = kind === 'topic' ? getTopicQuestions(topicIds) : [];
+const explainedCount = questions.filter(isExplained).length;
+const pyqCount = questions.filter(isPyq).length;
+const noteEntries = kind === 'topic' ? allNotes.filter((entry) => entry.data.topic === slug) : [];
+const note = noteEntries[0];
+const noteContent = note ? await render(note) : null;
+const indexable = kind === 'topic' && questions.length >= THRESHOLDS.topicMinQuestions && explainedCount >= THRESHOLDS.topicMinExplained && Boolean(note);
+const noindex = kind === 'topic' && !indexable;
+const topicLabel = topic?.name ?? hub.name;
+const title = kind === 'hub'
+  ? titleWithBrand(`${hub.name} Questions for SSC and JPSC`)
+  : titleWithBrand(`${topicLabel.replace('&', 'and')} Questions with Answers`);
+const description = kind === 'hub'
+  ? `Browse ${hub.name.toLowerCase()} practice topics for SSC, JPSC and other exams. See bank counts and continue with free topic-wise practice with answers.`
+  : `Practise ${topicLabel.toLowerCase()} questions with answers and explanations for SSC, JPSC and other competitive exams. Explore related topics and start a focused set.`;
+const crumbs = [{ label: 'Home', href: routes.home() }, { label: 'Questions', href: routes.questions() }, ...(kind === 'topic' ? [{ label: topicLabel }] : [])];
+const chosen = kind === 'topic' ? [...questions].sort((a, b) => (Number(isPyq(b)) + Number(isExplained(b))) - (Number(isPyq(a)) + Number(isExplained(a))) || a._id.localeCompare(b._id)).slice(0, 15) : [];
+const topicStats = questions.reduce((acc, q) => { acc[q.difficulty ?? 'Unknown'] = (acc[q.difficulty ?? 'Unknown'] ?? 0) + 1; return acc; }, {} as Record<string, number>);
+const related = hubTopics.filter((item) => item.slug !== slug).slice(0, 8);
+const indexableTopics = new Set(allTopics.filter((item) => {
+  const qs = getTopicQuestions(item.sources);
+  return notedTopics.has(item.slug) && qs.length >= THRESHOLDS.topicMinQuestions && qs.filter(isExplained).length >= THRESHOLDS.topicMinExplained;
+}).map((item) => item.slug));
+const examSlugs = topic?.sources.some((source) => source.startsWith('prelims-')) ? ['jpsc'] : ['ssc-cgl'];
+const allExamSlugs = topic?.sources.some((source) => source.startsWith('prelims-')) && topic.sources.some((source) => !source.startsWith('prelims-')) ? ['ssc-cgl', 'jpsc'] : examSlugs;
+const examPracticeLinks = allExamSlugs.map((exam) => {
+  let subjectSlug: string = topic?.subject ?? 'general-awareness';
+  if (exam === 'ssc-cgl') subjectSlug = ({ maths: 'maths', reasoning: 'reasoning', english: 'english', 'general-awareness': 'general-awareness', 'indian-history': 'general-awareness', 'indian-geography': 'general-awareness', 'indian-economy': 'general-awareness', 'general-science': 'general-awareness' } as const)[topic?.subject ?? 'general-awareness'];
+  if (exam === 'jpsc') {
+    subjectSlug = topic?.subject === 'indian-history' ? 'history'
+      : topic?.subject === 'indian-geography' ? 'geography'
+      : topic?.subject === 'indian-economy' ? 'economy'
+      : topic?.subject === 'general-science' ? 'science'
+      : topic?.sources.some((source) => source.includes('pol')) ? 'polity'
+      : 'general-awareness';
+  }
+  return { exam, href: routes.examPage(exam, `practice/${subjectSlug}`) };
+});
+const intro = kind === 'hub'
+  ? `Explore ${hub.name.toLowerCase()} questions across the shared practice bank. Each listed topic shows whether its sample page meets the current content threshold. Available topics lead to a static page with sample questions, explanations and a link to continue practising. Question totals are counts from this site’s bank and should be treated as a study aid, not as official exam weightage.`
+  : `Practise ${topicLabel.toLowerCase()} questions with answers and explanations. This topic page brings together matching records in our shared bank for SSC, JPSC and other exams. Check each explanation, then continue with a focused practice set. These examples are practice material unless a question is explicitly identified as a previous-year question.`;
+---
+<SiteLayout title={title} description={description} noindex={noindex} breadcrumbs={crumbs} activePage="exams">
+  <main id="main-content" class="container max-w-5xl py-10 space-y-8">
+    <header class="space-y-3">
+      <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">{kind === 'hub' ? 'Question subject' : `${hubTopics.length ? topic?.subject.replaceAll('-', ' ') : ''} practice`}</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text)]">{kind === 'hub' ? `${hub.name} Questions for SSC and JPSC` : `${topicLabel} Questions with Answers & Explanations (SSC, JPSC & Other Exams)`}</h1>
+      <p class="max-w-3xl leading-relaxed text-[var(--text-2)]">{intro}</p>
+    </header>
+
+    {kind === 'hub' ? (
+      <>
+        <section class="space-y-4">
+          <h2 class="font-display text-xl font-bold text-[var(--text)]">{hub.name} topic questions</h2>
+          <p class="text-sm text-[var(--text-2)]">Choose a topic to see its question count and available explanations. Pages below the publishing threshold are shown as coming soon.</p>
+          <div class="grid sm:grid-cols-2 gap-3">
+            {hubTopics.map((item) => {
+              const qs = getTopicQuestions(item.sources);
+              const enough = qs.length >= THRESHOLDS.topicMinQuestions && qs.filter(isExplained).length >= THRESHOLDS.topicMinExplained && notedTopics.has(item.slug);
+              return enough
+                ? <a href={routes.questionTopic(item.slug)} class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)]"><span class="font-semibold text-[var(--text)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">{qs.length} questions →</span></a>
+                : <div class="flex items-center justify-between gap-3 rounded-xl border border-dashed border-[var(--border)] bg-[var(--surface-2)] p-4"><span class="font-semibold text-[var(--text-2)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">Coming soon · {qs.length}</span></div>;
+            })}
+          </div>
+        </section>
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 space-y-2">
+          <h2 class="font-display text-lg font-bold text-[var(--text)]">Practice by topic</h2>
+          <p class="text-sm leading-relaxed text-[var(--text-2)]">A topic-wise approach can help you focus revision and review explanations as you go. Start with a topic you want to strengthen, then use the practice app to work through additional questions. Topic availability depends on the size and explanation coverage of the bank.</p>
+          <a class="text-sm font-semibold text-[var(--brand)] underline" href={routes.app.practice({ subjectId: SUBJECT_ID_BY_HUB[hub.slug] })}>Start {hub.name} practice</a>
+        </section>
+        <section class="space-y-3">
+          <h2 class="font-display text-xl font-bold text-[var(--text)]">Build a focused {hub.name.toLowerCase()} practice session</h2>
+          <p class="text-sm leading-relaxed text-[var(--text-2)]">Use the topic list to choose a narrow area for revision before opening a longer practice session. Read the question carefully, note the method you plan to use, and then compare your answer with the explanation. If a concept is unfamiliar, pause to review it before repeating similar questions. For speed-based topics, practise accuracy first and increase pace only when the steps feel clear.</p>
+          <p class="text-sm leading-relaxed text-[var(--text-2)]">Topics shown as coming soon do not currently meet the site’s publishing checks. That status can change as the bank is reviewed and explained examples are added. When you choose an available topic, its page shows a sample directly in the HTML and provides an action to continue in the practice app. The shared bank is intended as a revision resource; it does not replace an official syllabus or guarantee which questions may appear.</p>
+        </section>
+      </>
+    ) : (
+      <>
+        <StatPills items={[{ label: 'questions', value: questions.length }, { label: 'PYQs', value: pyqCount }, { label: 'exams represented', value: allExamSlugs.length }, { label: 'explained', value: explainedCount }, ...Object.entries(topicStats).map(([label, value]) => ({ label: `${label.toLowerCase()} difficulty`, value }))]} />
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
+          <h2 class="font-display text-xl font-bold text-[var(--text)]">{topicLabel}: concept note</h2>
+          {noteContent ? <div class="prose prose-sm max-w-none text-[var(--text-2)]"><noteContent.Content /></div> : <p class="text-sm leading-relaxed text-[var(--text-2)]">A topic guide is being prepared for this page. Use the available practice link to review matching questions while the learning note is completed.</p>}
+        </section>
+        <section class="space-y-4">
+          <div><h2 class="font-display text-xl font-bold text-[var(--text)]">{topicLabel} questions with solutions</h2><p class="mt-1 text-sm text-[var(--text-2)]">The sample is selected from the available bank, with previous-year and explained questions prioritised.</p></div>
+          <QuestionPreviewList questions={chosen} />
+          <div class="flex flex-wrap gap-3"><a class="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white" href={routes.app.practice({ topicId: topicIds[0], count: 10 })}>Practise 10 more</a><a class="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-bold text-[var(--text)]" href={routes.app.practice({ topicId: topicIds[0], count: 25 })}>Practise 25</a></div>
+        </section>
+        <section class="space-y-3"><h2 class="font-display text-xl font-bold text-[var(--text)]">Asked in</h2><div class="flex flex-wrap gap-2">{examPracticeLinks.map(({ exam, href }) => <a class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold text-[var(--brand)]" href={href}>{exam === 'ssc-cgl' ? 'SSC CGL practice' : 'JPSC practice'}</a>)}</div></section>
+        <section class="space-y-3"><h2 class="font-display text-xl font-bold text-[var(--text)]">Related {hub.name} topics</h2><div class="flex flex-wrap gap-2">{related.map((item) => indexableTopics.has(item.slug) ? <a href={routes.questionTopic(item.slug)} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">{item.name}</a> : <span class="rounded-full border border-dashed border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-sm text-[var(--text-3)]">{item.name} · Coming soon</span>)}</div></section>
+        <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-sm text-[var(--text-2)]"><p>This page currently includes {questions.length} matching questions, of which {explainedCount} have explanations meeting the site’s minimum length. Difficulty: Easy {topicStats.Easy ?? 0}, Medium {topicStats.Medium ?? 0}, Hard {topicStats.Hard ?? 0}.</p></section>
+      </>
+    )}
+  </main>
+</SiteLayout>

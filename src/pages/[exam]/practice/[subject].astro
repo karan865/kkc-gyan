@@ -14,6 +14,9 @@ import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro
 import { PrintButton } from '../../../site/components/PrintButton';
 import CtaPanel from '../../../site/content/CtaPanel.astro';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+import { getCollection } from 'astro:content';
+import { publicTopics } from '../../../data/topics';
+import { getTopicQuestions, isExplained } from '../../../site/lib/bank';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const paths: { params: { exam: string; subject: string }; props: { exam: ExamConfig; subjectEntry: SubjectSlugEntry } }[] = [];
@@ -48,6 +51,8 @@ const topicStats = getTopicStats(exam.slug).filter((t) => t.subject === subjectE
 const hasHindi = topicStats.some((t) => t.withHindi > 0);
 const sampleQs = getSample({ exam: exam.slug, subject: subjectEntry.subjectId, explainedOnly: true }, 10, '101');
 const sampleSetId = `sample-${exam.slug}-${subjectEntry.urlSlug}`;
+const publicTopicBySource = new Map(publicTopics().flatMap((item) => item.sources.map((source) => [source, item] as const)));
+const topicNotes = new Set((await getCollection('topicNotes')).map((entry) => entry.data.topic));
 const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
 
 const title = titleWithBrand(`${exam.name} ${subjectEntry.label} Questions`);
@@ -106,23 +111,28 @@ const relatedLinks = [
         </thead>
         <tbody class="divide-y divide-[var(--border)]">
           {topicStats.map((t) => (
-            <tr>
+            (() => {
+              const publicTopic = publicTopicBySource.get(t.topic);
+              const publicQs = publicTopic ? getTopicQuestions(publicTopic.sources) : [];
+              const ready = Boolean(publicTopic && topicNotes.has(publicTopic.slug) && publicQs.length >= THRESHOLDS.topicMinQuestions && publicQs.filter(isExplained).length >= THRESHOLDS.topicMinExplained);
+              return <tr>
               <td class="px-4 py-2.5 font-medium text-[var(--text)]">{topicName(t.topic)}</td>
               <td class="px-4 py-2.5 text-[var(--text-2)]">{t.total}</td>
               <td class="px-4 py-2.5 text-[var(--text-2)]">{t.pyq}</td>
               <td class="px-4 py-2.5 text-right">
-                {t.total > 0 ? (
+                {ready && publicTopic ? (
                   <a
-                    href={routes.app.practice({ topicId: t.topic })}
+                    href={routes.questionTopic(publicTopic.slug)}
                     class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
                   >
                     Practise →
                   </a>
                 ) : (
-                  <span class="text-xs text-[var(--text-3)]">Coming soon</span>
+                  <span class="text-xs text-[var(--text-3)]">{t.total > 0 ? 'Practice →' : 'Coming soon'}</span>
                 )}
               </td>
-            </tr>
+              </tr>;
+            })()
           ))}
         </tbody>
       </table>

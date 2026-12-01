@@ -14,6 +14,10 @@ import CtaPanel from '../../site/content/CtaPanel.astro';
 import FaqList from '../../site/content/FaqList.astro';
 import RelatedLinks from '../../site/content/RelatedLinks.astro';
 import { PrintButton } from '../../site/components/PrintButton';
+import { publicTopics } from '../../data/topics';
+import { getTopicQuestions, isExplained } from '../../site/lib/bank';
+import { getCollection } from 'astro:content';
+import { THRESHOLDS } from '../../site/seo/indexing';
 
 export const getStaticPaths: GetStaticPaths = () => {
   return liveExams().map((exam) => ({
@@ -30,6 +34,8 @@ const { exam } = Astro.props;
 const decision = examPageDecision(exam, 'syllabus');
 const prose = await getExamProse(exam.slug, 'syllabus');
 const subnavItems = examPagesFor(exam);
+const publicTopicBySource = new Map(publicTopics().flatMap((item) => item.sources.map((source) => [source, item] as const)));
+const topicNotes = new Set((await getCollection('topicNotes')).map((entry) => entry.data.topic));
 
 const topicStats = getTopicStats(exam.slug);
 const topicCountMap = new Map(topicStats.map((t) => [t.topic, t.total]));
@@ -161,6 +167,9 @@ const relatedLinks = [
                   const count = topic.topicSlug ? (topicCountMap.get(topic.topicSlug) ?? 0) : 0;
                   const pyq = topic.topicSlug ? pyqByTopic.get(topic.topicSlug) : undefined;
                   const pct = showPyqShare && pyq ? Math.round(pyq.percentOfSubject) : null;
+                  const publicTopic = topic.topicSlug ? publicTopicBySource.get(topic.topicSlug) : undefined;
+                  const publicTopicQs = publicTopic ? getTopicQuestions(publicTopic.sources) : [];
+                  const topicReady = Boolean(publicTopic && topicNotes.has(publicTopic.slug) && publicTopicQs.length >= THRESHOLDS.topicMinQuestions && publicTopicQs.filter(isExplained).length >= THRESHOLDS.topicMinExplained);
                   return (
                     <tr>
                       <td class="px-4 py-2.5 font-medium text-[var(--text)]">{topic.name}</td>
@@ -178,9 +187,9 @@ const relatedLinks = [
                         )}
                       </td>
                       <td class="px-4 py-2.5 text-right">
-                        {topic.topicSlug && count > 0 ? (
+                        {topicReady && publicTopic ? (
                           <a
-                            href={routes.app.practice({ topicId: topic.topicSlug })}
+                            href={routes.questionTopic(publicTopic.slug)}
                             class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
                           >
                             Practise →

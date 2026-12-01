@@ -24,6 +24,7 @@ export interface BankQuestion {
   explanation_hi?: string;
   difficulty?: string;
   questionType?: string;
+  source?: string;
   year?: number | null;
   hasMath?: boolean;
 }
@@ -78,6 +79,11 @@ export function getQuestions(filter: QuestionFilter = {}): BankQuestion[] {
     if (filter.explainedOnly && !isExplained(q)) return false;
     return true;
   });
+}
+
+export function getTopicQuestions(topicIds: string[]): BankQuestion[] {
+  const ids = new Set(topicIds);
+  return getQuestions().filter((q) => ids.has(q.topicId));
 }
 
 export interface TopicStat {

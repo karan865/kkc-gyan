@@ -15,6 +15,8 @@ const qs = (q?: Q): string => {
 export const routes = {
   home: () => '/',
   exams: () => '/exams/',
+  questions: () => '/questions/',
+  questionTopic: (slug: string) => `/questions/${slug}/`,
   about: () => '/about/',
   contact: () => '/contact/',
   privacyPolicy: () => '/privacy-policy/',

@@ -148,11 +148,11 @@ The subject hubs and topics share the `/questions/` namespace. Generate both fro
 
 ## Acceptance criteria (tick here)
 
-- [ ] `src/data/topics.ts` + test; `/questions/`, subject hubs and topic pages generated; gates applied (list indexable vs noindex topics).
-- [ ] Syllabus and subject pages link to indexable topic pages.
-- [ ] `data-src/generated/PLAN.md`, generators for numeric topics, `qa-generated.mjs`, review files.
-- [ ] Owner-approved batches built via parser S9 (counts per topic in the report). S1–S8 output unchanged (diff proof).
-- [ ] check / test / build / seo:check / links:check pass. Screenshots of 2 topic pages + the `/questions/` hub.
+- [x] `src/data/topics.ts` + test; `/questions/`, subject hubs and topic pages generated; gates applied — ✅ 2026-12-01 (70 topic/hub routes: indexable hubs `english`, `general-awareness`, `general-science`, `indian-economy`, `indian-geography`, `indian-history`, `maths`, `reasoning`; indexable topics `geometry` 92/83 explained, `profit-and-loss` 73/25, `trigonometry` 63/62; 59 topics noindex for coverage or missing curated note).
+- [x] Syllabus and subject pages link to indexable topic pages — ✅ 2026-12-01 (`links:check`, 0 broken).
+- [x] `data-src/generated/PLAN.md`, generators for numeric topics, `qa-generated.mjs`, review files — ✅ 2026-12-01 (261 drafts pass generated-question QA).
+- [!] Owner-approved batches built via parser S9 (counts per topic in the report). Existing S1–S8 build-data hash is unchanged (`c7c81d47fa89`). — ⚠️ 2026-12-01 (stopped for owner review; no parser or generated bank records added).
+- [!] check / test / build / seo:check / links:check pass. Screenshots of 2 topic pages + the `/questions/` hub. — ⚠️ 2026-12-01 (automated checks pass; screenshot tool unavailable, URLs supplied in report).
 
 ## Report back
 

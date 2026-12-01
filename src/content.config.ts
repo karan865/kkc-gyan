@@ -14,4 +14,9 @@ const examPages = defineCollection({
   }),
 });
 
-export const collections = { examPages };
+const topicNotes = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/topics' }),
+  schema: z.object({ topic: z.string(), title: z.string() }),
+});
+
+export const collections = { examPages, topicNotes };

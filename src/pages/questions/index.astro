@@ -1,0 +1,34 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { routes } from '../../site/lib/routes';
+import { SUBJECT_HUBS } from '../../data/topics';
+import { titleWithBrand } from '../../site/lib/brand';
+
+const title = titleWithBrand('SSC Practice Sets and Topic Questions');
+const description = 'Explore free SSC and JPSC practice sets by subject and topic. Read explanations, review question counts and start focused practice.';
+---
+<SiteLayout title={title} description={description} breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Questions' }]} activePage="exams">
+  <main id="main-content" class="container max-w-5xl py-10 space-y-8">
+    <header class="space-y-3">
+      <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">Shared question bank</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text)]">SSC Practice Sets and Topic Questions</h1>
+      <p class="max-w-3xl leading-relaxed text-[var(--text-2)]">Browse free practice by subject and topic for SSC, JPSC and other competitive exams. Topic pages show questions from the shared bank, with answers and explanations where available. Question counts describe this bank and do not predict an exam paper.</p>
+    </header>
+    <section class="space-y-4">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">Choose a subject</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {SUBJECT_HUBS.map((hub) => <a href={routes.questionTopic(hub.slug)} class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 font-semibold text-[var(--text)] hover:border-[var(--brand)]">{hub.name} questions <span aria-hidden="true">→</span></a>)}
+      </div>
+    </section>
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 space-y-2">
+      <h2 class="font-display text-lg font-bold text-[var(--text)]">How to use these practice sets</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">Select a subject to browse available topics. Topic pages include a short learning note, a sample of questions and a direct link to continue practising in the app. Previous-year questions are identified only when their records are explicitly marked as PYQ.</p>
+      <a class="text-sm font-semibold text-[var(--brand)] underline" href={routes.app.practice()}>Open free practice</a>
+    </section>
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">A practical way to use the question bank</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">Start with the exam or subject you are preparing for, then choose one topic that needs attention. Try a small set without looking at the explanation first. After answering, read the working and identify whether a missed question came from a concept gap, a calculation, a rushed reading or an avoidable guess. This helps turn a practice session into a clear next step.</p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">The question bank brings together topics used across more than one exam, so a shared topic page can be useful even if you are comparing different syllabi. The exam links on each topic page lead to the relevant subject practice area. Question counts and labels describe the records available on this site; check official notifications for exam rules, syllabus changes and other decisions that affect your preparation.</p>
+    </section>
+  </main>
+</SiteLayout>
