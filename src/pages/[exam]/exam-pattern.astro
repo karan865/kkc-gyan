@@ -1,0 +1,163 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { liveExams } from '../../data/exams';
+import type { ExamConfig } from '../../data/exams/types';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { getExamProse } from '../../site/lib/examProse';
+import { examPagesFor } from '../../site/lib/examPages';
+import { examPageDecision } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import ExamSubnav from '../../site/content/ExamSubnav.astro';
+import CtaPanel from '../../site/content/CtaPanel.astro';
+import FaqList from '../../site/content/FaqList.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  return liveExams().map((exam) => ({
+    params: { exam: exam.slug },
+    props: { exam },
+  }));
+};
+
+interface Props {
+  exam: ExamConfig;
+}
+
+const { exam } = Astro.props;
+const decision = examPageDecision(exam, 'exam-pattern');
+const prose = await getExamProse(exam.slug, 'exam-pattern');
+const subnavItems = examPagesFor(exam);
+
+const primaryPaper = exam.pattern.stages[0]?.papers[0];
+const marksPerQ = primaryPaper?.questions && primaryPaper?.marks
+  ? primaryPaper.marks / primaryPaper.questions
+  : 2;
+const negMarks = primaryPaper?.negativeMarks ?? 0;
+const exCorrect = 80;
+const exWrong = 10;
+const exScore = exCorrect * marksPerQ - exWrong * negMarks;
+
+const title = titleWithBrand(`${exam.name} Exam Pattern ${exam.cycleYear}: Marks, Time & Negative Marking`);
+const h1 = `${exam.name} Exam Pattern ${exam.cycleYear} — Marks, Time, Negative Marking`;
+const description = `Detailed ${exam.name} ${exam.cycleYear} exam pattern covering all stages, sectional timing, negative marking, selection process, and score calculation.`;
+
+const breadcrumbs = [
+  { label: 'Home', href: routes.home() },
+  { label: 'Exams', href: routes.exams() },
+  { label: exam.name, href: routes.examHub(exam.slug) },
+  { label: 'Exam Pattern' },
+];
+
+const relatedLinks = [
+  { title: `${exam.name} Overview`, description: 'Exam summary, dates, and quick links', href: routes.examHub(exam.slug) },
+  { title: `${exam.name} Syllabus`, description: 'Topic-wise syllabus with PYQ weightage', href: routes.examPage(exam.slug, 'syllabus') },
+  { title: `Start ${exam.name} Mock Test`, description: 'Timed full-length CBT simulation', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaper?.slug ?? 'tier-1' }) },
+];
+---
+
+<ContentShell
+  exam={exam}
+  pageKey="exam-pattern"
+  title={title}
+  description={description}
+  decision={decision}
+  breadcrumbs={breadcrumbs}
+  h1={h1}
+  intro={prose?.body ?? `Complete ${exam.name} ${exam.cycleYear} exam pattern, marking scheme, sectional timing, and selection stages.`}
+  lastUpdated={exam.pageDates?.['exam-pattern'] ?? ''}
+  sourceLabel={exam.pattern.source?.label ?? exam.body.name}
+  sourceUrl={exam.pattern.source?.url ?? exam.body.officialUrl}
+>
+  <ExamSubnav slot="subnav" exam={exam} current="exam-pattern" />
+
+  {/* Stage & Paper tables */}
+  <section class="space-y-8 mb-8">
+    {exam.pattern.stages.map((stage) => (
+      <div id={stage.slug} class="scroll-mt-20">
+        <h2 class="text-lg font-bold text-[var(--text)] mb-3">{stage.name}</h2>
+        <div class="space-y-5">
+          {stage.papers.map((paper) => (
+            <div class="border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)] overflow-hidden">
+              <div class="px-4 py-3 bg-[var(--surface-2)] border-b border-[var(--border)] flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-sm font-bold text-[var(--text)]">{paper.name}</h3>
+                  <p class="text-xs text-[var(--text-3)]">
+                    Mode: {paper.mode} · Duration: {paper.durationMinutes ? `${paper.durationMinutes} min` : '—'} · Max Marks: {paper.marks ?? '—'}
+                    {paper.qualifyingOnly ? ' · Qualifying only' : ''}
+                  </p>
+                </div>
+                <span class="text-xs font-semibold px-2 py-0.5 rounded bg-[var(--surface)] border border-[var(--border)] text-[var(--text-2)]">
+                  {paper.negativeMarks && paper.negativeMarks > 0 ? `-${paper.negativeMarks} per wrong` : 'No negative marking'}
+                </span>
+              </div>
+              {paper.sections && paper.sections.length > 0 && (
+                <div class="overflow-x-auto">
+                  <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-[var(--text-3)] uppercase tracking-wider border-b border-[var(--border)]">
+                      <tr>
+                        <th class="px-4 py-2">Section / Subject</th>
+                        <th class="px-4 py-2">Questions</th>
+                        <th class="px-4 py-2">Max Marks</th>
+                        <th class="px-4 py-2">Time</th>
+                      </tr>
+                    </thead>
+                    <tbody class="divide-y divide-[var(--border)]">
+                      {paper.sections.map((sec) => (
+                        <tr>
+                          <td class="px-4 py-2 font-medium text-[var(--text)]">{sec.name}</td>
+                          <td class="px-4 py-2 text-[var(--text-2)]">{sec.questions}</td>
+                          <td class="px-4 py-2 text-[var(--text-2)]">{sec.marks}</td>
+                          <td class="px-4 py-2 text-[var(--text-2)]">
+                            {sec.minutes ? `${sec.minutes} min` : 'Combined'}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+  </section>
+
+  {/* How marks are calculated */}
+  {primaryPaper && (
+    <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-2">How Marks Are Calculated</h2>
+      <p class="text-sm text-[var(--text-2)] mb-2">
+        In <strong>{primaryPaper.name}</strong>, each correct answer awards <strong>+{marksPerQ}</strong> marks
+        and each wrong answer deducts <strong>{negMarks}</strong> marks. Unattempted questions carry 0 marks.
+      </p>
+      <p class="text-sm text-[var(--text)] bg-[var(--surface-2)] px-3 py-2 rounded-[var(--r-md)]">
+        <strong>Worked example:</strong> {exCorrect} correct and {exWrong} wrong = ({exCorrect} × {marksPerQ}) − ({exWrong} × {negMarks}) = <strong>{exScore} marks</strong> out of {primaryPaper.marks ?? 200}.
+      </p>
+    </section>
+  )}
+
+  {/* Selection process */}
+  {exam.pattern.selectionProcess.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Selection Process</h2>
+      <ol class="list-decimal list-inside space-y-1.5 text-sm text-[var(--text-2)]">
+        {exam.pattern.selectionProcess.map((step) => (
+          <li>{step}</li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  <CtaPanel
+    title={`Take a free ${exam.name} mock in this exact pattern`}
+    subtitle="Experience the real CBT interface, timer, and instant score breakdown."
+    buttons={[
+      { label: 'Start Free Mock Test', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaper?.slug ?? 'tier-1' }), primary: true },
+    ]}
+  />
+
+  {exam.faqs && exam.faqs.length > 0 && <FaqList items={exam.faqs.slice(0, 4)} />}
+  <RelatedLinks items={relatedLinks} />
+</ContentShell>

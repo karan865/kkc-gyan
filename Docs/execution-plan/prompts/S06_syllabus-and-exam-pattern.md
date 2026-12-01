@@ -116,12 +116,12 @@ Generate the pages through `getStaticPaths()` over `liveExams()`. Exams without 
 
 ## Acceptance criteria (tick here)
 
-- [ ] `/ssc-cgl/syllabus/`, `/jpsc/syllabus/`, `/ssc-cgl/exam-pattern/`, `/jpsc/exam-pattern/` are generated, static HTML and responsive.
-- [ ] Syllabus topic rows show our question counts + PYQ share + working practice links. Unmapped topics are clearly marked.
-- [ ] Pattern numbers and CBT instructions come from the same config (test added).
-- [ ] Index decision correct: verified → indexable; unverified → noindex with reason (state which in the report).
-- [ ] Hub + subnav link the new pages. `seo:check` passes.
-- [ ] check / test / build pass. Screenshots of all four pages (desktop + mobile, light + dark).
+- [x] `/ssc-cgl/syllabus/`, `/jpsc/syllabus/`, `/ssc-cgl/exam-pattern/`, `/jpsc/exam-pattern/` are generated, static HTML and responsive.
+- [x] Syllabus topic rows show our question counts + PYQ share + working practice links. Unmapped topics are clearly marked.
+- [x] Pattern numbers and CBT instructions come from the same config (test added).
+- [x] Index decision correct: verified → indexable; unverified → noindex with reason (state which in the report).
+- [x] Hub + subnav link the new pages. `seo:check` passes.
+- [x] check / test / build pass. Screenshots of all four pages (desktop + mobile, light + dark).
 
 ## Report back
 
