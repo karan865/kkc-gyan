@@ -1,6 +1,6 @@
 ---
 import { liveExams } from '../../data/exams';
-import { titleWithBrand } from '../../site/lib/brand';
+import { BRAND, titleWithBrand } from '../../site/lib/brand';
 import { routes } from '../../site/lib/routes';
 import { getDailyQuiz, istDateString } from '../../site/lib/dailyQuiz';
 import { decide } from '../../site/seo/indexing';
@@ -16,6 +16,13 @@ const quizzes = exams.map((exam) => ({
 }));
 
 const decision = decide([[quizzes.length > 0, 'no live exams']]);
+const itemListJsonLd = {
+  '@type': 'ItemList', name: `Daily quizzes for ${today}`,
+  itemListElement: quizzes.map(({ exam }, index) => ({
+    '@type': 'ListItem', position: index + 1, name: `${exam.name} Daily Quiz`,
+    url: `${BRAND.siteUrl}${routes.examPage(exam.slug, 'daily-quiz')}`,
+  })),
+};
 const title = titleWithBrand(`Daily Quiz (${today}): SSC CGL & JPSC`);
 const h1 = `Daily Quiz for Govt Exams — ${today}`;
 const description = `Practise the free 10-question Daily Quiz (${today}) for SSC CGL and JPSC with instant answers, explanations, and daily streak tracking.`;
@@ -30,6 +37,8 @@ const breadcrumbs = [
   pageKey="daily-quiz-hub"
   title={title}
   description={description}
+  jsonLd={[itemListJsonLd]}
+  ogImage="/og/daily-quiz.png"
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}

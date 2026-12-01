@@ -36,7 +36,7 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | R02 | Exam Focus foundation | done | 2026-12-02 | | `examFocus.ts`, `ExamChip.tsx`, `ExamChooserSheet.tsx`, pre-paint script + generated CSS in `SiteLayout.astro`, `examFocus.test.ts` |
 | R03 | Focus chrome and app | done | 2026-12-02 | | `data-exam-scope` on footer exam links, switch toast in `ExamChip.tsx` |
 | R04 | Focus shared pages & banner | done | 2026-12-02 | | `OtherExamBanner.tsx` in `ContentShell.astro`, `data-exam-scope` on home directory |
-| R05 | QA: SEO parity & UX | done | 2026-12-02 | | `scripts/check-seo-parity.mjs` (`parity:check`), all 6 checks green |
+| R05 | QA: SEO parity & UX | partial | 2026-12-02 | | SEO snippets, ItemList, OG assets, and maths notes verified; Lighthouse unavailable, so Lighthouse and journey boxes remain unticked |
 
 ## Progress log
 
@@ -81,8 +81,9 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 | 2026-12-02 | Review V4 | **R04 was ticked but not done:** shared-page cards had no `data-exam-scope` (only footer links did), so with focus = SSC CGL the JPSC cards still showed. Added scopes to `/mock-test/`, `/daily-quiz/`, `/exams/` cards and `/questions/<hub>/` topic cards (scope = every exam with questions in that topic); home "Practise by subject" opens the focused exam's tab and hides the pills | Exam Focus didn't filter shared pages |
 | 2026-12-02 | Review V4 | **R03 search filter** (was unchecked) implemented: results carry `exam`; `searchContent(q, focusExam)` limits exam/subject/topic results to the focused exam; the palette has a "Search all exams" toggle | R03 task 3 |
 | 2026-12-02 | Review V4 | `ExamContext` now syncs with Exam Focus (`examfocus:change` + `storage` events) and `setActiveExam` applies `data-exam` immediately; MegaMenu used a hard-coded `/exam/<slug>/` via `window.location` (missed by the link guard) → `routes.examHub()` | Chip/app desync; legacy link |
-| 2026-12-02 | Review V4 | Verified in browser: fresh visitor (crawler-like) → no pref written, nothing hidden, chooser after delay (home 1.5 s, other pages ≤ 9.5 s), never on `/app/mock/test/`; focus SSC → JPSC cards hidden on home/mock-test/daily-quiz/exams/questions, other-exam banner on `/jpsc/`; parity script passes. **Still open from R01/R05:** 141 title/description warnings, `ItemList` JSON-LD, section OG images, maths topic formulas, Lighthouse + journey evidence | — |
+| 2026-12-02 | Review V4 | Replaced source metadata across page templates, removed layout-level title/description truncation, extended SEO checks for 60/120–155 character limits, ellipses, and repeated sentences; added `ItemList` JSON-LD to exam hubs and shared directories, rendered six section OG images, and added formulas with two checked examples to every maths topic note | `check` (0 errors, 0 warnings), `test` (91/91), `build` (431 indexable pages), `seo:check` (431 pages, 0 errors/warnings), `links:check` (14,831 links; 0 broken), `parity:check` (20 pages); all OG SHA-256 hashes distinct. Lighthouse CLI unavailable; R05 Lighthouse and journey boxes remain unticked |
 | 2026-12-01 | S15 review | Replaced the owner-rejected 261-draft batch with 280 regenerated questions across seven topics. Added a separate exact-arithmetic solver for independent checks; left `reviewedOn` null and kept drafts outside parser S9 and the public bank. | Owner feedback required plausible mistake-based distractors, varied SSC-style question types, exam-style exact answers, and a verified difficulty mix |
+| 2026-12-02 | Review V4 | Kept titles and descriptions explicit at each page source; snippet text uses available question counts, subject, year, and exam data. No new exam facts were added. | Avoid hidden SEO transformations and preserve the facts policy |
 
 ## Facts to verify
 

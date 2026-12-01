@@ -55,9 +55,9 @@ const publicTopicBySource = new Map(publicTopics().flatMap((item) => item.source
 const topicNotes = new Set((await getCollection('topicNotes')).map((entry) => entry.data.topic));
 const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
 
-const title = titleWithBrand(`${exam.name} ${subjectEntry.label} Questions`);
+const title = titleWithBrand(`${exam.name} ${subjectEntry.urlSlug.replaceAll('-', ' ')} Questions`);
 const h1 = `${exam.name} ${subjectEntry.label} Questions with Answers (PYQ + Practice)`;
-const description = `Practise ${allSubjectQs.length} ${exam.name} ${subjectEntry.label} questions (${pyqCount} PYQs) topic-wise with detailed explanations.`;
+const description = `Practise ${allSubjectQs.length} ${exam.name} ${subjectEntry.urlSlug} questions, including ${pyqCount} PYQs across ${topicStats.length} topics; review worked answers and continue with focused practice.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },

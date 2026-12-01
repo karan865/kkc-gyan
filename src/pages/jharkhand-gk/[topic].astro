@@ -31,7 +31,7 @@ const decision = decide([
 ]);
 
 const samples = qs.slice(0, 15);
-const title = titleWithBrand(`${topic.title} — Jharkhand GK`);
+const title = titleWithBrand(`${topic.title.split(/[,&]/)[0].trim()} GK Questions`);
 const h1 = `${topic.title} — Jharkhand GK Questions with Answers`;
 const description = `${qs.length} bilingual Jharkhand GK questions on ${topic.title} with answers and explanations in Hindi and English.`;
 

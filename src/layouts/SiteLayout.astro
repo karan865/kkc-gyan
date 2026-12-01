@@ -56,13 +56,8 @@ const {
 
 const rawPath = Astro.url.pathname;
 const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
-const resolvedTitle = title.length <= 60 ? title : `${title.slice(0, 57).trimEnd()}…`;
-const resolvedDesc =
-  description.length < 120
-    ? `${description.replace(/\.$/, '')}. Free bilingual practice, mock tests & explanations — no login.`.slice(0, 155)
-    : description.length > 155
-      ? `${description.slice(0, 152).trimEnd()}…`
-      : description;
+const resolvedTitle = title;
+const resolvedDesc = description;
 // English pages that have a Hindi twin get hreflang links automatically (both directions are required).
 const hiTwin = lang === 'en' && alternatesProp.length === 0 ? hindiTwinPath(normalizedPath, liveExams().map((e) => e.slug)) : null;
 const alternates = hiTwin ? alternatesFor(normalizedPath, hiTwin, BRAND.siteUrl) : alternatesProp;

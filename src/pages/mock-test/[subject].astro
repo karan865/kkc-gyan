@@ -26,9 +26,9 @@ interface Props {
 const { subject } = Astro.props;
 const decision = decide([[true, '']]);
 
-const title = titleWithBrand(`${subject.label} Mock Test: Free Online Sectional Test`);
+const title = titleWithBrand(`${subject.urlSlug.replaceAll('-', ' ')} Mock Test`);
 const h1 = `${subject.label} Mock Test — 25 Questions, 15 Minutes (Free)`;
-const description = `Practise a free 25-question ${subject.label} mock test in 15 minutes with CBT timer, negative marking, and instant solutions.`;
+const description = `Practise the 25-question ${subject.urlSlug} mock in 15 minutes with a CBT timer, answer review, score summary, and step-by-step solutions.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },

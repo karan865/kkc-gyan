@@ -46,8 +46,8 @@ const title = kind === 'hub'
   ? titleWithBrand(`${hub.name} Questions for SSC and JPSC`)
   : titleWithBrand(`${topicLabel.replace('&', 'and')} Questions with Answers`);
 const description = kind === 'hub'
-  ? `Browse ${hub.name.toLowerCase()} practice topics for SSC, JPSC and other exams. See bank counts and continue with free topic-wise practice with answers.`
-  : `Practise ${topicLabel.toLowerCase()} questions with answers and explanations for SSC, JPSC and other competitive exams. Explore related topics and start a focused set.`;
+  ? `Browse ${hubTopics.length} ${hub.name.toLowerCase()} topic sets for SSC and JPSC. See question counts, answer coverage, and exam-focused practice links with answers.`
+  : `Study ${questions.length} ${topicLabel.toLowerCase()} questions, including ${pyqCount} PYQs, with answers and explanations. Use topic notes and exam links to continue practice.`;
 const crumbs = [{ label: 'Home', href: routes.home() }, { label: 'Questions', href: routes.questions() }, ...(kind === 'topic' ? [{ label: topicLabel }] : [])];
 const chosen = kind === 'topic' ? [...questions].sort((a, b) => (Number(isPyq(b)) + Number(isExplained(b))) - (Number(isPyq(a)) + Number(isExplained(a))) || a._id.localeCompare(b._id)).slice(0, 15) : [];
 const topicStats = questions.reduce((acc, q) => { acc[q.difficulty ?? 'Unknown'] = (acc[q.difficulty ?? 'Unknown'] ?? 0) + 1; return acc; }, {} as Record<string, number>);

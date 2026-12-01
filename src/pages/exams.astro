@@ -1,7 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import LastUpdated from '../site/components/LastUpdated.astro';
-import { titleWithBrand } from '../site/lib/brand';
+import { BRAND, titleWithBrand } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
 import { getExamQuestionTotal, getTotalQuestions } from '../site/lib/siteData';
 import { decide, THRESHOLDS } from '../site/seo/indexing';
@@ -34,11 +34,18 @@ const exams = [
 ];
 
 const indexDecision = decide([[exams.length >= 2, 'at least 2 exams'], [totalQuestions >= THRESHOLDS.subjectMinQuestions, 'enough questions']]);
+const itemListJsonLd = {
+  '@type': 'ItemList', name: 'Supported government exam hubs',
+  itemListElement: exams.map((exam, index) => ({
+    '@type': 'ListItem', position: index + 1, name: exam.name, url: `${BRAND.siteUrl}${exam.href}`,
+  })),
+};
 ---
 
 <SiteLayout
   title={titleWithBrand('All Exams — Free Mock Tests & Syllabus')}
-  description="Browse all supported government exams: SSC CGL (Tier I & II) and JPSC Combined Civil Services. Access free bilingual practice, syllabus, and CBT mock tests."
+  jsonLd={[itemListJsonLd]}
+  description={`Compare ${exams.map((exam) => exam.name).join(' and ')}: ${totalQuestions.toLocaleString('en-IN')} practice questions, exam hubs, subject sets, and free CBT mock tests.`}
   activePage="exams"
   breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'All Exams' }]}
   lastUpdated={lastUpdated}

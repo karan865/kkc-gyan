@@ -1,7 +1,7 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import type { BankQuestion } from '../../site/lib/bank';
-import { isPyq } from '../../site/lib/bank';
+import { isPyq, topicName } from '../../site/lib/bank';
 import { selectQuestionPages } from '../../site/lib/questionPages';
 import { titleWithBrand } from '../../site/lib/brand';
 import { routes } from '../../site/lib/routes';
@@ -30,11 +30,34 @@ interface Props {
 
 const { question, related } = Astro.props;
 const cleanText = question.questionText.replace(/\s+/g, ' ').replace(/["'<>]/g, '').trim();
-const shortTitle = cleanText.length > 30 ? `${cleanText.slice(0, 30).trim()}…` : cleanText;
-const h1 = cleanText.length > 110 ? `${cleanText.slice(0, 110).trim()}…` : cleanText;
 const shortId = (question._id || '').slice(-4);
-const title = titleWithBrand(`${shortTitle} (${shortId}) — Ans`);
-const description = `${cleanText.slice(0, 110)} (${shortId}) — Answer: Option ${question.correctAnswer}.`;
+const topic = topicName(question.topicId);
+const subjectLabels: Record<string, string> = {
+  'quantitative-aptitude': 'Maths', 'ssc-t2-maths': 'Maths', reasoning: 'Reasoning', english: 'English',
+  'general-awareness': 'General Awareness', 'prelims-gs1-history': 'History',
+  'prelims-gs1-geography': 'Geography', 'prelims-gs1-economy': 'Economy', 'prelims-gs1-science': 'Science',
+  'prelims-gs1-jharkhand': 'Jharkhand GK', 'prelims-gs1-polity': 'Indian Polity',
+  'prelims-gs1-current': 'Current Affairs', 'prelims-gs1-misc': 'General Studies',
+  'ssc-t2-computer': 'SSC CGL Tier 2', 'ssc-t2-english': 'SSC CGL Tier 2',
+  'ssc-t2-ga': 'SSC CGL Tier 2', 'ssc-t2-reasoning': 'SSC CGL Tier 2',
+  'mains-p5-eco-group-a': 'JPSC Economy', 'mains-p5-eco-group-b': 'JPSC Economy',
+  'mains-p5-eco-group-c': 'JPSC Economy', 'mains-p5-eco-group-d': 'JPSC Economy',
+  'mains-p6-sci-group-a': 'JPSC Science', 'mains-p6-sci-group-b': 'JPSC Science',
+  'mains-p6-sci-group-c': 'JPSC Science', 'mains-p6-sci-group-d': 'JPSC Science',
+  'mains-p6-sci-group-e': 'JPSC Science',
+};
+const subjectLabel = subjectLabels[question.subjectId] ?? (question.subjectId.startsWith('mains-p2-') ? 'JPSC Mains' : 'Exam Practice');
+const topicDescriptor = topic.length <= 24 ? topic : subjectLabel;
+const h1 = cleanText;
+const title = titleWithBrand(`${subjectLabel} Question ${shortId}`);
+const excerptBudget = Math.max(18, Math.min(42, 140 - topicDescriptor.length - 92));
+let stemExcerpt = '';
+for (const word of cleanText.replace(/[.!?;:]+/g, ',').split(/\s+/)) {
+  const candidate = `${stemExcerpt}${stemExcerpt ? ' ' : ''}${word}`;
+  if (candidate.length > excerptBudget) break;
+  stemExcerpt = candidate;
+}
+const description = `Solve ${topicDescriptor} question ${shortId}: ${stemExcerpt}; answer option ${question.correctAnswer} is correct, and the explanation shows why for revision.`;
 const decision = decide([[true, 'selective explained question']]);
 const sourceLabel = isPyq(question) ? (question.source || 'Previous Year Question') : 'Practice Question';
 ---

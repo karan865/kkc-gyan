@@ -40,9 +40,9 @@ const decision = decide([
   [hasQualifyingSubject, `no subject with >= ${THRESHOLDS.pyqYearSubjectMin} PYQs in ${year}`],
 ]);
 
-const title = titleWithBrand(`${exam.name} ${year} Question Paper: PYQs with Answers`);
+const title = titleWithBrand(`${exam.name} ${year} PYQs with Answers`);
 const h1 = `${exam.name} ${year} Question Paper — Subject-wise PYQs with Answers`;
-const description = `${yearStat?.total ?? 0} ${exam.name} ${year} previous-year questions grouped by subject with answers and explanations.`;
+const description = `${exam.name} ${year} previous-year sets include ${yearStat?.total ?? 0} PYQs across ${subjectEntries.length} subjects, with answer keys and explained samples for exam revision.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },

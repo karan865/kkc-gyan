@@ -48,6 +48,7 @@ existingPaths.add('/404.html');
 
 const titles = new Map();
 const descriptions = new Map();
+const pageDescriptions = [];
 let totalErrors = 0;
 let totalWarnings = 0;
 const rows = [];
@@ -65,8 +66,8 @@ for (const { full, urlPath } of pages) {
   const title = (html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim();
   if (!title) errs.push('missing <title>');
   else {
-    if (title.length > 70) errs.push(`title > 70 (${title.length})`);
-    else if (title.length > 60) warns.push(`title > 60 (${title.length})`);
+    if (/(?:…|&hellip;|&#8230;|&#x2026;)\s*$/i.test(title)) errs.push('title ends with ellipsis');
+    if (title.length > 60) errs.push(`title > 60 (${title.length})`);
     if (titles.has(title)) errs.push(`duplicate title (${titles.get(title)})`);
     else titles.set(title, urlPath);
   }
@@ -74,10 +75,11 @@ for (const { full, urlPath } of pages) {
   const desc = getMeta(html, 'description').trim();
   if (!desc) errs.push('missing description');
   else {
-    if (desc.length < 70 || desc.length > 170) errs.push(`description len ${desc.length} (need 70-170)`);
-    else if (desc.length < 120) warns.push(`description < 120 (${desc.length})`);
+    if (/(?:…|&hellip;|&#8230;|&#x2026;)\s*$/i.test(desc)) errs.push('description ends with ellipsis');
+    if (desc.length < 120 || desc.length > 155) errs.push(`description len ${desc.length} (need 120-155)`);
     if (descriptions.has(desc)) errs.push(`duplicate description (${descriptions.get(desc)})`);
     else descriptions.set(desc, urlPath);
+    pageDescriptions.push({ desc, urlPath });
   }
 
   const h1Count = (html.match(/<h1\b/gi) || []).length;
@@ -123,5 +125,27 @@ for (const { full, urlPath } of pages) {
 }
 
 console.table(rows);
+// Boilerplate sentence check (>= 6 words appearing in > 10 page descriptions)
+const sentenceCounts = new Map();
+for (const { desc, urlPath } of pageDescriptions) {
+  const sentences = desc.split(/[.!?।]+/).map((s) => s.trim()).filter(Boolean);
+  for (const s of sentences) {
+    const words = s.split(/\s+/).filter(Boolean);
+    if (words.length >= 6) {
+      const key = words.join(' ').toLowerCase();
+      const current = sentenceCounts.get(key) ?? { count: 0, pages: [] };
+      current.count += 1;
+      current.pages.push(urlPath);
+      sentenceCounts.set(key, current);
+    }
+  }
+}
+for (const [sentence, { count, pages: matchingPages }] of sentenceCounts.entries()) {
+  if (count > 10) {
+    console.error(`Boilerplate description sentence (${count} pages: ${matchingPages.join(', ')}): "${sentence}"`);
+    totalErrors += 1;
+  }
+}
+
 console.log(`Checked ${rows.length} indexable page(s): ${totalErrors} error(s), ${totalWarnings} warning(s).`);
 if (totalErrors > 0) process.exit(1);

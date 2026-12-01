@@ -24,6 +24,8 @@ describe('JSON-LD structured data on built pages', () => {
     'jpsc/index.html',
     'questions/index.html',
     'exams/index.html',
+    'mock-test/index.html',
+    'daily-quiz/index.html',
   ];
 
   it.each(samplePages)('%s has valid JSON-LD blocks without parse errors', (page) => {
@@ -40,4 +42,15 @@ describe('JSON-LD structured data on built pages', () => {
     const graph: Array<{ '@type'?: string }> = blocks.flatMap((b) => b['@graph'] ?? [b]);
     expect(graph.some((node) => node['@type'] === 'ItemList')).toBe(true);
   });
+
+  it.each(['ssc-cgl/index.html', 'jpsc/index.html', 'exams/index.html', 'mock-test/index.html', 'daily-quiz/index.html'])(
+    '%s includes an ItemList of child links',
+    (page) => {
+      const blocks = extractJsonLd(page) as Array<{ '@type'?: string; '@graph'?: Array<{ '@type'?: string; itemListElement?: unknown[] }> }>;
+      const graph = blocks.flatMap((block) => block['@graph'] ?? [block]) as Array<{ '@type'?: string; itemListElement?: unknown[] }>;
+      const itemList = graph.find((node) => node['@type'] === 'ItemList');
+      expect(itemList).toBeDefined();
+      expect(itemList?.itemListElement?.length).toBeGreaterThan(0);
+    },
+  );
 });

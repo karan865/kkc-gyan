@@ -26,7 +26,7 @@ const examNameHi = exam.nameHi ?? exam.name;
 
 const title = titleWithBrand(`${examNameHi} पाठ्यक्रम (सिलेबस) ${exam.cycleYear}`);
 const h1 = `${examNameHi} पाठ्यक्रम (सिलेबस) ${exam.cycleYear} — विषय-वार विवरण`;
-const description = `${examNameHi} ${exam.cycleYear} का पूरा विषय-वार पाठ्यक्रम (सिलेबस) हिन्दी में, अभ्यास लिंक और आधिकारिक सूचना के साथ।`;
+const description = `${examNameHi} ${exam.cycleYear} पाठ्यक्रम में ${exam.syllabus.items.length} विषय समूह और उनके मुख्य बिंदु देखें। हिन्दी में अभ्यास प्रश्नों और तैयारी से जुड़े पृष्ठ भी खोलें।`;
 
 const breadcrumbs = [
   { label: t('hi', 'home'), href: routes.home() },

@@ -1,6 +1,6 @@
 ---
 import { liveExams } from '../../data/exams';
-import { titleWithBrand } from '../../site/lib/brand';
+import { BRAND, titleWithBrand } from '../../site/lib/brand';
 import { routes } from '../../site/lib/routes';
 import { decide } from '../../site/seo/indexing';
 import ContentShell from '../../site/content/ContentShell.astro';
@@ -8,15 +8,21 @@ import RelatedLinks from '../../site/content/RelatedLinks.astro';
 
 const exams = liveExams();
 const decision = decide([[exams.length > 0, 'no live exams']]);
-
 const subjects = [
   { slug: 'reasoning', label: 'Reasoning Mock Test' },
   { slug: 'english', label: 'English Mock Test' },
   { slug: 'maths', label: 'Maths / Quantitative Aptitude Mock Test' },
   { slug: 'general-awareness', label: 'General Awareness / GS Mock Test' },
 ];
+const itemListJsonLd = {
+  '@type': 'ItemList', name: 'Exam and subject mock tests',
+  itemListElement: [
+    ...exams.map((exam, index) => ({ '@type': 'ListItem', position: index + 1, name: `${exam.name} Mock Tests`, url: `${BRAND.siteUrl}${routes.examPage(exam.slug, 'mock-test')}` })),
+    ...subjects.map((subject, index) => ({ '@type': 'ListItem', position: exams.length + index + 1, name: subject.label, url: `${BRAND.siteUrl}/mock-test/${subject.slug}/` })),
+  ],
+};
 
-const title = titleWithBrand('Free Online Mock Test 2026: SSC CGL, JPSC & Subject Tests');
+const title = titleWithBrand('Free Online Mock Tests for SSC CGL & JPSC');
 const h1 = 'Free Online Mock Tests — Full-Length, Sectional & CBT Demo';
 const description = 'Directory of free online mock tests for SSC CGL, JPSC, and subject-wise sectional tests, plus an interactive CBT exam demo.';
 
@@ -30,6 +36,7 @@ const breadcrumbs = [
   pageKey="mock-test-directory"
   title={title}
   description={description}
+  jsonLd={[itemListJsonLd]}
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}

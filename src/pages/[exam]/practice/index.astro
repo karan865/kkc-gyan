@@ -49,9 +49,9 @@ const subjectCards = subjectEntries.map((entry) => {
 const pyqSamples = getSample({ exam: exam.slug, pyqOnly: true, explainedOnly: true }, 6, '42');
 const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
 
-const title = titleWithBrand(`${exam.name} Practice Questions: Topic-wise with Answers (Free)`);
+const title = titleWithBrand(`${exam.name} Practice Questions`);
 const h1 = `${exam.name} Practice Questions — Topic-wise with Answers (Free)`;
-const description = `Practise ${allQs.length}+ ${exam.name} questions topic-wise with step-by-step explanations and previous-year questions.`;
+const description = `Practise ${allQs.length} ${exam.name} questions across ${subjectEntries.length} subjects with PYQs, topic counts, step-by-step explanations, and instant answer checks.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },

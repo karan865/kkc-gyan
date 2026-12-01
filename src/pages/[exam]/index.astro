@@ -2,7 +2,7 @@
 import type { GetStaticPaths } from 'astro';
 import { liveExams } from '../../data/exams';
 import type { ExamConfig } from '../../data/exams/types';
-import { titleWithBrand } from '../../site/lib/brand';
+import { BRAND, titleWithBrand } from '../../site/lib/brand';
 import CommunityCta from '../../site/components/CommunityCta.astro';
 import { routes } from '../../site/lib/routes';
 import { getTopicStats, getQuestions, isPyq } from '../../site/lib/bank';
@@ -58,12 +58,30 @@ if (exam.pattern.verified) {
   });
 }
 
-const existingPages = new Set(examPagesFor(exam).map((p) => p.key));
+const existingPages = new Set<string>(examPagesFor(exam).map((p) => p.key));
 const defaultPaperSlug = exam.slug === 'jpsc' ? 'paper-1' : 'tier-1';
 
 const decision = examPageDecision(exam, 'hub', [
   [exam.summary.length > 40, 'summary present'],
 ]);
+
+const hubItems = [
+  { key: 'syllabus', name: `${exam.name} Syllabus`, href: routes.examPage(exam.slug, 'syllabus') },
+  { key: 'exam-pattern', name: `${exam.name} Exam Pattern`, href: routes.examPage(exam.slug, 'exam-pattern') },
+  { key: 'eligibility', name: `${exam.name} Eligibility`, href: routes.examPage(exam.slug, 'eligibility') },
+  { key: 'cut-off', name: `${exam.name} Cut-off`, href: routes.examPage(exam.slug, 'cut-off') },
+  { key: 'previous-year-papers', name: `${exam.name} Previous Year Papers`, href: routes.examPage(exam.slug, 'previous-year-papers') },
+  { key: 'practice', name: `${exam.name} Practice Questions`, href: routes.examPage(exam.slug, 'practice') },
+  { key: 'mock-test', name: `${exam.name} Mock Tests`, href: routes.examPage(exam.slug, 'mock-test') },
+  { key: 'daily-quiz', name: `${exam.name} Daily Quiz`, href: routes.examPage(exam.slug, 'daily-quiz') },
+].filter((item) => existingPages.has(item.key));
+const itemListJsonLd = {
+  '@type': 'ItemList',
+  name: `${exam.name} exam preparation pages`,
+  itemListElement: hubItems.map((item, index) => ({
+    '@type': 'ListItem', position: index + 1, name: item.name, url: `${BRAND.siteUrl}${item.href}`,
+  })),
+};
 
 const pageTitle = titleWithBrand(`${exam.name} ${exam.cycleYear}: Syllabus, Mock Tests & PYQs`);
 const pageDesc = `${exam.fullName} (${exam.cycleYear}) preparation: ${allQuestions.length.toLocaleString('en-IN')}+ bilingual questions, topic practice, and free CBT mock tests.`;
@@ -75,6 +93,8 @@ const h1 = `${exam.name} ${exam.cycleYear}: Exam Pattern, Syllabus, Eligibility 
   pageKey="hub"
   title={pageTitle}
   description={pageDesc}
+  jsonLd={[itemListJsonLd]}
+  ogImage={`/og/${exam.slug}.png`}
   h1={h1}
   intro={`<p>${exam.summary}</p>`}
   breadcrumbs={[

@@ -19,5 +19,6 @@ export const BRAND = {
 
 export const titleWithBrand = (t: string) => {
   if (t.length + BRAND.name.length + 3 <= 60) return `${t} | ${BRAND.name}`;
-  return t.length <= 60 ? t : `${t.slice(0, 57).trimEnd()}…`;
+  // Leave long page titles intact so the source template can be corrected explicitly.
+  return t;
 };

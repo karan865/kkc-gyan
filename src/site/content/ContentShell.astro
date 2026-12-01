@@ -20,6 +20,8 @@ interface Props {
   alternates?: { hreflang: 'en' | 'hi' | 'x-default'; href: string }[];
   sourceLabel?: string;
   sourceUrl?: string;
+  jsonLd?: Record<string, unknown>[];
+  ogImage?: string;
 }
 
 const {
@@ -35,6 +37,8 @@ const {
   alternates = [],
   sourceLabel,
   sourceUrl,
+  jsonLd = [],
+  ogImage,
 } = Astro.props;
 
 const isDev = import.meta.env.DEV;
@@ -47,6 +51,8 @@ const isDev = import.meta.env.DEV;
   lang={lang}
   alternates={alternates}
   breadcrumbs={breadcrumbs}
+  jsonLd={jsonLd}
+  ogImage={ogImage}
   lastUpdated={lastUpdated}
   activePage="exams"
 >

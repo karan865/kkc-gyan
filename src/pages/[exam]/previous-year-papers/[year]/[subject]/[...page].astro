@@ -57,9 +57,9 @@ const decision = decide([
 ]);
 
 const pageSuffix = page.currentPage > 1 ? ` (Page ${page.currentPage})` : '';
-const title = titleWithBrand(`${exam.name} ${year} ${subjectEntry.label} PYQs${pageSuffix}`);
+const title = titleWithBrand(`${exam.name} ${year} ${subjectEntry.urlSlug} PYQs${pageSuffix}`);
 const h1 = `${exam.name} ${year} ${subjectEntry.label} Questions${pageSuffix}`;
-const description = `Questions ${page.start + 1}–${page.end + 1} of ${page.total} from ${exam.name} ${year} ${subjectEntry.label} previous-year papers, complete with verified answers and step-by-step explanations.`;
+const description = `Page ${page.currentPage} of ${exam.name} ${year} ${subjectEntry.urlSlug} PYQs: questions ${page.start + 1}–${page.end + 1} of ${page.total}, with verified answers and step-by-step explanations for exam revision.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },

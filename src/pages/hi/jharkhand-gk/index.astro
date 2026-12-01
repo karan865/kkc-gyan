@@ -9,11 +9,12 @@ import ContentShell from '../../../site/content/ContentShell.astro';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
 
 const allJhQs = getQuestions({ exam: 'jpsc', subject: 'prelims-gs1-jharkhand', withHindi: true });
+const hindiCount = allJhQs.filter((question) => Boolean(question.questionText_hi?.trim())).length;
 const decision = decide([[allJhQs.length >= 100, 'Jharkhand GK Hindi bank too small']]);
 
 const title = titleWithBrand(`झारखंड सामान्य ज्ञान (GK): ${allJhQs.length}+ प्रश्न उत्तर सहित`);
 const h1 = `झारखंड सामान्य ज्ञान (Jharkhand GK) — ${allJhQs.length}+ प्रश्न हिन्दी में`;
-const description = `JPSC, JSSC CGL और झारखंड पुलिस के लिए ${allJhQs.length}+ झारखंड GK प्रश्न उत्तर और व्याख्या सहित हिन्दी में।`;
+const description = `${allJhQs.length} झारखंड सामान्य ज्ञान प्रश्न, ${hindiCount} हिन्दी-अंग्रेज़ी प्रश्न, उत्तर व व्याख्या सहित। JPSC और राज्य परीक्षाओं के विषयवार अभ्यास सेट खोलें।`;
 
 // Link only topics whose (English) topic page passes its index gate
 const liveTopic = (subjectIds: string[]) => {
