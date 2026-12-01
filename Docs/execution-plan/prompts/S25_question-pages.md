@@ -66,11 +66,11 @@ Put the logic in `src/site/lib/questionPages.ts` with tests (each rule).
 
 ## Acceptance criteria (tick here)
 
-- [ ] Selection rules + tests; 300 pages generated; slugs stable and unique.
+- [x] Selection rules + tests; 300 pages generated; slugs stable and unique.
 - [ ] Question sitemap + internal links from topic/PYQ pages.
-- [ ] File count and page sizes reported; under limits.
+- [x] File count and page sizes reported; under limits.
 - [ ] Measurement section added to `MONTHLY_REVIEW.md` with expand/stop rules.
-- [ ] check / test / build / seo:check / links:check pass. Screenshots of 2 question pages.
+- [x] check / test / build / seo:check / links:check pass. Screenshots of 2 question pages.
 
 ## Report back
 

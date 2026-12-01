@@ -1,0 +1,107 @@
+---
+import type { GetStaticPaths } from 'astro';
+import type { BankQuestion } from '../../site/lib/bank';
+import { isPyq } from '../../site/lib/bank';
+import { selectQuestionPages } from '../../site/lib/questionPages';
+import { titleWithBrand } from '../../site/lib/brand';
+import { routes } from '../../site/lib/routes';
+import { decide } from '../../site/seo/indexing';
+import ContentShell from '../../site/content/ContentShell.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
+
+export const getStaticPaths: GetStaticPaths = () => {
+  const batch = selectQuestionPages(300);
+  return batch.map((entry, idx) => {
+    const related = batch
+      .filter((other, oIdx) => oIdx !== idx && other.question.topicId === entry.question.topicId)
+      .slice(0, 3)
+      .map((r) => ({ slug: r.slug, text: r.question.questionText }));
+    return {
+      params: { slug: entry.slug },
+      props: { question: entry.question, related },
+    };
+  });
+};
+
+interface Props {
+  question: BankQuestion;
+  related: Array<{ slug: string; text: string }>;
+}
+
+const { question, related } = Astro.props;
+const cleanText = question.questionText.replace(/\s+/g, ' ').replace(/["'<>]/g, '').trim();
+const shortTitle = cleanText.length > 30 ? `${cleanText.slice(0, 30).trim()}…` : cleanText;
+const h1 = cleanText.length > 110 ? `${cleanText.slice(0, 110).trim()}…` : cleanText;
+const shortId = (question._id || '').slice(-4);
+const title = titleWithBrand(`${shortTitle} (${shortId}) — Ans`);
+const description = `${cleanText.slice(0, 110)} (${shortId}) — Answer: Option ${question.correctAnswer}.`;
+const decision = decide([[true, 'selective explained question']]);
+const sourceLabel = isPyq(question) ? (question.source || 'Previous Year Question') : 'Practice Question';
+---
+
+<ContentShell
+  pageKey="question-detail"
+  lastUpdated="2026-12-01"
+  title={title}
+  description={description}
+  h1={h1}
+  intro={`<p><strong>Source:</strong> ${sourceLabel}</p>`}
+  breadcrumbs={[
+    { label: 'Home', href: routes.home() },
+    { label: 'Questions', href: routes.questions() },
+    { label: 'Solution' },
+  ]}
+  decision={decision}
+>
+  <section class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-4">
+    <p class="text-base font-semibold text-[var(--text)]">{question.questionText}</p>
+    <ul class="space-y-1.5 text-sm text-[var(--text-2)]">
+      <li><strong>A.</strong> {question.optionA}</li>
+      <li><strong>B.</strong> {question.optionB}</li>
+      <li><strong>C.</strong> {question.optionC}</li>
+      <li><strong>D.</strong> {question.optionD}</li>
+    </ul>
+    <div class="p-4 rounded-[var(--r-md)] border border-emerald-500/40 bg-emerald-500/10">
+      <p class="text-sm font-bold text-emerald-700 dark:text-emerald-300">
+        Correct Answer: Option {question.correctAnswer}
+      </p>
+      <p class="text-sm text-[var(--text)] mt-2 leading-relaxed">{question.explanation}</p>
+    </div>
+    <p class="text-xs text-[var(--text-3)]">
+      Found a typo or error in this solution? <a href="/contact/" class="underline">Report an error</a>.
+    </p>
+  </section>
+
+  {related.length > 0 && (
+    <section class="prose-section">
+      <h2>Related Questions</h2>
+      <ul>
+        {related.map((r) => (
+          <li>
+            <a href={`/q/${r.slug}/`}>{r.text.slice(0, 95)}…</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="prose-section">
+    <h2>Practise More Similar Questions</h2>
+    <p>
+      Build speed and accuracy by practising timed sets from the same topic, or test yourself with a full-length CBT mock test. Reviewing step-by-step explanations after each attempt helps you spot recurring exam patterns, avoid common traps, and improve your overall score.
+    </p>
+    <p>
+      You can bookmark tricky questions during practice, revisit your wrong answers in the spaced-revision queue, and compare your timing against real exam section limits. Consistent daily practice across quantitative aptitude, reasoning, English comprehension, and general awareness is the fastest way to improve accuracy and cut negative marking in both SSC CGL and JPSC exams. Use the topic-wise practice sets below to drill similar problems under timed conditions, track your daily streak, and build lasting exam confidence without any sign-up or fees.
+    </p>
+    <p>
+      Every explanation on this page is curated to highlight the core concept or formula so you can solve variations of the same question quickly in the actual computer-based test. For best results, attempt the question on your own first before reading the solution, and then try at least ten more questions from the same topic to lock in the method.
+    </p>
+  </section>
+
+  <RelatedLinks
+    items={[
+      { title: 'All Topic Questions', description: 'Browse by subject & topic', href: routes.questions() },
+      { title: 'Free Mock Tests', description: 'Full-length CBT simulations', href: '/mock-test/' },
+    ]}
+  />
+</ContentShell>
