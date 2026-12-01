@@ -1,0 +1,39 @@
+﻿priority,keyword,volume,kd,intent,lang,trend,exam,section,page,url,notes,cpc
+P1,sarkari naukri jharkhand,880,19,Commercial + Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P1,government jobs in ranchi,390,20,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,1.90
+P1,latest government job in jharkhand,390,19,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P1,latest govt jobs in jharkhand,390,18,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P1,sarkari naukri in jharkhand,140,18,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P1,jh govt job,110,20,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,sarkari job jharkhand,3600,26,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P2,jharkhand govt job,880,25,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P2,jharkhand job com,590,24,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,jharkhand exam,480,29,Commercial,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,current govt jobs in jharkhand,390,28,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,govt jobs in ranchi,390,23,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,1.90
+P2,govt jobs in jharkhand for female,320,28,Navigational,en,seasonal,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,jharkhand examination,110,26,Commercial,en,spiky,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,spiky demand (event-driven),0
+P3,jharkhand government jobs,1900,33,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P3,jharkhand sarkari job,1600,32,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P3,jharkhand government job,480,38,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P3-news,jharkhand admit card,1000,35,Informational,en,spiky,jharkhand-jobs,Exam updates,admit-card,/jharkhand-jobs/admit-card/,spiky demand (event-driven),0
+P1-news,jharkhand exam calendar 2026,390,18,Commercial,en,spiky,jharkhand-jobs,Exam updates,exam-calendar,/jharkhand-jobs/notification/,spiky demand (event-driven),0
+P1-news,jharkhand exam date,140,16,Commercial,en,seasonal,jharkhand-jobs,Exam updates,notification,/jharkhand-jobs/notification/,,0
+P2-news,jharkhand vacancy 2026,3600,26,Commercial,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,1.90
+P2-news,jharkhand new vacancy,1600,29,Commercial,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P2-news,jharkhand vacancy 2026 apply online,1000,24,Commercial,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,1.90
+P2-news,vacancy in jharkhand 2026,720,25,Commercial + Navigational,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,1.90
+P2-news,jharkhand government job vacancy,390,28,Navigational,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0
+P3-news,jharkhand government jobs vacancy 2026,3600,33,Navigational,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P3-news,jharkhand recruitment,3600,59,Informational,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0
+P3-news,jharkhand new vacancy 2026,1900,30,Commercial,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P3-news,latest vacancy in jharkhand,1600,33,Commercial,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P3-news,jharkhand upcoming vacancy,590,30,Commercial,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0
+P3-news,current vacancy in jharkhand,140,30,Commercial + Navigational,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P3-news,jharkhand all vacancy,110,30,Commercial,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P2,jharkhand pgt,170,27,Informational,en,spiky,jssc,Exam info,hub,/jssc/,spiky demand (event-driven),0
+P3,jharkhand staff selection commission,1300,33,Informational,en,seasonal,jssc,Exam info,hub,/jssc/,,0
+P3,jharkhand school service commission,480,33,Informational,en,steady,jssc,Exam info,hub,/jssc/,,0
+P2-news,jssc calendar 2026,390,24,Commercial,en,spiky,jssc,Exam updates,exam-calendar,/jssc/notification/,spiky demand (event-driven),0
+P2-news,jssc exam calendar 2026,260,27,Commercial,en,spiky,jssc,Exam updates,exam-calendar,/jssc/notification/,spiky demand (event-driven),0
+P2-news,jharkhand je vacancy,170,26,Commercial,en,steady,jssc,Exam updates,vacancy,/jssc/vacancy/,,0

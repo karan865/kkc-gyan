@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 
 interface FeatureCardProps {
   icon: React.ReactNode;
@@ -41,7 +41,7 @@ export function FeatureCard({
           {icon}
         </div>
         <h3 className="mt-4 font-display text-base font-bold text-[var(--text)]">{title}</h3>
-        <p className="mt-1.5 text-xs text-[var(--text-2)] leading-relaxed">{description}</p>
+        <p className="mt-1.5 text-sm text-[var(--text-2)] leading-relaxed">{description}</p>
       </div>
     </div>
   );

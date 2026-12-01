@@ -1,0 +1,60 @@
+# V3 Progress
+
+Antigravity updates this file at the end of every stage (rules §11). Status values: `todo` · `in progress` · `done` · `partial` · `blocked`.
+
+## Stage status
+
+| Stage | Name | Status | Date | Commit | Notes |
+|---|---|---|---|---|---|
+| S01 | Brand, domain, brand config | done | 2026-12-01 | | KKC Gyan + https://kkcgyan.in |
+| S02 | Route helper + app screens → /app/ | todo | | | |
+| S03 | SEO foundation | todo | | | |
+| S04 | Exam config + content model + bank helpers | todo | | | |
+| S05 | Page templates + exam hubs + practice set mode | todo | | | |
+| S06 | Syllabus + exam pattern pages | todo | | | |
+| S07 | Eligibility + cut-off pages | todo | | | |
+| S08 | Practice + PYQ pages | todo | | | |
+| S09 | Mock landing pages + sectional + CBT demo | todo | | | |
+| S10 | Daily quiz | todo | | | |
+| S11 | Typing test tool | todo | | | |
+| S12 | Photo & signature resizer | todo | | | |
+| S13 | Print & PDF | todo | | | |
+| S14 | Phase 1 launch QA + deploy | todo | | | |
+| S15 | /questions/ topic pages + content gaps | todo | | | |
+| S16 | Jharkhand GK hub + Paper 2 re-tag | todo | | | |
+| S17 | Hindi pages + SSC translation | todo | | | |
+| S18 | Info pages part 2 + /ssc/ hub + calendar | todo | | | |
+| S19 | Growth features | todo | | | |
+| S20 | New exam playbook (SSC GD first) | todo | | | |
+| S21 | Update pages + calendar ops | todo | | | |
+| S22 | Marks calculator | todo | | | |
+| S23 | Weekly live mock + leaderboard (optional) | todo | | | |
+| S24 | Current affairs | todo | | | |
+| S25 | Selective question pages | todo | | | |
+| S26 | Optional progress sync | todo | | | |
+
+## Progress log
+
+| Date | Stage | What was done | Evidence (checks, screenshots) |
+|---|---|---|---|
+| 2026-12-01 | S01 | Created `brand.ts` + `brand-config.mjs`, replaced all "SSC CGL Practice" & `YOUR-DOMAIN` references with "KKC Gyan" & `https://kkcgyan.in`, generated 1200×630 `public/og-image.png` | `npm run check` (0 errors, 0 warnings), `npm test` (17/17), `npm run build` (21 pages), `git grep` (0 leftovers), desktop & mobile screenshots |
+
+## Decisions log
+
+| Date | Stage | Decision / deviation | Why |
+|---|---|---|---|
+| 2026-12-01 | S01 | Named the `.mjs` twin `src/site/lib/brand-config.mjs` instead of `brand.mjs` | Vite resolves `../site/lib/brand` to `.mjs` before `.ts` when both exist in the same directory |
+
+## Facts to verify
+
+Every fact that could not be confirmed from an official source. The page that needs it stays `noindex` until the row is closed.
+
+| # | Exam | Fact (field in `src/data/exams/*.ts`) | Page(s) waiting | Source to check | Status |
+|---|---|---|---|---|---|
+| 1 | All | Contact email (`BRAND.contactEmail` / `OWNER_INPUTS.md` §A) | `/contact/`, policies (S03) | Owner | open |
+
+## Indexing snapshot (fill from S14 onwards, monthly)
+
+| Date | Indexed pages (GSC) | Submitted | Impressions (28 d) | Clicks (28 d) | P1 keywords in top 10 |
+|---|---|---|---|---|---|
+| | | | | | |

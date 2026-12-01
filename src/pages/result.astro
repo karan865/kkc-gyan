@@ -1,10 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { titleWithBrand } from '../site/lib/brand';
 import { ResultIsland } from '../site/components/ResultIsland';
 ---
 
 <SiteLayout
-  title="Practice Result — Test Summary | SSC CGL Practice"
+  title={titleWithBrand('Practice Result — Test Summary')}
   description="Practice test score summary, accuracy metrics, and study plan progress."
   activePage="exams"
   noindex={true}

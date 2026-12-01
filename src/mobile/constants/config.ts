@@ -1,3 +1,5 @@
+import { BRAND } from '../../site/lib/brand';
+
 export const APP_CONFIG = {
-  appName: 'SSC CGL Practice',
+  appName: BRAND.name,
 };

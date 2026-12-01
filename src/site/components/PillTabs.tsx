@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
 
 export interface PillTabItem {
@@ -38,7 +38,7 @@ export function PillTabs({ items, value, onChange, className = '' }: PillTabsPro
             <span>{item.label}</span>
             {item.count !== undefined && (
               <span
-                className={`rounded-full px-1.5 py-0.2 text-[10.5px] ${
+                className={`rounded-full px-1.5 py-0.2 text-xs ${
                   active ? 'bg-white/20 text-white' : 'bg-[var(--surface-2)] text-[var(--text-3)]'
                 }`}
               >
@@ -47,7 +47,7 @@ export function PillTabs({ items, value, onChange, className = '' }: PillTabsPro
             )}
             {item.badge && (
               <span
-                className={`rounded-full px-1.5 py-0.2 text-[10px] font-bold ${
+                className={`rounded-full px-1.5 py-0.2 text-xs font-bold ${
                   active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400'
                 }`}
               >

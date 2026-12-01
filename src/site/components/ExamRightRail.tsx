@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { studyPlanApi } from '../../mobile/services/api/studyPlanApi';
 import { performanceApi } from '../../mobile/services/api/performanceApi';
@@ -58,7 +58,7 @@ function RightRailInner({ examSlug }: ExamRightRailProps) {
     <aside className="space-y-4 sticky top-[132px]">
       {/* 1. Today's Plan Card */}
       <div className="rounded-[22px] border border-[var(--border)] bg-gradient-to-br from-[var(--brand-50)]/70 via-[var(--surface)] to-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--brand)]">
+        <div className="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
           Today's study plan
         </div>
         <h3 className="mt-2 font-display text-lg font-bold text-[var(--text)]">
@@ -70,11 +70,11 @@ function RightRailInner({ examSlug }: ExamRightRailProps) {
             style={{ width: `${planProgressPct}%` }}
           />
         </div>
-        <p className="mt-2 text-xs text-[var(--text-3)] truncate">
+        <p className="mt-2 text-sm text-[var(--text-3)] truncate">
           Next: {nextTopic}
         </p>
         <a href="/plan" className="block mt-4">
-          <Button size="sm" className="w-full gap-2 shadow-[var(--sh-green)]">
+          <Button size="sm" className="w-full gap-2 shadow-[var(--sh-cta)]">
             <CalendarCheck2 className="size-3.5" />
             Continue plan
           </Button>
@@ -83,7 +83,7 @@ function RightRailInner({ examSlug }: ExamRightRailProps) {
 
       {/* 2. Weak Topics Card */}
       <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-        <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)]">
+        <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)]">
           Weak topics
         </div>
         {weakTopics.length > 0 ? (
@@ -96,7 +96,7 @@ function RightRailInner({ examSlug }: ExamRightRailProps) {
               >
                 <span className="truncate">{t.topicName}</span>
                 <span
-                  className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
+                  className={`px-1.5 py-0.5 rounded text-xs font-bold ${
                     t.accuracy < 50
                       ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/40 dark:text-rose-300'
                       : 'bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300'
@@ -108,7 +108,7 @@ function RightRailInner({ examSlug }: ExamRightRailProps) {
             ))}
           </div>
         ) : (
-          <p className="mt-2 text-xs text-[var(--text-3)]">
+          <p className="mt-2 text-sm text-[var(--text-3)]">
             No weak topics identified yet. Keep practising!
           </p>
         )}
@@ -118,7 +118,7 @@ function RightRailInner({ examSlug }: ExamRightRailProps) {
       <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
         <div className="flex items-center justify-between">
           <div>
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)]">
+            <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)]">
               Revision due
             </div>
             <div className="mt-1 font-display text-2xl font-extrabold text-[var(--text)]">

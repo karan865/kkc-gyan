@@ -1,0 +1,60 @@
+﻿priority,keyword,volume,kd,intent,lang,trend,exam,section,page,url,notes,cpc
+P2-news,jpsc admit card,8100,29,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc exam city,1900,25,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc admit card download,720,29,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc exam city 2026,590,23,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc prelims admit card 2026,260,24,Commercial + Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc backlog admit card 2026,210,24,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc city intimation,140,23,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc exam date 2026 admit card,140,21,Commercial + Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc city intimation slip 2026,110,24,Commercial + Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P3-news,jpsc admit card 2026,9900,34,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P3-news,jpsc admit card 2026 download,210,30,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P1-news,jpsc answer key 2026 prelims,210,20,Informational,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P1-news,jpsc 2026 answer key,110,17,Commercial,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P2-news,jharkhand jpsc answer key,2900,25,Commercial,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P2-news,jpsc answer key 2026,1600,22,Informational,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P2-news,jpsc answer key,880,28,Informational,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P1-news,jpsc form date 2026,1300,4,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P1-news,jpsc 2026 notification,320,17,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P1-news,jpsc advertisement,110,12,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc exam date 2026,9900,28,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc application form 2026,5400,29,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc notification 2026,5400,28,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc form fill up date 2026,1600,29,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jharkhand public service commission released its 2026 exam calendar,390,23,Commercial + Informational,en,spiky,jpsc,Exam updates,exam-calendar,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc calendar,320,28,Commercial,en,spiky,jpsc,Exam updates,exam-calendar,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc pt exam date 2026,320,23,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc exam time,210,28,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc exam centre,170,26,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc notification,4400,35,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc exam date,3600,37,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc prelims exam date 2026,2400,30,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc news,2400,39,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc calendar 2026,1600,35,Commercial,en,spiky,jpsc,Exam updates,exam-calendar,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,14th jpsc notification,1300,32,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc last date,1300,34,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc apply online,1000,42,Informational + Transactional,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc form,1000,48,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc 2026 exam date,880,36,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc last date to apply 2026,880,32,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc mains exam date 2026,880,39,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc civil services notification,720,38,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc online form 2026,720,43,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,7 jpsc notification,590,40,Informational + Transactional,en,seasonal,jpsc,Exam updates,notification,/jpsc/notification/,,0
+P3-news,7th jpsc notification,590,34,Commercial + Transactional,en,seasonal,jpsc,Exam updates,notification,/jpsc/notification/,,0
+P3-news,jharkhand jpsc notification,480,30,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc backlog exam date 2026,480,37,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P1-news,jpsc prelims result date 2026,590,19,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc result 2026,2900,24,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc prelims result 2026,1900,24,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc pt result 2026,1300,27,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc pre result 2026,590,25,Commercial + Transactional,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc final result,110,23,Informational + Transactional,en,seasonal,jpsc,Exam updates,result,/jpsc/result/,,0
+P3-news,jpsc result,2400,31,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P3-news,jpsc ka result,170,30,Informational,hi (Roman),spiky,jpsc,Exam updates,result,/jpsc/result/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P2-news,jpsc recruitment 2026,720,29,Informational,en,spiky,jpsc,Exam updates,vacancy,/jpsc/vacancy/,spiky demand (event-driven),0
+P2-news,jpsc vacancy,480,24,Informational,en,seasonal,jpsc,Exam updates,vacancy,/jpsc/vacancy/,,0
+P3-news,jpsc vacancy 2026,1900,32,Commercial + Informational,en,spiky,jpsc,Exam updates,vacancy,/jpsc/vacancy/,spiky demand (event-driven),0
+P3-news,jpsc recruitment,1000,30,Informational,en,seasonal,jpsc,Exam updates,vacancy,/jpsc/vacancy/,,0
+P3-news,jpsc backlog vacancy 2026,1000,32,Commercial,en,spiky,jpsc,Exam updates,vacancy,/jpsc/vacancy/,spiky demand (event-driven),0

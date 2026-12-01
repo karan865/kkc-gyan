@@ -1,0 +1,44 @@
+﻿priority,keyword,volume,kd,intent,lang,trend,exam,section,page,url,notes,cpc
+P1-news,ssc admit card cgl,49500,17,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P1-news,ssc cgl city intimation 2026,8100,11,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P1-news,how to download cgl admit card,720,20,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,ss cgl admit card,165000,23,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,ssc cgl admit card,49500,23,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,cgl exam admit card,14800,23,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,ssc cgl exam date admit card,14800,26,-,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,ssc cgl admit card download,5400,22,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,ssc cgl exam city,4400,23,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,is ssc cgl admit card out,1300,26,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,how to download ssc cgl admit card,1000,21,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,ssc cgl typing test admit card,210,27,Commercial,en,spiky,ssc-cgl,Exam updates,admit-card,/ssc-cgl/admit-card/,spiky demand (event-driven),0
+P2-news,ssc cgl answer sheet,40500,25,Commercial,en,spiky,ssc-cgl,Exam updates,answer-key,/ssc-cgl/answer-key/,spiky demand (event-driven),0
+P2-news,is ssc cgl answer key out,390,26,Commercial,en,spiky,ssc-cgl,Exam updates,answer-key,/ssc-cgl/answer-key/,spiky demand (event-driven),0
+P3-news,ssc cgl answer key,40500,36,Commercial + Transactional,en,spiky,ssc-cgl,Exam updates,answer-key,/ssc-cgl/answer-key/,spiky demand (event-driven),0
+P1-news,cgl exam date,12100,19,Commercial,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),0
+P2-news,ssc cgl notification 2026,135000,28,Commercial,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),1.90
+P2-news,ssc cgl application form 2026,18100,27,Commercial,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),21.83
+P2-news,ssc cgl postponed,5400,24,Commercial,en,seasonal,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,,0
+P2-news,ssc cgl 2026 calendar,2900,28,Commercial,en,spiky,ssc-cgl,Exam updates,exam-calendar,/ssc-cgl/notification/,spiky demand (event-driven),0
+P2-news,when will ssc cgl 2026 be conducted,480,26,Commercial,en,steady,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,,0
+P2-news,is ssc cgl exam postponed,390,21,Commercial,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),0
+P3-news,ssc cgl exam date 2026,135000,34,Commercial + Informational,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),22.78
+P3-news,ssc cgl 2026 exam date,110000,39,Commercial,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),24.68
+P3-news,ssc cgl 2026 notification,60500,40,Commercial,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),2.85
+P3-news,ssc cgl exam date,40500,46,Commercial + Informational,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),0
+P3-news,ssc cgl last date to apply 2026,27100,37,Informational,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),0
+P3-news,ssc cgl form date 2026,22200,31,Informational,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),0
+P3-news,ssc cgl 2026 application form date,14800,42,Commercial,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),0
+P3-news,ssc cgl 2026 last date to apply,14800,30,Commercial + Informational,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),0
+P3-news,ssc cgl last date,14800,50,Commercial + Informational,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),0
+P3-news,ssc cgl apply online,12100,45,Commercial + Transactional,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),35.12
+P3-news,ssc cgl 2026 form date,5400,30,Informational,en,seasonal,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,,0
+P3-news,ssc cgl date,2900,30,Commercial,en,spiky,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,spiky demand (event-driven),0
+P3-news,ssc cgl exam form date 2026,2900,30,Informational,en,seasonal,ssc-cgl,Exam updates,notification,/ssc-cgl/notification/,,0
+P2-news,ssc cgl tier 1 result,6600,25,Commercial,en,spiky,ssc-cgl,Exam updates,result,/ssc-cgl/result/,spiky demand (event-driven),0
+P2-news,ssc cgl result 2026,4400,29,Commercial,en,spiky,ssc-cgl,Exam updates,result,/ssc-cgl/result/,spiky demand (event-driven),0
+P2-news,ssc cgl tier 2 result,2900,28,Commercial,en,spiky,ssc-cgl,Exam updates,result,/ssc-cgl/result/,spiky demand (event-driven),0
+P3-news,ssc cgl result,27100,43,Commercial,en,spiky,ssc-cgl,Exam updates,result,/ssc-cgl/result/,spiky demand (event-driven),0
+P3-news,tier 1 ssc cgl result,14800,37,Commercial,en,spiky,ssc-cgl,Exam updates,result,/ssc-cgl/result/,spiky demand (event-driven),0
+P3-news,combined graduate level examination results,9900,42,Commercial,en,spiky,ssc-cgl,Exam updates,result,/ssc-cgl/result/,spiky demand (event-driven),0
+P3-news,ssc cgl vacancy 2026,14800,33,Commercial,en,seasonal,ssc-cgl,Exam updates,vacancy,/ssc-cgl/vacancy/,,0
+P3-news,ssc has opened the cgl 2026 application process for vacancies,12100,44,Informational,en,spiky,ssc-cgl,Exam updates,vacancy,/ssc-cgl/vacancy/,spiky demand (event-driven),0

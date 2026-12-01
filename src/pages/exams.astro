@@ -1,11 +1,12 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { titleWithBrand } from '../site/lib/brand';
 import { Breadcrumb } from '../site/components/Breadcrumb';
 import { AllExamsView } from '../site/components/AllExamsView';
 ---
 
 <SiteLayout
-  title="All Exams — Choose Your Exam Target | SSC CGL Practice"
+  title={titleWithBrand('All Exams — Choose Your Exam Target')}
   description="Select your target exam: SSC CGL (Tier I & II) or JPSC Combined Civil Services. View syllabus, modules, and full-length mock tests."
   activePage="exams"
   preloadHierarchy={true}

@@ -1,0 +1,83 @@
+﻿priority,keyword,volume,kd,intent,lang,trend,exam,section,page,url,notes,cpc
+P1,jpsc means,110,10,Commercial,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2,jpsc kya hai,590,28,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P2,jpsc comes under which ministry,390,28,Commercial,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2,jpsc civil services 2026,320,28,Commercial + Informational,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2,jpsc ka full form kya hai,320,29,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P2,jpsc prelims,260,26,Informational,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2,jpsc ka matlab kya hota hai,170,26,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P3,jpsc,301000,40,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,18.98
+P3,jpsc full form,18100,32,Commercial,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P3,jharkhand psc,8100,36,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jpsc jharkhand,8100,36,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jpsc exam,2900,31,Commercial + Informational,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),15.19
+P3,jpsc ka full form,2400,30,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P3,jharkhand public service commission,2400,36,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jpsc civil service,880,30,Informational,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P3,jpsc job,720,30,Informational + Navigational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jharkhand pcs,720,36,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jpsc full form in hindi,590,40,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P3,full form of jpsc,390,30,Commercial,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2,jpsc books,590,24,Commercial + Navigational,en,seasonal,jpsc,Exam info,books,/jpsc/books/,,3.80
+P2,jpsc book list,170,23,Commercial,en,seasonal,jpsc,Exam info,books,/jpsc/books/,,3.80
+P2,jpsc mains book,110,24,Navigational,en,seasonal,jpsc,Exam info,books,/jpsc/books/,,2.85
+P1,jpsc pre cut off,480,17,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,jpsc prelims cut off 2020,320,13,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,jpsc expected cutoff,260,15,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,jpsc previous year cut off prelims,170,19,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,6th jpsc prelims cut off marks,110,20,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,jpsc mains cut off,110,19,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off prelims 2021,720,27,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off,480,29,Commercial + Transactional,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off prelims 2016,390,23,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off marks 2021 prelims,320,28,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off marks 2021,260,23,Commercial + Transactional,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc 2016 prelims cut off,140,27,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P3,jpsc cut off 2021,210,30,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,age limit for jpsc,1900,17,Commercial,en,steady,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P1,jpsc age limit for st,110,14,Commercial,en,spiky,jpsc,Exam info,eligibility,/jpsc/eligibility/,spiky demand (event-driven),0
+P2,jpsc age limit,1900,28,Commercial,en,steady,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P2,jpsc age limit for general,480,27,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P2,jpsc eligibility,390,27,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P2,jpsc age limit for obc,210,25,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P2,jpsc eligibility criteria,210,22,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P3,jpsc qualification,210,30,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P1,jpsc exam pattern,1000,17,Commercial,en,seasonal,jpsc,Exam info,exam-pattern,/jpsc/exam-pattern/,,0
+P2,jpsc form fee,110,25,Commercial,en,spiky,jpsc,Exam info,how-to-apply,/jpsc/how-to-apply/,spiky demand (event-driven),0
+P1,jpsc notes,210,17,Commercial,en,seasonal,jpsc,Exam info,notes,/jpsc/notes/,,5.69
+P1,jpsc notes pdf in hindi,210,10,Commercial,hi (Roman),seasonal,jpsc,Exam info,notes,/jpsc/notes/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page,0
+P1,jpsc mains notes,110,17,Commercial,en,seasonal,jpsc,Exam info,notes,/jpsc/notes/,,0
+P1,jpsc coaching in ranchi,480,19,Navigational,en,steady,jpsc,Exam info,preparation,/jpsc/preparation/,"be honest: free self-study programme, not video coaching",16.14
+P1,jpsc online coaching,170,20,Commercial,en,seasonal,jpsc,Exam info,preparation,/jpsc/preparation/,"be honest: free self-study programme, not video coaching",14.24
+P1,jpsc course,140,12,Commercial,en,seasonal,jpsc,Exam info,preparation,/jpsc/preparation/,,10.44
+P1,best jpsc coaching in ranchi,110,12,Navigational,en,steady,jpsc,Exam info,preparation,/jpsc/preparation/,"be honest: free self-study programme, not video coaching",5.70
+P1,jpsc coaching,110,13,Navigational,en,steady,jpsc,Exam info,preparation,/jpsc/preparation/,"be honest: free self-study programme, not video coaching",19.93
+P2,jpsc ki taiyari kaise karen,110,26,Commercial,hi (Roman),steady,jpsc,Exam info,preparation,/jpsc/preparation/,Hindi query → needs Hindi version of the page,0
+P1,deputy collector salary in jharkhand,210,19,Commercial + Navigational,en,steady,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P1,jas full form in jharkhand,140,17,Commercial,en,seasonal,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P2,jpsc posts list,720,26,Commercial,en,steady,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P2,jpsc posts,590,29,Commercial,en,seasonal,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P2,jpsc salary,390,25,Commercial,en,steady,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P1,jpsc syllabus in hindi,1300,16,Commercial,hi (Roman),seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,Hindi query → needs Hindi version of the page,0
+P1,jpsc syllabus pdf in hindi download,590,18,Commercial,hi (Roman),spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P1,jpsc mains syllabus in hindi pdf,260,16,Commercial,hi (Roman),steady,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page,0
+P1,jpsc mains syllabus pdf,210,20,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version,0
+P1,jpsc syllabus pdf in hindi,210,14,Commercial,hi (Roman),seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page,0
+P2,jpsc syllabus pdf,2400,25,Commercial + Transactional,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; spiky demand (event-driven),0
+P2,jpsc syllabus 2026,1900,26,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0
+P2,jpsc mains syllabus,1600,22,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0
+P2,jpsc ka syllabus,480,28,Commercial,hi (Roman),seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,Hindi query → needs Hindi version of the page,0
+P2,jpsc pt syllabus,480,24,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0
+P2,jpsc syllabus in hindi pdf,480,21,Commercial,hi (Roman),seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page,0
+P2,jharkhand pcs syllabus,320,22,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0
+P2,jharkhand public service commission syllabus,320,25,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0
+P2,jpsc civil services syllabus,260,28,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0
+P2,jpsc pre syllabus,260,23,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0
+P2,jpsc exam syllabus,210,29,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0
+P2,jpsc syllabus for prelims,210,26,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),43.66
+P2,jpsc syllabus book,170,23,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,1.90
+P3,jpsc syllabus,9900,30,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0.95
+P3,jpsc prelims syllabus,590,30,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0.95
+P3,jpsc paper 1 syllabus,170,30,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),35.12
+P3,jpsc syllabus pdf download,140,30,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version,0
+P2,jpsc topper,110,29,Commercial,en,steady,jpsc,Exam info,toppers,/jpsc/toppers/,,0

@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { useExam } from '../../mobile/context/ExamContext';
 import { AVAILABLE_EXAMS } from '../../mobile/types/exam';
 import { Button } from '@/components/ui/button';
@@ -121,13 +121,13 @@ function AllExamsInner() {
           disabled
           className="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-3)] cursor-not-allowed opacity-75"
         >
-          Banking <span className="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-slate-200 dark:bg-slate-700">Soon</span>
+          Banking <span className="ml-1 px-1.5 py-0.5 rounded text-xs bg-slate-200 dark:bg-slate-700">Soon</span>
         </button>
         <button
           disabled
           className="px-4 py-2 rounded-full text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-3)] cursor-not-allowed opacity-75"
         >
-          Railways <span className="ml-1 px-1.5 py-0.5 rounded text-[10px] bg-slate-200 dark:bg-slate-700">Soon</span>
+          Railways <span className="ml-1 px-1.5 py-0.5 rounded text-xs bg-slate-200 dark:bg-slate-700">Soon</span>
         </button>
       </div>
 
@@ -161,19 +161,19 @@ function AllExamsInner() {
                         {exam.name}
                       </h3>
                       {isActive && (
-                        <Badge variant="brand" className="text-[11px]">
+                        <Badge variant="brand" className="text-xs">
                           <Check className="mr-1 size-3" /> Active
                         </Badge>
                       )}
                     </div>
-                    <p className="text-xs text-[var(--text-3)] font-medium mt-0.5">
+                    <p className="text-sm text-[var(--text-3)] font-medium mt-0.5">
                       {exam.tagline} • {meta?.questionCountText}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <p className="mt-4 text-xs text-[var(--text-2)] leading-relaxed">
+              <p className="mt-4 text-sm text-[var(--text-2)] leading-relaxed">
                 {exam.description}
               </p>
 
@@ -182,12 +182,12 @@ function AllExamsInner() {
                 {meta?.stages.map((stg) => (
                   <span
                     key={stg}
-                    className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--border)]"
+                    className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--border)]"
                   >
                     {stg}
                   </span>
                 ))}
-                <span className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
                   Full Mock Paper Available
                 </span>
               </div>
@@ -210,7 +210,7 @@ function AllExamsInner() {
                   <Button
                     size="sm"
                     onClick={() => handleSelectExam(exam.slug, exam.name)}
-                    className="gap-1.5 shadow-[var(--sh-green)]"
+                    className="gap-1.5 shadow-[var(--sh-cta)]"
                   >
                     <Sparkles className="size-3.5" />
                     Choose as my exam
@@ -237,18 +237,18 @@ function AllExamsInner() {
                     <h3 className="font-display text-lg font-bold text-[var(--text)]">
                       {cs.name}
                     </h3>
-                    <Badge variant="neutral" className="text-[11px]">
+                    <Badge variant="neutral" className="text-xs">
                       Coming soon
                     </Badge>
                   </div>
-                  <p className="text-xs text-[var(--text-3)] font-medium mt-0.5">
+                  <p className="text-sm text-[var(--text-3)] font-medium mt-0.5">
                     Question bank in preparation
                   </p>
                 </div>
               </div>
             </div>
 
-            <p className="mt-4 text-xs text-[var(--text-3)] leading-relaxed">
+            <p className="mt-4 text-sm text-[var(--text-3)] leading-relaxed">
               {cs.description}
             </p>
 
@@ -256,7 +256,7 @@ function AllExamsInner() {
               {cs.stages.map((stg) => (
                 <span
                   key={stg}
-                  className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-[var(--text-3)]"
+                  className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-[var(--text-3)]"
                 >
                   {stg}
                 </span>

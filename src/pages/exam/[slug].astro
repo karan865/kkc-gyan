@@ -1,5 +1,6 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { titleWithBrand } from '../../site/lib/brand';
 import { AVAILABLE_EXAMS } from '../../mobile/types/exam';
 import { Breadcrumb } from '../../site/components/Breadcrumb';
 import { AnchorTabs } from '../../site/sections/AnchorTabs';
@@ -8,6 +9,7 @@ import { ExamHeaderIsland } from '../../site/components/ExamHeaderIsland';
 import { ExamProgressIsland } from '../../site/components/ExamProgressIsland';
 import { ExamRightRail } from '../../site/components/ExamRightRail';
 import { TestRow } from '../../site/components/TestRow';
+import { getExamSyllabus, getExamQuestionTotal } from '../../site/lib/siteData';
 import {
   ChartColumn,
   ChevronRight,
@@ -32,7 +34,7 @@ const sscFacts = [
   { label: 'Time', value: '60 minutes — 15 minutes per section, sections in fixed order' },
   { label: 'Marking', value: '+2 for correct · −0.50 for wrong · 0 for unanswered' },
   { label: 'Language', value: 'English and Hindi (switch any time)' },
-  { label: 'Questions available', value: '1,974 (Quant 424 · Reasoning 435 · English 445 · GA 405 · Tier-2 Maths 265)' },
+  { label: 'Questions available', value: '' },
 ];
 
 const jpscFacts = [
@@ -41,10 +43,23 @@ const jpscFacts = [
   { label: 'Time', value: '120 minutes per paper (2 hours continuous single timer)' },
   { label: 'Marking', value: '+2 for correct · No negative marking' },
   { label: 'Language', value: 'English and Hindi (switch any time)' },
-  { label: 'Questions available', value: '2,594 (Paper I: 1,394 · Paper II: 1,200)' },
+  { label: 'Questions available', value: '' },
 ];
 
-const facts = isSsc ? sscFacts : jpscFacts;
+const syllabus = getExamSyllabus(exam.slug);
+const examQuestions = getExamQuestionTotal(exam.slug);
+const moduleCount = syllabus.reduce((n, st) => n + st.subjectCount, 0);
+const qFmt = examQuestions.toLocaleString('en-IN');
+const qBySubject = syllabus
+  .flatMap((st) => st.papers.flatMap((p) => p.subjects))
+  .filter((x) => x.questions > 0);
+const papersWithQs = syllabus.flatMap((st) => st.papers).filter((p) => p.questions > 0);
+const availability = isSsc
+  ? `${qFmt} (${qBySubject.map((x) => `${x.name.includes(' (Tier 2)') ? `Tier-2 ${x.name.replace(' (Tier 2)', '')}` : x.name} ${x.questions}`).join(' · ')})`
+  : `${qFmt} (${papersWithQs.map((p) => `${p.name}: ${p.questions.toLocaleString('en-IN')}`).join(' · ')})`;
+const facts = (isSsc ? sscFacts : jpscFacts).map((f) =>
+  f.label === 'Questions available' ? { ...f, value: availability } : f
+);
 const defaultPaperSlug = isSsc ? 'tier-1' : 'paper-1';
 
 const navTabs = [
@@ -56,13 +71,13 @@ const navTabs = [
 ---
 
 <SiteLayout
-  title={`${exam.name} — Syllabus, Practice & Mock Tests | SSC CGL Practice`}
+  title={titleWithBrand(`${exam.name} — Syllabus, Practice & Mock Tests`)}
   description={`Complete preparation for ${exam.name}: ${exam.tagline}. Full syllabus, topic practice, and real-exam mock tests.`}
   activePage="exams"
   preloadHierarchy={true}
 >
   {/* 1. EXAM HEADER BAND */}
-  <section class="border-b border-[var(--border)] bg-gradient-to-r from-blue-50/60 via-cyan-50/40 to-white dark:from-[#0d1627] dark:via-[var(--bg)] dark:to-[var(--bg)] pt-6 pb-8">
+  <section class="exam-band border-b border-[var(--border)] pt-6 pb-8">
     <div class="container">
       <Breadcrumb
         items={[
@@ -83,8 +98,8 @@ const navTabs = [
           </h1>
           <p class="mt-1 text-xs sm:text-sm text-[var(--text-2)] font-medium">
             {isSsc
-              ? 'Staff Selection Commission · Tier I & II · 1,974 bilingual questions · 1 full mock paper'
-              : 'Jharkhand Public Service Commission · Prelims I & II · 2,594 bilingual questions · 2 full mock papers'}
+              ? `Staff Selection Commission · Tier I & II · ${qFmt} bilingual questions · 1 full mock paper`
+              : `Jharkhand Public Service Commission · Prelims I & II · ${qFmt} bilingual questions · 2 full mock papers`}
           </p>
           <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
             <span class="px-2.5 py-0.5 rounded-full font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300">
@@ -98,21 +113,22 @@ const navTabs = [
             </span>
           </div>
         </div>
-      </div>
 
-      <div class="mt-6 pt-5 border-t border-[var(--border)]/70">
-        <ExamHeaderIsland
-          client:only="react"
-          examSlug={exam.slug}
-          name={exam.name}
-          defaultPaperSlug={defaultPaperSlug}
-        />
+        {/* CTA column (reserved size avoids layout shift while the island loads) */}
+        <div class="w-full md:w-[230px] md:min-h-[140px] shrink-0">
+          <ExamHeaderIsland
+            client:only="react"
+            examSlug={exam.slug}
+            name={exam.name}
+            defaultPaperSlug={defaultPaperSlug}
+          />
+        </div>
       </div>
     </div>
   </section>
 
   {/* 2. STICKY ANCHOR TABS */}
-  <AnchorTabs client:load tabs={navTabs} activeId="overview" />
+  <AnchorTabs client:load tabs={navTabs} activeId="overview" switchHref="/exams" />
 
   {/* 3. MAIN CONTENT WITH STICKY RIGHT RAIL */}
   <main id="main-content" class="container py-10">
@@ -146,8 +162,8 @@ const navTabs = [
               <b class="text-xs font-bold text-[var(--text)] group-hover:text-[var(--brand)] transition-colors block">
                 Syllabus
               </b>
-              <span class="text-[11px] text-[var(--text-3)] font-medium">
-                {isSsc ? '9 modules' : '10 modules'}
+              <span class="text-xs text-[var(--text-3)] font-medium">
+                {moduleCount} modules
               </span>
             </a>
 
@@ -161,7 +177,7 @@ const navTabs = [
               <b class="text-xs font-bold text-[var(--text)] group-hover:text-rose-600 transition-colors block">
                 Mock test
               </b>
-              <span class="text-[11px] text-[var(--text-3)] font-medium">
+              <span class="text-xs text-[var(--text-3)] font-medium">
                 {isSsc ? 'Tier-I full paper' : 'Paper I & II'}
               </span>
             </a>
@@ -176,7 +192,7 @@ const navTabs = [
               <b class="text-xs font-bold text-[var(--text)] group-hover:text-amber-600 transition-colors block">
                 Revision
               </b>
-              <span class="text-[11px] text-[var(--text-3)] font-medium">
+              <span class="text-xs text-[var(--text-3)] font-medium">
                 Spaced queue
               </span>
             </a>
@@ -191,7 +207,7 @@ const navTabs = [
               <b class="text-xs font-bold text-[var(--text)] group-hover:text-emerald-600 transition-colors block">
                 Analytics
               </b>
-              <span class="text-[11px] text-[var(--text-3)] font-medium">
+              <span class="text-xs text-[var(--text-3)] font-medium">
                 Topic mastery
               </span>
             </a>
@@ -200,7 +216,7 @@ const navTabs = [
 
         {/* SECTION 2: SYLLABUS & PRACTICE */}
         <section id="syllabus" class="scroll-mt-32 space-y-6">
-          <div>
+          <div class="section-head">
             <h2 class="font-display text-2xl font-bold tracking-tight text-[var(--text)]">
               Syllabus &amp; practice
             </h2>
@@ -209,292 +225,121 @@ const navTabs = [
             </p>
           </div>
 
-          {isSsc ? (
-            <div class="space-y-6">
-              {/* Group 1: Tier 1 Prelims */}
-              <div class="space-y-3">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                    🏆 TIER 1 • PRELIMS
-                  </span>
-                  <span class="text-xs text-[var(--text-3)] font-medium">
-                    Quant, Reasoning, English &amp; GA · 100 Qs · 200 marks
-                  </span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <a
-                    href="/topics?examSlug=ssc-cgl&subjectId=quantitative-aptitude"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-xl shadow-xs">📐</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-[var(--brand)] transition-colors">
-                          Quantitative Aptitude
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
-                          424 Qs · 18 topics
-                        </p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-[var(--brand)] group-hover:translate-x-0.5 transition-all" />
-                  </a>
-
-                  <a
-                    href="/topics?examSlug=ssc-cgl&subjectId=general-intelligence-and-reasoning"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-purple-50 text-xl shadow-xs">🧠</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-purple-600 transition-colors">
-                          General Intelligence &amp; Reasoning
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
-                          435 Qs · 16 topics
-                        </p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-purple-600 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-
-                  <a
-                    href="/topics?examSlug=ssc-cgl&subjectId=english-comprehension"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-emerald-50 text-xl shadow-xs">📖</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-emerald-600 transition-colors">
-                          English Comprehension
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
-                          445 Qs · 14 topics
-                        </p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-
-                  <a
-                    href="/topics?examSlug=ssc-cgl&subjectId=general-awareness"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-amber-50 text-xl shadow-xs">🌍</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-amber-600 transition-colors">
-                          General Awareness
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
-                          405 Qs · 12 topics
-                        </p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-                </div>
-              </div>
-
-              {/* Group 2: Tier 2 Mains */}
-              <div class="space-y-3 pt-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-purple-50 text-purple-800 dark:bg-purple-950/50 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
-                    🎯 TIER 2 • MAINS
-                  </span>
-                  <span class="text-xs text-[var(--text-3)] font-medium">
-                    Paper I modules
-                  </span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <a
-                    href="/topics?examSlug=ssc-cgl&subjectId=mathematical-abilities"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-xl shadow-xs">📐</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-[var(--brand)] transition-colors">
-                          Mathematical Abilities
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
-                          265 Qs · 9 topics
-                        </p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-[var(--brand)] group-hover:translate-x-0.5 transition-all" />
-                  </a>
-
-                  <div class="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]/60 p-4 opacity-70">
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-slate-100 dark:bg-slate-800 text-xl">🧠</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)]">Reasoning &amp; Intelligence</h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">Questions coming soon</p>
-                      </div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-slate-200 dark:bg-slate-700 text-[var(--text-3)]">Soon</span>
-                  </div>
-
-                  <div class="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]/60 p-4 opacity-70">
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-slate-100 dark:bg-slate-800 text-xl">📖</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)]">English Language</h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">Questions coming soon</p>
-                      </div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-slate-200 dark:bg-slate-700 text-[var(--text-3)]">Soon</span>
-                  </div>
-
-                  <div class="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]/60 p-4 opacity-70">
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-slate-100 dark:bg-slate-800 text-xl">💻</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)]">Computer Knowledge</h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">Questions coming soon</p>
-                      </div>
-                    </div>
-                    <span class="px-2 py-0.5 rounded text-[10.5px] font-semibold bg-slate-200 dark:bg-slate-700 text-[var(--text-3)]">Soon</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <div class="space-y-6">
-              {/* JPSC Paper 1 */}
-              <div class="space-y-3">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-blue-50 text-blue-800 dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-                    🏛️ PRELIMS • PAPER I
-                  </span>
-                  <span class="text-xs text-[var(--text-3)] font-medium">
-                    General Studies I · 1,394 questions across 8 subjects
-                  </span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <a
-                    href="/topics?examSlug=jpsc&subjectId=history-of-india"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-amber-50 text-xl shadow-xs">📜</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-amber-600 transition-colors">
-                          History of India
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">Ancient, Medieval, Modern</p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-
-                  <a
-                    href="/topics?examSlug=jpsc&subjectId=geography-of-india"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-emerald-50 text-xl shadow-xs">🌏</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-emerald-600 transition-colors">
-                          Geography of India
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">General, Physical, Economic</p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-
-                  <a
-                    href="/topics?examSlug=jpsc&subjectId=indian-polity-and-governance"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-blue-50 text-xl shadow-xs">⚖️</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-blue-600 transition-colors">
-                          Indian Polity &amp; Governance
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">Constitution, Panchayati Raj</p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-
-                  <a
-                    href="/topics?examSlug=jpsc&subjectId=economic-and-sustainable-development"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-purple-50 text-xl shadow-xs">📈</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-purple-600 transition-colors">
-                          Economic &amp; Sustainable Dev
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">Basic features, Reforms</p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-purple-600 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-                </div>
-              </div>
-
-              {/* JPSC Paper 2 */}
-              <div class="space-y-3 pt-2">
-                <div class="flex items-center gap-2">
-                  <span class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-50 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                    🌳 PRELIMS • PAPER II
-                  </span>
-                  <span class="text-xs text-[var(--text-3)] font-medium">
-                    Jharkhand Specific · 1,200 questions
-                  </span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <a
-                    href="/topics?examSlug=jpsc&subjectId=jharkhand-history-and-movement"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-emerald-50 text-xl shadow-xs">🏹</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-emerald-600 transition-colors">
-                          Jharkhand History &amp; Movement
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">Tribal rebellions, State formation</p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-emerald-600 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-
-                  <a
-                    href="/topics?examSlug=jpsc&subjectId=jharkhand-land-laws-and-geography"
-                    class="group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 shadow-[var(--sh-card)] transition-all hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)]"
-                  >
-                    <div class="flex items-center gap-3">
-                      <span class="grid size-11 place-items-center rounded-xl bg-amber-50 text-xl shadow-xs">🗺️</span>
-                      <div>
-                        <h4 class="font-display text-sm font-bold text-[var(--text)] group-hover:text-amber-600 transition-colors">
-                          Land Laws (CNT/SPT) &amp; Geography
-                        </h4>
-                        <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">CNT Act, SPT Act, Minerals</p>
-                      </div>
-                    </div>
-                    <ChevronRight className="size-4 text-[var(--text-3)] group-hover:text-amber-600 group-hover:translate-x-0.5 transition-all" />
-                  </a>
-                </div>
-              </div>
+          {/* Stage filter pills */}
+          {syllabus.length > 1 && (
+            <div class="flex flex-wrap gap-2" data-stage-pills>
+              <button type="button" class="stage-pill pill on" data-stage="all">
+                All · {syllabus.reduce((n, st) => n + st.subjectCount, 0)}
+              </button>
+              {syllabus.map((st, i) => (
+                <button type="button" class="stage-pill pill" data-stage={st.slug}>
+                  {i === 0 ? exam.icon : '🎯'} {st.name} · {st.subjectCount}
+                </button>
+              ))}
             </div>
           )}
+
+          <div class="space-y-7">
+            {syllabus.map((st, i) => (
+              <div class="space-y-3" data-stage-group={st.slug}>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span
+                    class={`px-2.5 py-1 rounded-md text-xs font-bold uppercase border ${
+                      i === 0
+                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800'
+                        : 'bg-violet-50 text-violet-800 border-violet-200 dark:bg-violet-950/50 dark:text-violet-300 dark:border-violet-800'
+                    }`}
+                  >
+                    {i === 0 ? exam.icon : '🎯'} {st.name}
+                  </span>
+                  <span class="text-xs text-[var(--text-3)] font-medium">
+                    {st.questions > 0
+                      ? `${st.questions.toLocaleString('en-IN')} questions · ${st.subjectCount} modules`
+                      : `${st.subjectCount} modules · questions coming soon`}
+                  </span>
+                </div>
+
+                {st.questions === 0 ? (
+                  <p class="rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]/60 p-4 text-xs text-[var(--text-3)]">
+                    {st.papers.map((p) => p.name).join(' · ')} — practice questions for this stage are being added.
+                  </p>
+                ) : (
+                  st.papers.map((p) => (
+                    <div class="space-y-2.5">
+                      {st.papers.length > 1 && (
+                        <div class="text-xs font-bold uppercase tracking-wider text-[var(--text-3)]">{p.name}</div>
+                      )}
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        {p.subjects.map((s) =>
+                          s.questions > 0 ? (
+                            <a
+                              href={s.href}
+                              style={`--c:${s.meta.color}`}
+                              class="exam-subject group flex items-center justify-between gap-3 rounded-2xl border border-[var(--border)] p-4 shadow-[var(--sh-card)]"
+                            >
+                              <div class="flex items-center gap-3 min-w-0">
+                                <span
+                                  class="tile grid size-11 shrink-0 place-items-center rounded-xl text-xl shadow-xs"
+                                  style={`background:${s.meta.bgLight}`}
+                                >
+                                  {s.meta.icon}
+                                </span>
+                                <div class="min-w-0">
+                                  <h4 class="font-display text-sm font-bold text-[var(--text)] truncate">{s.name}</h4>
+                                  <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">
+                                    {s.questions} Qs · {s.topics} {s.topics === 1 ? 'topic' : 'topics'}
+                                  </p>
+                                </div>
+                              </div>
+                              <ChevronRight className="chev size-4 shrink-0 text-[var(--text-3)]" />
+                            </a>
+                          ) : (
+                            <div class="flex items-center justify-between gap-3 rounded-2xl border border-dashed border-[var(--border)] bg-[var(--surface)]/60 p-4 opacity-70">
+                              <div class="flex items-center gap-3 min-w-0">
+                                <span
+                                  class="grid size-11 shrink-0 place-items-center rounded-xl text-xl"
+                                  style={`background:${s.meta.bgLight}`}
+                                >
+                                  {s.meta.icon}
+                                </span>
+                                <div class="min-w-0">
+                                  <h4 class="font-display text-sm font-bold text-[var(--text)] truncate">{s.name}</h4>
+                                  <p class="text-xs text-[var(--text-3)] font-medium mt-0.5">Questions coming soon</p>
+                                </div>
+                              </div>
+                              <span class="shrink-0 px-2 py-0.5 rounded text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-3)]">
+                                Soon
+                              </span>
+                            </div>
+                          )
+                        )}
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
+            ))}
+          </div>
+
+          <script>
+            document.querySelectorAll<HTMLElement>('[data-stage-pills]').forEach((bar) => {
+              bar.addEventListener('click', (e) => {
+                const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('button[data-stage]');
+                if (!btn) return;
+                const stage = btn.dataset.stage;
+                bar.querySelectorAll('button').forEach((b) => b.classList.toggle('on', b === btn));
+                document.querySelectorAll<HTMLElement>('[data-stage-group]').forEach((g) => {
+                  g.hidden = stage !== 'all' && g.dataset.stageGroup !== stage;
+                });
+              });
+            });
+          </script>
         </section>
 
         {/* SECTION 3: MOCK TESTS */}
         <section id="mocks" class="scroll-mt-32 space-y-5">
           <div class="flex items-center justify-between">
-            <div>
+            <div class="section-head">
               <h2 class="font-display text-2xl font-bold tracking-tight text-[var(--text)]">
                 Mock tests
               </h2>
@@ -521,6 +366,7 @@ const navTabs = [
               <>
                 <TestRow
                   examLogo="🏛️"
+                  accentBorderColor="#059669"
                   examBgLight="#ecfdf5"
                   title="JPSC Prelims Paper I — General Studies"
                   meta="100 Questions · 200 Marks · 120 Minutes · English, Hindi"
@@ -529,6 +375,7 @@ const navTabs = [
                 />
                 <TestRow
                   examLogo="🌳"
+                  accentBorderColor="#7c3aed"
                   examBgLight="#f5f3ff"
                   title="JPSC Prelims Paper II — Jharkhand Special"
                   meta="100 Questions · 200 Marks · 120 Minutes · English, Hindi"

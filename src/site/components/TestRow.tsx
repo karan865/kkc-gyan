@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
@@ -44,7 +44,7 @@ export function TestRow({
   return (
     <div
       style={{ borderLeftColor: accentBorderColor }}
-      className={`test-row flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-[16px] border border-l-4 border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)] ${className}`}
+      className={`test-row flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-[16px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[var(--sh-card-hover)] ${className}`}
     >
       <div className="flex items-start gap-4">
         <span
@@ -58,22 +58,22 @@ export function TestRow({
             <Badge variant="free">FREE</Badge>
             {isYourExam && <Badge variant="brand">Your Exam</Badge>}
             {badges.map((b, i) => (
-              <Badge key={i} variant={b.variant || 'neutral'} className="text-[11px]">
+              <Badge key={i} variant={b.variant || 'neutral'} className="text-xs">
                 {b.text}
               </Badge>
             ))}
           </div>
 
           <h3 className="font-display text-base font-bold text-[var(--text)]">{title}</h3>
-          <p className="mt-0.5 text-xs text-[var(--text-3)]">{meta}</p>
-          {note && <p className="mt-1 text-xs text-amber-600 dark:text-amber-400 font-medium">{note}</p>}
+          <p className="mt-0.5 text-sm text-[var(--text-3)]">{meta}</p>
+          {note && <p className="mt-1 text-sm text-amber-600 dark:text-amber-400 font-medium">{note}</p>}
         </div>
       </div>
 
       <div className="flex items-center justify-between md:justify-end gap-4 shrink-0 border-t md:border-t-0 border-[var(--border)] pt-3 md:pt-0">
         {lastScore && (
           <div className="text-right">
-            <span className="text-[11px] uppercase tracking-wider text-[var(--text-3)] block font-semibold">
+            <span className="text-xs uppercase tracking-wider text-[var(--text-3)] block font-semibold">
               Last Score
             </span>
             <span className="font-display text-sm font-bold text-[var(--text)]">{lastScore}</span>

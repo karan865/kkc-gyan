@@ -49,11 +49,26 @@ export function PaletteButton({
     ? 'ring-2 ring-amber-500 ring-offset-2 ring-offset-[var(--surface)] font-extrabold z-10 scale-105'
     : 'hover:opacity-90';
 
+  // Without onClick it is a legend/summary chip, not a control
+  if (!onClick) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`grid shrink-0 place-items-center font-bold tabular-nums select-none ${sizeClasses} ${statusClasses} ${className}`}
+      >
+        {number}
+      </span>
+    );
+  }
+
   return (
     <button
       type="button"
       onClick={onClick}
-      className={`grid place-items-center font-bold tabular-nums transition-transform cursor-pointer select-none ${sizeClasses} ${statusClasses} ${currentRing} ${className}`}
+      data-current={isCurrent ? 'true' : undefined}
+      aria-current={isCurrent ? 'true' : undefined}
+      aria-label={`Question ${number}, ${formatStatus(status)}`}
+      className={`grid place-items-center font-bold tabular-nums transition-transform cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand)] ${sizeClasses} ${statusClasses} ${currentRing} ${className}`}
       title={`Q${number} · ${formatStatus(status)}`}
     >
       {number}

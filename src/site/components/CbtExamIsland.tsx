@@ -4,9 +4,29 @@ import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
 import { mockTestApi } from '../../mobile/services/api/mockTestApi';
 import { getStartResponse } from '../../engine/mock';
-import { getMockSessions, setMockSessions } from '../../engine/storage';
+import { getMockSessions } from '../../engine/storage';
+import { getTopicBySlug } from '../../engine/data';
+import { useSitePrefs } from '../providers/PrefsProvider';
+import { getPaperConfig } from '../lib/paperConfig';
+
+/** Dev-only: shorten every SSC section to N seconds (`localStorage.debug_mock_section_sec`), ported from phase 1. */
+function getDebugSectionMs(): number {
+  if (!import.meta.env.DEV || typeof window === 'undefined') return 0;
+  try {
+    const raw = Number(window.localStorage.getItem('debug_mock_section_sec') || '0');
+    return Number.isFinite(raw) && raw > 0 ? raw * 1000 : 0;
+  } catch {
+    return 0;
+  }
+}
+
+/** 0.5 → "0.50", 2 → "2.00", 0.25 → "0.25" */
+function fmtMarks(n: number): string {
+  return Number(n || 0).toFixed(2);
+}
 import { PaletteButton } from './PaletteButton';
-import { getQuestionStatus, type QuestionStatus } from './examStatus';
+import { LogoMark } from './LogoMark';
+import { getQuestionStatus } from './examStatus';
 import { RichText } from './RichText';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -89,6 +109,14 @@ function CbtExamInner() {
   // Mobile Bottom Sheet Palette
   const [showMobilePalette, setShowMobilePalette] = React.useState(false);
 
+  // Mock number (completed attempts of this paper + 1), multi-tab lock, JPSC palette filter
+  const [mockNumber, setMockNumber] = React.useState(1);
+  const [readOnly, setReadOnly] = React.useState(false);
+  const [paletteFilter, setPaletteFilter] = React.useState<'subject' | 'all'>('subject');
+  const [timerAnnouncement, setTimerAnnouncement] = React.useState('');
+  const { prefs } = useSitePrefs();
+  const paletteRef = React.useRef<HTMLDivElement | null>(null);
+
   const sessionId = React.useMemo(() => {
     if (typeof window === 'undefined') return '';
     return new URLSearchParams(window.location.search).get('session') || '';
@@ -145,23 +173,43 @@ function CbtExamInner() {
         } catch {}
         setSaveMode(mode);
 
-        // Mark first question visited
-        const firstQId = res.startData.questions[0]?._id;
-        if (firstQId) visited[firstQId] = true;
-        setVisitedIds(visited);
-
-        // Restore cursor
-        let cursorIdx = 0;
+        // Restore cursor (only if it points into the section that is open now)
+        const allQs = res.startData.questions;
+        const curSec = res.session.currentSectionIndex ?? 0;
+        const inOpenPart = (idx: number) =>
+          res.session.isContinuous || allQs[idx]?.sectionIndex === curSec;
+        let cursorIdx = Math.max(
+          0,
+          res.session.isContinuous ? 0 : allQs.findIndex((q) => q.sectionIndex === curSec)
+        );
         try {
           const savedCursor = localStorage.getItem(`mock:cursor:${sessionId}`);
           if (savedCursor) {
             const parsed = parseInt(savedCursor, 10);
-            if (!isNaN(parsed) && parsed >= 0 && parsed < res.startData.questions.length) {
+            if (!isNaN(parsed) && parsed >= 0 && parsed < allQs.length && inOpenPart(parsed)) {
               cursorIdx = parsed;
-              const curQ = res.startData.questions[parsed];
-              if (curQ) visited[curQ._id] = true;
             }
           }
+        } catch {}
+
+        // The question on screen is always visited
+        const shownId = allQs[cursorIdx]?._id;
+        if (shownId) visited[shownId] = true;
+        setVisitedIds(visited);
+        try {
+          localStorage.setItem(`mock:visited:${sessionId}`, JSON.stringify(visited));
+        } catch {}
+
+        // Mock number = completed attempts of this paper + 1
+        try {
+          const all = await getMockSessions();
+          const done = Object.values(all).filter(
+            (s) =>
+              s.examSlug === res.session.examSlug &&
+              s.paperSlug === res.session.paperSlug &&
+              s.status === 'COMPLETED'
+          ).length;
+          setMockNumber(done + 1);
         } catch {}
 
         setCurrentQuestionIndex(cursorIdx);
@@ -207,17 +255,18 @@ function CbtExamInner() {
     document.addEventListener('fullscreenchange', handleFullscreenChange);
 
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
-      if (session && session.status === 'IN_PROGRESS') {
+      if (guardActiveRef.current) {
         e.preventDefault();
         e.returnValue = '';
       }
     };
     window.addEventListener('beforeunload', handleBeforeUnload);
 
-    // Popstate back-button guard
-    window.history.pushState(null, '', window.location.href);
+    // Popstate back-button guard: push one state on mount, re-push when the user stays
+    window.history.pushState({ cbtGuard: true }, '', window.location.href);
     const handlePopState = () => {
-      window.history.pushState(null, '', window.location.href);
+      if (!guardActiveRef.current) return;
+      window.history.pushState({ cbtGuard: true }, '', window.location.href);
       setShowLeaveModal(true);
     };
     window.addEventListener('popstate', handlePopState);
@@ -227,7 +276,40 @@ function CbtExamInner() {
       window.removeEventListener('beforeunload', handleBeforeUnload);
       window.removeEventListener('popstate', handlePopState);
     };
+  }, []);
+
+  // Guards are active only while the session is in progress (turned off on submit / leave)
+  const guardActiveRef = React.useRef(false);
+  React.useEffect(() => {
+    guardActiveRef.current = session?.status === 'IN_PROGRESS';
   }, [session]);
+
+  // Multiple tabs (W4 §11): the tab that opens (or clicks "Use here") last owns the session
+  React.useEffect(() => {
+    if (!sessionId || typeof BroadcastChannel === 'undefined') return;
+    const tabId = Math.random().toString(36).slice(2);
+    const ch = new BroadcastChannel(`cbt:${sessionId}`);
+    ch.onmessage = (ev) => {
+      if (ev.data?.type === 'claim' && ev.data.tabId !== tabId) setReadOnly(true);
+    };
+    ch.postMessage({ type: 'claim', tabId });
+    claimRef.current = () => {
+      ch.postMessage({ type: 'claim', tabId });
+      setReadOnly(false);
+      // Another tab may have saved answers meanwhile: reload to pick them up
+      guardActiveRef.current = false;
+      window.location.reload();
+    };
+    return () => ch.close();
+  }, [sessionId]);
+  const claimRef = React.useRef<() => void>(() => {});
+
+  /** Navigate away without triggering the leave guard. */
+  const leaveTo = (url: string, replace = false) => {
+    guardActiveRef.current = false;
+    if (replace) window.location.replace(url);
+    else window.location.href = url;
+  };
 
   const questions = startData?.questions || [];
   const currentQ = questions[currentQuestionIndex];
@@ -249,7 +331,11 @@ function CbtExamInner() {
     }
 
     const expiresAtStr = isContinuous ? session.expiresAt : currentSection.expiresAt;
-    const expiresMs = expiresAtStr ? new Date(expiresAtStr).getTime() : nowMs + 60000;
+    let expiresMs = expiresAtStr ? new Date(expiresAtStr).getTime() : nowMs + 60000;
+    const debugMs = isContinuous ? 0 : getDebugSectionMs();
+    if (debugMs && currentSection.startedAt) {
+      expiresMs = Math.min(expiresMs, new Date(currentSection.startedAt).getTime() + debugMs);
+    }
     const diffSec = Math.max(0, Math.floor((expiresMs - nowMs) / 1000));
 
     const startedMs = new Date(session.startedAt).getTime();
@@ -265,6 +351,27 @@ function CbtExamInner() {
       totalElapsedStr,
     };
   }, [session, currentSection, isContinuous, nowMs]);
+
+  // Timer warnings at 5:00 and 1:00 (toast if the pref is on; aria-live only at thresholds)
+  const warnedRef = React.useRef<Record<string, boolean>>({});
+  React.useEffect(() => {
+    if (loading || !session || session.status !== 'IN_PROGRESS') return;
+    const scope = isContinuous ? 'paper' : `sec${currentSecIndex}`;
+    const where = isContinuous ? 'the test' : 'this section';
+    for (const [limit, label] of [
+      [300, '5 minutes'],
+      [60, '1 minute'],
+    ] as const) {
+      const key = `${scope}:${limit}`;
+      // Only fire when crossing the threshold (not when resuming far below it)
+      if (remainingSeconds > 0 && remainingSeconds <= limit && remainingSeconds > limit - 15 && !warnedRef.current[key]) {
+        warnedRef.current[key] = true;
+        const msg = `${label} left in ${where}`;
+        setTimerAnnouncement(msg);
+        if (prefs.examTimerWarnings) toast.warning(msg);
+      }
+    }
+  }, [remainingSeconds, loading, session, isContinuous, currentSecIndex, prefs.examTimerWarnings]);
 
   // Handle Section Expiry (Auto-advance)
   React.useEffect(() => {
@@ -283,7 +390,7 @@ function CbtExamInner() {
         // Final submit
         const summary = await mockTestApi.submitMockTest(session.sessionId);
         cleanupSessionStorage();
-        window.location.replace(`/mock/result?session=${session.sessionId}`);
+        leaveTo(`/mock/result?session=${session.sessionId}`, true);
       } else {
         // Advance section
         const res = await mockTestApi.advanceSection(session.sessionId, currentSecIndex);
@@ -342,6 +449,7 @@ function CbtExamInner() {
 
   // Option Click Handler
   const handleSelectOption = (choice: string) => {
+    if (readOnly) return;
     setDraftOption(choice);
 
     if (saveMode === 'auto' && currentQ) {
@@ -351,11 +459,13 @@ function CbtExamInner() {
     }
   };
 
+  /** Writes an answer to the engine. Returns false (and keeps the draft) if the write fails. */
   const saveAnswerInternal = async (
     qId: string,
     choice: string | null,
     isMarked: boolean
-  ) => {
+  ): Promise<boolean> => {
+    if (readOnly) return false;
     try {
       await mockTestApi.saveAnswer({
         sessionId,
@@ -368,147 +478,147 @@ function CbtExamInner() {
         ...prev,
         [qId]: { selectedAnswer: choice, isMarkedForReview: isMarked },
       }));
+      return true;
     } catch (err: any) {
-      toast.error('Could not record answer — try again');
+      toast.error('Could not save — try again');
+      return false;
     }
   };
 
-  // Actions
+  // Actions (W4 §8)
   const handleSaveAndNext = async () => {
-    if (!currentQ) return;
-    const finalAnswer = draftOption !== null ? draftOption : answers[currentQ._id]?.selectedAnswer ?? null;
-    await saveAnswerInternal(currentQ._id, finalAnswer, false);
-
-    // Advance to next question in section
+    if (!currentQ || readOnly) return;
+    const saved = answers[currentQ._id];
+    if (saveMode === 'strict') {
+      if (draftOption !== null) {
+        if (!(await saveAnswerInternal(currentQ._id, draftOption, false))) return;
+      } else if (saved?.selectedAnswer != null || saved?.isMarkedForReview) {
+        // No selection now: record "not answered" and drop the review flag
+        if (!(await saveAnswerInternal(currentQ._id, saved?.selectedAnswer ?? null, false))) return;
+      }
+      // Nothing selected and nothing saved → no write; the question becomes "not answered"
+    }
+    // Auto-save mode: the answer is already saved on click, Save & Next only moves
     moveToNextInSection();
   };
 
   const handleMarkForReviewAndNext = async () => {
-    if (!currentQ) return;
-    const finalAnswer = draftOption !== null ? draftOption : answers[currentQ._id]?.selectedAnswer ?? null;
-    await saveAnswerInternal(currentQ._id, finalAnswer, true);
-
+    if (!currentQ || readOnly) return;
+    const finalAnswer = draftOption ?? answers[currentQ._id]?.selectedAnswer ?? null;
+    if (!(await saveAnswerInternal(currentQ._id, finalAnswer, true))) return;
     moveToNextInSection();
   };
 
   const handleClearResponse = async () => {
-    if (!currentQ) return;
+    if (!currentQ || readOnly) return;
     setDraftOption(null);
-    const wasMarked = answers[currentQ._id]?.isMarkedForReview ?? false;
-    await saveAnswerInternal(currentQ._id, null, wasMarked);
+    const saved = answers[currentQ._id];
+    if (saved?.selectedAnswer != null) {
+      await saveAnswerInternal(currentQ._id, null, saved.isMarkedForReview ?? false);
+    }
   };
 
-  const moveToNextInSection = () => {
-    if (isContinuous) {
-      goToQuestion((currentQuestionIndex + 1) % questions.length);
-      return;
-    }
-
-    // In SSC: only loop within current section
-    const secQIndices = questions
+  /** Question indexes the user may move through: the open section (SSC) or the whole paper (JPSC). */
+  const navigableIndices = () =>
+    questions
       .map((q, idx) => ({ q, idx }))
-      .filter((item) => item.q.sectionIndex === currentSecIndex)
+      .filter((item) => isContinuous || item.q.sectionIndex === currentSecIndex)
       .map((item) => item.idx);
 
-    const currentPos = secQIndices.indexOf(currentQuestionIndex);
-    if (currentPos !== -1 && currentPos < secQIndices.length - 1) {
-      goToQuestion(secQIndices[currentPos + 1]);
-    } else if (secQIndices.length > 0) {
-      // Loop to first question of section
-      goToQuestion(secQIndices[0]);
-    }
+  const moveToNextInSection = () => {
+    const list = navigableIndices();
+    if (list.length === 0) return;
+    const pos = list.indexOf(currentQuestionIndex);
+    // After the last question, wrap to the first (SSC: of the same section; JPSC: Q1)
+    goToQuestion(pos !== -1 && pos < list.length - 1 ? list[pos + 1] : list[0]);
   };
 
   const moveToPrevInSection = () => {
-    if (isContinuous) {
-      goToQuestion((currentQuestionIndex - 1 + questions.length) % questions.length);
+    const list = navigableIndices();
+    if (list.length === 0) return;
+    const pos = list.indexOf(currentQuestionIndex);
+    goToQuestion(pos > 0 ? list[pos - 1] : list[list.length - 1]);
+  };
+
+  const focusPalette = () => {
+    const el = paletteRef.current?.querySelector<HTMLButtonElement>('button[data-current="true"]') ||
+      paletteRef.current?.querySelector<HTMLButtonElement>('button');
+    el?.focus();
+  };
+
+  // Keyboard Shortcuts (W4 §9). Options use 1–4 only, so C stays "Clear Response".
+  const anyDialogOpen =
+    showSubmitModal ||
+    showSectionSubmitModal ||
+    showInstructionsModal ||
+    showShortcutsModal ||
+    showQuestionPaperModal ||
+    showLeaveModal ||
+    showTimeOverModal ||
+    showMobilePalette ||
+    reportModalQ !== null ||
+    readOnly;
+
+  const keyHandlerRef = React.useRef<(e: KeyboardEvent) => void>(() => {});
+  keyHandlerRef.current = (e: KeyboardEvent) => {
+    if (anyDialogOpen) return;
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const target = e.target as HTMLElement | null;
+    if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) return;
+
+    const inPalette = Boolean(target && paletteRef.current?.contains(target));
+    const key = e.key.toUpperCase();
+
+    if (inPalette && e.key.startsWith('Arrow')) {
+      // Arrow keys move between palette buttons (5 columns)
+      const btns = Array.from(paletteRef.current!.querySelectorAll<HTMLButtonElement>('button'));
+      const i = btns.indexOf(target as HTMLButtonElement);
+      const step = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' ? -5 : 5;
+      const next = btns[Math.min(btns.length - 1, Math.max(0, i + step))];
+      if (next) {
+        e.preventDefault();
+        next.focus();
+      }
       return;
     }
+    if (inPalette && e.key === 'Enter') return; // native button click opens the question
 
-    const secQIndices = questions
-      .map((q, idx) => ({ q, idx }))
-      .filter((item) => item.q.sectionIndex === currentSecIndex)
-      .map((item) => item.idx);
-
-    const currentPos = secQIndices.indexOf(currentQuestionIndex);
-    if (currentPos > 0) {
-      goToQuestion(secQIndices[currentPos - 1]);
-    } else if (secQIndices.length > 0) {
-      goToQuestion(secQIndices[secQIndices.length - 1]);
+    if (key >= '1' && key <= '4' && key.length === 1) {
+      e.preventDefault();
+      handleSelectOption(['A', 'B', 'C', 'D'][Number(key) - 1]);
+    } else if (e.key === 'Enter') {
+      if (target && target.tagName === 'BUTTON') return; // let focused buttons work
+      e.preventDefault();
+      handleSaveAndNext();
+    } else if (key === 'M') {
+      e.preventDefault();
+      handleMarkForReviewAndNext();
+    } else if (key === 'C') {
+      e.preventDefault();
+      handleClearResponse();
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      moveToPrevInSection();
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      moveToNextInSection();
+    } else if (key === 'F') {
+      e.preventDefault();
+      toggleFullscreen();
+    } else if (key === 'P') {
+      e.preventDefault();
+      focusPalette();
+    } else if (e.key === '?') {
+      e.preventDefault();
+      setShowShortcutsModal(true);
     }
   };
 
-  // Keyboard Shortcuts Handler (W4 §9)
   React.useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      // Disable shortcuts while any modal is open
-      if (
-        showSubmitModal ||
-        showSectionSubmitModal ||
-        showInstructionsModal ||
-        showShortcutsModal ||
-        showQuestionPaperModal ||
-        showLeaveModal ||
-        showTimeOverModal
-      ) {
-        return;
-      }
-
-      // Ignore modifier keys
-      if (e.ctrlKey || e.altKey || e.metaKey) return;
-
-      const key = e.key.toUpperCase();
-      if (key === '1' || key === 'A') {
-        e.preventDefault();
-        handleSelectOption('A');
-      } else if (key === '2' || key === 'B') {
-        e.preventDefault();
-        handleSelectOption('B');
-      } else if (key === '3' || key === 'C') {
-        e.preventDefault();
-        handleSelectOption('C');
-      } else if (key === '4' || key === 'D') {
-        e.preventDefault();
-        handleSelectOption('D');
-      } else if (e.key === 'Enter') {
-        e.preventDefault();
-        handleSaveAndNext();
-      } else if (key === 'M') {
-        e.preventDefault();
-        handleMarkForReviewAndNext();
-      } else if (key === 'C') {
-        e.preventDefault();
-        handleClearResponse();
-      } else if (e.key === 'ArrowLeft') {
-        e.preventDefault();
-        moveToPrevInSection();
-      } else if (e.key === 'ArrowRight') {
-        e.preventDefault();
-        moveToNextInSection();
-      } else if (key === 'F') {
-        e.preventDefault();
-        toggleFullscreen();
-      } else if (e.key === '?') {
-        e.preventDefault();
-        setShowShortcutsModal(true);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [
-    currentQ,
-    draftOption,
-    answers,
-    currentQuestionIndex,
-    showSubmitModal,
-    showSectionSubmitModal,
-    showInstructionsModal,
-    showShortcutsModal,
-    showQuestionPaperModal,
-    showLeaveModal,
-    showTimeOverModal,
-  ]);
+    const onKey = (e: KeyboardEvent) => keyHandlerRef.current(e);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const toggleFullscreen = async () => {
     try {
@@ -565,7 +675,7 @@ function CbtExamInner() {
         } catch {}
       }
 
-      window.location.replace(`/mock/result?session=${session.sessionId}`);
+      leaveTo(`/mock/result?session=${session.sessionId}`, true);
     } catch (err: any) {
       toast.error(err?.message || 'Failed to submit test');
       setIsSubmitting(false);
@@ -580,7 +690,7 @@ function CbtExamInner() {
           <h2 className="font-display text-base font-bold text-slate-800">
             Initializing CBT Exam Arena…
           </h2>
-          <p className="text-xs text-slate-500">
+          <p className="text-sm text-slate-500">
             Configuring sectional countdown timers and bilingual question papers.
           </p>
         </div>
@@ -624,10 +734,25 @@ function CbtExamInner() {
     return { answered, notAnswered, notVisited, marked, answeredMarked };
   };
 
-  const currentSectionCounts = countStatsForQuestions(sectionQuestions);
   const totalPaperCounts = countStatsForQuestions(questions);
+  // Legend counts: current section (SSC) or the whole paper (JPSC)
+  const currentSectionCounts = isContinuous ? totalPaperCounts : countStatsForQuestions(sectionQuestions);
+  // JPSC: the subject of the question on screen is the active tab
+  const activeTabIndex = isContinuous ? currentQ.sectionIndex : currentSecIndex;
+  const activeTab = session.sections.find((s) => s.sectionIndex === activeTabIndex) || currentSection;
+  const subjectQuestions = isContinuous
+    ? questions.filter((q) => q.sectionIndex === activeTabIndex)
+    : sectionQuestions;
+  const paletteQuestions = isContinuous && paletteFilter === 'all' ? questions : subjectQuestions;
+  const topicName = currentQ.topicId ? getTopicBySlug(currentQ.topicId)?.name : undefined;
 
   const formatTimer = (secs: number) => {
+    if (isContinuous) {
+      // JPSC: h:mm:ss
+      const h = Math.floor(secs / 3600);
+      const mm = Math.floor((secs % 3600) / 60);
+      return `${h}:${String(mm).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+    }
     const m = Math.floor(secs / 60);
     const s = secs % 60;
     return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
@@ -638,6 +763,7 @@ function CbtExamInner() {
     draftOption !== null &&
     draftOption !== (answers[currentQ._id]?.selectedAnswer ?? null);
 
+  const paperConfig = getPaperConfig(session.examSlug, session.paperSlug);
   const scoringConfig = session.scoringConfig || {
     correctMarks: 2,
     wrongMarks: 0.5,
@@ -645,7 +771,7 @@ function CbtExamInner() {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col select-none ${themeDark ? 'dark bg-slate-950 text-slate-100' : 'bg-[#f3f5f9] text-slate-900'}`}>
+    <div className={`min-h-screen lg:h-dvh lg:overflow-hidden flex flex-col select-none ${themeDark ? 'dark bg-slate-950 text-slate-100' : 'bg-[#f3f5f9] text-slate-900'}`}>
       {/* Fullscreen reminder bar */}
       {hasLeftFullscreen && (
         <div className="bg-amber-500 text-slate-950 px-4 py-1.5 text-xs font-semibold flex items-center justify-between shadow-xs">
@@ -659,15 +785,13 @@ function CbtExamInner() {
       {/* 1. Exam Top Bar (Navy, 60px) */}
       <header className="h-[60px] px-6 bg-[#0b1329] text-white flex items-center justify-between shrink-0 shadow-md">
         <div className="flex items-center gap-3">
-          <div className="grid size-8.5 place-items-center rounded-lg bg-[var(--cta)] text-white font-extrabold text-sm shadow-xs">
-            🎯
-          </div>
+          <LogoMark size={34} />
           <div>
             <div className="font-display text-sm font-bold tracking-tight text-white line-clamp-1">
               {session.examTitle || 'SSC CGL Tier-I Simulation'}
             </div>
-            <div className="text-[11px] text-slate-400">
-              Computer Based Test · Session ID: {session.sessionId.slice(0, 8)}…
+            <div className="text-xs text-slate-400">
+              Computer Based Test · Mock #{mockNumber}
             </div>
           </div>
         </div>
@@ -676,7 +800,7 @@ function CbtExamInner() {
         <div className="hidden md:flex items-center">
           {scoringConfig.wrongMarks > 0 ? (
             <span className="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">
-              −{scoringConfig.wrongMarks}0 negative marking
+              −{fmtMarks(scoringConfig.wrongMarks)} negative marking
             </span>
           ) : (
             <span className="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
@@ -696,16 +820,17 @@ function CbtExamInner() {
           }`}
         >
           <div className="text-right">
-            <div className="text-[10px] uppercase font-bold tracking-wider text-slate-400">
-              {isContinuous ? 'Time Left' : `Sec ${currentSecIndex + 1} Time Left`}
+            <div className="text-xs uppercase font-bold tracking-wider text-slate-400">
+              {isContinuous ? 'Time left' : `Section ${currentSecIndex + 1} time left`}
             </div>
-            <div className="text-[10px] text-slate-400 font-mono">
-              Total: {totalElapsedStr} / {isContinuous ? '120m' : '60m'}
+            <div className="text-xs text-slate-400 font-mono">
+              Total: {totalElapsedStr} / {session.totalDurationMinutes || (isContinuous ? 120 : 60)}:00
             </div>
           </div>
           <div className="font-mono text-xl sm:text-2xl font-black tabular-nums tracking-tight">
             {formatTimer(remainingSeconds)}
           </div>
+          <span className="sr-only" aria-live="polite">{timerAnnouncement}</span>
         </div>
 
         {/* Right utility buttons */}
@@ -748,7 +873,7 @@ function CbtExamInner() {
       <nav className="h-[46px] px-6 bg-white dark:bg-slate-900 border-b border-[var(--border)] flex items-center justify-between shrink-0 overflow-x-auto gap-4">
         <div className="flex items-center gap-2">
           {session.sections.map((sec, idx) => {
-            const isCurrent = sec.sectionIndex === currentSecIndex;
+            const isCurrent = sec.sectionIndex === activeTabIndex;
             const isSubmitted = sec.isLocked && idx < currentSecIndex;
             const isFuture = sec.isLocked && idx > currentSecIndex;
 
@@ -784,16 +909,16 @@ function CbtExamInner() {
                     ? 'bg-slate-100 dark:bg-slate-800 text-slate-400'
                     : 'text-slate-400 cursor-not-allowed'
                 }`}
-                title={isFuture ? 'This section will open automatically next' : undefined}
+                title={isFuture || isSubmitted ? 'This section is locked' : undefined}
               >
                 {isSubmitted && <Lock className="size-3.5 text-slate-400" />}
                 {isCurrent && <CircleDot className="size-3.5" />}
                 {isFuture && <Lock className="size-3.5 text-slate-400" />}
                 <span>{sec.name}</span>
-                {isSubmitted && <span className="text-[10px] font-normal opacity-80">(Submitted)</span>}
+                {isSubmitted && <span className="text-xs font-normal opacity-80">(Submitted)</span>}
                 {isCurrent && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-white/20 font-mono">
-                    Q{idx * 25 + 1}–{(idx + 1) * 25}
+                  <span className="text-xs px-1.5 py-0.5 rounded-full bg-white/20 font-mono">
+                    Q{questions.findIndex((q) => q.sectionIndex === sec.sectionIndex) + 1}–{questions.findIndex((q) => q.sectionIndex === sec.sectionIndex) + questions.filter((q) => q.sectionIndex === sec.sectionIndex).length}
                   </span>
                 )}
               </div>
@@ -836,7 +961,7 @@ function CbtExamInner() {
       {/* 3. Main Exam Body: Question Pane (Flex) + Side Panel (340px) */}
       <div className="grow grid grid-cols-1 lg:grid-cols-12 min-h-0">
         {/* Left Column (8 or 9 cols): Question & Actions Pane */}
-        <section className="lg:col-span-8 xl:col-span-9 flex flex-col justify-between bg-white dark:bg-slate-900 border-r border-[var(--border)] overflow-hidden">
+        <section className="lg:col-span-8 xl:col-span-9 flex flex-col justify-between min-h-0 bg-white dark:bg-slate-900 border-r border-[var(--border)] overflow-hidden">
           {/* Question Meta Bar */}
           <div className="h-12 px-6 border-b border-[var(--border)] bg-[var(--surface-2)]/40 flex items-center justify-between text-xs font-semibold text-[var(--text-2)] shrink-0">
             <div className="flex items-center gap-3">
@@ -844,20 +969,25 @@ function CbtExamInner() {
                 Question {currentQuestionIndex + 1}
               </span>
               <span className="text-[var(--text-3)]">
-                · {sectionQuestions.findIndex((q) => q._id === currentQ._id) + 1} of {sectionQuestions.length} in section
+                · {subjectQuestions.findIndex((q) => q._id === currentQ._id) + 1} of {subjectQuestions.length} in {isContinuous ? 'subject' : 'section'}
               </span>
-              <Badge variant="neutral" className="text-[10px]">
+              {topicName && (
+                <span className="hidden md:inline max-w-[260px] truncate text-[var(--text-2)]" title={topicName}>
+                  {topicName}
+                </span>
+              )}
+              <Badge variant="neutral" className="text-xs">
                 {currentQ.difficulty}
               </Badge>
             </div>
 
             <div className="flex items-center gap-2">
-              <Badge variant="success" className="text-[10px] font-mono">
-                +{scoringConfig.correctMarks}.00
+              <Badge variant="success" className="text-xs font-mono">
+                +{fmtMarks(scoringConfig.correctMarks)}
               </Badge>
               {scoringConfig.wrongMarks > 0 && (
-                <Badge variant="danger" className="text-[10px] font-mono">
-                  −{scoringConfig.wrongMarks}0
+                <Badge variant="danger" className="text-xs font-mono">
+                  −{fmtMarks(scoringConfig.wrongMarks)}
                 </Badge>
               )}
               <Button
@@ -930,7 +1060,7 @@ function CbtExamInner() {
                       )}
                     </div>
 
-                    <span className="shrink-0 text-[10.5px] px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text-3)] font-mono">
+                    <span className="shrink-0 text-xs px-1.5 py-0.5 rounded bg-[var(--surface-2)] text-[var(--text-3)] font-mono">
                       {idx + 1}
                     </span>
                   </button>
@@ -942,7 +1072,7 @@ function CbtExamInner() {
             {isStrictUnsaved && (
               <div className="flex items-center gap-2 text-xs text-amber-700 dark:text-amber-400 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-xl p-3 shadow-xs">
                 <Info className="size-4 shrink-0" />
-                <span>Selection not recorded yet — click <b>Save & Next</b> or press <kbd className="px-1 py-0.5 rounded bg-white dark:bg-slate-800 border text-[10px] font-mono">Enter</kbd> to save.</span>
+                <span>Selection not recorded yet — click <b>Save & Next</b> or press <kbd className="px-1 py-0.5 rounded bg-white dark:bg-slate-800 border text-xs font-mono">Enter</kbd> to save.</span>
               </div>
             )}
           </div>
@@ -957,7 +1087,7 @@ function CbtExamInner() {
               >
                 <BookmarkCheck className="size-4" />
                 <span>Mark for Review & Next</span>
-                <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">M</span>
+                <span className="text-xs text-slate-400 font-mono hidden sm:inline">M</span>
               </Button>
 
               <Button
@@ -967,7 +1097,7 @@ function CbtExamInner() {
               >
                 <Eraser className="size-4" />
                 <span>Clear Response</span>
-                <span className="text-[10px] text-slate-400 font-mono hidden sm:inline">C</span>
+                <span className="text-xs text-slate-400 font-mono hidden sm:inline">C</span>
               </Button>
             </div>
 
@@ -999,34 +1129,34 @@ function CbtExamInner() {
               >
                 <span>Save & Next</span>
                 <ChevronRight className="size-4" />
-                <span className="text-[10px] text-emerald-200 font-mono hidden sm:inline">Enter</span>
+                <span className="text-xs text-emerald-200 font-mono hidden sm:inline">Enter</span>
               </Button>
             </div>
           </div>
         </section>
 
         {/* Right Column (3 or 4 cols): Side Panel (Candidate, Legend, Palette, Action buttons) */}
-        <aside className="hidden lg:flex lg:col-span-4 xl:col-span-3 flex-col justify-between bg-[#f8fafc] dark:bg-slate-950 border-l border-[var(--border)] overflow-hidden">
+        <aside className="hidden lg:flex lg:col-span-4 xl:col-span-3 flex-col justify-between min-h-0 bg-[#f8fafc] dark:bg-slate-950 border-l border-[var(--border)] overflow-hidden">
           {/* Candidate Profile */}
           <div className="p-4 border-b border-[var(--border)] bg-[var(--surface)] flex items-center gap-3">
             <div className="grid size-11 shrink-0 place-items-center rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               <UserRound className="size-6" />
             </div>
             <div className="grow min-w-0">
-              <div className="text-[10px] font-semibold text-[var(--text-3)] uppercase tracking-wider">Candidate</div>
+              <div className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider">Candidate</div>
               <div className="font-display text-sm font-bold text-[var(--text)] truncate">Aspirant</div>
-              <div className="text-[11px] text-[var(--text-3)] truncate">
-                Local profile · {session.examTitle || 'Exam Simulation'}
+              <div className="text-xs text-[var(--text-3)] truncate">
+                Local profile · Mock #{mockNumber}
               </div>
             </div>
           </div>
 
           {/* Status Legend */}
           <div className="p-4 border-b border-[var(--border)] bg-[var(--surface-2)]/50 space-y-2 text-xs">
-            <div className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)]">
+            <div className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)]">
               {isContinuous ? 'Paper Status' : 'Section Status'}
             </div>
-            <div className="grid grid-cols-2 gap-2 text-[11px] text-[var(--text-2)]">
+            <div className="grid grid-cols-2 gap-2 text-xs text-[var(--text-2)]">
               <div className="flex items-center gap-2">
                 <PaletteButton number={currentSectionCounts.answered} status="answered" size="sm" />
                 <span>Answered</span>
@@ -1052,15 +1182,36 @@ function CbtExamInner() {
 
           {/* Palette Grid (Scrollable) */}
           <div className="grow overflow-y-auto p-4 space-y-4">
-            <div className="flex items-center justify-between text-xs font-bold text-[var(--text)]">
-              <span>{currentSection?.name || 'Question Palette'}</span>
-              <span className="text-[var(--text-3)] font-normal">
-                {isContinuous ? `${questions.length} Questions` : `Section ${currentSecIndex + 1} of 4`}
+            <div className="flex items-center justify-between gap-2 text-xs font-bold text-[var(--text)]">
+              <span className="truncate">
+                {isContinuous && paletteFilter === 'all' ? 'All questions' : activeTab?.name || 'Question Palette'}
+              </span>
+              <span className="shrink-0 text-[var(--text-3)] font-normal">
+                {isContinuous
+                  ? `${paletteQuestions.length} questions`
+                  : `Section ${currentSecIndex + 1} of ${session.sections.length}`}
               </span>
             </div>
 
-            <div className="grid grid-cols-5 gap-2.5 pt-1">
-              {sectionQuestions.map((q) => {
+            {isContinuous && (
+              <div className="flex rounded-lg border border-[var(--border)] bg-[var(--surface-2)] p-0.5 text-xs font-semibold">
+                {(['subject', 'all'] as const).map((f) => (
+                  <button
+                    key={f}
+                    type="button"
+                    onClick={() => setPaletteFilter(f)}
+                    className={`flex-1 rounded-md px-2 py-1 transition-colors ${
+                      paletteFilter === f ? 'bg-[var(--surface)] text-[var(--text)] shadow-xs' : 'text-[var(--text-3)]'
+                    }`}
+                  >
+                    {f === 'subject' ? 'This subject' : 'All questions'}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            <div ref={paletteRef} className="grid grid-cols-5 gap-2.5 pt-1" aria-label="Question palette (press P to focus)">
+              {paletteQuestions.map((q) => {
                 const globalIndex = questions.findIndex((item) => item._id === q._id);
                 const isVisited = Boolean(visitedIds[q._id]);
                 const st = getQuestionStatus(q._id, isVisited, answers[q._id]);
@@ -1153,7 +1304,7 @@ function CbtExamInner() {
         <div>
           Accidental reload or navigation is strictly guarded
         </div>
-        <div className="text-[11px] text-slate-500">
+        <div className="text-xs text-slate-500">
           Practice simulation — not affiliated with SSC or JPSC
         </div>
       </footer>
@@ -1165,7 +1316,7 @@ function CbtExamInner() {
             <h3 className="font-display text-lg font-bold text-[var(--text)]">
               Submit {currentSection?.name}?
             </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
+            <p className="text-sm sm:text-sm text-[var(--text-2)] leading-relaxed">
               After submitting, you cannot return to this section. The next section opens immediately with a fresh 15-minute countdown timer.
             </p>
 
@@ -1215,7 +1366,7 @@ function CbtExamInner() {
             <h3 className="font-display text-lg font-bold text-[var(--text)]">
               Submit Examination?
             </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
+            <p className="text-sm sm:text-sm text-[var(--text-2)] leading-relaxed">
               Are you sure you want to finish this mock test? Once submitted, you cannot change your answers. Detailed scorecard and bilingual solutions will be presented immediately.
             </p>
 
@@ -1278,7 +1429,7 @@ function CbtExamInner() {
           <div className="w-full max-w-2xl max-h-[80vh] flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl overflow-hidden">
             <div className="p-4 border-b border-[var(--border)] flex items-center justify-between">
               <h3 className="font-display text-base font-bold text-[var(--text)]">
-                Question Paper — {currentSection?.name}
+                Question Paper — {activeTab?.name}
               </h3>
               <button onClick={() => setShowQuestionPaperModal(false)} className="text-slate-400 hover:text-slate-600">
                 <X className="size-5" />
@@ -1286,7 +1437,7 @@ function CbtExamInner() {
             </div>
 
             <div className="grow overflow-y-auto p-4 space-y-3">
-              {sectionQuestions.map((q) => {
+              {subjectQuestions.map((q) => {
                 const globalIdx = questions.findIndex((item) => item._id === q._id);
                 const isVisited = Boolean(visitedIds[q._id]);
                 const st = getQuestionStatus(q._id, isVisited, answers[q._id]);
@@ -1306,7 +1457,7 @@ function CbtExamInner() {
                         {q.questionText}
                       </div>
                       {q.questionText_hi && (
-                        <div className="text-[11px] text-[var(--text-3)] line-clamp-1 font-hindi mt-0.5">
+                        <div className="text-xs text-[var(--text-3)] line-clamp-1 font-hindi mt-0.5">
                           {q.questionText_hi}
                         </div>
                       )}
@@ -1341,7 +1492,7 @@ function CbtExamInner() {
             <div className="space-y-2.5 text-xs text-[var(--text-2)]">
               <div className="flex items-center justify-between p-2 rounded-lg bg-[var(--surface-2)]">
                 <span>Select option</span>
-                <span className="font-mono font-bold text-[var(--text)]">1–4 or A–D</span>
+                <span className="font-mono font-bold text-[var(--text)]">1–4</span>
               </div>
               <div className="flex items-center justify-between p-2 rounded-lg bg-[var(--surface-2)]">
                 <span>Save & Next</span>
@@ -1363,6 +1514,14 @@ function CbtExamInner() {
                 <span>Toggle Fullscreen</span>
                 <span className="font-mono font-bold text-[var(--text)]">F</span>
               </div>
+              <div className="flex items-center justify-between p-2 rounded-lg bg-[var(--surface-2)]">
+                <span>Focus palette (arrows move, Enter opens)</span>
+                <span className="font-mono font-bold text-[var(--text)]">P</span>
+              </div>
+              <div className="flex items-center justify-between p-2 rounded-lg bg-[var(--surface-2)]">
+                <span>This help</span>
+                <span className="font-mono font-bold text-[var(--text)]">?</span>
+              </div>
             </div>
 
             <div className="pt-2 flex justify-end">
@@ -1381,7 +1540,7 @@ function CbtExamInner() {
             <h3 className="font-display text-lg font-bold text-[var(--text)]">
               Leave Examination?
             </h3>
-            <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
+            <p className="text-sm sm:text-sm text-[var(--text-2)] leading-relaxed">
               Your saved answers are preserved on this device and the timer will continue running in the background. You can resume this attempt from the Mock Tests catalog.
             </p>
             <div className="flex items-center justify-end gap-3 pt-3">
@@ -1391,7 +1550,7 @@ function CbtExamInner() {
               <Button
                 variant="destructive"
                 onClick={() => {
-                  window.location.href = '/mock';
+                  leaveTo('/mock');
                 }}
               >
                 Leave Test
@@ -1406,10 +1565,10 @@ function CbtExamInner() {
         <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4">
             <h3 className="font-display text-base font-bold text-[var(--text)]">Report Question</h3>
-            <p className="text-xs text-[var(--text-2)]">
+            <p className="text-sm text-[var(--text-2)]">
               Question ID: <code className="px-1.5 py-0.5 rounded bg-[var(--surface-2)] font-mono">{reportModalQ._id}</code>
             </p>
-            <p className="text-xs text-[var(--text-3)] leading-relaxed">
+            <p className="text-sm text-[var(--text-3)] leading-relaxed">
               Notice an inaccuracy, typo, or math rendering error? You can copy the question reference to your clipboard.
             </p>
             <div className="flex items-center justify-end gap-3 pt-2">
@@ -1431,6 +1590,122 @@ function CbtExamInner() {
         </div>
       )}
 
+      {/* MODAL 7: Instructions (Step 2 content, read-only) */}
+      {showInstructionsModal && (
+        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="cbt-instr-title">
+          <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl overflow-hidden">
+            <div className="p-4 border-b border-[var(--border)] flex items-center justify-between">
+              <h3 id="cbt-instr-title" className="font-display text-base font-bold text-[var(--text)]">
+                Instructions — {paperConfig.title}
+              </h3>
+              <button onClick={() => setShowInstructionsModal(false)} className="text-slate-400 hover:text-slate-600" aria-label="Close">
+                <X className="size-5" />
+              </button>
+            </div>
+            <div className="grow overflow-y-auto p-5 space-y-5 text-sm text-[var(--text-2)]">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                {[
+                  ['Questions', String(paperConfig.totalQuestions)],
+                  ['Duration', paperConfig.durationText],
+                  ['Correct', `+${fmtMarks(scoringConfig.correctMarks)}`],
+                  ['Wrong', scoringConfig.wrongMarks > 0 ? `−${fmtMarks(scoringConfig.wrongMarks)}` : 'No negative'],
+                ].map(([k, v]) => (
+                  <div key={k} className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-2.5">
+                    <div className="text-xs uppercase tracking-wider text-[var(--text-3)] font-semibold">{k}</div>
+                    <div className="mt-0.5 text-sm font-bold text-[var(--text)]">{v}</div>
+                  </div>
+                ))}
+              </div>
+              <div className="rounded-xl border border-[var(--border)] overflow-hidden">
+                <table className="w-full text-left text-xs">
+                  <thead>
+                    <tr className="bg-[var(--surface-2)] text-[var(--text-3)] uppercase">
+                      <th className="py-2 px-3">{isContinuous ? 'Subject' : 'Section'}</th>
+                      <th className="py-2 px-3 text-center">Qs</th>
+                      <th className="py-2 px-3 text-center">Marks</th>
+                      <th className="py-2 px-3 text-center">Time</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[var(--border)]">
+                    {session.sections.map((s) => {
+                      const n = questions.filter((q) => q.sectionIndex === s.sectionIndex).length;
+                      return (
+                        <tr key={s.sectionIndex}>
+                          <td className="py-2 px-3 font-semibold text-[var(--text)]">{s.name}</td>
+                          <td className="py-2 px-3 text-center">{n}</td>
+                          <td className="py-2 px-3 text-center">{n * scoringConfig.correctMarks}</td>
+                          <td className="py-2 px-3 text-center">{isContinuous ? 'Continuous' : `${s.durationMinutes} min`}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <ul className="list-disc pl-5 space-y-1.5 text-sm leading-relaxed">
+                {paperConfig.rules.map((r) => (
+                  <li key={r}>{r}</li>
+                ))}
+                <li>
+                  Answer saving mode for this attempt:{' '}
+                  <b className="text-[var(--text)]">{saveMode === 'strict' ? 'Real exam (press Save & Next to record)' : 'Auto-save'}</b>.
+                </li>
+              </ul>
+            </div>
+            <div className="p-3 border-t border-[var(--border)] flex justify-end">
+              <Button size="sm" onClick={() => setShowInstructionsModal(false)}>
+                Back to test
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL 8: Time over (non-dismissable) */}
+      {showTimeOverModal && (
+        <div className="fixed inset-0 z-[60] grid place-items-center bg-black/70 backdrop-blur-xs p-4" role="alertdialog" aria-modal="true">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4 text-center">
+            <Clock className="size-10 mx-auto text-rose-600" />
+            {!isContinuous && currentSecIndex < session.sections.length - 1 ? (
+              <>
+                <h3 className="font-display text-lg font-bold text-[var(--text)]">
+                  Time is up for {currentSection?.name}
+                </h3>
+                <p className="text-sm text-[var(--text-2)]">
+                  Moving to {session.sections[currentSecIndex + 1]?.name}…
+                  {saveMode === 'strict' && ' Unsaved selections were not recorded.'}
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="font-display text-lg font-bold text-[var(--text)]">Time is up</h3>
+                <p className="text-sm text-[var(--text-2)]">Submitting your test…</p>
+              </>
+            )}
+            <div className="h-1.5 rounded-full bg-[var(--surface-3)] overflow-hidden">
+              <div className="h-full w-1/2 rounded-full bg-[var(--brand)] animate-pulse" />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Multiple tabs: this tab is read-only until "Use here" */}
+      {readOnly && (
+        <div className="fixed inset-0 z-[70] grid place-items-center bg-black/60 backdrop-blur-xs p-4" role="alertdialog" aria-modal="true">
+          <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4">
+            <h3 className="font-display text-lg font-bold text-[var(--text)]">This test is open in another tab</h3>
+            <p className="text-sm text-[var(--text-2)]">
+              To keep your answers consistent, only one tab can run the test. This tab is read-only now.
+            </p>
+            <div className="flex justify-end gap-3">
+              <Button variant="outline" onClick={() => leaveTo('/mock')}>
+                Back to Mock Tests
+              </Button>
+              <Button onClick={() => claimRef.current()}>Use here</Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* MOBILE BOTTOM SHEET PALETTE */}
       {showMobilePalette && (
         <div className="fixed inset-0 z-50 flex flex-col justify-end bg-black/60 lg:hidden">
@@ -1443,7 +1718,7 @@ function CbtExamInner() {
             </div>
 
             <div className="grow overflow-y-auto grid grid-cols-5 gap-3 p-1">
-              {sectionQuestions.map((q) => {
+              {paletteQuestions.map((q) => {
                 const globalIdx = questions.findIndex((item) => item._id === q._id);
                 const isVisited = Boolean(visitedIds[q._id]);
                 const st = getQuestionStatus(q._id, isVisited, answers[q._id]);

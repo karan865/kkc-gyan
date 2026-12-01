@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { RichText } from './RichText';
 import { Badge } from '@/components/ui/badge';
 import { Lightbulb } from 'lucide-react';
@@ -33,12 +33,12 @@ export function ExplanationBox({
         <h4 className="font-display text-sm font-bold text-blue-950 dark:text-blue-100">
           Explanation &amp; Solution
         </h4>
-        <Badge variant="success" className="ml-auto text-[11px] font-semibold">
+        <Badge variant="success" className="ml-auto text-xs font-semibold">
           Correct Answer: {correctAnswer}
         </Badge>
       </div>
 
-      <div className="space-y-2 text-xs md:text-sm text-[var(--text-2)] leading-relaxed">
+      <div className="space-y-2 text-sm md:text-sm text-[var(--text-2)] leading-relaxed">
         {showEnglish && explanationEn && (
           <RichText text={explanationEn} className="leading-relaxed" />
         )}

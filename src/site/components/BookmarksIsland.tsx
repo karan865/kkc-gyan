@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
@@ -141,7 +141,7 @@ function BookmarksInner() {
           <h1 className="font-display text-2xl font-extrabold text-[var(--text)]">
             Bookmarked & Marked Questions
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--text-3)] mt-0.5">
+          <p className="text-sm sm:text-sm text-[var(--text-3)] mt-0.5">
             Questions you flagged during topic practice plus "marked for review" items from full mock exams.
           </p>
         </div>
@@ -208,7 +208,7 @@ function BookmarksInner() {
             <Bookmark className="size-6" />
           </div>
           <h3 className="font-display text-base font-bold text-[var(--text)]">No Bookmarked Questions Yet</h3>
-          <p className="text-xs text-[var(--text-3)] max-w-sm mx-auto">
+          <p className="text-sm text-[var(--text-3)] max-w-sm mx-auto">
             While practising topics or reviewing mock exam solutions, click the "Bookmark" icon to save questions here for quick revision.
           </p>
           <Button onClick={() => (window.location.href = '/topics')} className="mt-2 text-xs">
@@ -248,15 +248,15 @@ function BookmarksInner() {
                           #{idx + 1} · {q.subjectSlug?.toUpperCase() || 'TOPIC'} · {isFromMock ? 'Mock' : 'Practice'}
                         </span>
                         {q.isCorrect ? (
-                          <Badge variant="success" className="text-[10px]">Correct</Badge>
+                          <Badge variant="success" className="text-xs">Correct</Badge>
                         ) : q.userSelectedAnswer ? (
-                          <Badge variant="danger" className="text-[10px]">Wrong</Badge>
+                          <Badge variant="danger" className="text-xs">Wrong</Badge>
                         ) : (
-                          <Badge variant="neutral" className="text-[10px]">Marked</Badge>
+                          <Badge variant="neutral" className="text-xs">Marked</Badge>
                         )}
                       </div>
 
-                      <p className="text-xs font-medium text-[var(--text)] line-clamp-2 leading-relaxed">
+                      <p className="text-sm font-medium text-[var(--text)] line-clamp-2 leading-relaxed">
                         {q.questionText}
                       </p>
                     </div>
@@ -316,7 +316,7 @@ function BookmarksInner() {
                     style =
                       'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 ring-2 ring-emerald-500/20';
                     badgeNode = (
-                      <Badge variant="success" className="text-[10px] gap-1">
+                      <Badge variant="success" className="text-xs gap-1">
                         <Check className="size-3" /> Correct
                       </Badge>
                     );
@@ -324,7 +324,7 @@ function BookmarksInner() {
                     style =
                       'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100 ring-2 ring-rose-500/20';
                     badgeNode = (
-                      <Badge variant="danger" className="text-[10px] gap-1">
+                      <Badge variant="danger" className="text-xs gap-1">
                         <X className="size-3" /> Your Choice
                       </Badge>
                     );
@@ -354,7 +354,7 @@ function BookmarksInner() {
                           </div>
                         )}
                         {(isHindi || isBoth) && optTextHi && (
-                          <div className="text-[11px] text-[var(--text-2)] font-hindi">
+                          <div className="text-xs text-[var(--text-2)] font-hindi">
                             <RichText text={optTextHi} />
                           </div>
                         )}
@@ -373,12 +373,12 @@ function BookmarksInner() {
                   Explanation
                 </div>
                 {selectedQ.explanation && (
-                  <div className="text-xs sm:text-sm text-[var(--text)] leading-relaxed">
+                  <div className="text-sm sm:text-sm text-[var(--text)] leading-relaxed">
                     <RichText text={selectedQ.explanation} />
                   </div>
                 )}
                 {selectedQ.explanation_hi && (
-                  <div className="text-xs text-[var(--text-2)] leading-relaxed font-hindi pt-1.5 border-t border-[var(--border)]">
+                  <div className="text-sm text-[var(--text-2)] leading-relaxed font-hindi pt-1.5 border-t border-[var(--border)]">
                     <RichText text={selectedQ.explanation_hi} />
                   </div>
                 )}

@@ -3,33 +3,39 @@
 
 :root {
   /* canvas & surfaces */
-  --bg: #f7f9fc;
+  --bg: #f8f7fe;
   --surface: #ffffff;
-  --surface-2: #f1f3f9;
-  --surface-3: #e9edf5;
-  --border: #e3e7ef;
-  --border-strong: #cfd6e3;
+  --surface-2: #f4f3fb;
+  --surface-3: #ebe9f6;
+  --border: #cbc6e3;
+  --border-strong: #b2abd4;
 
   /* text */
   --text: #0b1220;
   --text-2: #475467;
   --text-3: #8790a3;
 
-  /* brand (blue continuity) */
-  --brand: #2563eb;
-  --brand-hover: #1d4ed8;
-  --brand-50: #eff6ff;
-  --brand-100: #dbeafe;
-  --brand-200: #bfdbfe;
+  /* brand (purple primary) */
+  --brand: #6d28d9;
+  --brand-hover: #5b21b6;
+  --brand-50: #f5f3ff;
+  --brand-100: #ede9fe;
+  --brand-200: #ddd6fe;
   --violet: #7c3aed;
   --navy: #0b1220;
   --navy-2: #111a2e;
   --navy-3: #1a2540;
 
-  /* call to action (green) */
-  --cta: #16a34a;
-  --cta-hover: #15803d;
-  --cta-50: #f0fdf4;
+  /* new blue & green accents */
+  --blue: #2563eb;
+  --blue-50: #eff6ff;
+  --green: #16a34a;
+  --green-50: #f0fdf4;
+
+  /* call to action (now purple) */
+  --cta: #6d28d9;
+  --cta-hover: #5b21b6;
+  --cta-50: #f5f3ff;
 
   /* cyan accent */
   --cyan: #06b6d4;
@@ -49,7 +55,7 @@
   --info-bg: #f0f9ff;
   --info-border: #bae6fd;
 
-  /* exam (CBT) status colours */
+  /* exam (CBT) status colours - FIXED UNCHANGED */
   --cbt-answered: #16a34a;
   --cbt-not-answered: #dc2626;
   --cbt-not-visited: #e5e7eb;
@@ -70,22 +76,26 @@
   --sh-sm: 0 1px 3px rgba(16, 24, 40, 0.08), 0 1px 2px rgba(16, 24, 40, 0.04);
   --sh-md: 0 10px 28px -8px rgba(16, 24, 40, 0.12), 0 2px 6px rgba(16, 24, 40, 0.04);
   --sh-lg: 0 24px 56px -16px rgba(16, 24, 40, 0.22);
-  --sh-brand: 0 10px 22px -10px rgba(37, 99, 235, 0.6);
+  --sh-brand: 0 12px 26px -10px rgba(109, 40, 217, 0.55);
 
-  --sh-card: 0 6px 18px -6px rgba(37, 99, 235, 0.16), 0 2px 5px rgba(16, 24, 40, 0.05);
-  --sh-card-hover: 0 18px 38px -12px rgba(37, 99, 235, 0.30), 0 4px 10px rgba(16, 24, 40, 0.06);
+  --sh-card: 0 8px 24px -10px rgba(109, 40, 217, 0.18), 0 2px 6px rgba(16, 24, 40, 0.05);
+  --sh-card-hover: 0 22px 44px -14px rgba(109, 40, 217, 0.32), 0 4px 10px rgba(16, 24, 40, 0.06);
+  --sh-cta: 0 14px 30px -12px rgba(109, 40, 217, 0.55);
   --sh-green: 0 14px 30px -12px rgba(22, 163, 74, 0.45);
   --sh-violet: 0 14px 30px -12px rgba(124, 58, 237, 0.40);
   --sh-orange: 0 14px 30px -12px rgba(234, 88, 12, 0.40);
   --sh-pink: 0 14px 30px -12px rgba(225, 29, 72, 0.38);
 
-  --grad-brand: linear-gradient(135deg, #2563eb, #06b6d4);
-  --grad-cta: linear-gradient(135deg, #22c55e, #16a34a);
-  --grad-rainbow: linear-gradient(90deg, #2563eb, #06b6d4, #22c55e, #f59e0b, #ec4899, #8b5cf6);
+  --grad-brand: linear-gradient(135deg, #6d28d9, #2563eb);
+  --grad-cta: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+  --grad-cta-hover: linear-gradient(135deg, #4c1d95 0%, #6d28d9 100%);
+  --grad-rainbow: linear-gradient(90deg, #6d28d9, #2563eb, #16a34a);
+  --grad-hero: linear-gradient(115deg, #f3f0ff 0%, #eef2ff 40%, #eaf6ff 70%, #effdf6 100%);
+  --grad-text-brand: linear-gradient(90deg, #6d28d9, #2563eb);
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --t: 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 
-  /* shadcn/ui variable mapping — primary points to green CTA */
+  /* shadcn/ui variable mapping — primary points to purple CTA */
   --background: var(--bg);
   --foreground: var(--text);
   --card: var(--surface);
@@ -104,29 +114,34 @@
   --destructive-foreground: #ffffff;
   --input: var(--border-strong);
   --ring: var(--brand);
-  --radius: 0.75rem;
-  --chart-1: #2563eb;
-  --chart-2: #16a34a;
-  --chart-3: #d97706;
-  --chart-4: #7c3aed;
+  --radius: 0.875rem;
+  --chart-1: #6d28d9;
+  --chart-2: #2563eb;
+  --chart-3: #16a34a;
+  --chart-4: #d97706;
   --chart-5: #06b6d4;
 }
 
 [data-theme="dark"] {
-  --bg: #080d19;
-  --surface: #0f1626;
-  --surface-2: #141d31;
-  --surface-3: #1b263d;
-  --border: #1f2a40;
-  --border-strong: #2b3954;
+  --bg: #0b0a17;
+  --surface: #13122a;
+  --surface-2: #1a1836;
+  --surface-3: #232046;
+  --border: #383366;
+  --border-strong: #4d4685;
   --text: #e8ebf3;
   --text-2: #a4aec3;
   --text-3: #6c7791;
-  --brand: #3b82f6;
-  --brand-hover: #60a5fa;
-  --brand-50: rgba(59, 130, 246, 0.12);
-  --brand-100: rgba(59, 130, 246, 0.2);
-  --brand-200: rgba(59, 130, 246, 0.35);
+  --brand: #a78bfa;
+  --brand-hover: #c4b5fd;
+  --brand-50: rgba(139, 92, 246, 0.12);
+  --brand-100: rgba(139, 92, 246, 0.2);
+  --brand-200: rgba(139, 92, 246, 0.35);
+  --cta: #7c3aed;
+  --cta-hover: #8b5cf6;
+  --blue: #60a5fa;
+  --green: #4ade80;
+  --grad-hero: linear-gradient(115deg, #1a1440 0%, #131a3d 50%, #0f2a26 100%);
   --success-bg: rgba(5, 150, 105, 0.12);
   --success-border: rgba(5, 150, 105, 0.35);
   --danger-bg: rgba(220, 38, 38, 0.12);
@@ -135,11 +150,11 @@
   --warning-border: rgba(217, 119, 6, 0.35);
   --info-bg: rgba(2, 132, 199, 0.12);
   --info-border: rgba(2, 132, 199, 0.35);
-  --exam-bg: rgba(37, 99, 235, 0.14);
+  --exam-bg: rgba(109, 40, 217, 0.14);
   --cbt-not-visited: #2b3954;
 
-  --sh-card: 0 6px 18px -6px rgba(0, 0, 0, 0.55);
-  --sh-card-hover: 0 18px 38px -12px rgba(59, 130, 246, 0.35);
+  --sh-card: 0 8px 24px -10px rgba(0, 0, 0, 0.6);
+  --sh-card-hover: 0 22px 44px -14px rgba(124, 58, 237, 0.35);
 }
 
 @theme inline {
@@ -149,6 +164,8 @@
   --color-surface-3: var(--surface-3);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
+  --color-blue-accent: var(--blue);
+  --color-green-accent: var(--green);
   --color-text: var(--text);
   --color-text-2: var(--text-2);
   --color-text-3: var(--text-3);
@@ -226,6 +243,7 @@
   --shadow-md: var(--sh-md);
   --shadow-lg: var(--sh-lg);
   --shadow-brand: var(--sh-brand);
+  --shadow-cta: var(--sh-cta);
   --shadow-card: var(--sh-card);
   --shadow-card-hover: var(--sh-card-hover);
   --shadow-green: var(--sh-green);
@@ -242,6 +260,15 @@
     border-color: var(--border);
   }
 
+  html {
+    font-size: 17px;
+  }
+  @media (min-width: 768px) {
+    html {
+      font-size: 18px;
+    }
+  }
+
   html,
   body {
     margin: 0;
@@ -250,8 +277,7 @@
     background-color: var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
-    font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv11", "ss01";
@@ -302,6 +328,35 @@
   :focus-visible {
     outline: 2px solid var(--brand);
     outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   GLOBAL FONT SIZE BUMPS
+   Root is 17px mobile / 18px desktop.
+   Override Tailwind's rem-based text sizes so even hardcoded 
+   text-xs / text-sm feel medium-comfortable everywhere.
+   ============================================================ */
+@layer utilities {
+  /* text-xs: Tailwind default = 0.75rem (12px @ 16px base).
+     We override to 0.8rem so at 17px root → ~13.6px, at 18px → ~14.4px */
+  .text-xs {
+    font-size: 0.8rem !important;
+    line-height: 1.4 !important;
+  }
+
+  /* text-sm: Tailwind default = 0.875rem (14px @ 16px base).
+     We override to 0.9375rem → ~15.9px mobile / ~16.9px desktop */
+  .text-sm {
+    font-size: 0.9375rem !important;
+    line-height: 1.5 !important;
+  }
+
+  /* text-base: 1rem → 17px mobile / 18px desktop. Perfect. No change needed. */
+
+  /* Pill/filter buttons — ensure they're readable */
+  .pill-filter {
+    font-size: 0.875rem;
   }
 }
 

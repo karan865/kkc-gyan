@@ -1,0 +1,21 @@
+﻿priority,keyword,volume,kd,intent,lang,trend,exam,section,page,url,notes,cpc
+P1,ssc sign resize,8100,5,Navigational,en,spiky,ssc,Tools,photo-signature-resizer,/tools/photo-signature-resizer/ssc/,spiky demand (event-driven),0
+P1,ssc signature resize,6600,5,Commercial,en,spiky,ssc,Tools,photo-signature-resizer,/tools/photo-signature-resizer/ssc/,spiky demand (event-driven),0
+P1,ssc signature size,4400,4,Commercial,en,seasonal,ssc,Tools,photo-signature-resizer,/tools/photo-signature-resizer/ssc/,,0
+P1,ssc photo resize,3600,4,Commercial,en,seasonal,ssc,Tools,photo-signature-resizer,/tools/photo-signature-resizer/ssc/,,0
+P1,ssc typing test,9900,10,Commercial,en,seasonal,ssc,Tools,typing-test,/tools/typing-test/,,0
+P1,ssc cgl typing test,12100,7,Commercial,en,seasonal,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,,2.85
+P1,typing test for ssc cgl,2900,14,Commercial,en,seasonal,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,,0
+P1,ssc cgl typing test online,2400,7,Commercial,en,spiky,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,spiky demand (event-driven),0
+P1,typing test ssc cgl,1300,10,Navigational,en,seasonal,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,,0
+P1,ssc cgl typing test practice,1000,11,Commercial,en,seasonal,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,,0
+P1,ssc cgl free typing test,480,7,Commercial,en,spiky,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,spiky demand (event-driven),0
+P1,free typing test for ssc cgl,390,12,Commercial,en,seasonal,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,,0
+P1,ssc cgl tier 2 typing test,390,15,Commercial,en,spiky,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,spiky demand (event-driven),0
+P1,ssc cgl typing test online free,260,6,Navigational,en,spiky,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,spiky demand (event-driven),0
+P1,ssc cgl typing test speed,260,7,Commercial,en,seasonal,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,,0
+P1,data entry speed test ssc cgl,210,10,Commercial,en,seasonal,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,,0
+P1,online typing test for ssc cgl,210,8,Navigational,en,spiky,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,spiky demand (event-driven),0
+P1,ssc cgl data entry speed test,170,9,Commercial,en,steady,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,,0
+P2,ssc cgl typing test rules,590,21,Commercial,en,spiky,ssc-cgl,Tools,typing-test,/tools/typing-test/ssc-cgl/,spiky demand (event-driven),0
+P1,ssc chsl typing test,4400,7,Commercial,en,steady,ssc-chsl,Tools,typing-test,/tools/typing-test/ssc-chsl/,,0

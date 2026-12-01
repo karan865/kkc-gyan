@@ -1,0 +1,246 @@
+/* =====================================================================
+   COLOUR & DEPTH LAYER (V2 Redesign - Purple Palette)
+   Unlayered on purpose so it wins over Tailwind utilities on hook classes.
+   Imported at the end of global.css.
+   ===================================================================== */
+
+/* Header: soft purple shadow, animated nav underline, no rainbow hairline */
+.site-header {
+  box-shadow: 0 6px 24px -14px rgba(109, 40, 217, 0.25);
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--grad-brand);
+  transform: scaleX(0);
+  transition: transform var(--t);
+}
+.nav-link:hover::after,
+.nav-link.on::after {
+  transform: scaleX(1);
+}
+
+/* Footer: deep indigo + purple/blue glows */
+.site-footer {
+  background:
+    radial-gradient(700px 300px at 10% 0%, rgba(109, 40, 217, 0.35), transparent 60%),
+    radial-gradient(600px 300px at 90% 100%, rgba(37, 99, 235, 0.22), transparent 60%),
+    #14112e;
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 4px;
+  background: var(--grad-rainbow);
+}
+.site-footer a {
+  display: inline-block;
+  transition: color var(--t), transform var(--t);
+}
+.site-footer a:hover {
+  transform: translateX(3px);
+  color: #c4b5fd;
+}
+
+/* Full bleed home hero section */
+.hero-site {
+  position: relative;
+  background: var(--grad-hero);
+}
+[data-theme="dark"] .hero-site {
+  background: var(--grad-hero);
+}
+/* Hero H1: ~3.45vw like the reference (2 lines at every desktop width) */
+.hero-h1 {
+  font-size: clamp(36px, 3.45vw, 66px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+@media (max-width: 1023px) {
+  .hero-h1 { font-size: clamp(34px, 8.6vw, 52px); }
+}
+/* Soft lavender / blue waves behind the hero */
+.hero-waves .hw-1 { fill: #e9d5ff; opacity: 0.55; }
+.hero-waves .hw-2 { fill: #ddd6fe; opacity: 0.6; }
+.hero-waves .hw-3 { fill: #dbeafe; opacity: 0.7; }
+[data-theme="dark"] .hero-waves { display: none; }
+[data-theme="dark"] .hero-art .hb-blob { opacity: 0.12; }
+/* Hero CTA height follows the font size set on .hero-ctas */
+.hero-cta { min-height: 3.1em; }
+@keyframes float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* Stats strip: white card with vertical dividers on desktop */
+.stats-strip-card {
+  background: var(--surface);
+  border-radius: 28px;
+  box-shadow: 0 30px 60px -28px rgba(109, 40, 217, 0.35);
+  border: 1px solid var(--border);
+}
+@media (min-width: 1024px) {
+  .stats-cell + .stats-cell {
+    position: relative;
+  }
+  .stats-cell + .stats-cell::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 56px;
+    background: var(--border-strong);
+  }
+}
+
+/* Section bands */
+#exams { background: linear-gradient(180deg, #f8f7fe 0%, #ffffff 100%); }
+#mocks.section-alt { background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%); }
+#why { background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 50%, #eff6ff 100%); }
+#how { background: linear-gradient(180deg, #f5f3ff 0%, #effdf6 100%); }
+[data-theme="dark"] #exams,
+[data-theme="dark"] #mocks.section-alt,
+[data-theme="dark"] #why,
+[data-theme="dark"] #how { background: var(--surface-2); }
+
+/* Centred section titles get a centred gradient bar */
+#how .text-center h2 {
+  position: relative;
+  padding-bottom: 12px;
+}
+#how .text-center h2::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 56px;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--grad-brand);
+  transform: translateX(-50%);
+}
+
+/* Exam page header band */
+.exam-band { background: linear-gradient(120deg, #f5f3ff 0%, #eff6ff 60%, #ffffff 100%); }
+[data-theme="dark"] .exam-band { background: linear-gradient(120deg, #1b1638, #131d3b 60%, var(--bg)); }
+
+/* Home exam cards tinted with exam colour */
+#exam-grid > a:nth-child(1) { background: linear-gradient(120deg, #eff6ff, #fff 60%); border-color: #bfdbfe; }
+#exam-grid > a:nth-child(2) { background: linear-gradient(120deg, #ecfdf5, #fff 60%); border-color: #a7f3d0; }
+[data-theme="dark"] #exam-grid > a:nth-child(1),
+[data-theme="dark"] #exam-grid > a:nth-child(2) { background: var(--surface); border-color: var(--border); }
+
+/* Series (mock) cards: cycle purple, blue, green */
+.series-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 5px;
+  background: var(--grad-brand);
+}
+.series-card[data-accent="purple"] { background: linear-gradient(180deg, #faf5ff, #fff 40%); }
+.series-card[data-accent="purple"]::before { background: linear-gradient(90deg, #6d28d9, #a855f7); }
+.series-card[data-accent="blue"] { background: linear-gradient(180deg, #f5f9ff, #fff 40%); }
+.series-card[data-accent="blue"]::before { background: linear-gradient(90deg, #2563eb, #06b6d4); }
+.series-card[data-accent="green"] { background: linear-gradient(180deg, #f2fdf6, #fff 40%); }
+.series-card[data-accent="green"]::before { background: linear-gradient(90deg, #059669, #22c55e); }
+.series-card[data-accent="violet"] { background: linear-gradient(180deg, #faf5ff, #fff 40%); }
+.series-card[data-accent="violet"]::before { background: linear-gradient(90deg, #7c3aed, #ec4899); }
+[data-theme="dark"] .series-card[data-accent] { background: var(--surface); }
+
+/* Test rows: left borders purple, blue, green */
+.test-row {
+  border-left-width: 5px;
+  border-left-style: solid;
+  border-left-color: #6d28d9;
+  transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+}
+.test-row[data-accent="purple"] { border-left-color: #6d28d9; }
+.test-row[data-accent="blue"] { border-left-color: #2563eb; }
+.test-row[data-accent="green"] { border-left-color: #059669; }
+.test-row[data-accent="violet"] { border-left-color: #7c3aed; }
+.test-row:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sh-card-hover);
+}
+
+/* Exam page subject rows */
+.exam-subject {
+  background: linear-gradient(170deg, color-mix(in srgb, var(--c, #6d28d9) 16%, var(--surface)), color-mix(in srgb, var(--c, #6d28d9) 5%, var(--surface)) 100%);
+  transition: transform var(--t), box-shadow var(--t), border-color var(--t);
+}
+.exam-subject:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--c, #6d28d9) 35%, transparent);
+  box-shadow: 0 18px 36px -14px color-mix(in srgb, var(--c, #6d28d9) 45%, transparent);
+}
+.exam-subject .tile,
+.subject-card .tile {
+  transition: transform var(--t);
+}
+.exam-subject:hover .tile,
+.subject-card:hover .tile {
+  transform: scale(1.12) rotate(-6deg);
+}
+.exam-subject .chev {
+  transition: transform var(--t), color var(--t);
+}
+.exam-subject:hover .chev {
+  transform: translateX(4px);
+  color: var(--c, var(--brand));
+}
+[data-theme="dark"] .exam-subject { background: var(--surface); }
+[data-theme="dark"] .subject-card { background: var(--surface) !important; }
+
+/* How-it-works: step cards cycle purple, blue, green, pink */
+#how .grid > div {
+  border: 0;
+  transition: transform var(--t), box-shadow var(--t);
+}
+#how .grid > div:nth-child(1) { background: linear-gradient(170deg, #ede9fe, #fff 70%); box-shadow: var(--sh-brand); }
+#how .grid > div:nth-child(2) { background: linear-gradient(170deg, #dbeafe, #fff 70%); box-shadow: 0 14px 30px -14px rgba(37, 99, 235, 0.45); }
+#how .grid > div:nth-child(3) { background: linear-gradient(170deg, #dcfce7, #fff 70%); box-shadow: var(--sh-green); }
+#how .grid > div:nth-child(4) { background: linear-gradient(170deg, #ffe4e6, #fff 70%); box-shadow: var(--sh-pink); }
+#how .grid > div:hover { transform: translateY(-6px); }
+[data-theme="dark"] #how .grid > div { background: var(--surface); }
+
+/* Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--t);
+}
+.pill:hover:not(.on) {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-50);
+  transform: translateY(-1px);
+}
+.pill.on {
+  background: var(--grad-brand);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 18px -8px rgba(109, 40, 217, 0.55);
+}
+

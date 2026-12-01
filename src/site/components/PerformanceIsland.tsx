@@ -96,15 +96,15 @@ function PerformanceInner() {
   const getStatusBadge = (status: WeaknessStatus) => {
     switch (status) {
       case 'CRITICAL':
-        return <Badge variant="danger" className="text-[10px]">Critical</Badge>;
+        return <Badge variant="danger" className="text-xs">Critical</Badge>;
       case 'NEEDS_PRACTICE':
-        return <Badge variant="warning" className="text-[10px]">Needs Practice</Badge>;
+        return <Badge variant="warning" className="text-xs">Needs Practice</Badge>;
       case 'GOOD':
-        return <Badge variant="info" className="text-[10px]">Good</Badge>;
+        return <Badge variant="info" className="text-xs">Good</Badge>;
       case 'STRONG':
-        return <Badge variant="success" className="text-[10px]">Strong</Badge>;
+        return <Badge variant="success" className="text-xs">Strong</Badge>;
       default:
-        return <Badge variant="neutral" className="text-[10px]">Unrated</Badge>;
+        return <Badge variant="neutral" className="text-xs">Unrated</Badge>;
     }
   };
 
@@ -128,7 +128,7 @@ function PerformanceInner() {
           <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text)] mt-1">
             Performance Analytics
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--text-3)] mt-0.5">
+          <p className="text-sm sm:text-sm text-[var(--text-3)] mt-0.5">
             Calculated locally from your practice sessions and mock tests on this device.
           </p>
         </div>
@@ -198,7 +198,7 @@ function PerformanceInner() {
               <span className="font-display text-3xl font-black text-[var(--text)]">
                 {overallAcc}%
               </span>
-              <span className="text-[10px] text-[var(--text-3)] font-semibold uppercase tracking-wider">
+              <span className="text-xs text-[var(--text-3)] font-semibold uppercase tracking-wider">
                 Overall Accuracy
               </span>
             </div>
@@ -220,25 +220,25 @@ function PerformanceInner() {
 
             <div className="grid grid-cols-2 gap-3 pt-1">
               <div className="p-3 rounded-xl bg-[var(--surface-2)]">
-                <div className="text-[11px] font-semibold text-[var(--text-3)] uppercase tracking-wider">Attempted</div>
+                <div className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider">Attempted</div>
                 <div className="font-display text-xl font-bold text-[var(--text)] mt-0.5">
                   {summary?.totalAttempted ?? 0}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-[var(--surface-2)]">
-                <div className="text-[11px] font-semibold text-[var(--text-3)] uppercase tracking-wider">Net Marks</div>
+                <div className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider">Net Marks</div>
                 <div className="font-display text-xl font-bold text-[var(--text)] mt-0.5">
                   {summary?.totalMarks ?? 0}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-900">
-                <div className="text-[11px] font-semibold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Correct</div>
+                <div className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 uppercase tracking-wider">Correct</div>
                 <div className="font-display text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
                   {summary?.totalCorrect ?? 0}
                 </div>
               </div>
               <div className="p-3 rounded-xl bg-rose-50/70 dark:bg-rose-950/20 border border-rose-200 dark:border-rose-900">
-                <div className="text-[11px] font-semibold text-rose-800 dark:text-rose-300 uppercase tracking-wider">Wrong</div>
+                <div className="text-xs font-semibold text-rose-800 dark:text-rose-300 uppercase tracking-wider">Wrong</div>
                 <div className="font-display text-xl font-bold text-rose-600 dark:text-rose-400 mt-0.5">
                   {summary?.totalWrong ?? 0}
                 </div>
@@ -313,7 +313,7 @@ function PerformanceInner() {
             </div>
           </div>
 
-          <div className="text-[11px] text-[var(--text-3)] text-right">
+          <div className="text-xs text-[var(--text-3)] text-right">
             Calculated across practice sessions and mock tests
           </div>
         </div>
@@ -322,7 +322,7 @@ function PerformanceInner() {
       {/* 4. Study Streak / Today's Plan / Revision Progress Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
         {/* Streak */}
-        <div className="rounded-[22px] border border-orange-200 dark:border-orange-900 bg-gradient-to-br from-orange-50/70 via-[var(--surface)] to-[var(--surface)] dark:from-orange-950/20 p-5 space-y-2 shadow-xs">
+        <div className="rounded-[22px] border border-orange-200 dark:border-orange-900 bg-gradient-to-br from-orange-100 via-orange-50 to-[var(--surface)] dark:from-orange-950/40 dark:via-[var(--surface)] dark:from-orange-950/20 p-5 space-y-2 shadow-xs">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold uppercase tracking-wider text-orange-700 dark:text-orange-400">
               Study Streak
@@ -332,7 +332,7 @@ function PerformanceInner() {
           <div className="font-display text-3xl font-black text-[var(--text)]">
             {streak?.currentStreak ?? 0} days
           </div>
-          <p className="text-xs text-[var(--text-3)]">
+          <p className="text-sm text-[var(--text-3)]">
             Longest streak: {streak?.longestStreak ?? 0} · {streak?.totalCompletedDays ?? 0} total active days
           </p>
         </div>
@@ -343,7 +343,7 @@ function PerformanceInner() {
             <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)]">
               Today's Plan
             </span>
-            <Badge variant="brand" className="text-[10px]">
+            <Badge variant="brand" className="text-xs">
               {todayPlan?.status === 'COMPLETED' ? 'Completed' : 'In Progress'}
             </Badge>
           </div>
@@ -370,26 +370,26 @@ function PerformanceInner() {
               Spaced Revision
             </span>
             {dueRevisionCount > 0 ? (
-              <Badge variant="danger" className="text-[10px]">{dueRevisionCount} Due</Badge>
+              <Badge variant="danger" className="text-xs">{dueRevisionCount} Due</Badge>
             ) : (
-              <Badge variant="success" className="text-[10px]">Up to date</Badge>
+              <Badge variant="success" className="text-xs">Up to date</Badge>
             )}
           </div>
           <div className="grid grid-cols-3 gap-2 pt-1 text-center">
             <div>
-              <div className="text-[10px] font-semibold text-[var(--text-3)]">Mastered</div>
+              <div className="text-xs font-semibold text-[var(--text-3)]">Mastered</div>
               <div className="font-display text-xl font-bold text-emerald-600 dark:text-emerald-400">
                 {masteredCount}
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-[var(--text-3)]">In Queue</div>
+              <div className="text-xs font-semibold text-[var(--text-3)]">In Queue</div>
               <div className="font-display text-xl font-bold text-[var(--brand)]">
                 {inRevisionCount}
               </div>
             </div>
             <div>
-              <div className="text-[10px] font-semibold text-[var(--text-3)]">Mistakes</div>
+              <div className="text-xs font-semibold text-[var(--text-3)]">Mistakes</div>
               <div className="font-display text-xl font-bold text-rose-600 dark:text-rose-400">
                 {summary?.totalWrong ?? 0}
               </div>
@@ -418,11 +418,11 @@ function PerformanceInner() {
             </g>
             {/* 85% Target line */}
             <line x1="40" x2="900" y1="47" y2="47" stroke="#10b981" strokeWidth="1.5" strokeDasharray="6 4" />
-            <text x="890" y="42" textAnchor="end" fontSize="11" fill="#10b981" fontWeight="700">
+            <text x="890" y="42" textAnchor="end" fontSize="13" fill="#10b981" fontWeight="700">
               85% Target
             </text>
 
-            <g fontSize="11" fill="var(--text-3)">
+            <g fontSize="13" fill="var(--text-3)">
               <text x="0" y="24">100%</text>
               <text x="6" y="74">75%</text>
               <text x="6" y="124">50%</text>
@@ -454,7 +454,7 @@ function PerformanceInner() {
                   <text
                     x={x + barWidth / 2}
                     y={y - 6}
-                    fontSize="12"
+                    fontSize="13"
                     fontWeight="700"
                     fill="var(--text)"
                     textAnchor="middle"
@@ -464,7 +464,7 @@ function PerformanceInner() {
                   <text
                     x={x + barWidth / 2}
                     y="185"
-                    fontSize="11"
+                    fontSize="13"
                     fill="var(--text-2)"
                     textAnchor="middle"
                   >
@@ -479,50 +479,50 @@ function PerformanceInner() {
 
       {/* 6. Topic Mastery Table */}
       <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--sh-card)] overflow-hidden space-y-4">
-        <div className="p-5 sm:p-6 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <h3 className="font-display text-base font-bold text-[var(--text)]">Topic Mastery & Critical Areas</h3>
-            <p className="text-xs text-[var(--text-3)] mt-0.5">
-              Prioritized by error frequency and learning urgency
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-1.5">
-              <button
-                onClick={() => setSubjectFilter('all')}
-                className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
-                  subjectFilter === 'all'
-                    ? 'border-[var(--brand)] bg-[var(--brand-50)] text-[var(--brand)]'
-                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-[var(--surface-2)]'
-                }`}
-              >
-                All
-              </button>
-              {subjects.map((s) => (
-                <button
-                  key={s.subjectId}
-                  onClick={() => setSubjectFilter(s.subjectSlug || s.subjectId)}
-                  className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
-                    subjectFilter === (s.subjectSlug || s.subjectId)
-                      ? 'border-[var(--brand)] bg-[var(--brand-50)] text-[var(--brand)]'
-                      : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-[var(--surface-2)]'
-                  }`}
-                >
-                  {s.subjectName.length > 18 ? s.subjectName.slice(0, 16) + '…' : s.subjectName}
-                </button>
-              ))}
+        <div className="p-5 sm:p-6 border-b border-[var(--border)] flex flex-col gap-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 className="font-display text-base font-bold text-[var(--text)]">Topic Mastery & Critical Areas</h3>
+              <p className="text-sm text-[var(--text-3)] mt-0.5">
+                Prioritized by error frequency and learning urgency
+              </p>
             </div>
 
-            <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[var(--text-2)] border-l border-[var(--border)] pl-3">
+            <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-[var(--text-2)] shrink-0">
               <input
                 type="checkbox"
                 checked={onlyWeak}
                 onChange={(e) => setOnlyWeak(e.target.checked)}
-                className="rounded accent-[var(--brand)] size-3.5"
+                className="rounded accent-[var(--brand)] size-4"
               />
               <span>Only weak topics</span>
             </label>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              onClick={() => setSubjectFilter('all')}
+              className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                subjectFilter === 'all'
+                  ? 'border-[var(--brand)] bg-[var(--brand-50)] text-[var(--brand)]'
+                  : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-[var(--surface-2)]'
+              }`}
+            >
+              All
+            </button>
+            {subjects.map((s) => (
+              <button
+                key={s.subjectId}
+                onClick={() => setSubjectFilter(s.subjectSlug || s.subjectId)}
+                className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors ${
+                  subjectFilter === (s.subjectSlug || s.subjectId)
+                    ? 'border-[var(--brand)] bg-[var(--brand-50)] text-[var(--brand)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text-2)] hover:bg-[var(--surface-2)]'
+                }`}
+              >
+                {s.subjectName.length > 18 ? s.subjectName.slice(0, 16) + '…' : s.subjectName}
+              </button>
+            ))}
           </div>
         </div>
 

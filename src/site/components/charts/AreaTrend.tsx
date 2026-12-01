@@ -16,7 +16,7 @@ export function AreaTrend({ data, height = 200 }: AreaTrendProps) {
   return (
     <div className="w-full" style={{ height }}>
       <ResponsiveContainer width="100%" height="100%">
-        <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+        <AreaChart data={chartData} margin={{ top: 10, right: 10, left: -12, bottom: 0 }}>
           <defs>
             <linearGradient id="accGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="5%" stopColor="#2563eb" stopOpacity={0.4} />
@@ -28,13 +28,13 @@ export function AreaTrend({ data, height = 200 }: AreaTrendProps) {
             dataKey="date"
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 11, fill: 'var(--text-3)' }}
+            tick={{ fontSize: 13, fill: 'var(--text-3)' }}
           />
           <YAxis
             domain={[0, 100]}
             tickLine={false}
             axisLine={false}
-            tick={{ fontSize: 11, fill: 'var(--text-3)' }}
+            tick={{ fontSize: 13, fill: 'var(--text-3)' }}
             unit="%"
           />
           <Tooltip

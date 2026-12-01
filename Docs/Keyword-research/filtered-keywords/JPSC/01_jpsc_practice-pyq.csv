@@ -1,0 +1,23 @@
+﻿priority,keyword,volume,kd,intent,lang,trend,exam,section,page,url,notes,cpc
+P2,jpsc question,880,23,Commercial,en,seasonal,jpsc,Practice & mock tests,practice-hub,/jpsc/practice/,,0
+P1,jpsc mains question paper,1300,19,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"Mains is descriptive — offer question papers + model answers, not MCQ",0.95
+P1,6th jpsc pt question paper 2 pdf download,260,19,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,wants PDF → offer a printable / downloadable version; spiky demand (event-driven),15.19
+P1,jpsc mains paper,110,20,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"Mains is descriptive — offer question papers + model answers, not MCQ",0
+P2,jpsc previous year question paper,1900,27,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,7.59
+P2,jpsc question paper,590,24,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0.95
+P2,jpsc question paper with answer,590,23,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,spiky demand (event-driven),0
+P2,jpsc previous year question,480,23,Commercial + Transactional,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0
+P2,jpsc previous year question papers with answers pdf,480,23,Navigational,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,wants PDF → offer a printable / downloadable version,1.90
+P2,jpsc pyq prelims,480,24,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,spiky demand (event-driven),0
+P2,jpsc pyq,390,24,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,spiky demand (event-driven),0
+P2,jpsc prelims question paper,320,26,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0.95
+P2,jpsc previous year question paper with answer in hindi,260,26,Commercial,hi (Roman),spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P2,jpsc prelims question paper pdf,170,23,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,wants PDF → offer a printable / downloadable version; spiky demand (event-driven),0
+P2,jpsc question bank,170,23,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0
+P2,jpsc pt question paper,140,25,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0
+P2,jpsc mains previous year question paper,110,23,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"Mains is descriptive — offer question papers + model answers, not MCQ",0
+P2,jpsc mains question paper pdf download,110,22,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"wants PDF → offer a printable / downloadable version; spiky demand (event-driven); Mains is descriptive — offer question papers + model answers, not MCQ",0
+P2,jpsc previous year question paper in hindi pdf,110,29,Commercial,hi (Roman),spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P3,jpsc mains previous year question,14800,31,Navigational,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"spiky demand (event-driven); Mains is descriptive — offer question papers + model answers, not MCQ",0
+P2,jpsc question paper 2024,170,23,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/2024/,spiky demand (event-driven),0
+P2,jpsc question paper 2026,720,25,Commercial + Transactional,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/2026/,spiky demand (event-driven); content gap: add the 14th JPSC (2026) prelims paper,0

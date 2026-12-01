@@ -1,4 +1,4 @@
----
+﻿---
 interface Props {
   title: string;
   description: string;
@@ -39,6 +39,6 @@ const currentTone = TONE_STYLES[tone];
       <slot name="icon" />
     </div>
     <h3 class="mt-4 font-display text-base font-bold text-[var(--text)]">{title}</h3>
-    <p class="mt-1.5 text-xs text-[var(--text-2)] leading-relaxed">{description}</p>
+    <p class="mt-1.5 text-sm text-[var(--text-2)] leading-relaxed">{description}</p>
   </div>
 </div>

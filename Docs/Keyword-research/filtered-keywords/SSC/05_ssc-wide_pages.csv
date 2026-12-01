@@ -1,0 +1,117 @@
+﻿priority,keyword,volume,kd,intent,lang,trend,exam,section,page,url,notes,cpc
+P2,ssc current affairs,2900,22,Commercial,en,steady,ssc,Practice & mock tests,current-affairs,/current-affairs/,,3.80
+P1,ssc quiz,880,12,Commercial,en,seasonal,ssc,Practice & mock tests,daily-quiz,/daily-quiz/,,8.54
+P3,ssc mock test app,170,37,Commercial,en,spiky,ssc,Exam info,app,/mobile-app/,spiky demand (event-driven),8.54
+P1,ssc cbt,320,20,Commercial,en,spiky,ssc,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,spiky demand (event-driven),0
+P2,ssc cbt exam,260,25,Commercial,en,spiky,ssc,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,spiky demand (event-driven),0
+P1,english mock test for ssc,320,8,Commercial,en,seasonal,ssc,Practice & mock tests,sectional:english,/mock-test/english/,,4.75
+P1,ssc english mock test free,170,6,Navigational,en,steady,ssc,Practice & mock tests,sectional:english,/mock-test/english/,,3.80
+P1,ssc gk quiz,480,17,Commercial,en,spiky,ssc,Practice & mock tests,sectional:gk,/mock-test/general-awareness/,spiky demand (event-driven),0
+P1,ssc gk mock test,140,6,Commercial,en,seasonal,ssc,Practice & mock tests,sectional:gk,/mock-test/general-awareness/,,16.14
+P1,ssc maths mock test,140,12,Commercial,en,steady,ssc,Practice & mock tests,sectional:maths,/mock-test/maths/,,0
+P1,ssc maths quiz,140,20,Commercial,en,spiky,ssc,Practice & mock tests,sectional:maths,/mock-test/maths/,spiky demand (event-driven),0
+P1,reasoning mock test for ssc,720,12,Commercial,en,steady,ssc,Practice & mock tests,sectional:reasoning,/mock-test/reasoning/,,2.85
+P1,ssc practice,320,16,Commercial,en,seasonal,ssc,Practice & mock tests,practice-hub,/questions/,,5.69
+P2,ssc practice set,720,21,Commercial,en,steady,ssc,Practice & mock tests,practice-hub,/questions/,,3.80
+P2,average questions for ssc,6600,23,Commercial,en,steady,ssc,Practice & mock tests,subject-practice:maths,/questions/average/,"content gap: bank has 0 ""average"" questions",0
+P1,general knowledge questions for ssc exam,590,10,Commercial,en,seasonal,ssc,Practice & mock tests,subject-practice:gk,/questions/general-awareness/,,2.85
+P1,ssc gk questions,590,17,Commercial,en,seasonal,ssc,Practice & mock tests,subject-practice:gk,/questions/general-awareness/,,3.80
+P1,ssc gk questions and answers,590,19,Commercial,en,steady,ssc,Practice & mock tests,subject-practice:gk,/questions/general-awareness/,,0
+P1,ssc gk question in english,210,18,Commercial,en,steady,ssc,Practice & mock tests,subject-practice:gk,/questions/general-awareness/,,0
+P1,ssc level gk,170,13,Commercial,en,spiky,ssc,Practice & mock tests,subject-practice:gk,/questions/general-awareness/,spiky demand (event-driven),0
+P2,ssc gk gs,880,23,Informational,en,spiky,ssc,Practice & mock tests,subject-practice:gk,/questions/general-awareness/,spiky demand (event-driven),4.75
+P2,ssc gk question with answer,590,21,Commercial,en,steady,ssc,Practice & mock tests,subject-practice:gk,/questions/general-awareness/,,0
+P2,ssc general knowledge questions,480,23,Commercial,en,steady,ssc,Practice & mock tests,subject-practice:gk,/questions/general-awareness/,,6.64
+P2,ssc gk,390,24,Commercial,en,seasonal,ssc,Practice & mock tests,subject-practice:gk,/questions/general-awareness/,,4.75
+P1,ssc math practice set,260,20,Navigational,en,steady,ssc,Practice & mock tests,subject-practice:maths,/questions/maths/,,3.80
+P2,ssc math question in hindi,5400,25,Commercial,hi (Roman),steady,ssc,Practice & mock tests,subject-practice:maths,/questions/maths/,Hindi query → needs Hindi version of the page; SSC bank has no Hindi yet,0
+P1,ssc full form in hindi,5400,10,Commercial,hi (Roman),steady,ssc,Exam info,hub,/ssc/,Hindi query → needs Hindi version of the page,0
+P2,ssc exam kya hota hai,2900,29,Commercial,hi (Roman),steady,ssc,Exam info,hub,/ssc/,Hindi query → needs Hindi version of the page,0
+P2,who conduct ssc exam,720,23,Commercial,en,seasonal,ssc,Exam info,hub,/ssc/,,0
+P2,which company conduct ssc exam,480,23,Commercial,en,steady,ssc,Exam info,hub,/ssc/,,0
+P3,ssc full form,165000,35,Commercial,en,steady,ssc,Exam info,hub,/ssc/,,0
+P3,ssc government,135000,43,Commercial + Transactional,en,seasonal,ssc,Exam info,hub,/ssc/,,0
+P3,ssc ka full form,27100,37,Commercial,hi (Roman),steady,ssc,Exam info,hub,/ssc/,Hindi query → needs Hindi version of the page,0
+P3,ssc means,22200,42,Commercial,en,steady,ssc,Exam info,hub,/ssc/,,0
+P3,ssc group c,18100,30,Commercial + Informational,en,spiky,ssc,Exam info,hub,/ssc/,spiky demand (event-driven),0
+P3,ssc kya hota hai,14800,30,Commercial,hi (Roman),steady,ssc,Exam info,hub,/ssc/,Hindi query → needs Hindi version of the page,0
+P3,ssc jobs,12100,47,Navigational,en,steady,ssc,Exam info,hub,/ssc/,,0
+P3,staff selection commission jobs,12100,30,Navigational,en,steady,ssc,Exam info,hub,/ssc/,,0
+P3,what is ssc exam,12100,38,Commercial,en,seasonal,ssc,Exam info,hub,/ssc/,,0
+P3,ssc kya hai,9900,30,Commercial,hi (Roman),steady,ssc,Exam info,hub,/ssc/,Hindi query → needs Hindi version of the page,0
+P3,ssc exam full form,5400,30,Commercial,en,steady,ssc,Exam info,hub,/ssc/,,0
+P3,ssc ka matlab,4400,30,Commercial,hi (Roman),steady,ssc,Exam info,hub,/ssc/,Hindi query → needs Hindi version of the page,0
+P2-news,ssc admit card 2026,9900,26,Informational,en,spiky,ssc,Exam updates,admit-card,/ssc/admit-card/,spiky demand (event-driven),0
+P2-news,ssc will activate the online portal to select exam slots,6600,28,Commercial,en,spiky,ssc,Exam updates,admit-card,/ssc/admit-card/,spiky demand (event-driven),0
+P2-news,ssc admit card download,4400,21,Transactional,en,spiky,ssc,Exam updates,admit-card,/ssc/admit-card/,spiky demand (event-driven),0
+P3-news,staff selection commission hall ticket download,40500,38,Commercial,en,spiky,ssc,Exam updates,admit-card,/ssc/admit-card/,spiky demand (event-driven),0
+P1,ssc book pdf,2900,15,-,en,seasonal,ssc,Exam info,books,/ssc/books/,wants PDF → offer a printable / downloadable version,4.75
+P2,ssc english book,4400,29,Commercial + Navigational,en,seasonal,ssc,Exam info,books,/ssc/books/,,0.95
+P2,ssc reasoning book,4400,29,Commercial + Navigational,en,steady,ssc,Exam info,books,/ssc/books/,,0.95
+P3,ssc maths book,5400,30,Commercial,en,steady,ssc,Exam info,books,/ssc/books/,,0.95
+P3,best book for ssc,4400,30,Navigational,en,steady,ssc,Exam info,books,/ssc/books/,,1.90
+P1,ssc age limit,6600,18,Commercial,en,steady,ssc,Exam info,eligibility,/ssc/eligibility/,,0
+P2,ssc eligibility criteria,5400,23,Commercial,en,seasonal,ssc,Exam info,eligibility,/ssc/eligibility/,,0.95
+P2,ssc exam age limit,2900,25,Commercial,en,steady,ssc,Exam info,eligibility,/ssc/eligibility/,,0
+P1-news,ssc notification,6600,15,Commercial,en,seasonal,ssc,Exam updates,notification,/ssc/exam-calendar/,,0
+P2-news,ssc 2026 calendar,22200,25,Commercial,en,spiky,ssc,Exam updates,exam-calendar,/ssc/exam-calendar/,spiky demand (event-driven),0
+P2-news,ssc form date 2026,2900,22,Commercial + Informational,en,spiky,ssc,Exam updates,notification,/ssc/exam-calendar/,spiky demand (event-driven),0
+P3-news,ssc calendar 2026,90500,38,Commercial,en,spiky,ssc,Exam updates,exam-calendar,/ssc/exam-calendar/,spiky demand (event-driven),0
+P3-news,ssc exam date 2026,49500,34,Commercial,en,steady,ssc,Exam updates,notification,/ssc/exam-calendar/,,0
+P3-news,ssc notification 2026,14800,30,Commercial + Informational,en,spiky,ssc,Exam updates,notification,/ssc/exam-calendar/,spiky demand (event-driven),2.85
+P3-news,ssc recruitment 2026,14800,35,Commercial + Informational,en,spiky,ssc,Exam updates,vacancy,/ssc/exam-calendar/,spiky demand (event-driven),0
+P3-news,ssc calendar,12100,43,Commercial,en,seasonal,ssc,Exam updates,exam-calendar,/ssc/exam-calendar/,,0
+P3-news,ssc recruitment,12100,50,Commercial + Informational,en,spiky,ssc,Exam updates,vacancy,/ssc/exam-calendar/,spiky demand (event-driven),0
+P3-news,ssc exam calendar 2026,8100,30,Commercial,en,spiky,ssc,Exam updates,exam-calendar,/ssc/exam-calendar/,spiky demand (event-driven),0
+P3-news,ssc exam calendar 2026-27,5400,30,Commercial + Transactional,en,spiky,ssc,Exam updates,exam-calendar,/ssc/exam-calendar/,spiky demand (event-driven),0
+P3,ssc descriptive paper,9900,30,Commercial,en,seasonal,ssc,Exam info,exam-pattern,/ssc/exam-pattern/,,0
+P2,how to apply ssc exam,390,26,Commercial,en,spiky,ssc,Exam info,how-to-apply,/ssc/how-to-apply/,spiky demand (event-driven),0
+P1,ssc free mock test,9900,17,Commercial,en,steady,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,3.80
+P1,ssc mock test,8100,15,Navigational,en,steady,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,3.80
+P1,ssc mock test free,3600,17,Commercial,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,3.80
+P1,ssc online test,1600,18,Navigational,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,3.80
+P1,ssc exam online test,1000,17,Navigational,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,3.80
+P1,ssc mock test online free,1000,12,Commercial,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,1.90
+P1,ssc mock,880,10,Navigational,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,8.54
+P1,ssc test,720,17,Commercial,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,6.64
+P1,ssc test series,480,17,Commercial,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,10.44
+P1,ssc test series free,390,20,Commercial,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,3.80
+P1,ssc tier 2 free mock test,260,11,Navigational,en,seasonal,ssc,Practice & mock tests,mock-tier-2,/ssc/mock-test/,,2.85
+P1,ssc mock test 2021,260,17,Commercial,en,spiky,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,spiky demand (event-driven),8.54
+P1,ssc exam mock test,210,10,Commercial,en,steady,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,4.75
+P1,ssc free test,210,15,Commercial,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,2.85
+P1,ssc official mock test,210,13,Commercial,en,spiky,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,spiky demand (event-driven),0
+P1,ssc mains mock test,170,9,Commercial,en,seasonal,ssc,Practice & mock tests,mock-tier-2,/ssc/mock-test/,,0
+P1,ssc mock paper,170,7,Navigational,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,4.75
+P1,ssc mock test 2023,140,20,Commercial,en,steady,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,2.85
+P1,ssc online practice test,140,16,Commercial,en,steady,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,3.80
+P1,ssc tier 2 mock test,140,18,Navigational,en,spiky,ssc,Practice & mock tests,mock-tier-2,/ssc/mock-test/,spiky demand (event-driven),4.75
+P2,online mock test for ssc,1900,22,Commercial,en,steady,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,4.75
+P2,ssc online exam,1000,24,Commercial,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,3.80
+P2,ssc mock test in hindi,720,25,Commercial + Navigational,hi (Roman),steady,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,Hindi query → needs Hindi version of the page; SSC bank has no Hindi yet,0.95
+P2,ssc mock test series,480,24,Commercial,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,7.59
+P2,ssc practice test,480,25,Navigational,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,3.80
+P2,ssc mock test new pattern,390,22,Commercial,en,spiky,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,spiky demand (event-driven),3.80
+P2,ssc test paper,260,21,Commercial,en,steady,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,0
+P2,ssc model question,170,27,Commercial,en,steady,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,0
+P3,ssc practice paper,1900,32,Commercial,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,4.75
+P3,best test series for ssc,320,30,Navigational,en,seasonal,ssc,Practice & mock tests,mock-test,/ssc/mock-test/,,18.03
+P1,ssc exam preparation material,5400,20,Commercial,en,seasonal,ssc,Exam info,preparation,/ssc/preparation/,,5.69
+P1,how to crack ssc exam,720,18,Commercial,en,steady,ssc,Exam info,preparation,/ssc/preparation/,,2.85
+P1,how to prepare for ssc,390,20,Commercial,en,steady,ssc,Exam info,preparation,/ssc/preparation/,,7.59
+P2,ssc preparation tips,3600,25,Commercial,en,spiky,ssc,Exam info,preparation,/ssc/preparation/,spiky demand (event-driven),0
+P2,how to crack ssc,720,23,Commercial,en,steady,ssc,Exam info,preparation,/ssc/preparation/,,2.85
+P2,how to prepare for ssc exam,390,23,Commercial,en,steady,ssc,Exam info,preparation,/ssc/preparation/,,5.70
+P2,is ssc exam tough,390,26,Commercial,en,steady,ssc,Exam info,preparation,/ssc/preparation/,,0
+P2,ssc coaching online free,260,26,Commercial,en,seasonal,ssc,Exam info,preparation,/ssc/preparation/,"be honest: free self-study programme, not video coaching",10.44
+P3,ssc preparation books,12100,32,Commercial + Navigational,en,seasonal,ssc,Exam info,preparation,/ssc/preparation/,,4.75
+P3,ssc preparation,1300,45,Commercial,en,steady,ssc,Exam info,preparation,/ssc/preparation/,,14.24
+P3,ssc exam preparation,720,41,Commercial,en,steady,ssc,Exam info,preparation,/ssc/preparation/,,6.64
+P1,ssc previous year gk questions,260,20,Commercial + Navigational,en,steady,ssc,Practice & mock tests,pyq:gk,/ssc/previous-year-papers/,,0.95
+P1,ssc previous year,260,9,Commercial,en,steady,ssc,Practice & mock tests,pyq,/ssc/previous-year-papers/,,0.95
+P3,ssc pyq,2900,32,Commercial,en,steady,ssc,Practice & mock tests,pyq,/ssc/previous-year-papers/,,0.95
+P3-news,ssc tier 1 result,12100,48,Commercial,en,spiky,ssc,Exam updates,result,/ssc/result/,spiky demand (event-driven),0
+P2,ssc salary,4400,24,Commercial,en,steady,ssc,Exam info,salary-posts,/ssc/salary/,,0
+P2,ssc uniform,3600,23,Commercial,en,steady,ssc,Exam info,salary-posts,/ssc/salary/,,0
+P2,what are the posts in ssc,590,29,Commercial,en,seasonal,ssc,Exam info,salary-posts,/ssc/salary/,,0.95
+P3,ssc syllabus,18100,41,Commercial,en,steady,ssc,Exam info,syllabus,/ssc/syllabus/,,1.90

@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { RichText } from './RichText';
 import { Check, X } from 'lucide-react';
 
@@ -84,13 +84,13 @@ export function OptionRow({
           <RichText
             text={textHi}
             lang="hi"
-            className="hi text-[14px] font-normal leading-relaxed text-[var(--text-2)]"
+            className="hi text-sm font-normal leading-relaxed text-[var(--text-2)]"
           />
         )}
       </div>
 
       {shortcutHint && (
-        <span className="hidden sm:inline-block rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--text-3)] border border-[var(--border)]">
+        <span className="hidden sm:inline-block rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-xs font-bold text-[var(--text-3)] border border-[var(--border)]">
           {shortcutHint}
         </span>
       )}

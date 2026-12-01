@@ -1,10 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { titleWithBrand } from '../site/lib/brand';
 import { PerformanceIsland } from '../site/components/PerformanceIsland';
 ---
 
 <SiteLayout
-  title="Performance Analytics & Readiness | SSC CGL Practice"
+  title={titleWithBrand('Performance Analytics & Readiness')}
   description="Track accuracy, weakness status, difficulty breakdown, study streak, and topic mastery."
   activePage="performance"
 >

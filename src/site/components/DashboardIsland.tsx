@@ -1,3 +1,5 @@
+﻿import { planItemHref } from '../lib/planRoutes';
+import { getTopicsForSubjectSync } from '../../engine/data';
 import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
@@ -126,15 +128,7 @@ function DashboardInner() {
   };
 
   const routeToPlanItem = (item: any) => {
-    if (item.type === 'REVISION') {
-      window.location.href = `/revision?studyPlanItemId=${encodeURIComponent(item.id)}`;
-    } else if (item.type === 'MINI_MOCK') {
-      window.location.href = `/practice?mode=mini-mock&studyPlanItemId=${encodeURIComponent(item.id)}`;
-    } else if (item.topicId) {
-      window.location.href = `/practice?topicId=${encodeURIComponent(item.topicId)}&difficulty=${item.difficulty || 'Medium'}&studyPlanItemId=${encodeURIComponent(item.id)}`;
-    } else {
-      window.location.href = '/plan';
-    }
+    window.location.href = planItemHref(item);
   };
 
   const handleContinuePlan = () => {
@@ -208,12 +202,12 @@ function DashboardInner() {
               </Button>
             </a>
             {planStatus === 'NOT_STARTED' ? (
-              <Button size="default" onClick={handleStartPlan} className="gap-2 shadow-[var(--sh-green)]">
+              <Button size="default" onClick={handleStartPlan} className="gap-2 shadow-[var(--sh-cta)]">
                 <Play className="size-4" />
                 Start today's plan
               </Button>
             ) : planStatus === 'IN_PROGRESS' ? (
-              <Button size="default" onClick={handleContinuePlan} className="gap-2 shadow-[var(--sh-green)]">
+              <Button size="default" onClick={handleContinuePlan} className="gap-2 shadow-[var(--sh-cta)]">
                 <Play className="size-4" />
                 Continue plan
               </Button>
@@ -232,7 +226,7 @@ function DashboardInner() {
       {/* 2. HERO ROW: Study Plan Hero + Mock Test Hero */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* Study Plan Hero (7 cols) */}
-        <div className="lg:col-span-7 rounded-[24px] border border-[var(--border)] bg-gradient-to-br from-[#1e3a8a] via-[#1e293b] to-[#0f172a] text-white p-6 shadow-[var(--sh-card)] relative overflow-hidden flex flex-col justify-between">
+        <div className="lg:col-span-7 rounded-[24px] border border-[var(--border)] bg-[linear-gradient(135deg,#4c1d95_0%,#6d28d9_55%,#2563eb_100%)] text-white p-6 shadow-[var(--sh-card)] relative overflow-hidden flex flex-col justify-between">
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md px-3 py-1 text-xs font-semibold text-blue-200 border border-white/15">
               <Sparkles className="size-3.5 text-yellow-300" />
@@ -278,7 +272,7 @@ function DashboardInner() {
               </svg>
               <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
                 <span className="font-display text-xl font-bold">{planPercent}%</span>
-                <span className="text-[10px] text-blue-200 font-medium">done</span>
+                <span className="text-xs text-blue-200 font-medium">done</span>
               </div>
             </div>
 
@@ -286,7 +280,7 @@ function DashboardInner() {
               <h2 className="font-display text-2xl font-extrabold text-white">
                 {planDone} of {planGoal} questions done
               </h2>
-              <p className="mt-1 text-xs text-blue-200/90 leading-relaxed">
+              <p className="mt-1 text-sm text-blue-200/90 leading-relaxed">
                 {planStatus === 'COMPLETED'
                   ? 'All tasks completed for today! Great dedication.'
                   : `≈ ${plan?.estimatedMinutes || 25} min left • ${plan?.items?.filter((i) => !i.completed).length || 0} tasks remaining`}
@@ -296,7 +290,7 @@ function DashboardInner() {
                 {plan?.items?.map((item) => (
                   <span
                     key={item.id}
-                    className={`px-2 py-0.5 rounded-md text-[10.5px] font-semibold backdrop-blur-md border ${
+                    className={`px-2 py-0.5 rounded-md text-xs font-semibold backdrop-blur-md border ${
                       item.completed
                         ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30'
                         : 'bg-white/10 text-white/90 border-white/10'
@@ -335,14 +329,14 @@ function DashboardInner() {
               </a>
             </div>
 
-            <span className="text-[11px] text-blue-300">
+            <span className="text-xs text-blue-300">
               Daily goal: <b className="text-white">{planGoal} Qs</b> · change in plan
             </span>
           </div>
         </div>
 
         {/* Mock Test Hero (5 cols) */}
-        <div className="lg:col-span-5 rounded-[24px] border border-[var(--border)] bg-gradient-to-br from-[#1e1b4b] via-[#311042] to-[#180d2b] text-white p-6 shadow-[var(--sh-card)] flex flex-col justify-between">
+        <div className="lg:col-span-5 rounded-[24px] border border-[var(--border)] bg-[linear-gradient(135deg,#1e1b4b_0%,#312e81_60%,#4338ca_100%)] text-white p-6 shadow-[var(--sh-card)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between gap-2 mb-3">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md px-3 py-1 text-xs font-semibold text-purple-200 border border-white/15">
@@ -356,23 +350,23 @@ function DashboardInner() {
             <h2 className="font-display text-xl sm:text-2xl font-bold text-white mt-2">
               Full {activeExam.name} Mock Test
             </h2>
-            <p className="mt-1 text-xs text-purple-200/80 leading-relaxed">
+            <p className="mt-1 text-sm text-purple-200/80 leading-relaxed">
               Real computer-based exam simulation — 100 questions with timer, palette and instant solutions.
             </p>
 
             <div className="mt-4 grid grid-cols-3 gap-2">
               <div className="rounded-xl bg-white/5 border border-white/10 p-2.5 text-center">
-                <span className="text-[10px] text-purple-300 block">Questions</span>
+                <span className="text-xs text-purple-300 block">Questions</span>
                 <b className="font-display text-base text-white">100</b>
               </div>
               <div className="rounded-xl bg-white/5 border border-white/10 p-2.5 text-center">
-                <span className="text-[10px] text-purple-300 block">Duration</span>
+                <span className="text-xs text-purple-300 block">Duration</span>
                 <b className="font-display text-base text-white">
                   {activeExam.slug === 'ssc-cgl' ? '60 min' : '120 min'}
                 </b>
               </div>
               <div className="rounded-xl bg-white/5 border border-white/10 p-2.5 text-center">
-                <span className="text-[10px] text-purple-300 block">Max Marks</span>
+                <span className="text-xs text-purple-300 block">Max Marks</span>
                 <b className="font-display text-base text-white">200</b>
               </div>
             </div>
@@ -441,7 +435,7 @@ function DashboardInner() {
                   <h3 className="font-display text-lg font-bold text-[var(--text)]">
                     Welcome to {activeExam.name} Preparation
                   </h3>
-                  <p className="text-xs text-[var(--text-3)]">
+                  <p className="text-sm text-[var(--text-3)]">
                     Complete 5 questions to unlock your personal Performance Pulse and weak topic breakdown.
                   </p>
                 </div>
@@ -451,19 +445,19 @@ function DashboardInner() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
                   <div className="flex items-center gap-2 font-bold text-xs text-[var(--text)]">
-                    <span className="grid size-6 place-items-center rounded-full bg-emerald-600 text-white text-[11px]">1</span>
+                    <span className="grid size-6 place-items-center rounded-full bg-emerald-600 text-white text-xs">1</span>
                     Choose Your Topic
                   </div>
-                  <p className="mt-1 text-xs text-[var(--text-3)]">
+                  <p className="mt-1 text-sm text-[var(--text-3)]">
                     Pick any subject below and start a 5-question sprint.
                   </p>
                 </div>
                 <div className="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-4">
                   <div className="flex items-center gap-2 font-bold text-xs text-[var(--text)]">
-                    <span className="grid size-6 place-items-center rounded-full bg-blue-600 text-white text-[11px]">2</span>
+                    <span className="grid size-6 place-items-center rounded-full bg-blue-600 text-white text-xs">2</span>
                     Instant Feedback
                   </div>
-                  <p className="mt-1 text-xs text-[var(--text-3)]">
+                  <p className="mt-1 text-sm text-[var(--text-3)]">
                     Review bilingual explanations right after answering.
                   </p>
                 </div>
@@ -515,15 +509,15 @@ function DashboardInner() {
               {/* 3 Metrics: Correct, Wrong, Net */}
               <div className="grid grid-cols-3 gap-3">
                 <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
-                  <span className="text-[11px] text-[var(--text-3)] block">Correct</span>
+                  <span className="text-xs text-[var(--text-3)] block">Correct</span>
                   <b className="font-display text-lg text-emerald-600">{correctCount}</b>
                 </div>
                 <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
-                  <span className="text-[11px] text-[var(--text-3)] block">Wrong</span>
+                  <span className="text-xs text-[var(--text-3)] block">Wrong</span>
                   <b className="font-display text-lg text-rose-600">{wrongCount}</b>
                 </div>
                 <div className="rounded-xl bg-[var(--surface-2)] p-3 text-center">
-                  <span className="text-[11px] text-[var(--text-3)] block">Net marks</span>
+                  <span className="text-xs text-[var(--text-3)] block">Net marks</span>
                   <b className="font-display text-lg text-[var(--text)]">{netMarks}</b>
                 </div>
               </div>
@@ -546,19 +540,19 @@ function DashboardInner() {
                             <span className="size-2 rounded-full bg-rose-500 shrink-0" />
                             <div className="truncate">
                               <b className="text-[var(--text)] block truncate">{w.topicName}</b>
-                              <span className="text-[10px] text-[var(--text-3)]">
+                              <span className="text-xs text-[var(--text-3)]">
                                 {w.subjectName} • {Math.round(w.accuracy)}%
                               </span>
                             </div>
                           </div>
-                          <Badge variant="danger" className="text-[10px] shrink-0">
+                          <Badge variant="danger" className="text-xs shrink-0">
                             {w.status === 'CRITICAL' ? 'Critical' : 'Practice'}
                           </Badge>
                         </a>
                       ))}
                     </div>
                   ) : (
-                    <p className="text-xs text-[var(--text-3)]">No critical weak topics. Keep practicing!</p>
+                    <p className="text-sm text-[var(--text-3)]">No critical weak topics. Keep practicing!</p>
                   )}
                 </div>
 
@@ -576,13 +570,13 @@ function DashboardInner() {
         {/* Right (4 cols): Today's Revision & Recommended */}
         <div className="lg:col-span-4 space-y-4">
           {/* Today's Revision Card */}
-          <div className="rounded-[22px] border border-[var(--border)] bg-gradient-to-br from-amber-50/70 via-[var(--surface)] to-[var(--surface)] dark:from-amber-950/20 p-5 shadow-[var(--sh-card)]">
+          <div className="rounded-[22px] border border-[var(--border)] bg-gradient-to-br from-amber-100 via-amber-50 to-[var(--surface)] dark:from-amber-950/40 dark:via-[var(--surface)] dark:from-amber-950/20 p-5 shadow-[var(--sh-card)]">
             <div className="flex items-center justify-between mb-3">
               <span className="grid size-10 place-items-center rounded-xl bg-orange-100 dark:bg-orange-950/50 text-orange-600 shadow-xs">
                 <RotateCcw className="size-5" />
               </span>
               {criticalCount > 0 && (
-                <Badge variant="danger" className="text-[10.5px]">
+                <Badge variant="danger" className="text-xs">
                   {criticalCount} critical
                 </Badge>
               )}
@@ -590,18 +584,18 @@ function DashboardInner() {
             <h3 className="font-display text-base font-bold text-[var(--text)]">
               Today's revision
             </h3>
-            <p className="mt-1 text-xs text-[var(--text-2)] leading-relaxed">
+            <p className="mt-1 text-sm text-[var(--text-2)] leading-relaxed">
               {dueCount > 0
                 ? `${dueCount} mistakes are due for review. Spaced repetition: 1 → 3 → 7 → 14 → 30 days.`
                 : 'No mistakes due today! Great job staying on top of your revision queue.'}
             </p>
             <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between">
               <a href="/revision">
-                <Button size="sm" className="gap-1.5 shadow-[var(--sh-green)]">
+                <Button size="sm" className="gap-1.5 shadow-[var(--sh-cta)]">
                   Start revision
                 </Button>
               </a>
-              <span className="text-[11px] text-[var(--text-3)]">
+              <span className="text-xs text-[var(--text-3)]">
                 {revision?.lastRevisionAt ? 'Active SRS queue' : 'Fresh queue'}
               </span>
             </div>
@@ -610,17 +604,17 @@ function DashboardInner() {
           {/* Recommended for you */}
           <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--brand)]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
                 Recommended for you
               </span>
-              <Badge variant="brand" className="text-[10px]">1-tap</Badge>
+              <Badge variant="brand" className="text-xs">1-tap</Badge>
             </div>
             {rec ? (
               <div>
                 <h3 className="font-display text-sm font-bold text-[var(--text)]">
                   {rec.topicName} · {rec.difficulty}
                 </h3>
-                <p className="mt-1 text-xs text-[var(--text-3)] leading-relaxed">
+                <p className="mt-1 text-sm text-[var(--text-3)] leading-relaxed">
                   {rec.reason}
                 </p>
                 <div className="mt-4 pt-3 border-t border-[var(--border)] flex items-center justify-between">
@@ -630,13 +624,13 @@ function DashboardInner() {
                       Practice 10 Qs
                     </Button>
                   </a>
-                  <span className="text-[11px] text-[var(--text-3)]">
+                  <span className="text-xs text-[var(--text-3)]">
                     {rec.availableQuestions} available
                   </span>
                 </div>
               </div>
             ) : (
-              <p className="text-xs text-[var(--text-3)]">
+              <p className="text-sm text-[var(--text-3)]">
                 Solve a few questions to get personalized recommendations.
               </p>
             )}
@@ -651,7 +645,7 @@ function DashboardInner() {
             <h3 className="font-display text-xl font-bold text-[var(--text)]">
               {activeExam.name} Syllabus &amp; Modules
             </h3>
-            <p className="mt-1 text-xs text-[var(--text-3)]">
+            <p className="mt-1 text-sm text-[var(--text-3)]">
               Official exam structure. Click any subject for topic-wise practice.
             </p>
           </div>
@@ -687,7 +681,7 @@ function DashboardInner() {
                 bgLight={meta.bgLight}
                 badge={meta.badge}
                 questionCount={sub.totalQuestions ?? 0}
-                topicCount={10}
+                topicCount={getTopicsForSubjectSync(sub.slug).filter((tp) => (tp.totalQuestions ?? 0) > 0).length}
                 accuracy={accuracy}
                 href={`/topics?examSlug=${activeExam.slug}&subjectId=${sub.slug}`}
                 isSoon={isSoon}
@@ -724,21 +718,21 @@ function DashboardInner() {
                 >
                   <div>
                     <b className="text-[var(--text)] block">{m.examTitle || activeExam.name}</b>
-                    <span className="text-[11px] text-[var(--text-3)]">
+                    <span className="text-xs text-[var(--text-3)]">
                       {new Date(m.startedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}
                     </span>
                   </div>
                   <div className="text-right">
                     <b className="font-display text-sm text-[var(--brand)]">
                       {Math.round(m.totalScore ?? 0)}
-                      <span className="text-[11px] text-[var(--text-3)] font-normal">/200</span>
+                      <span className="text-xs text-[var(--text-3)] font-normal">/200</span>
                     </b>
                   </div>
                 </a>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[var(--text-3)]">No mock tests completed yet.</p>
+            <p className="text-sm text-[var(--text-3)]">No mock tests completed yet.</p>
           )}
         </div>
 
@@ -765,27 +759,27 @@ function DashboardInner() {
                   <div className="truncate font-medium text-[var(--text)]">
                     {q.questionText || q.questionText_hi || 'Question'}
                   </div>
-                  <span className="text-[10px] text-[var(--text-3)] mt-0.5 block truncate">
+                  <span className="text-xs text-[var(--text-3)] mt-0.5 block truncate">
                     {q.topicId || 'Practice'}
                   </span>
                 </a>
               ))}
             </div>
           ) : (
-            <p className="text-xs text-[var(--text-3)]">No questions bookmarked yet.</p>
+            <p className="text-sm text-[var(--text-3)]">No questions bookmarked yet.</p>
           )}
         </div>
       </div>
 
       {/* 7. PRO TIP */}
-      <div className="rounded-[20px] border border-[var(--border)] bg-gradient-to-r from-[var(--brand-50)]/80 via-[var(--surface)] to-[var(--surface)] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="rounded-[20px] border border-[var(--border)] bg-gradient-to-r from-violet-100 via-fuchsia-50 to-blue-50 dark:from-violet-950/50 dark:via-[var(--surface)] dark:to-[var(--surface)] p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <span className="grid size-11 place-items-center rounded-xl bg-[var(--brand)] text-white shadow-xs">
             <Lightbulb className="size-5" />
           </span>
           <div>
             <b className="font-display text-sm font-bold text-[var(--text)]">Pro tip</b>
-            <p className="text-xs text-[var(--text-2)] mt-0.5">
+            <p className="text-sm text-[var(--text-2)] mt-0.5">
               Attempt one full mock every Sunday and revise its wrong answers on Monday — revision cards are created automatically.
             </p>
           </div>

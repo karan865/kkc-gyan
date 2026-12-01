@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { studyPlanApi } from '../../mobile/services/api/studyPlanApi';
 import { performanceApi } from '../../mobile/services/api/performanceApi';
@@ -95,7 +95,7 @@ function ResultInner() {
     return (
       <div className="max-w-md mx-auto my-16 rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-8 text-center space-y-4 shadow-[var(--sh-card)]">
         <h3 className="font-display text-lg font-bold text-[var(--text)]">No test result found</h3>
-        <p className="text-xs text-[var(--text-3)]">Start a practice session from the syllabus to see your results.</p>
+        <p className="text-sm text-[var(--text-3)]">Start a practice session from the syllabus to see your results.</p>
         <a href="/topics">
           <Button size="sm">Go to topics</Button>
         </a>
@@ -151,7 +151,7 @@ function ResultInner() {
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
               <span className="font-display text-2xl font-bold">{accuracy}%</span>
-              <span className="text-[10px] text-blue-200 font-medium">accuracy</span>
+              <span className="text-xs text-blue-200 font-medium">accuracy</span>
             </div>
           </div>
 
@@ -163,7 +163,7 @@ function ResultInner() {
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
               You scored {data.marks} / {data.totalQuestions * 2} marks
             </h1>
-            <p className="mt-1 text-xs text-blue-200/80 font-medium">
+            <p className="mt-1 text-sm text-blue-200/80 font-medium">
               {data.topicName} • {data.difficulty} • {data.totalQuestions} questions • {timeFormatted}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -207,12 +207,12 @@ function ResultInner() {
         {/* Topic performance all time */}
         <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
           <div className="flex items-center justify-between mb-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)]">
               Topic performance (all time)
             </span>
             <Badge
               variant={topicMetric?.status === 'CRITICAL' ? 'danger' : 'warning'}
-              className="text-[10px]"
+              className="text-xs"
             >
               {topicMetric?.status || 'Active'}
             </Badge>
@@ -235,19 +235,19 @@ function ResultInner() {
           {topicMetric?.difficultyBreakdown && (
             <div className="grid grid-cols-3 gap-2 mt-4 text-center text-xs">
               <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 p-2">
-                <span className="text-[10px] text-[var(--text-3)] block">Easy</span>
+                <span className="text-xs text-[var(--text-3)] block">Easy</span>
                 <b className="font-bold text-emerald-700 dark:text-emerald-300">
                   {Math.round(topicMetric.difficultyBreakdown.Easy?.accuracy || 0)}%
                 </b>
               </div>
               <div className="rounded-xl bg-amber-50 dark:bg-amber-950/40 p-2">
-                <span className="text-[10px] text-[var(--text-3)] block">Medium</span>
+                <span className="text-xs text-[var(--text-3)] block">Medium</span>
                 <b className="font-bold text-amber-700 dark:text-amber-300">
                   {Math.round(topicMetric.difficultyBreakdown.Medium?.accuracy || 0)}%
                 </b>
               </div>
               <div className="rounded-xl bg-rose-50 dark:bg-rose-950/40 p-2">
-                <span className="text-[10px] text-[var(--text-3)] block">Hard</span>
+                <span className="text-xs text-[var(--text-3)] block">Hard</span>
                 <b className="font-bold text-rose-700 dark:text-rose-300">
                   {Math.round(topicMetric.difficultyBreakdown.Hard?.accuracy || 0)}%
                 </b>
@@ -257,7 +257,7 @@ function ResultInner() {
         </div>
 
         {/* Revision Queue Added Banner */}
-        <div className="rounded-[22px] border border-[var(--border)] bg-gradient-to-br from-amber-50/80 via-[var(--surface)] to-[var(--surface)] dark:from-amber-950/30 p-5 shadow-[var(--sh-card)] flex flex-col justify-between">
+        <div className="rounded-[22px] border border-[var(--border)] bg-gradient-to-br from-amber-100 via-amber-50 to-[var(--surface)] dark:from-amber-950/40 dark:via-[var(--surface)] dark:from-amber-950/30 p-5 shadow-[var(--sh-card)] flex flex-col justify-between">
           <div>
             <span className="grid size-10 place-items-center rounded-xl bg-orange-100 dark:bg-orange-950/50 text-orange-600 shadow-xs mb-3">
               <RotateCcw className="size-5" />
@@ -267,7 +267,7 @@ function ResultInner() {
                 ? `${data.wrongCount} question${data.wrongCount > 1 ? 's' : ''} added to revision`
                 : 'No mistakes made!'}
             </h3>
-            <p className="mt-1 text-xs text-[var(--text-2)] leading-relaxed">
+            <p className="mt-1 text-sm text-[var(--text-2)] leading-relaxed">
               {data.wrongCount > 0
                 ? "You'll see them again tomorrow. Answer them correctly 5 times in a row (1 → 3 → 7 → 14 → 30 days) to master."
                 : '100% accuracy on this set. All concepts verified for this topic.'}
@@ -285,15 +285,15 @@ function ResultInner() {
         <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)] flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)]">
                 Today's plan
               </span>
-              <Badge variant="success" className="text-[10px]">Sprint recorded</Badge>
+              <Badge variant="success" className="text-xs">Sprint recorded</Badge>
             </div>
             <h3 className="font-display text-base font-bold text-[var(--text)]">
               Plan progress updated
             </h3>
-            <p className="mt-1 text-xs text-[var(--text-3)]">
+            <p className="mt-1 text-sm text-[var(--text-3)]">
               {data.totalQuestions} questions credited towards your daily goal.
             </p>
           </div>
@@ -317,13 +317,13 @@ function ResultInner() {
             <h3 className="font-display text-base font-bold text-[var(--text)]">
               Question breakdown
             </h3>
-            <p className="text-xs text-[var(--text-3)]">Review every question, answer choice and score</p>
+            <p className="text-sm text-[var(--text-3)]">Review every question, answer choice and score</p>
           </div>
 
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead>
-                <tr className="border-b border-[var(--border)] bg-[var(--surface-2)]/60 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-3)]">
+                <tr className="border-b border-[var(--border)] bg-[var(--surface-2)]/60 text-xs font-semibold uppercase tracking-wider text-[var(--text-3)]">
                   <th className="py-3 px-4 w-12 text-center">#</th>
                   <th className="py-3 px-4">Question</th>
                   <th className="py-3 px-4 text-center">Your answer</th>

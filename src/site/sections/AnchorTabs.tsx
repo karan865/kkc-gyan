@@ -11,10 +11,12 @@ interface AnchorTabsProps {
   tabs: TabItem[];
   activeId: string;
   onSwitchExam?: () => void;
+  /** Renders a "Switch exam" link (static pages cannot pass callbacks). */
+  switchHref?: string;
   className?: string;
 }
 
-export function AnchorTabs({ tabs, activeId, onSwitchExam, className = '' }: AnchorTabsProps) {
+export function AnchorTabs({ tabs, activeId, onSwitchExam, switchHref, className = '' }: AnchorTabsProps) {
   const [current, setCurrent] = React.useState(activeId || tabs[0]?.id);
 
   React.useEffect(() => {
@@ -61,6 +63,15 @@ export function AnchorTabs({ tabs, activeId, onSwitchExam, className = '' }: Anc
           })}
         </div>
 
+        {switchHref && !onSwitchExam && (
+          <a
+            href={switchHref}
+            className="flex items-center gap-1.5 py-2 px-2.5 rounded-lg text-xs font-semibold text-[var(--text-2)] hover:text-[var(--brand)] hover:bg-[var(--brand-50)] transition-colors shrink-0"
+          >
+            <ArrowLeftRight className="size-3.5" />
+            <span>Switch exam</span>
+          </a>
+        )}
         {onSwitchExam && (
           <button
             type="button"

@@ -1,0 +1,131 @@
+/* =====================================================================
+   VIBRANT LAYER: makes the whole website colourful in the purple theme
+   (owner request 2026-12-01: "too white, make it colourful like PhonePe / Zomato").
+
+   How it works:
+   1. A coloured page canvas instead of white.
+   2. Every card that carries the card shadow (shadow-[var(--sh-card)] or the shadcn Card)
+      gets a soft tint of a hue, a matching border and a coloured shadow. Hues rotate between
+      siblings (purple → blue → green → pink → amber → cyan) so neighbouring cards differ.
+   3. Inside a tinted card, the grey insets (--surface-2) become translucent white so the
+      tint shows through, and borders pick up the card hue.
+   4. Inner pages get a coloured top band; tables get tinted headers and row hover.
+   Scope: body.site only, so the CBT exam screen (ExamLayout) stays neutral on purpose.
+   Unlayered, so it wins over Tailwind utilities. Components with their own colour
+   (subject cards with inline style, series cards, how-it-works, dashboard heroes) keep it.
+   ===================================================================== */
+
+/* ---------- 1. Page canvas ---------- */
+body.site {
+  background:
+    radial-gradient(900px 600px at 0% 0%, rgba(167, 139, 250, 0.22), transparent 60%),
+    radial-gradient(800px 600px at 100% 12%, rgba(96, 165, 250, 0.18), transparent 60%),
+    radial-gradient(900px 700px at 100% 75%, rgba(52, 211, 153, 0.14), transparent 60%),
+    radial-gradient(800px 600px at 0% 90%, rgba(244, 114, 182, 0.12), transparent 60%),
+    linear-gradient(180deg, #f4f0ff 0%, #f1f4ff 45%, #eefaf5 100%);
+  background-attachment: fixed;
+}
+[data-theme="dark"] body.site {
+  background:
+    radial-gradient(900px 600px at 0% 0%, rgba(124, 58, 237, 0.22), transparent 60%),
+    radial-gradient(800px 600px at 100% 15%, rgba(37, 99, 235, 0.16), transparent 60%),
+    radial-gradient(900px 700px at 100% 80%, rgba(16, 185, 129, 0.10), transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+}
+
+/* Inner pages: a coloured band behind the page header */
+body.site main#main-content.py-10,
+body.site main#main-content.py-8 {
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.13) 0, rgba(59, 130, 246, 0.07) 220px, transparent 420px);
+}
+[data-theme="dark"] body.site main#main-content.py-10,
+[data-theme="dark"] body.site main#main-content.py-8 {
+  background: linear-gradient(180deg, rgba(124, 58, 237, 0.20) 0, transparent 380px);
+}
+
+/* ---------- 2. Tinted cards ---------- */
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat) {
+  --hue: #7c3aed;
+  background: linear-gradient(155deg,
+      color-mix(in srgb, var(--hue) 19%, #fff) 0%,
+      color-mix(in srgb, var(--hue) 8%, #fff) 100%);
+  border-color: color-mix(in srgb, var(--hue) 30%, #fff);
+  box-shadow:
+    0 12px 28px -14px color-mix(in srgb, var(--hue) 45%, transparent),
+    0 2px 6px rgba(16, 24, 40, 0.04);
+  /* children: translucent insets and hue-tinted dividers */
+  --surface-2: color-mix(in srgb, #fff 62%, transparent);
+  --surface-3: color-mix(in srgb, var(--hue) 10%, #fff);
+  --border: color-mix(in srgb, var(--hue) 18%, #fff);
+}
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat):is(a, button, [role="button"]):hover,
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat)[class*="hover:shadow"]:hover {
+  box-shadow:
+    0 22px 44px -16px color-mix(in srgb, var(--hue) 60%, transparent),
+    0 4px 10px rgba(16, 24, 40, 0.06);
+  border-color: color-mix(in srgb, var(--hue) 40%, #fff);
+}
+
+/* Hue rotation between sibling cards */
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat):nth-child(6n + 2) { --hue: #2563eb; }
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat):nth-child(6n + 3) { --hue: #16a34a; }
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat):nth-child(6n + 4) { --hue: #db2777; }
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat):nth-child(6n + 5) { --hue: #d97706; }
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat):nth-child(6n + 6) { --hue: #0891b2; }
+
+/* A tinted card inside a tinted card: keep it lighter so layers stay readable */
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat) :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat) {
+  background: color-mix(in srgb, #fff 72%, transparent);
+}
+
+/* Big list/table cards read better with a calmer tint */
+body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat):has(table) {
+  background: linear-gradient(180deg,
+      color-mix(in srgb, var(--hue) 10%, #fff) 0,
+      #fff 180px);
+}
+
+/* Dark theme: tint the dark surface instead of white */
+[data-theme="dark"] body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat) {
+  background: linear-gradient(155deg,
+      color-mix(in srgb, var(--hue) 20%, var(--surface)) 0%,
+      color-mix(in srgb, var(--hue) 6%, var(--surface)) 100%);
+  border-color: color-mix(in srgb, var(--hue) 30%, var(--surface));
+  box-shadow: 0 12px 28px -14px rgba(0, 0, 0, 0.6);
+  --surface-2: color-mix(in srgb, #000 22%, transparent);
+  --surface-3: color-mix(in srgb, var(--hue) 18%, var(--surface));
+  --border: color-mix(in srgb, var(--hue) 26%, var(--surface));
+}
+[data-theme="dark"] body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat) :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat) {
+  background: color-mix(in srgb, #000 18%, transparent);
+}
+[data-theme="dark"] body.site .site-content :is([class*="shadow-[var(--sh-card)]"], [data-slot="card"]):not([class*="from-"], [class*="text-white"], [class*="bg-gradient"], [class*="bg-[linear"], [class*="bg-[radial"], [class*="bg-[image"], [class*="bg-[#"], [style*="background"], .series-card, .subject-card, .exam-subject, .stats-strip-card, .stat):has(table) {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--hue) 16%, var(--surface)) 0, var(--surface) 180px);
+}
+
+/* ---------- 3. Tables ---------- */
+body.site .site-content table thead tr,
+body.site .site-content table thead th {
+  background: linear-gradient(90deg, #ede9fe, #e0ecff);
+  color: #3b2a7a;
+}
+body.site .site-content table tbody tr:nth-child(even) td {
+  background: color-mix(in srgb, #7c3aed 3%, transparent);
+}
+body.site .site-content table tbody tr:hover td {
+  background: color-mix(in srgb, #7c3aed 8%, transparent);
+}
+[data-theme="dark"] body.site .site-content table thead tr,
+[data-theme="dark"] body.site .site-content table thead th {
+  background: color-mix(in srgb, #7c3aed 22%, var(--surface));
+  color: var(--text-2);
+}
+
+/* ---------- 4. Keep inputs readable inside tinted cards ---------- */
+body.site .site-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  background-color: #fff;
+}
+[data-theme="dark"] body.site .site-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea) {
+  background-color: var(--surface);
+}

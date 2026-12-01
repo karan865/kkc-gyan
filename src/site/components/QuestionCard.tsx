@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { RichText } from './RichText';
 import { Badge } from '@/components/ui/badge';
 import { Bookmark } from 'lucide-react';
@@ -59,7 +59,7 @@ export function QuestionCard({
                     ? 'warning'
                     : 'danger'
               }
-              className="text-[10.5px]"
+              className="text-xs"
             >
               {difficulty}
             </Badge>

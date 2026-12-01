@@ -1,0 +1,284 @@
+﻿priority,keyword,volume,kd,intent,lang,trend,exam,section,page,url,notes,cpc
+P1,jharkhand eligibility test,2900,20,Commercial,en,spiky,jharkhand-jet,Exam info,hub,/jharkhand-jet/,spiky demand (event-driven),0
+P1,jharkhand set,590,18,Commercial,en,seasonal,jharkhand-jet,Exam info,hub,/jharkhand-jet/,,0
+P1,jharkhand set exam,110,17,Commercial,en,seasonal,jharkhand-jet,Exam info,hub,/jharkhand-jet/,,0
+P2,jet jharkhand eligibility test,260,23,Commercial,en,spiky,jharkhand-jet,Exam info,hub,/jharkhand-jet/,spiky demand (event-driven),0
+P2,jharkhand net exam,170,28,Commercial,en,spiky,jharkhand-jet,Exam info,hub,/jharkhand-jet/,spiky demand (event-driven),0
+P3,jharkhand jet,1600,36,Commercial,en,spiky,jharkhand-jet,Exam info,hub,/jharkhand-jet/,spiky demand (event-driven),0
+P3,jet exam jharkhand,1000,30,Commercial,en,spiky,jharkhand-jet,Exam info,hub,/jharkhand-jet/,spiky demand (event-driven),22.78
+P1-news,jharkhand jet admit card 2026,480,17,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P1-news,jharkhand eligibility test admit card,320,17,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P1-news,jharkhand jet exam admit card,320,15,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc jet admit card,4400,25,Commercial + Transactional,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P2-news,jet exam city 2026,320,22,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),27.52
+P2-news,jpsc jet city slip 2026,320,29,Informational,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P2-news,jet city intimation,170,24,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc jet exam city 2026,110,28,Commercial + Transactional,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P3-news,jpsc jet exam city,1900,31,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P3-news,jpsc jet admit card 2026,1600,37,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P3-news,jharkhand jet exam city intimation slip,1000,30,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P3-news,jet exam city,880,32,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P3-news,jharkhand jet admit card download,260,30,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P3-news,jpsc jet admit card download,260,30,Commercial,en,spiky,jharkhand-jet,Exam updates,admit-card,/jharkhand-jet/admit-card/,spiky demand (event-driven),0
+P1-news,jpsc jet answer key,320,17,Commercial,en,spiky,jharkhand-jet,Exam updates,answer-key,/jharkhand-jet/answer-key/,spiky demand (event-driven),0
+P2-news,jpsc jet answer key 2026,480,23,Informational,en,spiky,jharkhand-jet,Exam updates,answer-key,/jharkhand-jet/answer-key/,spiky demand (event-driven),0
+P2-news,jharkhand eligibility test exam date 2026,1300,28,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),0
+P2-news,jharkhand jet exam date 2026,1000,27,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),0
+P2-news,jet online apply,390,22,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),0
+P2-news,jet notification,260,24,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),0
+P3-news,jet exam date 2026,9900,30,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),27.53
+P3-news,jpsc jet exam date,2400,32,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),0
+P3-news,jet exam date,1600,31,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),37.02
+P3-news,jet online application,1600,32,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),0
+P3-news,jpsc jet exam date 2026,1300,34,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),0
+P3-news,jet last date,880,32,Commercial,en,spiky,jharkhand-jet,Exam updates,notification,/jharkhand-jet/notification/,spiky demand (event-driven),0
+P2-news,jpsc jet result 2026,880,21,Commercial,en,spiky,jharkhand-jet,Exam updates,result,/jharkhand-jet/result/,spiky demand (event-driven),0
+P2-news,jharkhand eligibility test result 2026,140,23,Commercial,en,spiky,jharkhand-jet,Exam updates,result,/jharkhand-jet/result/,spiky demand (event-driven),0
+P1,sarkari naukri jharkhand,880,19,Commercial + Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P1,government jobs in ranchi,390,20,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,1.90
+P1,latest government job in jharkhand,390,19,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P1,latest govt jobs in jharkhand,390,18,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P1,sarkari naukri in jharkhand,140,18,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P1,jh govt job,110,20,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,sarkari job jharkhand,3600,26,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P2,jharkhand govt job,880,25,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P2,jharkhand job com,590,24,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,jharkhand exam,480,29,Commercial,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,current govt jobs in jharkhand,390,28,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,govt jobs in ranchi,390,23,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,1.90
+P2,govt jobs in jharkhand for female,320,28,Navigational,en,seasonal,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0
+P2,jharkhand examination,110,26,Commercial,en,spiky,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,spiky demand (event-driven),0
+P3,jharkhand government jobs,1900,33,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P3,jharkhand sarkari job,1600,32,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P3,jharkhand government job,480,38,Navigational,en,steady,jharkhand-jobs,Exam info,hub,/jharkhand-jobs/,,0.95
+P3-news,jharkhand admit card,1000,35,Informational,en,spiky,jharkhand-jobs,Exam updates,admit-card,/jharkhand-jobs/admit-card/,spiky demand (event-driven),0
+P1-news,jharkhand exam calendar 2026,390,18,Commercial,en,spiky,jharkhand-jobs,Exam updates,exam-calendar,/jharkhand-jobs/notification/,spiky demand (event-driven),0
+P1-news,jharkhand exam date,140,16,Commercial,en,seasonal,jharkhand-jobs,Exam updates,notification,/jharkhand-jobs/notification/,,0
+P2-news,jharkhand vacancy 2026,3600,26,Commercial,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,1.90
+P2-news,jharkhand new vacancy,1600,29,Commercial,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P2-news,jharkhand vacancy 2026 apply online,1000,24,Commercial,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,1.90
+P2-news,vacancy in jharkhand 2026,720,25,Commercial + Navigational,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,1.90
+P2-news,jharkhand government job vacancy,390,28,Navigational,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0
+P3-news,jharkhand government jobs vacancy 2026,3600,33,Navigational,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P3-news,jharkhand recruitment,3600,59,Informational,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0
+P3-news,jharkhand new vacancy 2026,1900,30,Commercial,en,seasonal,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P3-news,latest vacancy in jharkhand,1600,33,Commercial,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P3-news,jharkhand upcoming vacancy,590,30,Commercial,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0
+P3-news,current vacancy in jharkhand,140,30,Commercial + Navigational,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P3-news,jharkhand all vacancy,110,30,Commercial,en,steady,jharkhand-jobs,Exam updates,vacancy,/jharkhand-jobs/vacancy/,,0.95
+P2,jpsc civil judge,260,21,Commercial,en,seasonal,jharkhand-judiciary,Exam info,hub,/jharkhand-judiciary/,,0
+P1-news,jharkhand judiciary form,260,10,Commercial,en,spiky,jharkhand-judiciary,Exam updates,notification,/jharkhand-judiciary/notification/,spiky demand (event-driven),0
+P1-news,jharkhand judiciary application form,140,10,Commercial,en,spiky,jharkhand-judiciary,Exam updates,notification,/jharkhand-judiciary/notification/,spiky demand (event-driven),0
+P1-news,jharkhand judiciary notification,110,12,Commercial,en,spiky,jharkhand-judiciary,Exam updates,notification,/jharkhand-judiciary/notification/,spiky demand (event-driven),0
+P2,jpsc assistant engineer,320,26,Transactional,en,spiky,jpsc-ae,Exam info,hub,/jpsc-ae/,spiky demand (event-driven),0
+P2,jpsc ae,170,24,Commercial,en,spiky,jpsc-ae,Exam info,hub,/jpsc-ae/,spiky demand (event-driven),0
+P2,jpsc ae exam pattern,110,23,Commercial,en,seasonal,jpsc-ae,Exam info,exam-pattern,/jpsc-ae/exam-pattern/,,0
+P2-news,jpsc aen exam date,260,23,Commercial,en,steady,jpsc-ae,Exam updates,notification,/jpsc-ae/notification/,,0
+P1,jpsc assistant engineer syllabus,170,17,Commercial + Transactional,en,spiky,jpsc-ae,Exam info,syllabus,/jpsc-ae/syllabus/,spiky demand (event-driven),0
+P2,jpsc ae syllabus,170,23,Commercial + Transactional,en,seasonal,jpsc-ae,Exam info,syllabus,/jpsc-ae/syllabus/,,0
+P2-news,jpsc ae vacancy,170,25,Commercial,en,spiky,jpsc-ae,Exam updates,vacancy,/jpsc-ae/vacancy/,spiky demand (event-driven),0
+P2-news,jpsc assistant engineer vacancy,170,23,Commercial + Transactional,en,spiky,jpsc-ae,Exam updates,vacancy,/jpsc-ae/vacancy/,spiky demand (event-driven),0
+P1,jharkhand apo,880,19,Commercial,en,spiky,jpsc-apo,Exam info,hub,/jpsc-apo/,spiky demand (event-driven),0
+P3,jpsc apo,480,30,Informational + Transactional,en,spiky,jpsc-apo,Exam info,hub,/jpsc-apo/,spiky demand (event-driven),0
+P2-news,jharkhand apo admit card,590,21,Informational,en,spiky,jpsc-apo,Exam updates,admit-card,/jpsc-apo/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc apo admit card,320,29,Informational,en,spiky,jpsc-apo,Exam updates,admit-card,/jpsc-apo/admit-card/,spiky demand (event-driven),0
+P2-news,jharkhand apo exam date,880,22,Commercial,en,spiky,jpsc-apo,Exam updates,notification,/jpsc-apo/notification/,spiky demand (event-driven),0
+P2-news,jpsc apo exam date,140,23,Commercial,en,spiky,jpsc-apo,Exam updates,notification,/jpsc-apo/notification/,spiky demand (event-driven),0
+P1,jharkhand assistant professor,390,17,Commercial,en,seasonal,jpsc-assistant-professor,Exam info,hub,/jpsc-assistant-professor/,,0
+P1,jharkhand public service commission assistant professor,110,16,Informational,en,spiky,jpsc-assistant-professor,Exam info,hub,/jpsc-assistant-professor/,spiky demand (event-driven),0
+P2,jpsc assistant professor,1300,24,Commercial + Informational,en,seasonal,jpsc-assistant-professor,Exam info,hub,/jpsc-assistant-professor/,,0
+P2,jharkhand psc assistant professor,170,27,Informational + Transactional,en,spiky,jpsc-assistant-professor,Exam info,hub,/jpsc-assistant-professor/,spiky demand (event-driven),0
+P2-news,jharkhand assistant professor vacancy,590,22,Commercial,en,seasonal,jpsc-assistant-professor,Exam updates,vacancy,/jpsc-assistant-professor/vacancy/,,0
+P2-news,jpsc polytechnic lecturer recruitment,480,22,Commercial,en,spiky,jpsc-assistant-professor,Exam updates,vacancy,/jpsc-assistant-professor/vacancy/,spiky demand (event-driven),0
+P2-news,jharkhand assistant professor recruitment,210,27,Commercial,en,seasonal,jpsc-assistant-professor,Exam updates,vacancy,/jpsc-assistant-professor/vacancy/,,0
+P2-news,jpsc assistant professor recruitment,210,28,Commercial,en,spiky,jpsc-assistant-professor,Exam updates,vacancy,/jpsc-assistant-professor/vacancy/,spiky demand (event-driven),0
+P2-news,jpsc assistant professor vacancy,170,26,Informational + Transactional,en,spiky,jpsc-assistant-professor,Exam updates,vacancy,/jpsc-assistant-professor/vacancy/,spiky demand (event-driven),0
+P3-news,jpsc lecturer recruitment 2026,1600,32,Commercial,en,spiky,jpsc-assistant-professor,Exam updates,vacancy,/jpsc-assistant-professor/vacancy/,spiky demand (event-driven),0
+P3-news,jharkhand polytechnic lecturer recruitment 2026,210,30,Commercial,en,spiky,jpsc-assistant-professor,Exam updates,vacancy,/jpsc-assistant-professor/vacancy/,spiky demand (event-driven),0
+P1,jharkhand cdpo,880,19,Commercial,en,spiky,jpsc-cdpo,Exam info,hub,/jpsc-cdpo/,spiky demand (event-driven),0.95
+P1,cdpo jharkhand,720,17,Commercial,en,seasonal,jpsc-cdpo,Exam info,hub,/jpsc-cdpo/,,0
+P1,jssc cdpo,210,16,Commercial,en,spiky,jpsc-cdpo,Exam info,hub,/jpsc-cdpo/,spiky demand (event-driven),0
+P2,jpsc cdpo,8100,24,Commercial,en,seasonal,jpsc-cdpo,Exam info,hub,/jpsc-cdpo/,,23.73
+P1-news,jpsc cdpo online apply,260,20,Commercial,en,spiky,jpsc-cdpo,Exam updates,notification,/jpsc-cdpo/notification/,spiky demand (event-driven),0
+P2-news,jpsc cdpo last date,320,23,Commercial,en,spiky,jpsc-cdpo,Exam updates,notification,/jpsc-cdpo/notification/,spiky demand (event-driven),0
+P3-news,jpsc cdpo apply online,480,31,Commercial,en,spiky,jpsc-cdpo,Exam updates,notification,/jpsc-cdpo/notification/,spiky demand (event-driven),0
+P1,jpsc cdpo syllabus,210,20,Commercial,en,seasonal,jpsc-cdpo,Exam info,syllabus,/jpsc-cdpo/syllabus/,,0
+P1-news,jharkhand cdpo vacancy,390,17,Commercial,en,spiky,jpsc-cdpo,Exam updates,vacancy,/jpsc-cdpo/vacancy/,spiky demand (event-driven),0
+P1,departmental exam jharkhand,110,20,Informational,en,spiky,jpsc-departmental,Exam info,hub,/jpsc-departmental/,spiky demand (event-driven),0
+P2,jharkhand departmental exam,170,23,Informational,en,spiky,jpsc-departmental,Exam info,hub,/jpsc-departmental/,spiky demand (event-driven),0
+P1,jpsc forest range officer,320,20,Commercial,en,spiky,jpsc-forest,Exam info,hub,/jpsc-forest/,spiky demand (event-driven),0.95
+P2-news,jpsc forest range officer notification,390,25,Commercial + Transactional,en,spiky,jpsc-forest,Exam updates,notification,/jpsc-forest/notification/,spiky demand (event-driven),0
+P2,jpsc forest range officer syllabus,260,28,Commercial,en,spiky,jpsc-forest,Exam info,syllabus,/jpsc-forest/syllabus/,spiky demand (event-driven),0
+P1,factory inspector jharkhand,140,19,Commercial,en,spiky,jpsc-other-posts,Exam info,hub,/jpsc-other-posts/,spiky demand (event-driven),0
+P1,food safety officer jharkhand,140,20,Commercial,en,seasonal,jpsc-other-posts,Exam info,hub,/jpsc-other-posts/,,55.05
+P2,jpsc fso,210,22,Commercial,en,seasonal,jpsc-other-posts,Exam info,hub,/jpsc-other-posts/,,0
+P2-news,jharkhand drug inspector vacancy 2026,480,21,Commercial,en,spiky,jpsc-other-posts,Exam updates,vacancy,/jpsc-other-posts/vacancy/,spiky demand (event-driven),0
+P1,jpsc means,110,10,Commercial,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2,jpsc kya hai,590,28,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P2,jpsc comes under which ministry,390,28,Commercial,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2,jpsc civil services 2026,320,28,Commercial + Informational,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2,jpsc ka full form kya hai,320,29,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P2,jpsc prelims,260,26,Informational,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2,jpsc ka matlab kya hota hai,170,26,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P3,jpsc,301000,40,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,18.98
+P3,jpsc full form,18100,32,Commercial,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P3,jharkhand psc,8100,36,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jpsc jharkhand,8100,36,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jpsc exam,2900,31,Commercial + Informational,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),15.19
+P3,jpsc ka full form,2400,30,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P3,jharkhand public service commission,2400,36,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jpsc civil service,880,30,Informational,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P3,jpsc job,720,30,Informational + Navigational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jharkhand pcs,720,36,Informational,en,seasonal,jpsc,Exam info,hub,/jpsc/,,0
+P3,jpsc full form in hindi,590,40,Commercial,hi (Roman),spiky,jpsc,Exam info,hub,/jpsc/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P3,full form of jpsc,390,30,Commercial,en,spiky,jpsc,Exam info,hub,/jpsc/,spiky demand (event-driven),0
+P2-news,jpsc admit card,8100,29,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc exam city,1900,25,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc admit card download,720,29,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc exam city 2026,590,23,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc prelims admit card 2026,260,24,Commercial + Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc backlog admit card 2026,210,24,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc city intimation,140,23,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc exam date 2026 admit card,140,21,Commercial + Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P2-news,jpsc city intimation slip 2026,110,24,Commercial + Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P3-news,jpsc admit card 2026,9900,34,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P3-news,jpsc admit card 2026 download,210,30,Informational,en,spiky,jpsc,Exam updates,admit-card,/jpsc/admit-card/,spiky demand (event-driven),0
+P1-news,jpsc answer key 2026 prelims,210,20,Informational,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P1-news,jpsc 2026 answer key,110,17,Commercial,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P2-news,jharkhand jpsc answer key,2900,25,Commercial,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P2-news,jpsc answer key 2026,1600,22,Informational,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P2-news,jpsc answer key,880,28,Informational,en,spiky,jpsc,Exam updates,answer-key,/jpsc/answer-key/,spiky demand (event-driven),0
+P2,jpsc books,590,24,Commercial + Navigational,en,seasonal,jpsc,Exam info,books,/jpsc/books/,,3.80
+P2,jpsc book list,170,23,Commercial,en,seasonal,jpsc,Exam info,books,/jpsc/books/,,3.80
+P2,jpsc mains book,110,24,Navigational,en,seasonal,jpsc,Exam info,books,/jpsc/books/,,2.85
+P1,jpsc pre cut off,480,17,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,jpsc prelims cut off 2020,320,13,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,jpsc expected cutoff,260,15,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,jpsc previous year cut off prelims,170,19,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,6th jpsc prelims cut off marks,110,20,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,jpsc mains cut off,110,19,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off prelims 2021,720,27,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off,480,29,Commercial + Transactional,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off prelims 2016,390,23,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off marks 2021 prelims,320,28,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc cut off marks 2021,260,23,Commercial + Transactional,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P2,jpsc 2016 prelims cut off,140,27,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P3,jpsc cut off 2021,210,30,Commercial,en,spiky,jpsc,Exam info,cut-off,/jpsc/cut-off/,spiky demand (event-driven),0
+P1,age limit for jpsc,1900,17,Commercial,en,steady,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P1,jpsc age limit for st,110,14,Commercial,en,spiky,jpsc,Exam info,eligibility,/jpsc/eligibility/,spiky demand (event-driven),0
+P2,jpsc age limit,1900,28,Commercial,en,steady,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P2,jpsc age limit for general,480,27,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P2,jpsc eligibility,390,27,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P2,jpsc age limit for obc,210,25,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P2,jpsc eligibility criteria,210,22,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P3,jpsc qualification,210,30,Commercial,en,seasonal,jpsc,Exam info,eligibility,/jpsc/eligibility/,,0
+P1,jpsc exam pattern,1000,17,Commercial,en,seasonal,jpsc,Exam info,exam-pattern,/jpsc/exam-pattern/,,0
+P2,jpsc form fee,110,25,Commercial,en,spiky,jpsc,Exam info,how-to-apply,/jpsc/how-to-apply/,spiky demand (event-driven),0
+P1,jpsc notes,210,17,Commercial,en,seasonal,jpsc,Exam info,notes,/jpsc/notes/,,5.69
+P1,jpsc notes pdf in hindi,210,10,Commercial,hi (Roman),seasonal,jpsc,Exam info,notes,/jpsc/notes/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page,0
+P1,jpsc mains notes,110,17,Commercial,en,seasonal,jpsc,Exam info,notes,/jpsc/notes/,,0
+P1-news,jpsc form date 2026,1300,4,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P1-news,jpsc 2026 notification,320,17,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P1-news,jpsc advertisement,110,12,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc exam date 2026,9900,28,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc application form 2026,5400,29,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc notification 2026,5400,28,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc form fill up date 2026,1600,29,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jharkhand public service commission released its 2026 exam calendar,390,23,Commercial + Informational,en,spiky,jpsc,Exam updates,exam-calendar,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc calendar,320,28,Commercial,en,spiky,jpsc,Exam updates,exam-calendar,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc pt exam date 2026,320,23,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc exam time,210,28,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2-news,jpsc exam centre,170,26,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc notification,4400,35,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc exam date,3600,37,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc prelims exam date 2026,2400,30,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc news,2400,39,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc calendar 2026,1600,35,Commercial,en,spiky,jpsc,Exam updates,exam-calendar,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,14th jpsc notification,1300,32,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc last date,1300,34,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc apply online,1000,42,Informational + Transactional,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc form,1000,48,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc 2026 exam date,880,36,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc last date to apply 2026,880,32,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc mains exam date 2026,880,39,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc civil services notification,720,38,Commercial + Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc online form 2026,720,43,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,7 jpsc notification,590,40,Informational + Transactional,en,seasonal,jpsc,Exam updates,notification,/jpsc/notification/,,0
+P3-news,7th jpsc notification,590,34,Commercial + Transactional,en,seasonal,jpsc,Exam updates,notification,/jpsc/notification/,,0
+P3-news,jharkhand jpsc notification,480,30,Informational,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P3-news,jpsc backlog exam date 2026,480,37,Commercial,en,spiky,jpsc,Exam updates,notification,/jpsc/notification/,spiky demand (event-driven),0
+P2,jpsc question,880,23,Commercial,en,seasonal,jpsc,Practice & mock tests,practice-hub,/jpsc/practice/,,0
+P1,jpsc coaching in ranchi,480,19,Navigational,en,steady,jpsc,Exam info,preparation,/jpsc/preparation/,"be honest: free self-study programme, not video coaching",16.14
+P1,jpsc online coaching,170,20,Commercial,en,seasonal,jpsc,Exam info,preparation,/jpsc/preparation/,"be honest: free self-study programme, not video coaching",14.24
+P1,jpsc course,140,12,Commercial,en,seasonal,jpsc,Exam info,preparation,/jpsc/preparation/,,10.44
+P1,best jpsc coaching in ranchi,110,12,Navigational,en,steady,jpsc,Exam info,preparation,/jpsc/preparation/,"be honest: free self-study programme, not video coaching",5.70
+P1,jpsc coaching,110,13,Navigational,en,steady,jpsc,Exam info,preparation,/jpsc/preparation/,"be honest: free self-study programme, not video coaching",19.93
+P2,jpsc ki taiyari kaise karen,110,26,Commercial,hi (Roman),steady,jpsc,Exam info,preparation,/jpsc/preparation/,Hindi query → needs Hindi version of the page,0
+P1,jpsc mains question paper,1300,19,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"Mains is descriptive — offer question papers + model answers, not MCQ",0.95
+P1,6th jpsc pt question paper 2 pdf download,260,19,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,wants PDF → offer a printable / downloadable version; spiky demand (event-driven),15.19
+P1,jpsc mains paper,110,20,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"Mains is descriptive — offer question papers + model answers, not MCQ",0
+P2,jpsc previous year question paper,1900,27,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,7.59
+P2,jpsc question paper,590,24,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0.95
+P2,jpsc question paper with answer,590,23,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,spiky demand (event-driven),0
+P2,jpsc previous year question,480,23,Commercial + Transactional,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0
+P2,jpsc previous year question papers with answers pdf,480,23,Navigational,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,wants PDF → offer a printable / downloadable version,1.90
+P2,jpsc pyq prelims,480,24,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,spiky demand (event-driven),0
+P2,jpsc pyq,390,24,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,spiky demand (event-driven),0
+P2,jpsc prelims question paper,320,26,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0.95
+P2,jpsc previous year question paper with answer in hindi,260,26,Commercial,hi (Roman),spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P2,jpsc prelims question paper pdf,170,23,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,wants PDF → offer a printable / downloadable version; spiky demand (event-driven),0
+P2,jpsc question bank,170,23,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0
+P2,jpsc pt question paper,140,25,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,,0
+P2,jpsc mains previous year question paper,110,23,Commercial,en,seasonal,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"Mains is descriptive — offer question papers + model answers, not MCQ",0
+P2,jpsc mains question paper pdf download,110,22,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"wants PDF → offer a printable / downloadable version; spiky demand (event-driven); Mains is descriptive — offer question papers + model answers, not MCQ",0
+P2,jpsc previous year question paper in hindi pdf,110,29,Commercial,hi (Roman),spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P3,jpsc mains previous year question,14800,31,Navigational,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/,"spiky demand (event-driven); Mains is descriptive — offer question papers + model answers, not MCQ",0
+P2,jpsc question paper 2024,170,23,Commercial,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/2024/,spiky demand (event-driven),0
+P2,jpsc question paper 2026,720,25,Commercial + Transactional,en,spiky,jpsc,Practice & mock tests,pyq,/jpsc/previous-year-papers/2026/,spiky demand (event-driven); content gap: add the 14th JPSC (2026) prelims paper,0
+P1-news,jpsc prelims result date 2026,590,19,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc result 2026,2900,24,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc prelims result 2026,1900,24,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc pt result 2026,1300,27,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc pre result 2026,590,25,Commercial + Transactional,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P2-news,jpsc final result,110,23,Informational + Transactional,en,seasonal,jpsc,Exam updates,result,/jpsc/result/,,0
+P3-news,jpsc result,2400,31,Informational,en,spiky,jpsc,Exam updates,result,/jpsc/result/,spiky demand (event-driven),0
+P3-news,jpsc ka result,170,30,Informational,hi (Roman),spiky,jpsc,Exam updates,result,/jpsc/result/,Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P1,deputy collector salary in jharkhand,210,19,Commercial + Navigational,en,steady,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P1,jas full form in jharkhand,140,17,Commercial,en,seasonal,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P2,jpsc posts list,720,26,Commercial,en,steady,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P2,jpsc posts,590,29,Commercial,en,seasonal,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P2,jpsc salary,390,25,Commercial,en,steady,jpsc,Exam info,salary-posts,/jpsc/salary/,,0
+P1,jpsc syllabus in hindi,1300,16,Commercial,hi (Roman),seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,Hindi query → needs Hindi version of the page,0
+P1,jpsc syllabus pdf in hindi download,590,18,Commercial,hi (Roman),spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page; spiky demand (event-driven),0
+P1,jpsc mains syllabus in hindi pdf,260,16,Commercial,hi (Roman),steady,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page,0
+P1,jpsc mains syllabus pdf,210,20,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version,0
+P1,jpsc syllabus pdf in hindi,210,14,Commercial,hi (Roman),seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page,0
+P2,jpsc syllabus pdf,2400,25,Commercial + Transactional,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; spiky demand (event-driven),0
+P2,jpsc syllabus 2026,1900,26,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0
+P2,jpsc mains syllabus,1600,22,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0
+P2,jpsc ka syllabus,480,28,Commercial,hi (Roman),seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,Hindi query → needs Hindi version of the page,0
+P2,jpsc pt syllabus,480,24,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0
+P2,jpsc syllabus in hindi pdf,480,21,Commercial,hi (Roman),seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version; Hindi query → needs Hindi version of the page,0
+P2,jharkhand pcs syllabus,320,22,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0
+P2,jharkhand public service commission syllabus,320,25,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0
+P2,jpsc civil services syllabus,260,28,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0
+P2,jpsc pre syllabus,260,23,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0
+P2,jpsc exam syllabus,210,29,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0
+P2,jpsc syllabus for prelims,210,26,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),43.66
+P2,jpsc syllabus book,170,23,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,1.90
+P3,jpsc syllabus,9900,30,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,,0.95
+P3,jpsc prelims syllabus,590,30,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),0.95
+P3,jpsc paper 1 syllabus,170,30,Commercial,en,spiky,jpsc,Exam info,syllabus,/jpsc/syllabus/,spiky demand (event-driven),35.12
+P3,jpsc syllabus pdf download,140,30,Commercial,en,seasonal,jpsc,Exam info,syllabus,/jpsc/syllabus/,wants PDF → offer a printable / downloadable version,0
+P2,jpsc topper,110,29,Commercial,en,steady,jpsc,Exam info,toppers,/jpsc/toppers/,,0
+P2-news,jpsc recruitment 2026,720,29,Informational,en,spiky,jpsc,Exam updates,vacancy,/jpsc/vacancy/,spiky demand (event-driven),0
+P2-news,jpsc vacancy,480,24,Informational,en,seasonal,jpsc,Exam updates,vacancy,/jpsc/vacancy/,,0
+P3-news,jpsc vacancy 2026,1900,32,Commercial + Informational,en,spiky,jpsc,Exam updates,vacancy,/jpsc/vacancy/,spiky demand (event-driven),0
+P3-news,jpsc recruitment,1000,30,Informational,en,seasonal,jpsc,Exam updates,vacancy,/jpsc/vacancy/,,0
+P3-news,jpsc backlog vacancy 2026,1000,32,Commercial,en,spiky,jpsc,Exam updates,vacancy,/jpsc/vacancy/,spiky demand (event-driven),0
+P2,jharkhand pgt,170,27,Informational,en,spiky,jssc,Exam info,hub,/jssc/,spiky demand (event-driven),0
+P3,jharkhand staff selection commission,1300,33,Informational,en,seasonal,jssc,Exam info,hub,/jssc/,,0
+P3,jharkhand school service commission,480,33,Informational,en,steady,jssc,Exam info,hub,/jssc/,,0
+P2-news,jssc calendar 2026,390,24,Commercial,en,spiky,jssc,Exam updates,exam-calendar,/jssc/notification/,spiky demand (event-driven),0
+P2-news,jssc exam calendar 2026,260,27,Commercial,en,spiky,jssc,Exam updates,exam-calendar,/jssc/notification/,spiky demand (event-driven),0
+P2-news,jharkhand je vacancy,170,26,Commercial,en,steady,jssc,Exam updates,vacancy,/jssc/vacancy/,,0

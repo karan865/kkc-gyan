@@ -6,12 +6,13 @@ import sitemap from '@astrojs/sitemap';
 import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { BRAND_NAME, BRAND_SHORT, SITE_URL } from './src/site/lib/brand-config.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://YOUR-DOMAIN.in',
+  site: SITE_URL,
   output: 'static',
   devToolbar: { enabled: false },
   trailingSlash: 'ignore',
@@ -34,12 +35,12 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: 'script',
       manifest: {
-        name: 'SSC CGL Practice',
-        short_name: 'SSC Practice',
+        name: BRAND_NAME,
+        short_name: BRAND_SHORT,
         description:
-          'Practice 4,500+ bilingual SSC CGL & JPSC questions with full-length timed mock tests and spaced revision.',
-        theme_color: '#0f172a',
-        background_color: '#0f172a',
+          'Free mock tests, previous year questions and daily practice for SSC, JPSC and more.',
+        theme_color: '#6d28d9',
+        background_color: '#ffffff',
         display: 'standalone',
         start_url: '/',
         icons: [

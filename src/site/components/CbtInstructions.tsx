@@ -1,4 +1,5 @@
-import * as React from 'react';
+﻿import * as React from 'react';
+import { getPaperConfig } from '../lib/paperConfig';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
@@ -7,6 +8,7 @@ import { getMockSessions, setMockSessions } from '../../engine/storage';
 import { PaletteButton } from './PaletteButton';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { LogoMark } from './LogoMark';
 import type { MockSession } from '../../engine/types';
 import {
   ArrowRight,
@@ -80,83 +82,7 @@ function CbtInstructionsInner() {
   const isSsc = examSlug === 'ssc-cgl' || paperSlug === 'tier-1';
   const isJpsc2 = paperSlug === 'paper-2';
 
-  const paperConfig = isSsc
-    ? {
-        title: 'SSC CGL Tier-I Simulation',
-        subtitle: 'Timed 4-section practice engineered precisely to mirror the official SSC CGL examination.',
-        totalQuestions: 100,
-        durationText: '60 min (4 sections × 15 min)',
-        correctMarks: 2,
-        wrongMarks: 0.5,
-        hasNegative: true,
-        sections: [
-          { name: 'General Intelligence & Reasoning', qs: 25, marks: 50, time: '15 min' },
-          { name: 'General Awareness', qs: 25, marks: 50, time: '15 min' },
-          { name: 'Quantitative Aptitude', qs: 25, marks: 50, time: '15 min' },
-          { name: 'English Comprehension', qs: 25, marks: 50, time: '15 min' },
-        ],
-        rules: [
-          'Sections open one after another. When a section’s 15 minutes end, it is locked and the next section opens automatically.',
-          'You may submit a section early; you cannot return to a submitted section.',
-          'An answer is recorded only when you press Save & Next or Mark for Review & Next in Real Exam mode.',
-          'Questions that are "Answered & Marked for Review" are evaluated for the final score.',
-          'The test is submitted automatically when the last section’s timer reaches zero.',
-          'Your progress is saved locally — you can resume after an accidental browser reload.',
-        ],
-      }
-    : isJpsc2
-    ? {
-        title: 'JPSC Prelims Paper II — Jharkhand Special',
-        subtitle: 'Comprehensive Jharkhand statehood, tribal governance, CNT/SPT land laws and history exam.',
-        totalQuestions: 100,
-        durationText: '120 min continuous',
-        correctMarks: 2,
-        wrongMarks: 0,
-        hasNegative: false,
-        sections: [
-          { name: 'Traditional Tribal Governance Systems', qs: 14, marks: 28, time: 'Continuous' },
-          { name: 'Jharkhand Movements & Freedom Fighters', qs: 13, marks: 26, time: 'Continuous' },
-          { name: 'Land Laws (CNT Act 1908 & SPT Act 1949)', qs: 14, marks: 28, time: 'Continuous' },
-          { name: 'Jharkhand Geography, Rivers & Relief', qs: 12, marks: 24, time: 'Continuous' },
-          { name: 'Mines, Minerals & Major Industries', qs: 13, marks: 26, time: 'Continuous' },
-          { name: 'State Government Welfare Schemes', qs: 12, marks: 24, time: 'Continuous' },
-          { name: 'Forest, Wildlife & Environmental Disaster', qs: 12, marks: 24, time: 'Continuous' },
-          { name: 'Culture, Sports & Miscellaneous Jharkhand GK', qs: 12, marks: 24, time: 'Continuous' },
-        ],
-        rules: [
-          'The exam duration is 120 minutes with a single continuous countdown timer.',
-          'No Negative Marking: Every correct answer earns +2 marks. Wrong or unanswered questions incur 0 deduction.',
-          'You can freely navigate between all 100 questions using the Question Palette at any time.',
-          'Full post-exam review with step-by-step solutions and explanations is provided after submission.',
-          'Test automatically submits when the 120-minute countdown concludes.',
-        ],
-      }
-    : {
-        title: 'JPSC Prelims Paper I — General Studies',
-        subtitle: 'Official Combined Civil Services Exam simulation covering complete GS syllabus.',
-        totalQuestions: 100,
-        durationText: '120 min continuous',
-        correctMarks: 2,
-        wrongMarks: 0,
-        hasNegative: false,
-        sections: [
-          { name: 'History of India (Ancient, Medieval, Modern)', qs: 15, marks: 30, time: 'Continuous' },
-          { name: 'Geography of India (General, Physical, Economic)', qs: 10, marks: 20, time: 'Continuous' },
-          { name: 'Indian Polity & Governance', qs: 10, marks: 20, time: 'Continuous' },
-          { name: 'Economic & Sustainable Development', qs: 10, marks: 20, time: 'Continuous' },
-          { name: 'Science & Technology (General, Agri, ICT)', qs: 15, marks: 30, time: 'Continuous' },
-          { name: 'Jharkhand Specific Awareness', qs: 10, marks: 20, time: 'Continuous' },
-          { name: 'National & International Current Affairs', qs: 15, marks: 30, time: 'Continuous' },
-          { name: 'General Miscellaneous & Human Rights', qs: 15, marks: 30, time: 'Continuous' },
-        ],
-        rules: [
-          'The exam duration is 120 minutes with a single continuous countdown timer.',
-          'No Negative Marking: Every correct answer earns +2 marks. Wrong or unanswered questions incur 0 deduction.',
-          'You can freely navigate between all 100 questions using the Question Palette at any time.',
-          'Use "Mark for Review" to flag doubtful questions for later inspection before final submission.',
-          'Test automatically submits when the 120-minute countdown concludes.',
-        ],
-      };
+  const paperConfig = getPaperConfig(examSlug, paperSlug);
 
   const handleStart = async () => {
     if (!agreed) return;
@@ -207,14 +133,12 @@ function CbtInstructionsInner() {
       {/* 1. Exam Mode Header */}
       <header className="h-16 px-6 bg-[#0b1329] text-white flex items-center justify-between border-b border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="grid size-8 place-items-center rounded-lg bg-[var(--cta)] text-white font-extrabold text-sm">
-            🎯
-          </div>
+          <LogoMark size={34} />
           <div>
             <div className="font-display text-sm font-bold tracking-tight text-white">
               {paperConfig.title}
             </div>
-            <div className="text-[11px] text-slate-400">
+            <div className="text-xs text-slate-400">
               CBT Mock Test Simulator · Please review instructions carefully
             </div>
           </div>
@@ -265,7 +189,7 @@ function CbtInstructionsInner() {
       {/* 2. Main Two-Column Layout */}
       <div className="grow grid grid-cols-1 lg:grid-cols-12 min-h-0">
         {/* Left (8 cols): Instructions Content */}
-        <main className="lg:col-span-8 p-6 sm:p-10 bg-white dark:bg-slate-900 overflow-y-auto border-r border-[var(--border)] space-y-8">
+        <main className="lg:col-span-8 p-6 sm:p-10 bg-white/60 dark:bg-slate-900 overflow-y-auto border-r border-[var(--border)] space-y-8">
           {error && (
             <div className="rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/40 p-4 text-sm text-rose-700 dark:text-rose-300">
               {error}
@@ -283,21 +207,21 @@ function CbtInstructionsInner() {
               </div>
 
               <div className="space-y-4 text-sm text-[var(--text-2)] leading-relaxed">
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-2">
+                <div className="rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-100 via-violet-50 to-white dark:border-[var(--border)] dark:from-violet-950/40 dark:via-[var(--surface)] dark:to-[var(--surface)] p-4 space-y-2">
                   <div className="font-bold text-[var(--text)] flex items-center gap-2">
                     <Clock className="size-4 text-[var(--brand)]" />
                     1. Clock & Timer Mechanics
                   </div>
-                  <p className="text-xs text-[var(--text-2)]">
+                  <p className="text-sm text-[var(--text-2)]">
                     The countdown timer in the top-right displays remaining time. In SSC CGL, sections are timed independently (15 minutes each). When the countdown reaches zero, the section locks and auto-advances. In JPSC, a single continuous 120-minute timer runs for the entire paper.
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-3">
+                <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-100 via-blue-50 to-white dark:border-[var(--border)] dark:from-blue-950/40 dark:via-[var(--surface)] dark:to-[var(--surface)] p-4 space-y-3">
                   <div className="font-bold text-[var(--text)]">
                     2. Question Status Palette Shapes & Meanings
                   </div>
-                  <p className="text-xs text-[var(--text-2)]">
+                  <p className="text-sm text-[var(--text-2)]">
                     The question palette on the right side indicates the live status of every question using distinct shapes and colours:
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
@@ -324,7 +248,7 @@ function CbtInstructionsInner() {
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-2">
+                <div className="rounded-2xl border border-emerald-200 bg-gradient-to-br from-emerald-100 via-emerald-50 to-white dark:border-[var(--border)] dark:from-emerald-950/40 dark:via-[var(--surface)] dark:to-[var(--surface)] p-4 space-y-2">
                   <div className="font-bold text-[var(--text)]">
                     3. How to Answer Questions
                   </div>
@@ -337,11 +261,11 @@ function CbtInstructionsInner() {
                   </ul>
                 </div>
 
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 space-y-2">
+                <div className="rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-100 via-amber-50 to-white dark:border-[var(--border)] dark:from-amber-950/40 dark:via-[var(--surface)] dark:to-[var(--surface)] p-4 space-y-2">
                   <div className="font-bold text-[var(--text)]">
                     4. Bilingual Display & Language Toggle
                   </div>
-                  <p className="text-xs text-[var(--text-2)]">
+                  <p className="text-sm text-[var(--text-2)]">
                     You can switch your question viewing preference at any time between <b>English</b>, <b>हिन्दी</b>, or <b>Both</b> using the toggle at the top of the test window.
                   </p>
                 </div>
@@ -364,7 +288,7 @@ function CbtInstructionsInner() {
                   <h2 className="font-display text-xl sm:text-2xl font-bold text-[var(--text)]">
                     Paper-Specific Instructions
                   </h2>
-                  <p className="text-xs text-[var(--text-2)] mt-0.5">{paperConfig.subtitle}</p>
+                  <p className="text-sm text-[var(--text-2)] mt-0.5">{paperConfig.subtitle}</p>
                 </div>
 
                 {/* Default Language Selector */}
@@ -401,21 +325,21 @@ function CbtInstructionsInner() {
 
               {/* 4 Stat Cards */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-center shadow-xs">
-                  <div className="text-[11px] font-semibold text-[var(--text-3)] uppercase tracking-wider">Questions</div>
+                <div className="rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-100 via-violet-50 to-white dark:border-[var(--border)] dark:from-violet-950/40 dark:via-[var(--surface)] dark:to-[var(--surface)] p-4 text-center shadow-xs">
+                  <div className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider">Questions</div>
                   <div className="font-display text-2xl font-extrabold text-[var(--text)] mt-1">
                     {paperConfig.totalQuestions}
                   </div>
                 </div>
-                <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-center shadow-xs">
-                  <div className="text-[11px] font-semibold text-[var(--text-3)] uppercase tracking-wider">Duration</div>
+                <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-100 via-blue-50 to-white dark:border-[var(--border)] dark:from-blue-950/40 dark:via-[var(--surface)] dark:to-[var(--surface)] p-4 text-center shadow-xs">
+                  <div className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider">Duration</div>
                   <div className="font-display text-2xl font-extrabold text-[var(--text)] mt-1">
                     {isSsc ? '60m' : '120m'}
                   </div>
-                  <div className="text-[10px] text-[var(--text-3)] mt-0.5">{paperConfig.durationText}</div>
+                  <div className="text-xs text-[var(--text-3)] mt-0.5">{paperConfig.durationText}</div>
                 </div>
                 <div className="rounded-2xl border border-emerald-300 dark:border-emerald-800 bg-emerald-50 dark:bg-emerald-950/40 p-4 text-center shadow-xs">
-                  <div className="text-[11px] font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">Correct</div>
+                  <div className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 uppercase tracking-wider">Correct</div>
                   <div className="font-display text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">
                     +{paperConfig.correctMarks}.00
                   </div>
@@ -425,7 +349,7 @@ function CbtInstructionsInner() {
                     ? 'border-rose-300 dark:border-rose-800 bg-rose-50 dark:bg-rose-950/40'
                     : 'border-[var(--border)] bg-[var(--surface-2)]'
                 }`}>
-                  <div className={`text-[11px] font-semibold uppercase tracking-wider ${
+                  <div className={`text-xs font-semibold uppercase tracking-wider ${
                     paperConfig.hasNegative ? 'text-rose-700 dark:text-rose-300' : 'text-[var(--text-3)]'
                   }`}>
                     Wrong
@@ -435,7 +359,7 @@ function CbtInstructionsInner() {
                   }`}>
                     {paperConfig.hasNegative ? `−${paperConfig.wrongMarks}0` : '0.00'}
                   </div>
-                  <div className="text-[10px] text-[var(--text-3)] mt-0.5">Unanswered 0.00</div>
+                  <div className="text-xs text-[var(--text-3)] mt-0.5">Unanswered 0.00</div>
                 </div>
               </div>
 
@@ -471,7 +395,7 @@ function CbtInstructionsInner() {
               {/* Rules List */}
               <div className="space-y-2">
                 <h3 className="font-display text-base font-bold text-[var(--text)]">Examination Rules</h3>
-                <ol className="list-decimal list-inside space-y-2 text-xs sm:text-sm text-[var(--text-2)] leading-relaxed pl-1">
+                <ol className="list-decimal list-inside space-y-2 text-sm sm:text-sm text-[var(--text-2)] leading-relaxed pl-1">
                   {paperConfig.rules.map((rule, idx) => (
                     <li key={idx}>{rule}</li>
                   ))}
@@ -502,7 +426,7 @@ function CbtInstructionsInner() {
                     </span>
                     <div>
                       <div className="font-bold text-xs text-[var(--text)]">Real Exam (Strict)</div>
-                      <div className="text-[11px] text-[var(--text-3)] mt-0.5">
+                      <div className="text-xs text-[var(--text-3)] mt-0.5">
                         Answers recorded only upon clicking Save & Next or Mark for Review — identical to actual CBT.
                       </div>
                     </div>
@@ -525,7 +449,7 @@ function CbtInstructionsInner() {
                     </span>
                     <div>
                       <div className="font-bold text-xs text-[var(--text)]">Auto-Save Mode</div>
-                      <div className="text-[11px] text-[var(--text-3)] mt-0.5">
+                      <div className="text-xs text-[var(--text-3)] mt-0.5">
                         Selecting any option saves your answer immediately (casual practice flow).
                       </div>
                     </div>
@@ -535,14 +459,20 @@ function CbtInstructionsInner() {
 
               {/* Declaration Checkbox */}
               <label
-                onClick={() => setAgreed(!agreed)}
-                className={`cursor-pointer flex items-start gap-3.5 rounded-2xl border p-4 transition-colors ${
+                className={`cursor-pointer flex items-start gap-3.5 rounded-2xl border p-4 transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-[var(--brand)] ${
                   agreed
                     ? 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/30'
                     : 'border-[var(--border)] bg-[var(--surface-2)]/40 hover:bg-[var(--surface-2)]'
                 }`}
               >
+                <input
+                  type="checkbox"
+                  className="sr-only"
+                  checked={agreed}
+                  onChange={(e) => setAgreed(e.target.checked)}
+                />
                 <div
+                  aria-hidden="true"
                   className={`grid size-5 shrink-0 place-items-center rounded-md border mt-0.5 transition-colors ${
                     agreed
                       ? 'border-emerald-600 bg-emerald-600 text-white'
@@ -551,7 +481,7 @@ function CbtInstructionsInner() {
                 >
                   {agreed && <Check className="size-3.5 stroke-[3]" />}
                 </div>
-                <div className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed select-none">
+                <div className="text-sm sm:text-sm text-[var(--text-2)] leading-relaxed select-none">
                   I have read and understood the examination instructions. I acknowledge that this is an independent practice simulation and that all question responses are stored locally on my device.
                 </div>
               </label>
@@ -566,7 +496,7 @@ function CbtInstructionsInner() {
                   size="lg"
                   disabled={!agreed || loading}
                   onClick={handleStart}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2 shadow-md disabled:opacity-50"
+                  className="gap-2 shadow-[var(--sh-cta)] disabled:opacity-50"
                 >
                   {loading ? 'Preparing Exam Arena…' : 'I am ready to begin'}
                   <ArrowRight className="size-4" />
@@ -577,15 +507,15 @@ function CbtInstructionsInner() {
         </main>
 
         {/* Right Sidebar (4 cols): Candidate profile & Tips */}
-        <aside className="lg:col-span-4 p-6 bg-[#f8fafc] dark:bg-slate-950 flex flex-col justify-between gap-6">
+        <aside className="lg:col-span-4 p-6 bg-violet-100/50 dark:bg-slate-950 flex flex-col justify-between gap-6">
           <div className="space-y-6">
             {/* Candidate Card */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 flex items-center gap-3.5 shadow-xs">
+            <div className="rounded-2xl border border-violet-200 bg-gradient-to-br from-violet-100 via-violet-50 to-white dark:border-[var(--border)] dark:from-violet-950/40 dark:via-[var(--surface)] dark:to-[var(--surface)] p-4 flex items-center gap-3.5 shadow-xs">
               <div className="grid size-12 shrink-0 place-items-center rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                 <UserRound className="size-6" />
               </div>
               <div>
-                <div className="text-[11px] font-semibold text-[var(--text-3)] uppercase tracking-wider">Candidate Profile</div>
+                <div className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider">Candidate Profile</div>
                 <div className="font-display text-base font-bold text-[var(--text)]">Aspirant</div>
                 <div className="text-xs text-[var(--text-3)]">
                   Mock #{completedAttemptsCount + 1} · {activeExam.name}
@@ -594,7 +524,7 @@ function CbtInstructionsInner() {
             </div>
 
             {/* Before You Begin Card */}
-            <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3.5 shadow-xs">
+            <div className="rounded-2xl border border-blue-200 bg-gradient-to-br from-blue-100 via-blue-50 to-white dark:border-[var(--border)] dark:from-blue-950/40 dark:via-[var(--surface)] dark:to-[var(--surface)] p-5 space-y-3.5 shadow-xs">
               <div className="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">
                 Before You Begin
               </div>
@@ -620,7 +550,7 @@ function CbtInstructionsInner() {
           </div>
 
           {/* Footer note */}
-          <div className="text-[11px] text-[var(--text-3)] text-center pb-2">
+          <div className="text-xs text-[var(--text-3)] text-center pb-2">
             Practice simulation — not affiliated with SSC or JPSC commissions.
           </div>
         </aside>

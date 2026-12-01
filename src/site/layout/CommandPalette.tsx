@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import {
   CommandDialog,
   CommandEmpty,
@@ -127,10 +127,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                   {renderIcon(item.icon)}
                   <div>
                     <p className="text-sm font-semibold text-[var(--text)]">{item.title}</p>
-                    <p className="text-xs text-[var(--text-3)]">{item.subtitle}</p>
+                    <p className="text-sm text-[var(--text-3)]">{item.subtitle}</p>
                   </div>
                 </div>
-                <span className="text-[11px] font-medium text-[var(--text-3)] uppercase">
+                <span className="text-xs font-medium text-[var(--text-3)] uppercase">
                   {item.type}
                 </span>
               </CommandItem>
@@ -153,10 +153,10 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
                       {renderIcon(item.icon)}
                       <div>
                         <p className="text-sm font-semibold text-[var(--text)]">{item.title}</p>
-                        <p className="text-xs text-[var(--text-3)]">{item.subtitle}</p>
+                        <p className="text-sm text-[var(--text-3)]">{item.subtitle}</p>
                       </div>
                     </div>
-                    <span className="text-[11px] font-medium text-[var(--text-3)] uppercase">
+                    <span className="text-xs font-medium text-[var(--text-3)] uppercase">
                       {item.type}
                     </span>
                   </CommandItem>

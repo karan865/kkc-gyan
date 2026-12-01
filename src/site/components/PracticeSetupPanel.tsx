@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { Topic } from '../../mobile/types/topic';
@@ -58,7 +58,7 @@ export function PracticeSetupPanel({
           <SlidersHorizontal className="size-6" />
         </div>
         <h3 className="font-display text-base font-bold text-[var(--text)]">Practice Setup</h3>
-        <p className="mt-1 text-xs text-[var(--text-3)]">
+        <p className="mt-1 text-sm text-[var(--text-3)]">
           Select a topic from the list to customize question count and difficulty level.
         </p>
       </aside>
@@ -84,28 +84,28 @@ export function PracticeSetupPanel({
           </h3>
         </div>
         {isCritical ? (
-          <Badge variant="danger" className="text-[10px]">Critical topic</Badge>
+          <Badge variant="danger" className="text-xs">Critical topic</Badge>
         ) : (
-          <Badge variant="brand" className="text-[10px]">Targeted practice</Badge>
+          <Badge variant="brand" className="text-xs">Targeted practice</Badge>
         )}
       </div>
 
       {/* Topic Info */}
       <div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)] block">
+        <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)] block">
           Selected topic
         </span>
         <h4 className="mt-1 font-display text-base font-bold text-[var(--text)]">
           {topic.name}
         </h4>
-        <p className="mt-0.5 text-xs text-[var(--text-3)] font-medium">
+        <p className="mt-0.5 text-sm text-[var(--text-3)] font-medium">
           {totalQuestions} questions • {attempted > 0 ? `${attempted} attempted (${accuracy}% acc.)` : 'Not started yet'}
         </p>
       </div>
 
       {/* Test Size */}
       <div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)] block mb-2.5">
+        <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)] block mb-2.5">
           Test size
         </span>
         <div className="grid grid-cols-3 gap-2">
@@ -127,7 +127,7 @@ export function PracticeSetupPanel({
                 }`}
               >
                 <b className="font-display text-lg block leading-none">{s.size}</b>
-                <span className="text-[10.5px] text-[var(--text-3)] font-medium block mt-1">
+                <span className="text-xs text-[var(--text-3)] font-medium block mt-1">
                   {s.label}
                 </span>
               </button>
@@ -138,7 +138,7 @@ export function PracticeSetupPanel({
 
       {/* Difficulty Tier */}
       <div>
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)] block mb-2.5">
+        <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)] block mb-2.5">
           Difficulty
         </span>
         <div className="space-y-2">
@@ -189,7 +189,7 @@ export function PracticeSetupPanel({
                       {active && <span className="size-1.5 rounded-full bg-white" />}
                     </span>
                   </div>
-                  <span className="text-[11px] text-[var(--text-3)]">{d.desc}</span>
+                  <span className="text-xs text-[var(--text-3)]">{d.desc}</span>
                 </div>
               </button>
             );
@@ -199,7 +199,7 @@ export function PracticeSetupPanel({
 
       {/* Hint & CTA */}
       <div className="pt-2">
-        <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-3)] mb-4">
+        <div className="flex items-center gap-1.5 text-xs text-[var(--text-3)] mb-4">
           <Sparkles className="size-3.5 text-[var(--brand)] shrink-0" />
           <span>Unseen questions are served first, then your past mistakes.</span>
         </div>
@@ -208,7 +208,7 @@ export function PracticeSetupPanel({
           size="lg"
           onClick={handleStart}
           disabled={totalQuestions === 0}
-          className="w-full gap-2 shadow-[var(--sh-green)]"
+          className="w-full gap-2 shadow-[var(--sh-cta)]"
         >
           <Play className="size-4 fill-current" />
           Start {testSize}-question practice

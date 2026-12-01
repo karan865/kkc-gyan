@@ -1,98 +1,240 @@
 ---
-// Original inline SVG illustration created for this project
+// Original inline-SVG hero illustration (V2). Composition follows Docs/website/v2/hero-reference.png:
+// laptop seen slightly from above with the app dashboard on screen, purple ribbon, floating
+// "Accuracy" and "Study Streak" cards, a book stack with leaves, a pencil cup and a plant.
 ---
 
-<div class="relative w-full max-w-[520px] mx-auto select-none">
-  <svg viewBox="0 0 520 400" width="100%" aria-hidden="true" class="overflow-visible">
-    <!-- Base shadow -->
-    <ellipse cx="270" cy="360" rx="210" ry="26" fill="#bfdbfe" opacity=".55"></ellipse>
+<div class="hero-art relative w-full select-none">
+  <svg
+    viewBox="0 0 800 540"
+    width="100%"
+    class="block h-auto w-full overflow-visible"
+    role="img"
+    aria-label="Preview of the practice dashboard: today's plan, 78% accuracy and a 12-day study streak"
+    font-family="Inter Variable, Inter, system-ui, sans-serif"
+  >
+    <defs>
+      <filter id="hb-card" x="-25%" y="-30%" width="150%" height="170%">
+        <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#6d28d9" flood-opacity="0.16" />
+        <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b1220" flood-opacity="0.06" />
+      </filter>
+      <filter id="hb-soft" x="-30%" y="-200%" width="160%" height="500%">
+        <feGaussianBlur stdDeviation="12" />
+      </filter>
+      <radialGradient id="hb-blob" cx="50%" cy="45%" r="55%">
+        <stop offset="0%" stop-color="#ddd6fe" stop-opacity="0.9" />
+        <stop offset="70%" stop-color="#ede9fe" stop-opacity="0.45" />
+        <stop offset="100%" stop-color="#ede9fe" stop-opacity="0" />
+      </radialGradient>
+      <linearGradient id="hb-ribbon" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#c4b5fd" stop-opacity="0.15" />
+        <stop offset="30%" stop-color="#a78bfa" stop-opacity="0.95" />
+        <stop offset="70%" stop-color="#8b5cf6" stop-opacity="0.6" />
+        <stop offset="100%" stop-color="#7c3aed" stop-opacity="0.95" />
+      </linearGradient>
+      <linearGradient id="hb-bezel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#2e2a6b" />
+        <stop offset="100%" stop-color="#1b1845" />
+      </linearGradient>
+      <linearGradient id="hb-deck" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#f3f4fc" />
+        <stop offset="100%" stop-color="#b9c0ea" />
+      </linearGradient>
+      <linearGradient id="hb-bars" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#a78bfa" />
+        <stop offset="100%" stop-color="#6d28d9" />
+      </linearGradient>
+      <linearGradient id="hb-cup" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#8b5cf6" />
+        <stop offset="100%" stop-color="#5b21b6" />
+      </linearGradient>
+    </defs>
 
-    <!-- Main Exam Window -->
-    <rect x="120" y="70" width="300" height="230" rx="18" fill="#fff" stroke="#dbeafe" stroke-width="2"></rect>
-    <rect x="120" y="70" width="300" height="38" rx="18" fill="#1e3a8a"></rect>
-    <rect x="120" y="92" width="300" height="16" fill="#1e3a8a"></rect>
-    <!-- Window buttons -->
-    <circle cx="142" cy="89" r="5" fill="#f87171"></circle>
-    <circle cx="160" cy="89" r="5" fill="#fbbf24"></circle>
-    <circle cx="178" cy="89" r="5" fill="#34d399"></circle>
-    <!-- Window timer badge -->
-    <rect x="330" y="80" width="74" height="20" rx="6" fill="#0f1a33"></rect>
-    <text x="367" y="95" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700" fill="#fde68a" text-anchor="middle">14:52</text>
+    <!-- Soft lavender blob + ribbon behind the laptop -->
+    <ellipse class="hb-blob" cx="500" cy="260" rx="320" ry="240" fill="url(#hb-blob)" />
+    <ellipse cx="470" cy="335" rx="345" ry="92" transform="rotate(-9 470 335)" fill="none" stroke="url(#hb-ribbon)" stroke-width="16" stroke-linecap="round" />
 
-    <!-- Question Lines -->
-    <rect x="142" y="124" width="170" height="10" rx="5" fill="#cbd5e1"></rect>
-    <rect x="142" y="142" width="130" height="10" rx="5" fill="#e2e8f0"></rect>
+    <g transform="translate(480 300) scale(1.16) translate(-480 -300)">
+    <!-- Laptop shadow -->
+    <ellipse cx="480" cy="462" rx="300" ry="16" fill="#4c1d95" opacity="0.18" filter="url(#hb-soft)" />
 
-    <!-- Option Rows -->
-    <g>
-      <rect x="142" y="166" width="170" height="26" rx="8" fill="#f8fafc" stroke="#e2e8f0"></rect>
-      <circle cx="157" cy="179" r="6" fill="none" stroke="#94a3b8" stroke-width="2"></circle>
-      <rect x="170" y="175" width="90" height="8" rx="4" fill="#cbd5e1"></rect>
+    <!-- Keyboard deck (seen from above) -->
+    <polygon points="262,372 690,388 772,444 178,434" fill="url(#hb-deck)" stroke="#aab2e3" stroke-width="1.5" />
+    <polygon points="178,434 772,444 768,456 184,446" fill="#a9b0e6" />
+    <polygon points="300,381 652,394 702,424 260,414" fill="#3a3d6e" />
+    <g stroke="#565a8c" stroke-width="1.4" opacity="0.9">
+      <line x1="292" y1="389" x2="664" y2="402" />
+      <line x1="283" y1="397" x2="676" y2="410" />
+      <line x1="274" y1="405" x2="688" y2="418" />
     </g>
-    <g>
-      <rect x="142" y="198" width="170" height="26" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"></rect>
-      <circle cx="157" cy="211" r="6" fill="#2563eb"></circle>
-      <rect x="170" y="207" width="110" height="8" rx="4" fill="#93c5fd"></rect>
-    </g>
-    <g>
-      <rect x="142" y="230" width="170" height="26" rx="8" fill="#f8fafc" stroke="#e2e8f0"></rect>
-      <circle cx="157" cy="243" r="6" fill="none" stroke="#94a3b8" stroke-width="2"></circle>
-      <rect x="170" y="239" width="70" height="8" rx="4" fill="#cbd5e1"></rect>
-    </g>
+    <polygon points="440,423 560,427 570,438 430,434" fill="#e1e5fb" />
 
-    <!-- Mini Palette Side Pane -->
-    <g transform="translate(330 124)">
-      <rect width="74" height="150" rx="10" fill="#f8fafc" stroke="#e2e8f0"></rect>
-      <g transform="translate(9 12)">
-        <rect width="14" height="14" rx="4" fill="#16a34a"></rect>
-        <rect x="20" width="14" height="14" rx="4" fill="#16a34a"></rect>
-        <rect x="40" width="14" height="14" rx="4" fill="#dc2626"></rect>
-        <rect y="20" width="14" height="14" rx="7" fill="#7c3aed"></rect>
-        <rect x="20" y="20" width="14" height="14" rx="4" fill="#16a34a"></rect>
-        <rect x="40" y="20" width="14" height="14" rx="4" fill="#e5e7eb"></rect>
-        <rect y="40" width="14" height="14" rx="4" fill="#16a34a"></rect>
-        <rect x="20" y="40" width="14" height="14" rx="4" fill="#e5e7eb"></rect>
-        <rect x="40" y="40" width="14" height="14" rx="4" fill="#e5e7eb"></rect>
-        <rect y="60" width="14" height="14" rx="4" fill="#e5e7eb"></rect>
-        <rect x="20" y="60" width="14" height="14" rx="4" fill="#e5e7eb"></rect>
-        <rect x="40" y="60" width="14" height="14" rx="4" fill="#e5e7eb"></rect>
+    <!-- Screen (slight perspective: right side lower) -->
+    <g transform="translate(270 82) skewY(2.1)">
+      <rect width="410" height="290" rx="18" fill="url(#hb-bezel)" />
+      <circle cx="205" cy="8" r="2.4" fill="#4b4f86" />
+      <rect x="12" y="16" width="386" height="262" rx="8" fill="#1e1b4b" />
+      <!-- app top bar -->
+      <circle cx="30" cy="32" r="8" fill="#7c3aed" />
+      <path d="M25.5 32l4.5-2.2 4.5 2.2-4.5 2.2z" fill="#fff" />
+      <text x="44" y="36.5" font-size="11.5" font-weight="700" fill="#fff">KKC Gyan</text>
+      <path d="M372 30h9m-3-3 3 3-3 3" stroke="#c7d2fe" stroke-width="1.6" fill="none" stroke-linecap="round" />
+      <!-- sidebar -->
+      <rect x="20" y="52" width="78" height="22" rx="6" fill="#7c3aed" />
+      <rect x="26" y="58" width="10" height="10" rx="2" fill="#fff" />
+      <text x="41" y="67" font-size="9.5" font-weight="700" fill="#fff">Dashboard</text>
+      <g font-size="9.5" font-weight="500" fill="#c7d2fe">
+        <rect x="26" y="88" width="10" height="10" rx="2" fill="#8b93d8" />
+        <text x="41" y="97">Practice</text>
+        <rect x="26" y="114" width="10" height="10" rx="2" fill="#8b93d8" />
+        <text x="41" y="123">Mock Tests</text>
+        <rect x="26" y="140" width="10" height="10" rx="2" fill="#8b93d8" />
+        <text x="41" y="149">Study Plan</text>
+        <rect x="26" y="166" width="10" height="10" rx="2" fill="#8b93d8" />
+        <text x="41" y="175">Revision</text>
+        <rect x="26" y="192" width="10" height="10" rx="2" fill="#8b93d8" />
+        <text x="41" y="201">Analytics</text>
       </g>
-      <rect x="9" y="116" width="56" height="20" rx="6" fill="#16a34a"></rect>
+      <!-- main panel -->
+      <rect x="104" y="48" width="288" height="222" rx="8" fill="#eef1fd" />
+      <!-- Today's plan card -->
+      <rect x="112" y="56" width="162" height="206" rx="9" fill="#fff" />
+      <text x="122" y="76" font-size="12" font-weight="800" fill="#0b1220">Today's Plan 🔥</text>
+      <text x="122" y="90" font-size="7.5" fill="#64748b">3 of 5 tasks completed</text>
+      <text x="264" y="90" font-size="7.5" font-weight="700" fill="#334155" text-anchor="end">60%</text>
+      <rect x="122" y="96" width="142" height="5" rx="2.5" fill="#e2e8f0" />
+      <rect x="122" y="96" width="85" height="5" rx="2.5" fill="#16a34a" />
+      <g font-size="8.4" font-weight="600" fill="#0f172a">
+        <rect x="119" y="110" width="148" height="22" rx="5" fill="#f8fafc" stroke="#eceff6" />
+        <rect x="125" y="116" width="10" height="10" rx="2.5" fill="#16a34a" />
+        <path d="M127.5 121l2 2 3.5-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="141" y="124.5">Quantitative Aptitude</text>
+        <rect x="119" y="136" width="148" height="22" rx="5" fill="#f8fafc" stroke="#eceff6" />
+        <rect x="125" y="142" width="10" height="10" rx="2.5" fill="#16a34a" />
+        <path d="M127.5 147l2 2 3.5-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="141" y="150.5">Reasoning</text>
+        <rect x="119" y="162" width="148" height="22" rx="5" fill="#f8fafc" stroke="#eceff6" />
+        <rect x="125" y="168" width="10" height="10" rx="2.5" fill="#16a34a" />
+        <path d="M127.5 173l2 2 3.5-4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+        <text x="141" y="176.5">General Awareness</text>
+        <rect x="119" y="188" width="148" height="22" rx="5" fill="#f8fafc" stroke="#eceff6" />
+        <rect x="125.5" y="194.5" width="9" height="9" rx="2.5" fill="#fff" stroke="#94a3b8" />
+        <text x="141" y="202.5">English Comprehension</text>
+        <rect x="119" y="214" width="148" height="22" rx="5" fill="#f8fafc" stroke="#eceff6" />
+        <rect x="125.5" y="220.5" width="9" height="9" rx="2.5" fill="#fff" stroke="#94a3b8" />
+        <text x="141" y="228.5">Current Affairs</text>
+      </g>
+      <g stroke="#64748b" stroke-width="1.3" fill="none" stroke-linecap="round">
+        <path d="M258 118l3 3-3 3M258 144l3 3-3 3M258 170l3 3-3 3M258 196l3 3-3 3M258 222l3 3-3 3" />
+      </g>
+      <!-- accuracy ring + bars card -->
+      <rect x="282" y="56" width="102" height="206" rx="9" fill="#fff" />
+      <circle cx="333" cy="106" r="30" fill="none" stroke="#e2e8f0" stroke-width="8" />
+      <circle cx="333" cy="106" r="30" fill="none" stroke="#16a34a" stroke-width="8" stroke-linecap="round" stroke-dasharray="147 189" transform="rotate(-90 333 106)" />
+      <text x="333" y="110" font-size="16" font-weight="800" fill="#0b1220" text-anchor="middle">78%</text>
+      <text x="333" y="121" font-size="6.2" fill="#64748b" text-anchor="middle">Your Accuracy</text>
+      <line x1="292" y1="152" x2="374" y2="152" stroke="#eef1f6" />
+      <g fill="url(#hb-bars)">
+        <rect x="294" y="232" width="11" height="16" rx="2.5" opacity="0.55" />
+        <rect x="310" y="222" width="11" height="26" rx="2.5" opacity="0.7" />
+        <rect x="326" y="208" width="11" height="40" rx="2.5" opacity="0.85" />
+        <rect x="342" y="192" width="11" height="56" rx="2.5" />
+        <rect x="358" y="172" width="11" height="76" rx="2.5" />
+      </g>
+      <polygon points="12,16 150,16 70,278 12,278" fill="#fff" opacity="0.04" />
     </g>
 
-    <!-- Floating Card: Accuracy 78% -->
-    <g transform="translate(20 150)" class="transition-transform duration-300 hover:scale-105">
-      <rect width="128" height="86" rx="14" fill="#fff" stroke="#e2e8f0" filter="drop-shadow(0 10px 20px rgba(37,99,235,0.15))"></rect>
-      <text x="14" y="26" font-family="Inter,sans-serif" font-size="11" fill="#64748b" font-weight="600">Accuracy</text>
-      <text x="14" y="52" font-family="Inter,sans-serif" font-size="22" font-weight="800" fill="#0b1220">78%</text>
-      <rect x="14" y="64" width="100" height="7" rx="4" fill="#e2e8f0"></rect>
-      <rect x="14" y="64" width="78" height="7" rx="4" fill="#22c55e"></rect>
     </g>
 
-    <!-- Floating Card: Study Streak 12 days -->
-    <g transform="translate(372 20)" class="transition-transform duration-300 hover:scale-105">
-      <rect width="130" height="62" rx="14" fill="#fff" stroke="#e2e8f0" filter="drop-shadow(0 10px 20px rgba(37,99,235,0.15))"></rect>
-      <text x="44" y="27" font-family="Inter,sans-serif" font-size="11" fill="#64748b" font-weight="600">Study streak</text>
-      <text x="44" y="47" font-family="Inter,sans-serif" font-size="16" font-weight="800" fill="#0b1220">12 days</text>
-      <circle cx="24" cy="31" r="14" fill="#fff7ed"></circle>
-      <text x="24" y="36" font-size="15" text-anchor="middle">🔥</text>
+    <!-- Leaves + book stack (front-left) -->
+    <g transform="translate(-34 22)">
+    <path d="M150 372c-32-30-26-72 14-86 16 32 14 64-14 86z" fill="#22c55e" />
+    <path d="M168 374c2-44 26-70 64-72-2 38-26 62-64 72z" fill="#4ade80" />
+    <path d="M140 378c-30-8-46-30-44-58 28 2 44 24 44 58z" fill="#16a34a" />
+    <g font-weight="800" fill="#fff" font-size="15">
+      <rect x="140" y="430" width="186" height="40" rx="6" fill="#f97316" />
+      <rect x="140" y="462" width="186" height="8" rx="3" fill="#c2410c" />
+      <rect x="300" y="434" width="24" height="28" rx="2" fill="#fff7ed" />
+      <text x="190" y="456">Practice</text>
+      <rect x="154" y="392" width="180" height="38" rx="6" fill="#16a34a" />
+      <rect x="154" y="422" width="180" height="8" rx="3" fill="#15803d" />
+      <rect x="310" y="396" width="22" height="26" rx="2" fill="#f0fdf4" />
+      <text x="216" y="417">JPSC</text>
+      <rect x="166" y="356" width="174" height="36" rx="6" fill="#2563eb" />
+      <rect x="166" y="384" width="174" height="8" rx="3" fill="#1d4ed8" />
+      <rect x="318" y="360" width="20" height="24" rx="2" fill="#eff6ff" />
+      <text x="203" y="380">SSC CGL</text>
     </g>
 
-    <!-- Floating Card: Mini Chart -->
-    <g transform="translate(400 250)" class="transition-transform duration-300 hover:scale-105">
-      <rect width="104" height="96" rx="14" fill="#fff" stroke="#e2e8f0" filter="drop-shadow(0 10px 20px rgba(37,99,235,0.15))"></rect>
-      <rect x="18" y="56" width="12" height="24" rx="3" fill="#bfdbfe"></rect>
-      <rect x="38" y="44" width="12" height="36" rx="3" fill="#93c5fd"></rect>
-      <rect x="58" y="32" width="12" height="48" rx="3" fill="#3b82f6"></rect>
-      <rect x="78" y="20" width="12" height="60" rx="3" fill="#1d4ed8"></rect>
-      <path d="M18 40 L44 30 L64 22 L92 10" stroke="#16a34a" stroke-width="2.5" fill="none" stroke-linecap="round"></path>
     </g>
 
-    <!-- Stack of Books -->
-    <g transform="translate(40 290)">
-      <rect width="56" height="16" rx="3" fill="#f97316"></rect>
-      <rect x="6" y="-14" width="56" height="16" rx="3" fill="#2563eb"></rect>
-      <rect x="-2" y="-28" width="56" height="16" rx="3" fill="#16a34a"></rect>
+    <!-- Pencil cup + plant (front-right) -->
+    <g transform="translate(6 30)">
+      <rect x="701" y="326" width="7" height="70" rx="2" fill="#1e3a8a" transform="rotate(-10 704 396)" />
+      <rect x="712" y="318" width="7" height="78" rx="2" fill="#0f172a" transform="rotate(-2 715 396)" />
+      <rect x="722" y="322" width="8" height="74" rx="2" fill="#f59e0b" transform="rotate(12 726 396)" />
+      <path d="M686 392h60l-6 78h-48z" fill="url(#hb-cup)" />
+      <ellipse cx="716" cy="392" rx="30" ry="6" fill="#a78bfa" />
+      <path d="M764 432c-10-22-4-40 14-46 6 18 0 34-14 46zM768 434c8-20 24-28 40-24-6 16-22 24-40 24z" fill="#22c55e" />
+      <path d="M752 432h36l-4 38h-28z" fill="#fff" stroke="#e2e8f0" />
+    </g>
+
+    <!-- Floating card: Accuracy -->
+    <g class="hb-float">
+      <g transform="translate(46 176)" filter="url(#hb-card)">
+        <rect width="196" height="98" rx="22" fill="var(--surface, #fff)" />
+        <g fill="none" stroke="#7c3aed" stroke-width="4">
+          <circle cx="42" cy="52" r="19" />
+          <circle cx="42" cy="52" r="10" />
+        </g>
+        <circle cx="42" cy="52" r="3.5" fill="#7c3aed" />
+        <path d="M48 46l16-16m-6 0h6v6" stroke="#7c3aed" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        <text x="76" y="42" font-size="15" font-weight="600" fill="var(--text, #0b1220)">Accuracy</text>
+        <text x="76" y="76" font-size="30" font-weight="800" fill="var(--text, #0b1220)">78%</text>
+        <text x="146" y="74" font-size="12" font-weight="700" fill="#16a34a">↑ +6%</text>
+      </g>
+    </g>
+
+    <!-- Floating card: Study streak -->
+    <g class="hb-float hb-float-2">
+      <g transform="translate(596 0)" filter="url(#hb-card)">
+        <rect width="200" height="96" rx="22" fill="var(--surface, #fff)" />
+        <g fill="none" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round">
+          <rect x="20" y="30" width="36" height="34" rx="7" />
+          <path d="M20 41h36M30 25v9M46 25v9" />
+        </g>
+        <g fill="#7c3aed">
+          <rect x="27" y="47" width="5" height="5" rx="1" />
+          <rect x="35.5" y="47" width="5" height="5" rx="1" />
+          <rect x="44" y="47" width="5" height="5" rx="1" />
+          <rect x="27" y="55" width="5" height="5" rx="1" />
+          <rect x="35.5" y="55" width="5" height="5" rx="1" />
+        </g>
+        <text x="70" y="42" font-size="14" font-weight="600" fill="var(--text, #0b1220)">Study Streak</text>
+        <text x="70" y="74" font-size="26" font-weight="800" fill="var(--text, #0b1220)">12 Days 🔥</text>
+      </g>
+      <g stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round">
+        <path d="M778 -12l10-14M794 4l14-6M762 -18l2-12" />
+      </g>
     </g>
   </svg>
 </div>
+
+<style>
+  .hero-art :global(.hb-float) {
+    animation: hb-float 6s ease-in-out infinite;
+  }
+  .hero-art :global(.hb-float-2) {
+    animation-delay: -3s;
+  }
+  @keyframes hb-float {
+    50% {
+      translate: 0 -8px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-art :global(.hb-float) {
+      animation: none;
+    }
+  }
+</style>

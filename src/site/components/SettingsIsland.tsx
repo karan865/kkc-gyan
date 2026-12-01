@@ -220,7 +220,7 @@ function SettingsInner() {
         <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text)]">
           Settings & Local Data
         </h1>
-        <p className="text-xs sm:text-sm text-[var(--text-3)] mt-1">
+        <p className="text-sm sm:text-sm text-[var(--text-3)] mt-1">
           Everything is stored locally on your device in IndexedDB and localStorage. No account or network connection required.
         </p>
       </div>
@@ -602,8 +602,8 @@ function SettingsInner() {
         </div>
 
         {/* Footer info */}
-        <p className="text-[11px] text-[var(--text-3)] text-center pt-2">
-          SSC CGL Practice · 4,568 bilingual questions · data version 15333c1127f4 · Independent exam-prep simulation, not affiliated with SSC or JPSC.
+        <p className="text-sm text-[var(--text-3)] text-center pt-2">
+          KKC Gyan · 4,568 bilingual questions · data version 15333c1127f4 · Independent exam-prep simulation, not affiliated with SSC or JPSC.
         </p>
       </div>
 
@@ -615,7 +615,7 @@ function SettingsInner() {
               <AlertTriangle className="size-6 shrink-0" />
               <h3 className="font-display text-lg font-bold">Confirm Full Reset?</h3>
             </div>
-            <p className="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed">
+            <p className="text-sm sm:text-sm text-[var(--text-2)] leading-relaxed">
               This action will permanently delete all your question attempts, mock test scores, study streaks, and spaced revision progress from this device. <b>This cannot be undone.</b>
             </p>
             <div className="flex items-center justify-end gap-3 pt-2">

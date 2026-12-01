@@ -1,10 +1,11 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { titleWithBrand } from "../site/lib/brand";
 import { SettingsIsland } from "../site/components/SettingsIsland";
 ---
 
 <SiteLayout
-  title="Settings & Data | SSC CGL Practice"
+  title={titleWithBrand('Settings & Data')}
   description="Manage theme, language, answer mode, and backup/restore progress."
   noindex={true}
   activePage="more"

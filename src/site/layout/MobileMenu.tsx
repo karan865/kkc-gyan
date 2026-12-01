@@ -8,6 +8,8 @@ import {
 } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import { LogoMark } from '../components/LogoMark';
+import { BRAND } from '../lib/brand';
 import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
 import { useTheme } from '../providers/ThemeProvider';
@@ -56,11 +58,9 @@ export function MobileMenu({
         <SheetHeader className="border-b border-[var(--border)] p-4 text-left">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <span className="grid size-8 place-items-center rounded-lg bg-[var(--brand-50)] text-base">
-                🎯
-              </span>
-              <SheetTitle className="text-base font-bold text-[var(--text)]">
-                SSC CGL <span className="text-[var(--brand)]">Practice</span>
+              <LogoMark size={32} />
+              <SheetTitle className="text-base font-extrabold text-[var(--text)]">
+                {BRAND.logo[0]} <span className="text-[var(--brand)]">{BRAND.logo[1]}</span>
               </SheetTitle>
             </div>
           </div>
@@ -81,8 +81,8 @@ export function MobileMenu({
             <div className="flex items-center gap-2">
               <span className="text-lg">{activeExam.icon}</span>
               <div>
-                <p className="text-xs font-semibold text-[var(--text)]">{activeExam.name}</p>
-                <p className="text-[11px] text-[var(--text-3)]">Tap to switch exam</p>
+                <p className="text-sm font-semibold text-[var(--text)]">{activeExam.name}</p>
+                <p className="text-sm text-[var(--text-3)]">Tap to switch exam</p>
               </div>
             </div>
             <ChevronRight className="size-4 text-[var(--text-3)]" />
@@ -115,7 +115,7 @@ export function MobileMenu({
               <span className="flex items-center gap-2.5">
                 <Timer className="size-4 text-emerald-600" /> Mock Tests
               </span>
-              <Badge variant="free" className="text-[10px]">FREE</Badge>
+              <Badge variant="free" className="text-xs">FREE</Badge>
             </button>
 
             <button
@@ -126,7 +126,7 @@ export function MobileMenu({
                 <CalendarCheck2 className="size-4 text-indigo-600" /> Study Plan
               </span>
               {counts.streak > 0 && (
-                <Badge variant="brand" className="text-[10.5px]">
+                <Badge variant="brand" className="text-xs">
                   <Flame className="mr-0.5 size-3 text-orange-400" /> {counts.streak}
                 </Badge>
               )}
@@ -140,7 +140,7 @@ export function MobileMenu({
                 <RotateCcw className="size-4 text-orange-600" /> Revision
               </span>
               {counts.revisionDue > 0 && (
-                <Badge variant="danger" className="text-[10.5px]">
+                <Badge variant="danger" className="text-xs">
                   {counts.revisionDue} due
                 </Badge>
               )}

@@ -1,10 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { titleWithBrand } from '../site/lib/brand';
 import { PracticeIsland } from '../site/components/PracticeIsland';
 ---
 
 <SiteLayout
-  title="Practice Test — Topic Questions | SSC CGL Practice"
+  title={titleWithBrand('Practice Test — Topic Questions')}
   description="Interactive bilingual practice test with instant explanations, revision queue integration, and bookmarking."
   activePage="exams"
   noindex={true}

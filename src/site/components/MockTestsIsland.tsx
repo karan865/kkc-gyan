@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { getMockSessions, setMockSessions } from '../../engine/storage';
@@ -145,7 +145,7 @@ function MockTestsInner() {
   return (
     <div className="min-h-screen">
       {/* 1. Header Banner */}
-      <section className="border-b border-[var(--border)] bg-gradient-to-r from-blue-50 via-cyan-50/40 to-white dark:from-blue-950/20 dark:via-cyan-950/10 dark:to-transparent py-8">
+      <section className="border-b border-[var(--border)] bg-gradient-to-r from-violet-100 via-blue-50 to-cyan-50 dark:from-violet-950/50 dark:via-[var(--surface)] dark:to-[var(--surface)] dark:from-blue-950/20 dark:via-cyan-950/10 dark:to-transparent py-8">
         <div className="container space-y-4">
           <Breadcrumb
             items={[
@@ -172,19 +172,19 @@ function MockTestsInner() {
             {/* Score stat cards */}
             <div className="grid grid-cols-3 gap-3 w-full md:w-auto md:min-w-[360px]">
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-center shadow-xs">
-                <div className="text-[11px] font-medium text-[var(--text-3)] uppercase tracking-wider">Best Score</div>
+                <div className="text-xs font-medium text-[var(--text-3)] uppercase tracking-wider">Best Score</div>
                 <div className="font-display text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
                   {bestScore !== null ? bestScore : '—'}
                 </div>
               </div>
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-center shadow-xs">
-                <div className="text-[11px] font-medium text-[var(--text-3)] uppercase tracking-wider">Average</div>
+                <div className="text-xs font-medium text-[var(--text-3)] uppercase tracking-wider">Average</div>
                 <div className="font-display text-xl font-bold text-[var(--text)] mt-0.5">
                   {avgScore !== null ? avgScore : '—'}
                 </div>
               </div>
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-3.5 text-center shadow-xs">
-                <div className="text-[11px] font-medium text-[var(--text-3)] uppercase tracking-wider">Last Score</div>
+                <div className="text-xs font-medium text-[var(--text-3)] uppercase tracking-wider">Last Score</div>
                 <div className="font-display text-xl font-bold text-[var(--brand)] mt-0.5">
                   {lastScore !== null ? lastScore : '—'}
                 </div>
@@ -301,7 +301,7 @@ function MockTestsInner() {
         <div className="lg:col-span-8 space-y-4">
           {activeTab === 'catalog' && (
             <div className="space-y-4">
-              {filteredTests.map((test) => {
+              {filteredTests.map((test, testIdx) => {
                 const lastAttempt = completedSessions.find(
                   (s) => s.paperSlug === test.paperSlug || (test.paperSlug === 'tier-1' && s.testType === 'TIER_1')
                 );
@@ -309,7 +309,8 @@ function MockTestsInner() {
                 return (
                   <div
                     key={test.id}
-                    className={`rounded-[22px] border bg-[var(--surface)] p-5 sm:p-6 shadow-[var(--sh-card)] transition-all hover:border-[var(--brand-200)] flex flex-col sm:flex-row sm:items-center justify-between gap-5 ${
+                    data-accent={(['blue', 'green', 'violet'] as const)[testIdx % 3]}
+                    className={`test-row rounded-[22px] border bg-[var(--surface)] p-5 sm:p-6 shadow-[var(--sh-card)] transition-all hover:border-[var(--brand-200)] flex flex-col sm:flex-row sm:items-center justify-between gap-5 ${
                       test.isCurrentExam ? 'border-[var(--brand-200)] ring-1 ring-[var(--brand-100)]' : 'border-[var(--border)]'
                     }`}
                   >
@@ -323,11 +324,11 @@ function MockTestsInner() {
 
                       <div className="space-y-1.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <Badge variant="brand" className="text-[10px]">FREE</Badge>
+                          <Badge variant="brand" className="text-xs">FREE</Badge>
                           {test.isCurrentExam && (
-                            <Badge variant="brand" className="text-[10px]">Your current exam</Badge>
+                            <Badge variant="brand" className="text-xs">Your current exam</Badge>
                           )}
-                          <Badge variant={test.negativeType} className="text-[10px]">{test.negative}</Badge>
+                          <Badge variant={test.negativeType} className="text-xs">{test.negative}</Badge>
                         </div>
 
                         <h3 className="font-display text-base sm:text-lg font-bold text-[var(--text)]">
@@ -349,7 +350,7 @@ function MockTestsInner() {
                           </span>
                         </div>
 
-                        <p className="text-xs text-[var(--text-2)] pt-0.5">
+                        <p className="text-sm text-[var(--text-2)] pt-0.5">
                           {test.sectionsSubtitle}
                         </p>
                       </div>
@@ -423,7 +424,7 @@ function MockTestsInner() {
                               <span className="font-bold text-[var(--text)] text-base">{sum.totalScore}</span>
                               <span className="text-xs text-[var(--text-3)]">/{sum.maxMarks}</span>
                               {isBest && (
-                                <Badge variant="success" className="ml-2 text-[10px]">Best</Badge>
+                                <Badge variant="success" className="ml-2 text-xs">Best</Badge>
                               )}
                             </td>
                             <td className="py-3.5 px-4 font-semibold text-[var(--text)]">
@@ -475,7 +476,7 @@ function MockTestsInner() {
             </div>
 
             {scores.length === 0 ? (
-              <p className="text-xs text-[var(--text-3)] text-center py-8">
+              <p className="text-sm text-[var(--text-3)] text-center py-8">
                 Complete at least one mock test to see your score trajectory.
               </p>
             ) : (
@@ -526,14 +527,14 @@ function MockTestsInner() {
           </div>
 
           {/* Real Exam Experience Feature Card */}
-          <div className="rounded-[22px] border border-fuchsia-200 dark:border-fuchsia-900 bg-gradient-to-br from-fuchsia-50/70 via-[var(--surface)] to-[var(--surface)] dark:from-fuchsia-950/20 p-5 space-y-3 shadow-xs">
+          <div className="rounded-[22px] border border-fuchsia-200 dark:border-fuchsia-900 bg-gradient-to-br from-fuchsia-100 via-fuchsia-50 to-[var(--surface)] dark:from-fuchsia-950/40 dark:via-[var(--surface)] dark:from-fuchsia-950/20 p-5 space-y-3 shadow-xs">
             <div className="flex items-center gap-3">
               <div className="grid size-10 place-items-center rounded-xl bg-fuchsia-100 dark:bg-fuchsia-900 text-fuchsia-600 dark:text-fuchsia-300">
                 <Timer className="size-5" />
               </div>
               <h4 className="font-display text-sm font-bold text-[var(--text)]">Real Exam Experience</h4>
             </div>
-            <p className="text-xs text-[var(--text-2)] leading-relaxed">
+            <p className="text-sm text-[var(--text-2)] leading-relaxed">
               Sectional timers, official colour-coded question shapes, Save & Next, and Mark for Review — engineered precisely like the SSC & JPSC computer-based test portal.
             </p>
           </div>

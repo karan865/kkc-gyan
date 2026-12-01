@@ -3,8 +3,11 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/noto-sans-devanagari';
 import '@fontsource-variable/jetbrains-mono';
 import '../styles/global.css';
+import '../styles/colour-layer.css';
+import '../styles/vibrant.css';
 import { SiteHeader } from '../site/layout/SiteHeader';
 import SiteFooter from '../site/layout/SiteFooter.astro';
+import { BRAND } from '../site/lib/brand';
 
 interface Props {
   title?: string;
@@ -16,8 +19,8 @@ interface Props {
 }
 
 const {
-  title = 'SSC CGL & JPSC Practice — Free Mock Tests & Bilingual Questions',
-  description = 'Practice 4,568+ bilingual questions with explanations, full-length real-exam mock tests and a smart daily plan. Free, no sign-up — your progress stays on your device.',
+  title = `${BRAND.name} — Free Mock Tests & Daily Practice for Govt Exams`,
+  description = 'Free mock tests, previous year questions and daily practice for SSC, JPSC and more. Bilingual questions, instant explanations, no sign-up required.',
   noindex = false,
   preloadHierarchy = true,
   activePage = '',
@@ -40,7 +43,8 @@ const ogImageUrl = Astro.site ? new URL('/og-image.png', Astro.site).toString() 
     {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="SSC CGL Practice" />
+    <meta property="og:site_name" content={BRAND.name} />
+    <meta property="og:locale" content={BRAND.locale} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
@@ -87,7 +91,7 @@ const ogImageUrl = Astro.site ? new URL('/og-image.png', Astro.site).toString() 
 
     {!hideChrome && <SiteHeader client:only="react" activePage={activePage} />}
 
-    <div class="flex-1">
+    <div class="site-content flex-1">
       <slot />
     </div>
 

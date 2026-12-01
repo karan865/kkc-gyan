@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useLanguage } from '../../mobile/context/LanguageContext';
 import { mockTestApi } from '../../mobile/services/api/mockTestApi';
@@ -162,7 +162,7 @@ function MockReviewInner() {
       <div className="max-w-md mx-auto my-16 p-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-center space-y-4">
         <AlertCircle className="size-10 text-rose-500 mx-auto" />
         <h2 className="font-display text-lg font-bold text-[var(--text)]">Review Unavailable</h2>
-        <p className="text-xs text-[var(--text-2)]">{error || 'Session not found.'}</p>
+        <p className="text-sm text-[var(--text-2)]">{error || 'Session not found.'}</p>
         <Button onClick={() => (window.location.href = '/mock')} className="w-full">
           Back to Mock Tests
         </Button>
@@ -193,7 +193,7 @@ function MockReviewInner() {
           <h1 className="font-display text-2xl font-extrabold text-[var(--text)]">
             Detailed Solutions
           </h1>
-          <p className="text-xs sm:text-sm text-[var(--text-3)] mt-0.5">
+          <p className="text-sm sm:text-sm text-[var(--text-3)] mt-0.5">
             Full Mock Exam Review · Final Score: <b className="text-[var(--text)]">{sum.totalScore}</b> / {sum.maxMarks} marks
           </p>
         </div>
@@ -223,7 +223,7 @@ function MockReviewInner() {
                 : 'text-[var(--text-2)] hover:bg-[var(--surface-2)]'
             }`}
           >
-            All <span className="ml-1 text-[11px] opacity-80">{questions.length}</span>
+            All <span className="ml-1 text-xs opacity-80">{questions.length}</span>
           </button>
           <button
             onClick={() => setStatusFilter('correct')}
@@ -233,7 +233,7 @@ function MockReviewInner() {
                 : 'text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'
             }`}
           >
-            Correct <span className="ml-1 text-[11px] opacity-80">{sum.totalCorrect}</span>
+            Correct <span className="ml-1 text-xs opacity-80">{sum.totalCorrect}</span>
           </button>
           <button
             onClick={() => setStatusFilter('wrong')}
@@ -243,7 +243,7 @@ function MockReviewInner() {
                 : 'text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40'
             }`}
           >
-            Wrong <span className="ml-1 text-[11px] opacity-80">{sum.totalWrong}</span>
+            Wrong <span className="ml-1 text-xs opacity-80">{sum.totalWrong}</span>
           </button>
           <button
             onClick={() => setStatusFilter('unanswered')}
@@ -253,7 +253,7 @@ function MockReviewInner() {
                 : 'text-[var(--text-2)] hover:bg-[var(--surface-2)]'
             }`}
           >
-            Unanswered <span className="ml-1 text-[11px] opacity-80">{sum.totalUnanswered}</span>
+            Unanswered <span className="ml-1 text-xs opacity-80">{sum.totalUnanswered}</span>
           </button>
           <button
             onClick={() => setStatusFilter('marked')}
@@ -263,7 +263,7 @@ function MockReviewInner() {
                 : 'text-purple-700 dark:text-purple-400 hover:bg-purple-50 dark:hover:bg-purple-950/40'
             }`}
           >
-            Marked <span className="ml-1 text-[11px] opacity-80">{Object.keys(markedMap).length}</span>
+            Marked <span className="ml-1 text-xs opacity-80">{Object.keys(markedMap).length}</span>
           </button>
         </div>
 
@@ -311,7 +311,7 @@ function MockReviewInner() {
           </div>
 
           {filteredQuestions.length === 0 ? (
-            <p className="text-xs text-[var(--text-3)] text-center py-6">
+            <p className="text-sm text-[var(--text-3)] text-center py-6">
               No questions match the selected filter.
             </p>
           ) : (
@@ -342,7 +342,7 @@ function MockReviewInner() {
           )}
 
           {/* Legend */}
-          <div className="pt-3 border-t border-[var(--border)] space-y-2 text-[11px] text-[var(--text-2)] font-medium">
+          <div className="pt-3 border-t border-[var(--border)] space-y-2 text-xs text-[var(--text-2)] font-medium">
             <div className="flex items-center gap-2">
               <span className="size-3.5 rounded-md bg-emerald-600" />
               <span>Correct Answer</span>
@@ -421,7 +421,7 @@ function MockReviewInner() {
                       rowStyle =
                         'border-emerald-500 bg-emerald-50/80 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 ring-2 ring-emerald-500/20';
                       badgeNode = (
-                        <Badge variant="success" className="text-[11px] gap-1">
+                        <Badge variant="success" className="text-xs gap-1">
                           <Check className="size-3" /> Correct Answer
                         </Badge>
                       );
@@ -429,7 +429,7 @@ function MockReviewInner() {
                       rowStyle =
                         'border-rose-500 bg-rose-50/80 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100 ring-2 ring-rose-500/20';
                       badgeNode = (
-                        <Badge variant="danger" className="text-[11px] gap-1">
+                        <Badge variant="danger" className="text-xs gap-1">
                           <X className="size-3" /> Your Answer
                         </Badge>
                       );
@@ -485,7 +485,7 @@ function MockReviewInner() {
                   </div>
                 )}
                 {currentQ.explanation_hi && (
-                  <div className="text-xs text-[var(--text-2)] leading-relaxed font-hindi pt-2 border-t border-[var(--border)]">
+                  <div className="text-sm text-[var(--text-2)] leading-relaxed font-hindi pt-2 border-t border-[var(--border)]">
                     <RichText text={currentQ.explanation_hi} />
                   </div>
                 )}
@@ -501,7 +501,7 @@ function MockReviewInner() {
                 >
                   <ChevronLeft className="size-4" />
                   <span>Previous</span>
-                  <span className="px-1.5 py-0.5 rounded bg-[var(--surface-3)] text-[10px] font-mono hidden sm:inline">←</span>
+                  <span className="px-1.5 py-0.5 rounded bg-[var(--surface-3)] text-xs font-mono hidden sm:inline">←</span>
                 </Button>
 
                 <Button
@@ -520,7 +520,7 @@ function MockReviewInner() {
                 >
                   <span>Next</span>
                   <ChevronRight className="size-4" />
-                  <span className="px-1.5 py-0.5 rounded bg-white/20 text-[10px] font-mono hidden sm:inline">→</span>
+                  <span className="px-1.5 py-0.5 rounded bg-white/20 text-xs font-mono hidden sm:inline">→</span>
                 </Button>
               </div>
             </>

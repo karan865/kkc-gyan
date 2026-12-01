@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { useExam } from '../../mobile/context/ExamContext';
 import { ChevronRight, Clock, Sparkles } from 'lucide-react';
 
@@ -37,7 +37,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
     >
       {/* Column 1: Exams List */}
       <div className="flex w-[210px] flex-col gap-1 border-r border-[var(--border)] p-2">
-        <p className="px-2 py-1 text-[11px] font-bold tracking-wider text-[var(--text-3)] uppercase">
+        <p className="px-2 py-1 text-sm font-bold tracking-wider text-[var(--text-3)] uppercase">
           Select Exam
         </p>
         {availableExams.map((e) => {
@@ -84,7 +84,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
 
       {/* Column 2: Practice by Subject */}
       <div className="flex flex-1 flex-col gap-1 border-r border-[var(--border)] p-3">
-        <p className="px-2 py-1 text-[11px] font-bold tracking-wider text-[var(--text-3)] uppercase">
+        <p className="px-2 py-1 text-sm font-bold tracking-wider text-[var(--text-3)] uppercase">
           Practice by Subject
         </p>
         {subjects.map((sub) => (
@@ -101,7 +101,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
 
       {/* Column 3: Exam Resources */}
       <div className="flex w-[210px] flex-col gap-1 p-3">
-        <p className="px-2 py-1 text-[11px] font-bold tracking-wider text-[var(--text-3)] uppercase">
+        <p className="px-2 py-1 text-sm font-bold tracking-wider text-[var(--text-3)] uppercase">
           {currentExam.name}
         </p>
         <a

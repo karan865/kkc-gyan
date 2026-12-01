@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { performanceApi } from '../../mobile/services/api/performanceApi';
 import { streakApi } from '../../mobile/services/api/streakApi';
@@ -54,7 +54,7 @@ function ProgressIslandInner({ examSlug }: ExamProgressIslandProps) {
         <p className="text-sm font-semibold text-[var(--text)]">
           Start practising to see your progress here!
         </p>
-        <p className="mt-1 text-xs text-[var(--text-3)]">
+        <p className="mt-1 text-sm text-[var(--text-3)]">
           Solve a few questions topic-wise or take a full mock test to generate your performance metrics.
         </p>
         <div className="mt-4 flex justify-center gap-3">

@@ -1,0 +1,74 @@
+﻿priority,keyword,volume,kd,intent,lang,trend,exam,section,page,url,notes,cpc
+P1,online government exam,170,15,Commercial,en,steady,common,Exam info,hub,/exams/,,22.78
+P1,live mock,210,18,Commercial,en,spiky,common,Practice & mock tests,mock-test,/mock-test/,spiky demand (event-driven),7.59
+P1,free online test for competitive exams,170,19,Commercial,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,4.75
+P1,new mock test,170,20,Navigational,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,0
+P2,mock test,60500,29,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,18.98
+P2,mock test free,1600,22,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,14.24
+P2,mock test question,720,24,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,18.03
+P2,sectional mock test,480,23,Navigational,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,27.53
+P2,exam mock test,390,29,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,19.93
+P2,online mcq exam,260,23,Commercial,en,seasonal,common,Practice & mock tests,practice-hub,/mock-test/,,18.03
+P2,online set practice,210,23,Navigational,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,11.39
+P2,mcq exam online,170,28,Commercial,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,22.78
+P2,mock test pdf,170,21,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,wants PDF → offer a printable / downloadable version,0
+P2,free sectional mock test,140,27,Navigational,en,spiky,common,Practice & mock tests,mock-test,/mock-test/,spiky demand (event-driven),0
+P3,online mock test free,6600,45,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,14.24
+P3,mock test online,4400,47,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,15.19
+P3,free online mock test,1900,35,Navigational,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,7.59
+P3,online mock test,1900,37,Navigational,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,18.98
+P3,practice mock test series,1600,43,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,9.49
+P3,model test,1300,43,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,8.54
+P3,mock exam,1000,42,Commercial + Navigational,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,23.73
+P3,online practice test,1000,42,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,7.59
+P3,practice mock test,880,47,-,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,18.03
+P3,exam test,720,42,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,22.78
+P3,free online test series,720,30,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,11.39
+P3,online exam practice,720,36,Navigational,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,8.54
+P3,online test paper,720,37,Navigational,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,19.93
+P3,free online exam,480,47,Navigational,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,9.49
+P3,free online mock test for government jobs,480,30,Navigational,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,0
+P3,practice exam,390,47,Commercial,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,29.42
+P3,practice mock test free,320,48,Informational,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,11.39
+P3,online test for competitive exams,260,32,Navigational,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,23.73
+P3,practice mock free test,260,47,Navigational,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,8.54
+P3,mcq mock test,210,36,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,17.08
+P3,online mcq test free,210,35,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,18.03
+P3,online mock test practice,210,35,Navigational,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,18.03
+P3,practise mock test,210,48,Informational,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,11.39
+P3,live test series,170,30,Commercial,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,16.14
+P3,government exam mock test,170,32,Commercial,en,spiky,common,Practice & mock tests,mock-test,/mock-test/,spiky demand (event-driven),0
+P3,online exam preparation,170,40,Commercial,en,steady,common,Practice & mock tests,mock-test,/mock-test/,,22.78
+P3,online practice mock test,170,38,Commercial + Navigational,en,seasonal,common,Practice & mock tests,mock-test,/mock-test/,,17.08
+P1,online exam demo,1000,20,-,en,steady,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,18.98
+P1,online exam demo test,1000,17,Commercial,en,steady,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,18.98
+P1,cbt test online,590,20,Commercial,en,seasonal,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,18.98
+P1,cbt exam practice,480,12,Commercial,en,seasonal,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,20.88
+P1,cbt practice test,390,17,Commercial,en,seasonal,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,19.93
+P1,computer based exam demo,260,17,Commercial + Transactional,en,steady,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,18.98
+P2,cbt mock test,1600,23,Commercial,en,spiky,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,spiky demand (event-driven),22.78
+P2,cbt test questions and answers,1600,21,Commercial,en,steady,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,0
+P2,online cbt exam,320,22,Commercial,en,steady,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,23.73
+P2,demo test,210,24,Commercial,en,steady,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,21.83
+P2,mock demo,170,23,Commercial,en,steady,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,0
+P2,cbt demo exam,170,23,Navigational,en,seasonal,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,18.03
+P2,demo exam,140,22,Commercial,en,steady,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,16.14
+P3,online test demo,1000,34,Commercial + Navigational,en,steady,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,20.88
+P3,online exam demo practice,170,30,Commercial + Navigational,en,seasonal,common,Practice & mock tests,cbt-demo,/mock-test/cbt-exam-demo/,,18.03
+P1,english mock,260,20,Commercial,en,seasonal,common,Practice & mock tests,sectional:english,/mock-test/english/,,3.80
+P1,english mock test for competitive exams,260,15,Commercial,en,steady,common,Practice & mock tests,sectional:english,/mock-test/english/,,6.64
+P1,english sectional mock test,140,18,Navigational,en,steady,common,Practice & mock tests,sectional:english,/mock-test/english/,,0
+P1,static gk mcq,320,10,Commercial,en,steady,common,Practice & mock tests,subject-practice:gk,/mock-test/general-awareness/,content gap: only 2 static-GK questions,0
+P1,gs mock test,260,12,Commercial,en,steady,common,Practice & mock tests,sectional:gk,/mock-test/general-awareness/,,0
+P1,gk test series,210,10,Commercial,en,steady,common,Practice & mock tests,sectional:gk,/mock-test/general-awareness/,,0
+P1,gk gs practice set,140,15,Commercial,en,steady,common,Practice & mock tests,subject-practice:gk,/mock-test/general-awareness/,,0
+P1,gs mcq,140,17,Commercial,en,steady,common,Practice & mock tests,subject-practice:gk,/mock-test/general-awareness/,,0
+P1,maths mock,260,18,Commercial,en,steady,common,Practice & mock tests,sectional:maths,/mock-test/maths/,,14.24
+P1,reasoning mock test,5400,10,Commercial,en,steady,common,Practice & mock tests,sectional:reasoning,/mock-test/reasoning/,,13.29
+P1,reasoning mock test free,2900,10,Commercial,en,steady,common,Practice & mock tests,sectional:reasoning,/mock-test/reasoning/,,13.29
+P1,reasoning free mock test,320,8,Commercial,en,steady,common,Practice & mock tests,sectional:reasoning,/mock-test/reasoning/,,15.19
+P1,reasoning test series,320,19,Navigational,en,steady,common,Practice & mock tests,sectional:reasoning,/mock-test/reasoning/,,4.75
+P1,reasoning questions mock test,260,11,Commercial,en,steady,common,Practice & mock tests,sectional:reasoning,/mock-test/reasoning/,,22.78
+P1,free reasoning mock test,210,6,Commercial,en,steady,common,Practice & mock tests,sectional:reasoning,/mock-test/reasoning/,,4.75
+P1,reasoning mock,210,9,Commercial,en,steady,common,Practice & mock tests,sectional:reasoning,/mock-test/reasoning/,,0
+P1,reasoning mocks,210,7,Commercial,en,steady,common,Practice & mock tests,sectional:reasoning,/mock-test/reasoning/,,0

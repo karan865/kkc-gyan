@@ -7,8 +7,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
   description="The requested page could not be found."
   noindex={true}
 >
-  <div class="py-20 text-center max-w-lg mx-auto space-y-6">
-    <div class="relative size-28 mx-auto grid place-items-center rounded-3xl bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-950 dark:to-slate-900 border border-[var(--border)] shadow-md text-4xl">
+  <main id="main-content" class="py-20 text-center max-w-lg mx-auto space-y-6 px-4">
+    <div class="relative size-28 mx-auto grid place-items-center rounded-3xl bg-gradient-to-br from-violet-100 to-blue-100 dark:from-violet-950 dark:to-slate-900 border border-[var(--border)] shadow-md text-4xl">
       🧭
       <span class="absolute -bottom-2 -right-2 px-2.5 py-0.5 rounded-full text-xs font-black bg-[var(--cta)] text-white shadow-xs">
         404
@@ -49,5 +49,5 @@ import SiteLayout from '../layouts/SiteLayout.astro';
         <span>Browse All Exams</span>
       </a>
     </div>
-  </div>
+  </main>
 </SiteLayout>

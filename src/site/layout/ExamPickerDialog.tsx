@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import {
   Dialog,
   DialogContent,
@@ -11,6 +11,7 @@ import { Badge } from '@/components/ui/badge';
 import { useExam } from '../../mobile/context/ExamContext';
 import { toast } from 'sonner';
 import { Check, ChevronRight } from 'lucide-react';
+import { LogoMark } from '../components/LogoMark';
 
 interface ExamPickerDialogProps {
   open: boolean;
@@ -35,10 +36,8 @@ export function ExamPickerDialog({ open, onOpenChange, onSelectExam }: ExamPicke
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-[560px] rounded-[24px] p-6">
         <DialogHeader>
-          <div className="flex items-center gap-2">
-            <span className="grid size-9 place-items-center rounded-xl bg-[var(--brand-50)] text-lg">
-              🎯
-            </span>
+          <div className="flex items-center gap-3">
+            <LogoMark size={36} />
             <div>
               <DialogTitle className="text-xl font-bold">Choose your exam</DialogTitle>
               <DialogDescription className="text-sm text-[var(--text-2)]">
@@ -74,12 +73,12 @@ export function ExamPickerDialog({ open, onOpenChange, onSelectExam }: ExamPicke
                         {exam.name}
                       </h3>
                       {isActive && (
-                        <Badge variant="brand" className="text-[10.5px]">
+                        <Badge variant="brand" className="text-xs">
                           <Check className="mr-1 size-3" /> Active
                         </Badge>
                       )}
                     </div>
-                    <p className="mt-0.5 text-xs text-[var(--text-2)] line-clamp-1">
+                    <p className="mt-0.5 text-sm text-[var(--text-2)] line-clamp-1">
                       {exam.description || exam.tagline}
                     </p>
                   </div>

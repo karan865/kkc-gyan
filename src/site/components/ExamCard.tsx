@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { ChevronRight } from 'lucide-react';
 
 interface ExamCardProps {
@@ -33,7 +33,7 @@ export function ExamCard({
       </span>
       <div className="flex-1 min-w-0">
         <h3 className="font-display text-sm font-bold text-[var(--text)] truncate">{name}</h3>
-        <p className="text-xs text-[var(--text-3)] truncate mt-0.5">{subtitle}</p>
+        <p className="text-sm text-[var(--text-3)] truncate mt-0.5">{subtitle}</p>
       </div>
       {!isSoon && <ChevronRight className="chev size-4 text-[var(--text-3)] shrink-0 transition-transform duration-200" />}
     </>

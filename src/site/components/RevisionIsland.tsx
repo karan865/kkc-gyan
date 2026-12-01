@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
@@ -80,6 +80,8 @@ function RevisionInner() {
     const params = new URLSearchParams(window.location.search);
     const planItem = params.get('studyPlanItemId');
     if (planItem) setStudyPlanItemId(planItem);
+    const initialLimit = parseInt(params.get('initialLimit') || '', 10);
+    if (Number.isFinite(initialLimit) && initialLimit > 0) setSessionLimit(initialLimit);
 
     loadSummary();
   }, [loadSummary]);
@@ -202,12 +204,12 @@ function RevisionInner() {
                     {currentIndex + 1} / {questions.length}
                   </span>
                   {currentQ.wrongRevisionAttempts > 1 && (
-                    <Badge variant="danger" className="text-[10px]">
+                    <Badge variant="danger" className="text-xs">
                       Wrong {currentQ.wrongRevisionAttempts} times
                     </Badge>
                   )}
                   {(currentQ as any).topicName && (
-                    <Badge variant="neutral" className="text-[10px]">
+                    <Badge variant="neutral" className="text-xs">
                       {(currentQ as any).topicName}
                     </Badge>
                   )}
@@ -326,9 +328,9 @@ function RevisionInner() {
                   </div>
                 </div>
 
-                <Button size="lg" onClick={handleNext} className="gap-2 shadow-[var(--sh-green)] shrink-0">
+                <Button size="lg" onClick={handleNext} className="gap-2 shadow-[var(--sh-cta)] shrink-0">
                   <span>{currentIndex < questions.length - 1 ? 'Next' : 'Finish revision'}</span>
-                  <span className="px-1.5 py-0.5 rounded text-[10.5px] bg-white/20 text-white font-mono">
+                  <span className="px-1.5 py-0.5 rounded text-xs bg-white/20 text-white font-mono">
                     Enter
                   </span>
                 </Button>
@@ -339,7 +341,7 @@ function RevisionInner() {
           {/* Right: Session Stats */}
           <aside className="lg:col-span-4 space-y-4">
             <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
+              <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
                 This session
               </span>
               <div className="flex flex-wrap gap-2">
@@ -395,29 +397,29 @@ function RevisionInner() {
           <h2 className="font-display text-2xl font-extrabold text-[var(--text)]">
             Revision Session Complete!
           </h2>
-          <p className="mt-1 text-xs text-[var(--text-3)]">
+          <p className="mt-1 text-sm text-[var(--text-3)]">
             Reviewed {questions.length} questions across your spaced repetition queue.
           </p>
         </div>
 
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-xl bg-[var(--surface-2)] p-3">
-            <span className="text-[11px] text-[var(--text-3)] block">Promoted</span>
+            <span className="text-xs text-[var(--text-3)] block">Promoted</span>
             <b className="font-display text-xl text-emerald-600">{promotedCount}</b>
           </div>
           <div className="rounded-xl bg-[var(--surface-2)] p-3">
-            <span className="text-[11px] text-[var(--text-3)] block">Reset</span>
+            <span className="text-xs text-[var(--text-3)] block">Reset</span>
             <b className="font-display text-xl text-rose-600">{resetCount}</b>
           </div>
           <div className="rounded-xl bg-[var(--surface-2)] p-3">
-            <span className="text-[11px] text-[var(--text-3)] block">Mastered</span>
+            <span className="text-xs text-[var(--text-3)] block">Mastered</span>
             <b className="font-display text-xl text-[var(--brand)]">{masteredCount}</b>
           </div>
         </div>
 
         <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
           <a href="/plan">
-            <Button size="lg" className="shadow-[var(--sh-green)]">Back to today's plan</Button>
+            <Button size="lg" className="shadow-[var(--sh-cta)]">Back to today's plan</Button>
           </a>
           <a href="/home">
             <Button size="lg" variant="outline-brand">Dashboard</Button>
@@ -439,12 +441,12 @@ function RevisionInner() {
           <h2 className="font-display text-2xl font-bold text-[var(--text)]">
             No revision due today
           </h2>
-          <p className="text-xs text-[var(--text-3)] leading-relaxed max-w-sm mx-auto">
+          <p className="text-sm text-[var(--text-3)] leading-relaxed max-w-sm mx-auto">
             Great job! Mistakes you make in practice and mock tests will automatically appear here on their scheduled review date.
           </p>
           <div className="pt-3 flex justify-center gap-3">
             <a href="/topics">
-              <Button size="default" className="shadow-[var(--sh-green)]">Practise a topic</Button>
+              <Button size="default" className="shadow-[var(--sh-cta)]">Practise a topic</Button>
             </a>
             <a href="/mock">
               <Button size="default" variant="outline-brand">Take a mock</Button>
@@ -495,7 +497,7 @@ function RevisionInner() {
               </span>
             </div>
 
-            <p className="mt-2 text-xs text-orange-200/90">
+            <p className="mt-2 text-sm text-orange-200/90">
               {critical > 0 ? `${critical} are critical (answered wrong more than once).` : 'Regular queue intervals.'}
             </p>
           </div>
@@ -540,19 +542,19 @@ function RevisionInner() {
           </h3>
           <div className="grid grid-cols-2 gap-3 text-center">
             <div className="rounded-xl bg-rose-50 dark:bg-rose-950/40 p-3">
-              <span className="text-[11px] text-[var(--text-3)] block">Due today</span>
+              <span className="text-xs text-[var(--text-3)] block">Due today</span>
               <b className="font-display text-xl text-rose-600">{dueTotal}</b>
             </div>
             <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 p-3">
-              <span className="text-[11px] text-[var(--text-3)] block">Mastered</span>
+              <span className="text-xs text-[var(--text-3)] block">Mastered</span>
               <b className="font-display text-xl text-emerald-600">{stats?.mastered || 0}</b>
             </div>
             <div className="rounded-xl bg-blue-50 dark:bg-blue-950/40 p-3">
-              <span className="text-[11px] text-[var(--text-3)] block">In revision</span>
+              <span className="text-xs text-[var(--text-3)] block">In revision</span>
               <b className="font-display text-xl text-blue-600">{stats?.inRevision || 0}</b>
             </div>
             <div className="rounded-xl bg-[var(--surface-2)] p-3">
-              <span className="text-[11px] text-[var(--text-3)] block">Total mistakes</span>
+              <span className="text-xs text-[var(--text-3)] block">Total mistakes</span>
               <b className="font-display text-xl text-[var(--text)]">{stats?.totalMistakes || 0}</b>
             </div>
           </div>
@@ -561,33 +563,33 @@ function RevisionInner() {
 
       {/* Mastery Ladder */}
       <div className="rounded-[26px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--sh-card)]">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
+        <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
           Mastery ladder
         </span>
         <div className="grid grid-cols-2 sm:grid-cols-6 gap-3 text-center text-xs">
           <div className="rounded-xl bg-rose-50 dark:bg-rose-950/40 p-3 border border-rose-200 dark:border-rose-900">
             <b className="font-display text-lg text-rose-600 block">{ladder?.due || dueTotal}</b>
-            <span className="text-[11px] text-[var(--text-3)]">Level 0 · due</span>
+            <span className="text-xs text-[var(--text-3)]">Level 0 · due</span>
           </div>
           <div className="rounded-xl bg-[var(--surface-2)] p-3 border border-[var(--border)]">
             <b className="font-display text-lg text-[var(--text)] block">{ladder?.levels[1] || 0}</b>
-            <span className="text-[11px] text-[var(--text-3)]">L1 · 1 day</span>
+            <span className="text-xs text-[var(--text-3)]">L1 · 1 day</span>
           </div>
           <div className="rounded-xl bg-[var(--surface-2)] p-3 border border-[var(--border)]">
             <b className="font-display text-lg text-[var(--text)] block">{ladder?.levels[2] || 0}</b>
-            <span className="text-[11px] text-[var(--text-3)]">L2 · 3 days</span>
+            <span className="text-xs text-[var(--text-3)]">L2 · 3 days</span>
           </div>
           <div className="rounded-xl bg-[var(--surface-2)] p-3 border border-[var(--border)]">
             <b className="font-display text-lg text-[var(--text)] block">{ladder?.levels[3] || 0}</b>
-            <span className="text-[11px] text-[var(--text-3)]">L3 · 7 days</span>
+            <span className="text-xs text-[var(--text-3)]">L3 · 7 days</span>
           </div>
           <div className="rounded-xl bg-[var(--surface-2)] p-3 border border-[var(--border)]">
             <b className="font-display text-lg text-[var(--text)] block">{ladder?.levels[4] || 0}</b>
-            <span className="text-[11px] text-[var(--text-3)]">L4 · 14 days</span>
+            <span className="text-xs text-[var(--text-3)]">L4 · 14 days</span>
           </div>
           <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 p-3 border border-emerald-200 dark:border-emerald-900">
             <b className="font-display text-lg text-emerald-600 block">{ladder?.mastered || 0}</b>
-            <span className="text-[11px] text-[var(--text-3)]">Mastered ✨</span>
+            <span className="text-xs text-[var(--text-3)]">Mastered ✨</span>
           </div>
         </div>
       </div>

@@ -5,4 +5,4 @@ Disallow: /mock/result
 Disallow: /mock/review
 Disallow: /result
 Disallow: /practice
-Sitemap: https://YOUR-DOMAIN.in/sitemap-index.xml
+Sitemap: https://kkcgyan.in/sitemap-index.xml

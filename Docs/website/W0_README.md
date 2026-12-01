@@ -1,5 +1,7 @@
 # W0 — Website Redesign: START HERE
 
+> **🆕 V2 purple theme (2026-11-30):** the website is being re-themed to the purple design in [`v2/V2_THEME_REDESIGN.md`](v2/V2_THEME_REDESIGN.md) (reference image: `v2/hero-reference.png`). Where V2 and W1 disagree on colours or the home hero, **V2 wins**. Layout, behaviour and every other rule below still apply.
+
 > **This folder replaces the earlier `Docs/desktop/` plan, which has been deleted.**
 > The owner wants the web app to look and work like a **modern exam-preparation website**: a top navigation bar, light pages, a hero section, stats strip, exam cards, test cards, pastel feature cards and a full footer, in the style of large Indian ed-tech sites (the owner's reference is testbook.com). It must **not** look like a phone app stretched to desktop width, and it must **not** look like a dashboard app with a sidebar.
 >

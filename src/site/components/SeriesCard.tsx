@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Check } from 'lucide-react';
@@ -12,7 +12,7 @@ interface SeriesCardProps {
   bullets: string[];
   href: string;
   buttonLabel?: string;
-  accentVariant?: 'blue' | 'green' | 'violet';
+  accentVariant?: 'purple' | 'blue' | 'green' | 'violet';
   className?: string;
 }
 
@@ -25,19 +25,22 @@ export function SeriesCard({
   bullets,
   href,
   buttonLabel = 'View test',
-  accentVariant = 'blue',
+  accentVariant = 'purple',
   className = '',
 }: SeriesCardProps) {
   const buttonGradient =
-    accentVariant === 'green'
-      ? 'bg-gradient-to-r from-emerald-600 to-green-500 hover:brightness-105 text-white'
-      : accentVariant === 'violet'
-        ? 'bg-gradient-to-r from-purple-600 to-pink-500 hover:brightness-105 text-white'
-        : 'bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-105 text-white';
+    accentVariant === 'purple'
+      ? 'bg-gradient-to-r from-purple-700 to-indigo-600 hover:brightness-105 text-white shadow-[var(--sh-cta)]'
+      : accentVariant === 'green'
+        ? 'bg-gradient-to-r from-emerald-600 to-green-500 hover:brightness-105 text-white shadow-[var(--sh-green)]'
+        : accentVariant === 'violet'
+          ? 'bg-gradient-to-r from-purple-600 to-pink-500 hover:brightness-105 text-white'
+          : 'bg-gradient-to-r from-blue-600 to-cyan-500 hover:brightness-105 text-white';
 
   return (
     <div
-      className={`series-card flex flex-col justify-between rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--sh-card-hover)] ${className}`}
+      data-accent={accentVariant}
+      className={`series-card relative overflow-hidden flex flex-col justify-between rounded-[20px] border border-[var(--border)] bg-[var(--surface)] p-6 shadow-[var(--sh-card)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[var(--sh-card-hover)] ${className}`}
     >
       <div>
         <div className="flex items-center justify-between mb-4">
@@ -53,12 +56,12 @@ export function SeriesCard({
         <h3 className="font-display text-base font-bold text-[var(--text)] leading-snug">
           {title}
         </h3>
-        <p className="mt-1 text-xs text-[var(--text-3)]">{meta}</p>
+        <p className="mt-1 text-sm text-[var(--text-3)]">{meta}</p>
 
         {badges.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
             {badges.map((b, i) => (
-              <Badge key={i} variant={b.variant || 'neutral'} className="text-[11px]">
+              <Badge key={i} variant={b.variant || 'neutral'} className="text-xs">
                 {b.text}
               </Badge>
             ))}

@@ -1,10 +1,11 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { titleWithBrand } from '../site/lib/brand';
 import { SubjectIsland } from '../site/components/SubjectIsland';
 ---
 
 <SiteLayout
-  title="Select Topic — Subject Practice | SSC CGL Practice"
+  title={titleWithBrand('Select Topic — Subject Practice')}
   description="Browse topics, review historical accuracy metrics, and configure custom practice sprints."
   activePage="exams"
   preloadHierarchy={true}

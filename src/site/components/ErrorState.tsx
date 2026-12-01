@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { AlertCircle, RotateCcw } from 'lucide-react';
 
@@ -24,7 +24,7 @@ export function ErrorState({
         <AlertCircle className="size-6" />
       </div>
       <h3 className="font-display text-base font-bold text-[var(--text)]">{title}</h3>
-      <p className="mt-1 max-w-md text-xs text-[var(--text-2)] leading-relaxed">{message}</p>
+      <p className="mt-1 max-w-md text-sm text-[var(--text-2)] leading-relaxed">{message}</p>
       {onRetry && (
         <Button size="sm" variant="outline" onClick={onRetry} className="mt-4 gap-2">
           <RotateCcw className="size-3.5" />

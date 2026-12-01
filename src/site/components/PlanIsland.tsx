@@ -1,3 +1,4 @@
+import { planItemHref } from '../lib/planRoutes';
 import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
@@ -82,15 +83,7 @@ function PlanInner() {
   };
 
   const handleStartItem = (item: StudyPlanItem) => {
-    if (item.type === 'REVISION') {
-      window.location.href = `/revision?studyPlanItemId=${encodeURIComponent(item.id)}`;
-    } else if (item.type === 'MINI_MOCK') {
-      window.location.href = `/practice?mode=mini-mock&studyPlanItemId=${encodeURIComponent(item.id)}`;
-    } else if (item.topicId) {
-      window.location.href = `/practice?topicId=${encodeURIComponent(item.topicId)}&difficulty=${item.difficulty || 'Medium'}&studyPlanItemId=${encodeURIComponent(item.id)}`;
-    } else {
-      window.location.href = `/practice?studyPlanItemId=${encodeURIComponent(item.id)}`;
-    }
+    window.location.href = planItemHref(item);
   };
 
   if (loading) {
@@ -162,8 +155,8 @@ function PlanInner() {
         {/* Left: Progress Hero + Task Checklist */}
         <div className="lg:col-span-8 space-y-6">
           {/* Progress Hero */}
-          <div className="rounded-[26px] border border-[var(--border)] bg-gradient-to-br from-[#1e3a8a] via-[#1e293b] to-[#0f172a] text-white p-7 shadow-[var(--sh-card)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div className="flex items-center gap-6">
+          <div className="rounded-[26px] border border-[var(--border)] bg-gradient-to-br from-[#1e3a8a] via-[#1e293b] to-[#0f172a] text-white p-6 sm:p-7 shadow-[var(--sh-card)] flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+            <div className="flex items-center gap-5 min-w-0">
               {/* Ring */}
               <div className="relative size-24 shrink-0">
                 <svg className="size-full -rotate-90" viewBox="0 0 100 100">
@@ -197,7 +190,7 @@ function PlanInner() {
                 <h2 className="font-display text-2xl font-extrabold text-white">
                   {completedCount} of {goalCount} questions
                 </h2>
-                <p className="mt-1 text-xs text-blue-200/90 font-medium">
+                <p className="mt-1 text-sm text-blue-200/90 font-medium">
                   {isGoalComplete
                     ? '🎉 Daily goal complete! Great work today.'
                     : `≈ ${plan?.estimatedMinutes || 25} minutes left · ${tasksDoneCount} of ${plan?.items?.length || 5} tasks done`}
@@ -216,10 +209,10 @@ function PlanInner() {
                 variant="white"
                 size="lg"
                 onClick={() => handleStartItem(nextItem)}
-                className="gap-2 text-slate-900 font-bold shrink-0 shadow-sm"
+                className="gap-2 text-slate-900 font-bold shadow-sm max-w-full whitespace-normal h-auto py-2.5 text-left"
               >
-                <Play className="size-4 fill-current" />
-                Continue: {nextItem.title}
+                <Play className="size-4 fill-current shrink-0" />
+                <span>Continue: {nextItem.title}</span>
               </Button>
             ) : isGoalComplete ? (
               <a href="/topics">
@@ -248,7 +241,7 @@ function PlanInner() {
                 <h3 className="font-display text-lg font-bold text-[var(--text)]">
                   Task checklist
                 </h3>
-                <p className="text-xs text-[var(--text-3)]">
+                <p className="text-sm text-[var(--text-3)]">
                   Tasks run in recommended order · click any task to start it
                 </p>
               </div>
@@ -312,7 +305,7 @@ function PlanInner() {
                         >
                           {item.title}
                         </h4>
-                        <p className="text-xs text-[var(--text-3)] mt-0.5">
+                        <p className="text-sm text-[var(--text-3)] mt-0.5">
                           {item.type} • {item.questionCount} questions
                         </p>
                       </div>
@@ -353,9 +346,9 @@ function PlanInner() {
         {/* Right (4 cols): Streak + How it is built */}
         <aside className="lg:col-span-4 space-y-4">
           {/* Streak Card */}
-          <div className="rounded-[22px] border border-[var(--border)] bg-gradient-to-br from-orange-50/80 via-[var(--surface)] to-[var(--surface)] dark:from-orange-950/20 p-5 shadow-[var(--sh-card)]">
+          <div className="rounded-[22px] border border-[var(--border)] bg-gradient-to-br from-orange-100 via-orange-50 to-[var(--surface)] dark:from-orange-950/40 dark:via-[var(--surface)] dark:from-orange-950/20 p-5 shadow-[var(--sh-card)]">
             <div className="flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
+              <span className="text-xs font-bold uppercase tracking-wider text-orange-600">
                 Streak
               </span>
               <span className="text-2xl">🔥</span>
@@ -363,7 +356,7 @@ function PlanInner() {
             <div className="mt-2 font-display text-3xl font-extrabold text-[var(--text)]">
               {streak?.currentStreak || 1} days
             </div>
-            <p className="mt-1 text-xs text-[var(--text-2)]">
+            <p className="mt-1 text-sm text-[var(--text-2)]">
               Complete today's goal to extend your streak to {(streak?.currentStreak || 1) + 1} days.
             </p>
 
@@ -382,7 +375,7 @@ function PlanInner() {
                   >
                     {idx < 6 || isGoalComplete ? '✓' : '•'}
                   </div>
-                  <span className="text-[10px] text-[var(--text-3)] font-semibold">{day}</span>
+                  <span className="text-xs text-[var(--text-3)] font-semibold">{day}</span>
                 </div>
               ))}
             </div>
@@ -390,7 +383,7 @@ function PlanInner() {
 
           {/* How the plan is built */}
           <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
               How the plan is built
             </span>
             <div className="space-y-2.5 text-xs text-[var(--text-2)]">

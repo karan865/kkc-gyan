@@ -10,6 +10,7 @@ const badgeVariants = cva(
       variant: {
         default: "bg-[var(--brand-50)] text-[var(--brand)] border-[var(--brand-100)]",
         brand: "bg-[var(--brand-50)] text-[var(--brand)] border-[var(--brand-100)]",
+        hero: "bg-[var(--brand-100)] text-[var(--brand-hover)] border-[var(--brand-200)] font-bold h-9 px-4 text-xs rounded-full shadow-[var(--sh-xs)]",
         success: "bg-[var(--success-bg)] text-[var(--success)] border-[var(--success-border)]",
         danger: "bg-[var(--danger-bg)] text-[var(--danger)] border-[var(--danger-border)]",
         warning: "bg-[var(--warning-bg)] text-[var(--warning)] border-[var(--warning-border)]",

@@ -1,9 +1,10 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { useLanguage } from '../../mobile/context/LanguageContext';
 import { practiceApi } from '../../mobile/services/api/practiceApi';
 import { mockTestApi } from '../../mobile/services/api/mockTestApi';
+import { loadHierarchy, getTopicBySlug, getSubjectBySlug } from '../../engine/data';
 import { RichText } from './RichText';
 import { Breadcrumb } from './Breadcrumb';
 import { Button } from '@/components/ui/button';
@@ -62,25 +63,45 @@ function PracticeInner() {
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const topId = params.get('topicId') || '';
-    const diff = (params.get('difficulty') as any) || 'Medium';
-    const count = parseInt(params.get('count') || '5', 10);
+    const isMiniMock = params.get('mode') === 'mini-mock';
+    const topId = isMiniMock ? 'mixed' : params.get('topicId') || '';
+    const rawDiff = params.get('difficulty');
+    const diff: 'Easy' | 'Medium' | 'Hard' =
+      rawDiff === 'Easy' || rawDiff === 'Hard' ? rawDiff : 'Medium';
+    const parsedCount = parseInt(params.get('count') || '', 10);
+    const count = Number.isFinite(parsedCount) && parsedCount > 0 ? parsedCount : 5;
     const planItem = params.get('studyPlanItemId');
-    const subId = params.get('subjectId') || '';
 
     setTopicId(topId);
     setDifficulty(diff);
     setStudyPlanItemId(planItem);
-    setSubjectId(subId);
+    if (isMiniMock) setTopicName('Mini Mock Sprint');
 
-    // Start practice test
-    practiceApi
-      .startPractice({
-        topicId: topId || 'mixed',
-        subjectId: subId || 'quantitative-aptitude',
-        difficulty: diff,
-        count,
-        examId: activeExam.slug,
+    // Start practice test. Links from the plan, dashboard and analytics may only carry
+    // a topicId, so the subject is resolved from the hierarchy (as mobile always passed it).
+    loadHierarchy()
+      .then(() => {
+        let subId = isMiniMock ? 'mini-mock' : params.get('subjectId') || '';
+        if (!isMiniMock && topId) {
+          const topic = getTopicBySlug(topId);
+          if (topic && (!subId || topic.subjectId !== subId)) subId = topic.subjectId;
+          if (topic?.name) setTopicName(topic.name);
+        }
+        if (!topId && !subId) {
+          throw new Error('Choose a topic to start practising.');
+        }
+        setSubjectId(subId);
+        // Filter by the subject's own exam so a JPSC link works while SSC is active
+        const rawSub = (isMiniMock ? null : getSubjectBySlug(subId)) as any;
+        const subjectExam: string | undefined =
+          typeof rawSub?.examId === 'string' ? rawSub.examId : rawSub?.examId?._id;
+        return practiceApi.startPractice({
+          topicId: topId || 'mixed',
+          subjectId: subId || 'mini-mock',
+          difficulty: diff,
+          count,
+          examId: subjectExam || activeExam.slug,
+        });
       })
       .then((res) => {
         if (!res.questions || res.questions.length === 0) {
@@ -304,7 +325,7 @@ function PracticeInner() {
       <div className="max-w-md mx-auto my-16 rounded-[22px] border border-rose-200 bg-rose-50/50 dark:bg-rose-950/20 p-8 text-center space-y-4">
         <XCircle className="size-10 text-rose-500 mx-auto" />
         <h3 className="font-display text-lg font-bold text-[var(--text)]">Practice Session</h3>
-        <p className="text-xs text-[var(--text-3)] leading-relaxed">{error || 'No questions available.'}</p>
+        <p className="text-sm text-[var(--text-3)] leading-relaxed">{error || 'No questions available.'}</p>
         <a href="/topics">
           <Button variant="outline-brand" size="sm">Back to syllabus topics</Button>
         </a>
@@ -392,7 +413,7 @@ function PracticeInner() {
               >
                 <Bookmark className={`size-3.5 ${isCurrentMarked ? 'fill-[var(--brand)] text-[var(--brand)]' : ''}`} />
                 <span>{isCurrentMarked ? 'Marked for revision' : 'Mark for revision'}</span>
-                <span className="px-1 py-0.5 rounded text-[10px] bg-[var(--surface-3)] text-[var(--text-3)] font-mono">B</span>
+                <span className="px-1 py-0.5 rounded text-xs bg-[var(--surface-3)] text-[var(--text-3)] font-mono">B</span>
               </Button>
             </div>
 
@@ -428,14 +449,14 @@ function PracticeInner() {
                 if (isCorrectAnswer) {
                   cardStyle = 'border-emerald-500 bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-950 dark:text-emerald-100 ring-2 ring-emerald-500/20';
                   badgeState = (
-                    <Badge variant="success" className="text-[11px] gap-1">
+                    <Badge variant="success" className="text-xs gap-1">
                       <Check className="size-3" /> Correct answer
                     </Badge>
                   );
                 } else if (isPicked && !isCorrectAnswer) {
                   cardStyle = 'border-rose-500 bg-rose-50/70 dark:bg-rose-950/40 text-rose-950 dark:text-rose-100 ring-2 ring-rose-500/20';
                   badgeState = (
-                    <Badge variant="danger" className="text-[11px] gap-1">
+                    <Badge variant="danger" className="text-xs gap-1">
                       <X className="size-3" /> Your answer
                     </Badge>
                   );
@@ -471,7 +492,7 @@ function PracticeInner() {
                       </div>
                     )}
                     {(isHindi || isBoth) && optTextHi && (
-                      <div className="text-xs text-[var(--text-2)] leading-relaxed font-hindi">
+                      <div className="text-sm text-[var(--text-2)] leading-relaxed font-hindi">
                         <RichText text={optTextHi} />
                       </div>
                     )}
@@ -480,7 +501,7 @@ function PracticeInner() {
                   {badgeState ? (
                     <div className="shrink-0">{badgeState}</div>
                   ) : !hasAnswered ? (
-                    <span className="shrink-0 px-1.5 py-0.5 rounded text-[10.5px] bg-[var(--surface-2)] text-[var(--text-3)] font-mono">
+                    <span className="shrink-0 px-1.5 py-0.5 rounded text-xs bg-[var(--surface-2)] text-[var(--text-3)] font-mono">
                       {idx + 1}
                     </span>
                   ) : null}
@@ -502,7 +523,7 @@ function PracticeInner() {
                 </div>
               )}
               {(answerResult.explanation_hi || (answerResult as any).explanationHi) && (
-                <div className="text-xs text-[var(--text-2)] leading-relaxed font-hindi pt-1 border-t border-[var(--border)]">
+                <div className="text-sm text-[var(--text-2)] leading-relaxed font-hindi pt-1 border-t border-[var(--border)]">
                   <RichText text={answerResult.explanation_hi || (answerResult as any).explanationHi} />
                 </div>
               )}
@@ -516,9 +537,9 @@ function PracticeInner() {
             </span>
 
             {selectedOption && (
-              <Button size="lg" onClick={handleNext} className="gap-2 shadow-[var(--sh-green)]">
+              <Button size="lg" onClick={handleNext} className="gap-2 shadow-[var(--sh-cta)]">
                 <span>{currentIndex < questions.length - 1 ? 'Next question' : 'Finish & see result'}</span>
-                <span className="px-1.5 py-0.5 rounded text-[10.5px] bg-white/20 text-white font-mono">
+                <span className="px-1.5 py-0.5 rounded text-xs bg-white/20 text-white font-mono">
                   Enter
                 </span>
               </Button>
@@ -530,7 +551,7 @@ function PracticeInner() {
         <aside className="lg:col-span-4 space-y-4">
           {/* Session Map */}
           <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
               Session map
             </span>
             <div className="flex flex-wrap gap-2">
@@ -557,15 +578,15 @@ function PracticeInner() {
             {/* Quick Stats */}
             <div className="mt-5 pt-4 border-t border-[var(--border)] grid grid-cols-3 gap-2 text-center">
               <div>
-                <span className="text-[10px] text-[var(--text-3)] block">Correct</span>
+                <span className="text-xs text-[var(--text-3)] block">Correct</span>
                 <b className="font-display text-lg text-emerald-600">{correctCount}</b>
               </div>
               <div>
-                <span className="text-[10px] text-[var(--text-3)] block">Wrong</span>
+                <span className="text-xs text-[var(--text-3)] block">Wrong</span>
                 <b className="font-display text-lg text-rose-600">{wrongCount}</b>
               </div>
               <div>
-                <span className="text-[10px] text-[var(--text-3)] block">Time</span>
+                <span className="text-xs text-[var(--text-3)] block">Time</span>
                 <b className="font-mono text-base text-[var(--text)]">{formatTime(secondsElapsed)}</b>
               </div>
             </div>
@@ -573,36 +594,36 @@ function PracticeInner() {
 
           {/* Topic Card */}
           <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)] block">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)] block">
               Topic
             </span>
             <h4 className="mt-1 font-display text-sm font-bold text-[var(--text)]">{topicName}</h4>
-            <p className="mt-0.5 text-xs text-[var(--text-3)]">
+            <p className="mt-0.5 text-sm text-[var(--text-3)]">
               {activeExam.name} • {questions.length} question sprint
             </p>
           </div>
 
           {/* Keyboard Shortcuts */}
           <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
+            <span className="text-xs font-bold uppercase tracking-wider text-[var(--text-3)] block mb-3">
               Keyboard shortcuts
             </span>
             <div className="space-y-2 text-xs">
               <div className="flex items-center justify-between text-[var(--text-2)]">
                 <span>Select option</span>
-                <span className="font-mono text-[11px] text-[var(--text)]">1–4 or A–D</span>
+                <span className="font-mono text-xs text-[var(--text)]">1–4 or A–D</span>
               </div>
               <div className="flex items-center justify-between text-[var(--text-2)]">
                 <span>Next question</span>
-                <span className="font-mono text-[11px] text-[var(--text)]">Enter</span>
+                <span className="font-mono text-xs text-[var(--text)]">Enter</span>
               </div>
               <div className="flex items-center justify-between text-[var(--text-2)]">
                 <span>Mark for revision</span>
-                <span className="font-mono text-[11px] text-[var(--text)]">B</span>
+                <span className="font-mono text-xs text-[var(--text)]">B</span>
               </div>
               <div className="flex items-center justify-between text-[var(--text-2)]">
                 <span>Toggle language</span>
-                <span className="font-mono text-[11px] text-[var(--text)]">L</span>
+                <span className="font-mono text-xs text-[var(--text)]">L</span>
               </div>
             </div>
           </div>

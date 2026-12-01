@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { getSession } from '../../engine/mock';
 import { getMockSessions } from '../../engine/storage';
@@ -82,7 +82,7 @@ function MockResultInner() {
       <div className="max-w-md mx-auto my-16 p-8 rounded-2xl border border-[var(--border)] bg-[var(--surface)] text-center space-y-4">
         <AlertCircle className="size-10 text-rose-500 mx-auto" />
         <h2 className="font-display text-lg font-bold text-[var(--text)]">Scorecard Unavailable</h2>
-        <p className="text-xs text-[var(--text-2)]">{error || 'Session not found.'}</p>
+        <p className="text-sm text-[var(--text-2)]">{error || 'Session not found.'}</p>
         <Button onClick={() => (window.location.href = '/mock')} className="w-full">
           Back to Mock Tests
         </Button>
@@ -152,7 +152,7 @@ function MockResultInner() {
               </span>
             </div>
 
-            <p className="text-xs sm:text-sm text-slate-300">
+            <p className="text-sm sm:text-sm text-slate-300">
               Net score after {scoringConfig.wrongMarks > 0 ? `−${scoringConfig.wrongMarks}0` : '0'} negative marking penalty · completed in {durationMins} min
             </p>
 
@@ -179,34 +179,34 @@ function MockResultInner() {
           {/* 4 Stat Tiles */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 grow lg:max-w-xl">
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-              <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Accuracy</div>
+              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Accuracy</div>
               <div className="font-display text-2xl font-black text-white mt-1">
                 {Math.round(sum.accuracy)}%
               </div>
             </div>
 
             <div className="rounded-2xl border border-emerald-500/20 bg-emerald-950/30 p-4 backdrop-blur-xs">
-              <div className="text-[11px] font-semibold text-emerald-400 uppercase tracking-wider">Correct</div>
+              <div className="text-xs font-semibold text-emerald-400 uppercase tracking-wider">Correct</div>
               <div className="font-display text-2xl font-black text-emerald-400 mt-1">
                 {sum.totalCorrect}
               </div>
-              <div className="text-[10px] text-slate-400 font-mono mt-0.5">+{positiveMarks}</div>
+              <div className="text-xs text-slate-400 font-mono mt-0.5">+{positiveMarks}</div>
             </div>
 
             <div className="rounded-2xl border border-rose-500/20 bg-rose-950/30 p-4 backdrop-blur-xs">
-              <div className="text-[11px] font-semibold text-rose-400 uppercase tracking-wider">Wrong</div>
+              <div className="text-xs font-semibold text-rose-400 uppercase tracking-wider">Wrong</div>
               <div className="font-display text-2xl font-black text-rose-400 mt-1">
                 {sum.totalWrong}
               </div>
-              <div className="text-[10px] text-slate-400 font-mono mt-0.5">−{penaltyMarks}</div>
+              <div className="text-xs text-slate-400 font-mono mt-0.5">−{penaltyMarks}</div>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/5 p-4 backdrop-blur-xs">
-              <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Skipped</div>
+              <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Skipped</div>
               <div className="font-display text-2xl font-black text-white mt-1">
                 {sum.totalUnanswered}
               </div>
-              <div className="text-[10px] text-slate-400 font-mono mt-0.5">0.0</div>
+              <div className="text-xs text-slate-400 font-mono mt-0.5">0.0</div>
             </div>
           </div>
         </div>
@@ -250,7 +250,7 @@ function MockResultInner() {
           <div className="p-5 sm:p-6 border-b border-[var(--border)] flex items-center justify-between">
             <div>
               <h3 className="font-display text-base font-bold text-[var(--text)]">Section-Wise Performance</h3>
-              <p className="text-xs text-[var(--text-3)] mt-0.5">
+              <p className="text-sm text-[var(--text-3)] mt-0.5">
                 Detailed score, accuracy and attempt metrics per section
               </p>
             </div>
@@ -357,7 +357,7 @@ function MockResultInner() {
                 <span className="font-display text-2xl font-black text-[var(--text)]">
                   {sum.totalQuestions}
                 </span>
-                <span className="text-[10px] text-[var(--text-3)] uppercase tracking-wider font-semibold">
+                <span className="text-xs text-[var(--text-3)] uppercase tracking-wider font-semibold">
                   Questions
                 </span>
               </div>
@@ -397,7 +397,7 @@ function MockResultInner() {
           </div>
 
           {scoringConfig.wrongMarks > 0 && sum.totalWrong > 0 && (
-            <div className="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/60 dark:bg-rose-950/20 text-xs text-rose-900 dark:text-rose-200 leading-relaxed">
+            <div className="p-3.5 rounded-xl border border-rose-200 dark:border-rose-900 bg-rose-50/60 dark:bg-rose-950/20 text-sm text-rose-900 dark:text-rose-200 leading-relaxed">
               Negative marking deducted <b className="text-rose-600 dark:text-rose-400">{penaltyMarks} marks</b> from your score. Next time, skip questions where you cannot eliminate options.
             </div>
           )}
@@ -406,7 +406,7 @@ function MockResultInner() {
 
       {/* 4. Revision Callout Banner */}
       {sum.totalWrong > 0 && (
-        <div className="rounded-[22px] border border-orange-200 dark:border-orange-900 bg-gradient-to-r from-orange-50 via-amber-50/50 to-[var(--surface)] dark:from-orange-950/30 dark:via-amber-950/20 dark:to-[var(--surface)] p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="rounded-[22px] border border-orange-200 dark:border-orange-900 bg-gradient-to-r from-orange-100 via-amber-50 to-[var(--surface)] dark:from-orange-950/40 dark:via-[var(--surface)] dark:from-orange-950/30 dark:via-amber-950/20 dark:to-[var(--surface)] p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-4">
             <div className="grid size-12 shrink-0 place-items-center rounded-2xl bg-orange-100 dark:bg-orange-900 text-orange-600 dark:text-orange-300 shadow-xs">
               <RotateCcw className="size-6" />
@@ -415,7 +415,7 @@ function MockResultInner() {
               <h4 className="font-display text-base font-bold text-[var(--text)]">
                 {sum.totalWrong} wrong answers automatically scheduled for spaced revision
               </h4>
-              <p className="text-xs text-[var(--text-2)] mt-0.5 leading-relaxed">
+              <p className="text-sm text-[var(--text-2)] mt-0.5 leading-relaxed">
                 Review mistakes right away or practise the weakest topics to convert weak areas into high-scoring strengths.
               </p>
             </div>

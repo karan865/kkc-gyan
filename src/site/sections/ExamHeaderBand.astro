@@ -1,4 +1,4 @@
----
+﻿---
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Breadcrumb } from '../components/Breadcrumb';
@@ -61,7 +61,7 @@ const defaultPaperSlug = examSlug === 'ssc-cgl' ? 'tier-1' : 'paper-1';
           <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text)] tracking-tight">
             {name}
           </h1>
-          <p class="mt-1 text-xs sm:text-sm text-[var(--text-2)] max-w-2xl leading-relaxed">
+          <p class="mt-1 text-sm sm:text-sm text-[var(--text-2)] max-w-2xl leading-relaxed">
             {stagesCount} Stages Covered &middot; {questionCount.toLocaleString('en-IN')} Bilingual Questions &middot; {mockCount} Full Mock Papers
           </p>
         </div>
@@ -69,7 +69,7 @@ const defaultPaperSlug = examSlug === 'ssc-cgl' ? 'tier-1' : 'paper-1';
 
       <div class="flex flex-wrap items-center gap-3 shrink-0">
         <a href={`/mock/instructions?examSlug=${examSlug}&paperSlug=${defaultPaperSlug}`}>
-          <Button variant="default" size="lg" className="font-semibold gap-2 shadow-[var(--sh-green)]">
+          <Button variant="default" size="lg" className="font-semibold gap-2 shadow-[var(--sh-cta)]">
             <Timer className="size-4" />
             <span>Start Full Mock Test</span>
           </Button>

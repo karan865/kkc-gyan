@@ -1,10 +1,11 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { titleWithBrand } from "../site/lib/brand";
 import { BookmarksIsland } from "../site/components/BookmarksIsland";
 ---
 
 <SiteLayout
-  title="Bookmarks & Marked Questions | SSC CGL Practice"
+  title={titleWithBrand('Bookmarks & Marked Questions')}
   description="Review all bookmarked questions and marked mock test solutions."
   noindex={true}
   activePage="more"

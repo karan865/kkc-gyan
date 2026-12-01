@@ -1,4 +1,4 @@
-import * as React from 'react';
+﻿import * as React from 'react';
 import { Button } from '@/components/ui/button';
 
 interface EmptyStateProps {
@@ -34,7 +34,7 @@ export function EmptyState({
         )}
       </div>
       <h3 className="font-display text-base font-bold text-[var(--text)]">{title}</h3>
-      <p className="mt-1 text-xs text-[var(--text-3)] max-w-sm">{description}</p>
+      <p className="mt-1 text-sm text-[var(--text-3)] max-w-sm">{description}</p>
       {(actionLabel && (onAction || href)) && (
         <div className="mt-5">
           {href ? (
