@@ -32,6 +32,12 @@ function normaliseText(str) {
     .trim();
 }
 
+const SOURCE_TAG_RE = /^\s*\[(?:Q|[A-Za-z]{2,6}-)\d{1,4}\]\s*/;
+function stripSourceTag(str) {
+  const out = String(str || '').replace(SOURCE_TAG_RE, '');
+  return out || String(str || '');
+}
+
 function normaliseDifficulty(val) {
   const s = String(val || 'Medium').trim().toLowerCase();
   if (s === 'easy') return 'Easy';
@@ -922,6 +928,9 @@ function main() {
     const normStem = normaliseText(questionText);
     const dedupKey = `${sub.slug}|${normStem}`;
     const _id = 'q_' + sha1Hex(`${sub.slug}|${normStem}`).slice(0, 12);
+    // Source files prefix some stems with internal tags like "[Q12]" or "[OWS-3]". Strip them for display
+    // AFTER computing _id/dedupKey, so question IDs (and users' saved progress) stay unchanged.
+    const displayText = stripSourceTag(questionText);
 
     const record = {
       _id,
@@ -930,8 +939,8 @@ function main() {
       paperId: sub.paperId.slug,
       subjectId: sub.slug,
       topicId: top.slug,
-      questionText,
-      questionText_hi: cleanOptionalString(raw.questionText_hi),
+      questionText: displayText,
+      questionText_hi: raw.questionText_hi ? stripSourceTag(cleanOptionalString(raw.questionText_hi)) : undefined,
       optionA,
       optionB,
       optionC,

@@ -14,10 +14,17 @@ import {
   type RevisionLevelCounts,
   type SiteStats,
 } from '../../../engine/insights';
+import { getMockSessions } from '../../../engine/storage';
+import { isFullMockSession } from '../../../engine/blueprintVariants';
 
 export const insightsApi = {
+  /** Full mocks only: sectional tests and the CBT demo are excluded from dashboard/progress stats. */
   listMockSessions: async (examSlug?: string): Promise<MockSessionListItem[]> => {
-    return engineListMockSessions(examSlug);
+    const [list, sessions] = await Promise.all([engineListMockSessions(examSlug), getMockSessions()]);
+    return list.filter((m) => {
+      const s = sessions[m.sessionId];
+      return !s || isFullMockSession(s);
+    });
   },
 
   discardMockSession: async (sessionId: string): Promise<boolean> => {

@@ -3,6 +3,7 @@ import { routes } from '../lib/routes';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { getMockSessions, setMockSessions } from '../../engine/storage';
+import { isDemoSession, isFullMockSession, isSectionalSession } from '../../engine/blueprintVariants';
 import { Breadcrumb } from './Breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -41,7 +42,8 @@ function MockTestsInner() {
 
   const loadData = React.useCallback(async () => {
     const all = await getMockSessions();
-    const list = Object.values(all).sort(
+    // The CBT demo never appears in history
+    const list = Object.values(all).filter((s) => !isDemoSession(s)).sort(
       (a, b) => new Date(b.startedAt || 0).getTime() - new Date(a.startedAt || 0).getTime()
     );
     setSessions(list);
@@ -64,7 +66,9 @@ function MockTestsInner() {
     await loadData();
   };
 
-  const completedSessions = sessions.filter((s) => s.status === 'COMPLETED' && s.scoreSummary);
+  // Attempts list shows full mocks + sectional tests; scores/best/last-attempt use full mocks only
+  const attemptSessions = sessions.filter((s) => s.status === 'COMPLETED' && s.scoreSummary);
+  const completedSessions = attemptSessions.filter((s) => isFullMockSession(s));
   const scores = completedSessions.map((s) => s.scoreSummary?.totalScore ?? 0);
   const bestScore = scores.length > 0 ? Math.max(...scores) : null;
   const avgScore = scores.length > 0 ? (scores.reduce((a, b) => a + b, 0) / scores.length).toFixed(1) : null;
@@ -261,7 +265,7 @@ function MockTestsInner() {
                 : 'text-[var(--text-2)] hover:bg-[var(--surface-2)]'
             }`}
           >
-            My attempts <span className="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-[var(--text)]">{completedSessions.length}</span>
+            My attempts <span className="ml-1 text-xs px-1.5 py-0.5 rounded-full bg-slate-200 dark:bg-slate-700 text-[var(--text)]">{attemptSessions.length}</span>
           </button>
         </div>
 
@@ -387,7 +391,7 @@ function MockTestsInner() {
           {/* Attempts View */}
           {activeTab === 'attempts' && (
             <div className="rounded-[22px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--sh-card)] overflow-hidden">
-              {completedSessions.length === 0 ? (
+              {attemptSessions.length === 0 ? (
                 <div className="p-12 text-center text-sm text-[var(--text-3)]">
                   <Trophy className="size-10 text-[var(--text-3)] mx-auto mb-2 opacity-50" />
                   No mock test attempts recorded yet. Start your first mock test from the catalog above!
@@ -406,9 +410,9 @@ function MockTestsInner() {
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[var(--border)]">
-                      {completedSessions.map((s, idx) => {
+                      {attemptSessions.map((s, idx) => {
                         const sum = s.scoreSummary!;
-                        const isBest = sum.totalScore === bestScore;
+                        const isBest = isFullMockSession(s) && sum.totalScore === bestScore;
                         const dateStr = new Date(s.startedAt).toLocaleDateString('en-GB', {
                           day: 'numeric',
                           month: 'short',
@@ -423,6 +427,7 @@ function MockTestsInner() {
                             </td>
                             <td className="py-3.5 px-4 font-bold text-[var(--text)]">
                               {s.examTitle || 'Full Mock Test'}
+                              {isSectionalSession(s) && (<Badge variant="neutral" className="ml-2 text-xs">Sectional</Badge>)}
                             </td>
                             <td className="py-3.5 px-4">
                               <span className="font-bold text-[var(--text)] text-base">{sum.totalScore}</span>

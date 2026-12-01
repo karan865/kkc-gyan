@@ -57,6 +57,12 @@ Antigravity updates this file at the end of every stage (rules §11). Status val
 |---|---|---|---|
 | 2026-12-01 | S01 | Named the `.mjs` twin `src/site/lib/brand-config.mjs` instead of `brand.mjs` | Vite resolves `../site/lib/brand` to `.mjs` before `.ts` when both exist in the same directory |
 | 2026-12-01 | S03 | Replaced `@astrojs/sitemap` with `integrations/html-sitemap.mjs` | Reads built HTML directly so `noindex` pages and `/app/*` are excluded automatically without maintaining a manual filter |
+| 2026-12-01 | Review S01–S14 | **Bug fixed:** sectional tests and the CBT demo always started a FULL mock, because `CbtInstructions` ignored `?section=` / `?demo=`. Now it reads them, passes them to `startMockTest`, and shows the variant's counts, time and rules | S09 was marked done but the feature did not work |
+| 2026-12-01 | Review | DEMO is hidden from attempts/history. SECTIONAL is shown with a badge. "Mock #n", best/avg score, dashboard + exam-progress counts and MockVsCutoff use full mocks only (`insightsApi.listMockSessions`, `MockTestsIsland`, `CbtExamIsland`) | S09 §5 was not implemented |
+| 2026-12-01 | Review | **Bug fixed:** `MockVsCutoff` read `summary.totalScore` (the field is `scoreSummary`), so every score showed 0. It now also filters by exam | Wrong field name |
+| 2026-12-01 | Review | `build-data.mjs` strips internal source tags like "[Q12]" and "[OWS-3]" from 695 question stems for display, **after** computing `_id`. All 4,568 IDs verified unchanged, so saved progress is safe | Tags were visible on every page and in the app |
+| 2026-12-01 | Review | Topic tables show hierarchy names (`bank.topicName()`), not raw slugs like `general_science`. `LastUpdated` hides when empty. `pageDates` filled. Hub hides "0 Bilingual (HI)". Daily-quiz titles/H1 use "1 December 2026" | Display quality |
+| 2026-12-01 | Review | Typing passages rewritten as 20 original one-topic paragraphs. Before: 5 paragraphs rotated, and titles didn't match the text | S11 required 20 original passages |
 
 ## Facts to verify
 

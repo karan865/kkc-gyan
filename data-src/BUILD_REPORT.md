@@ -1,11 +1,11 @@
 # Data Build Report
 
-- **Built at:** 2026-12-01T06:55:08.438Z
-- **Content version hash:** `15333c1127f4`
+- **Built at:** 2026-12-01T07:19:14.829Z
+- **Content version hash:** `c7c81d47fa89`
 - **Total valid unique questions:** **4568**
 - **Bilingual (Hindi) coverage:** 1892 / 4568 (41.4%)
 - **Difficulty distribution:** Easy 2135 · Medium 1659 · Hard 774
-- **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 709 stems not in S1 (ignored as they lack answers).
+- **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 1359 stems not in S1 (ignored as they lack answers).
 
 ## Per-Source Summary
 

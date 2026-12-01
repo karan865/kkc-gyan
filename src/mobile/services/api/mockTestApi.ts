@@ -24,6 +24,10 @@ export const mockTestApi = {
           examId?: string;
           stageId?: string;
           paperId?: string;
+          /** Sectional test: hierarchy subject slug of the one section to run. */
+          section?: string;
+          /** Short CBT interface demo. */
+          demo?: boolean;
         }
       | string
   ): Promise<MockStartResponse> => {

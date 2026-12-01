@@ -15,6 +15,8 @@ const formatted = Number.isNaN(parsed.getTime())
     });
 ---
 
-<p class={`text-xs text-[var(--text-3)] ${className}`}>
-  Last updated: <time datetime={date}>{formatted}</time>
-</p>
+{date && (
+  <p class={`text-xs text-[var(--text-3)] ${className}`}>
+    Last updated: <time datetime={date}>{formatted}</time>
+  </p>
+)}

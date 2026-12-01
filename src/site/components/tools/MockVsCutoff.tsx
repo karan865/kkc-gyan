@@ -1,5 +1,6 @@
 import * as React from 'react';
 import { getMockSessions } from '../../../engine/storage';
+import { isFullMockSession } from '../../../engine/blueprintVariants';
 
 export interface CutoffRowProp {
   year: number;
@@ -38,16 +39,14 @@ export const MockVsCutoff: React.FC<Props> = ({
     (async () => {
       try {
         const sessions = await getMockSessions();
+        // Only full mocks of this exam count (sectional tests and the CBT demo have different max marks)
         const completed = Object.values(sessions).filter(
-          (s) => s.status === 'COMPLETED' && s.paperSlug.startsWith(examSlug === 'ssc-cgl' ? 'tier' : 'paper'),
+          (s) => s.status === 'COMPLETED' && s.examSlug === examSlug && isFullMockSession(s) && !!s.scoreSummary,
         );
         if (!active) return;
         setMockCount(completed.length);
         if (completed.length > 0) {
-          const getScore = (s: typeof completed[number]) =>
-            (s as { summary?: { totalScore?: number }; totalScore?: number }).summary?.totalScore ??
-            (s as { totalScore?: number }).totalScore ??
-            0;
+          const getScore = (s: typeof completed[number]) => s.scoreSummary?.totalScore ?? 0;
           const scores = completed.map(getScore);
           setBestScore(Math.max(...scores));
           const sorted = [...completed].sort(

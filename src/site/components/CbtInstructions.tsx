@@ -11,6 +11,9 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { LogoMark } from './LogoMark';
 import type { MockSession } from '../../engine/types';
+import { loadHierarchy } from '../../engine/data';
+import { resolveMockBlueprint, type MockBlueprint } from '../../engine/mockBlueprints';
+import { isDemoSession, isFullMockSession, isSectionalSession } from '../../engine/blueprintVariants';
 import {
   ArrowRight,
   Check,
@@ -47,13 +50,36 @@ function CbtInstructionsInner() {
 
   const [existingSession, setExistingSession] = React.useState<MockSession | null>(null);
   const [completedAttemptsCount, setCompletedAttemptsCount] = React.useState(0);
+  // Variant from the landing pages: ?section=<subjectSlug> (sectional test) or ?demo=true (CBT demo)
+  const [section, setSection] = React.useState<string | null>(null);
+  const [demo, setDemo] = React.useState(false);
+  const [variantBlueprint, setVariantBlueprint] = React.useState<MockBlueprint | null>(null);
 
   React.useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const e = params.get('examSlug') || activeExam.slug || 'ssc-cgl';
     const p = params.get('paperSlug') || (e === 'jpsc' ? 'paper-1' : 'tier-1');
+    const sec = params.get('section') || null;
+    const isDemo = params.get('demo') === 'true' || params.get('demo') === '1';
     setExamSlug(e);
     setPaperSlug(p);
+    setSection(sec);
+    setDemo(isDemo);
+
+    if (sec || isDemo) {
+      loadHierarchy()
+        .then((h) => setVariantBlueprint(resolveMockBlueprint(h, { examId: e, paperId: p, section: sec || undefined, demo: isDemo })))
+        .catch((err) => setError(err?.message || 'This test is not available.'));
+    } else {
+      setVariantBlueprint(null);
+    }
+
+    // Same kind of attempt as the one being started (full / sectional of this subject / demo)
+    const sameKind = (s: MockSession) => {
+      if (isDemo) return isDemoSession(s);
+      if (sec) return isSectionalSession(s) && s.sections?.[0]?.subjectSlug === sec;
+      return isFullMockSession(s);
+    };
 
     if (e !== activeExam.slug) {
       setActiveExam(e);
@@ -69,12 +95,12 @@ function CbtInstructionsInner() {
     getMockSessions().then((sessions) => {
       const list = Object.values(sessions);
       const unfinished = list.find(
-        (s) => s.status === 'IN_PROGRESS' && s.examSlug === e && s.paperSlug === p
+        (s) => s.status === 'IN_PROGRESS' && s.examSlug === e && s.paperSlug === p && sameKind(s)
       );
       setExistingSession(unfinished || null);
 
       const count = list.filter(
-        (s) => s.status === 'COMPLETED' && s.examSlug === e && s.paperSlug === p
+        (s) => s.status === 'COMPLETED' && s.examSlug === e && s.paperSlug === p && sameKind(s)
       ).length;
       setCompletedAttemptsCount(count);
     });
@@ -83,7 +109,41 @@ function CbtInstructionsInner() {
   const isSsc = examSlug === 'ssc-cgl' || paperSlug === 'tier-1';
   const isJpsc2 = paperSlug === 'paper-2';
 
-  const paperConfig = getPaperConfig(examSlug, paperSlug);
+  const basePaperConfig = getPaperConfig(examSlug, paperSlug);
+  // Sectional / demo: counts, time and sections come from the variant blueprint the engine will use.
+  const paperConfig = React.useMemo(() => {
+    if (!variantBlueprint) return basePaperConfig;
+    const bp = variantBlueprint;
+    const totalQuestions = bp.sections.reduce((n, s) => n + s.quota, 0);
+    const minutes = bp.totalDurationMinutes;
+    const marks = bp.scoringConfig.correctMarks;
+    return {
+      ...basePaperConfig,
+      title: bp.examTitle,
+      subtitle: demo
+        ? 'A short 12-question demo of the real computer-based test screen. Not counted in your history or stats.'
+        : `One subject, ${totalQuestions} questions, ${minutes} minutes — same interface and marking as the full mock.`,
+      totalQuestions,
+      durationText: bp.isContinuous ? `${minutes} min` : `${minutes} min (${bp.sections.length} sections × ${bp.sections[0]?.durationMinutes} min)`,
+      sections: bp.sections.map((s) => ({
+        name: s.name,
+        qs: s.quota,
+        marks: s.quota * marks,
+        time: bp.isContinuous ? `${minutes} min` : `${s.durationMinutes} min`,
+      })),
+      rules: demo
+        ? [
+            'This demo has 3 questions in each section and 3 minutes per section, so you can try section switching.',
+            'Use Save & Next, Mark for Review and the question palette exactly as in the real exam.',
+            'Demo attempts are not saved to your mock history, numbering or performance stats.',
+          ]
+        : [
+            `${totalQuestions} questions from one subject with a single ${minutes}-minute timer.`,
+            'Marking is the same as the full mock. The test submits automatically when the timer ends.',
+            'Sectional attempts appear in your attempts list but are not counted as full mocks.',
+          ],
+    };
+  }, [variantBlueprint, basePaperConfig, demo]);
 
   const handleStart = async () => {
     if (!agreed) return;
@@ -100,6 +160,8 @@ function CbtInstructionsInner() {
         examId: examSlug,
         paperId: paperSlug,
         testType: isSsc ? 'TIER_1' : paperSlug === 'paper-2' ? 'JPSC_PAPER_2' : 'JPSC_PAPER_1',
+        ...(section ? { section } : {}),
+        ...(demo ? { demo: true } : {}),
       });
 
       // Save mode for this attempt
@@ -519,7 +581,7 @@ function CbtInstructionsInner() {
                 <div className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider">Candidate Profile</div>
                 <div className="font-display text-base font-bold text-[var(--text)]">Aspirant</div>
                 <div className="text-xs text-[var(--text-3)]">
-                  Mock #{completedAttemptsCount + 1} · {activeExam.name}
+                  {demo ? 'CBT Demo' : section ? `Sectional test · attempt ${completedAttemptsCount + 1}` : `Mock #${completedAttemptsCount + 1}`} · {activeExam.name}
                 </div>
               </div>
             </div>

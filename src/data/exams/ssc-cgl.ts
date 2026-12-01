@@ -101,5 +101,12 @@ export const sscCglConfig: ExamConfig = {
   related: ['jpsc'],
   pageDates: {
     hub: '2026-12-01',
+    syllabus: '2026-12-01',
+    'exam-pattern': '2026-12-01',
+    eligibility: '2026-12-01',
+    'cut-off': '2026-12-01',
+    practice: '2026-12-01',
+    'previous-year-papers': '2026-12-01',
+    'mock-test': '2026-12-01',
   },
 };

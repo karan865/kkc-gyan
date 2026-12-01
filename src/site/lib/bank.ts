@@ -90,6 +90,21 @@ export interface TopicStat {
   withHindi: number;
 }
 
+let topicNames: Map<string, string> | null = null;
+/** Human topic name from hierarchy.json (falls back to a prettified slug). */
+export function topicName(slug: string): string {
+  if (!topicNames) {
+    topicNames = new Map();
+    try {
+      const h = JSON.parse(fs.readFileSync(path.resolve('./public/data/hierarchy.json'), 'utf8'));
+      for (const t of h.topics ?? []) topicNames.set(t.slug, t.name);
+    } catch {
+      // fall through to prettified slug
+    }
+  }
+  return topicNames.get(slug) ?? slug.replace(/[_-]+/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export function getTopicStats(exam: string): TopicStat[] {
   const map = new Map<string, TopicStat>();
   for (const q of getQuestions({ exam })) {

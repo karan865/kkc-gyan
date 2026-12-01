@@ -36,9 +36,13 @@ const quiz = getDailyQuiz(exam.slug, date);
 // Archive pages are always noindex
 const decision = decide([[false, 'daily quiz archive']]);
 
-const title = titleWithBrand(`${exam.name} Daily Quiz Archive (${date})`);
-const h1 = `${exam.name} Daily Quiz — ${date}`;
-const description = `Archive of the ${exam.name} Daily Quiz for ${date} with 10 questions and explanations.`;
+
+// '2026-12-01' → '1 December 2026' (readable date for titles/H1)
+const humanDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const dateLabel = humanDate(date);
+const title = titleWithBrand(`${exam.name} Daily Quiz Archive (${dateLabel})`);
+const h1 = `${exam.name} Daily Quiz — ${dateLabel}`;
+const description = `Archive of the ${exam.name} Daily Quiz for ${dateLabel} with 10 questions and explanations.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },

@@ -5,7 +5,7 @@ import type { ExamConfig } from '../../../data/exams/types';
 import { SUBJECT_SLUGS_BY_EXAM, type SubjectSlugEntry } from '../../../data/exams/subjectSlugs';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
-import { getQuestions, getSample, getTopicStats, isPyq } from '../../../site/lib/bank';
+import { getQuestions, getSample, getTopicStats, isPyq, topicName } from '../../../site/lib/bank';
 import { decide, THRESHOLDS } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
@@ -107,7 +107,7 @@ const relatedLinks = [
         <tbody class="divide-y divide-[var(--border)]">
           {topicStats.map((t) => (
             <tr>
-              <td class="px-4 py-2.5 font-medium text-[var(--text)]">{t.topic}</td>
+              <td class="px-4 py-2.5 font-medium text-[var(--text)]">{topicName(t.topic)}</td>
               <td class="px-4 py-2.5 text-[var(--text-2)]">{t.total}</td>
               <td class="px-4 py-2.5 text-[var(--text-2)]">{t.pyq}</td>
               <td class="px-4 py-2.5 text-right">

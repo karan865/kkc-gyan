@@ -6,6 +6,7 @@ import { useLanguage } from '../../mobile/context/LanguageContext';
 import { mockTestApi } from '../../mobile/services/api/mockTestApi';
 import { getStartResponse } from '../../engine/mock';
 import { getMockSessions } from '../../engine/storage';
+import { isDemoSession, isFullMockSession, isSectionalSession } from '../../engine/blueprintVariants';
 import { getTopicBySlug } from '../../engine/data';
 import { useSitePrefs } from '../providers/PrefsProvider';
 import { getPaperConfig } from '../lib/paperConfig';
@@ -112,6 +113,8 @@ function CbtExamInner() {
 
   // Mock number (completed attempts of this paper + 1), multi-tab lock, JPSC palette filter
   const [mockNumber, setMockNumber] = React.useState(1);
+  const [testKind, setTestKind] = React.useState<'full' | 'sectional' | 'demo'>('full');
+  const mockLabel = testKind === 'demo' ? 'Demo' : testKind === 'sectional' ? 'Sectional test' : `Mock #${mockNumber}`;
   const [readOnly, setReadOnly] = React.useState(false);
   const [paletteFilter, setPaletteFilter] = React.useState<'subject' | 'all'>('subject');
   const [timerAnnouncement, setTimerAnnouncement] = React.useState('');
@@ -208,9 +211,11 @@ function CbtExamInner() {
             (s) =>
               s.examSlug === res.session.examSlug &&
               s.paperSlug === res.session.paperSlug &&
-              s.status === 'COMPLETED'
+              s.status === 'COMPLETED' &&
+              isFullMockSession(s)
           ).length;
           setMockNumber(done + 1);
+          setTestKind(isDemoSession(res.session) ? 'demo' : isSectionalSession(res.session) ? 'sectional' : 'full');
         } catch {}
 
         setCurrentQuestionIndex(cursorIdx);
@@ -792,7 +797,7 @@ function CbtExamInner() {
               {session.examTitle || 'SSC CGL Tier-I Simulation'}
             </div>
             <div className="text-xs text-slate-400">
-              Computer Based Test · Mock #{mockNumber}
+              Computer Based Test · {mockLabel}
             </div>
           </div>
         </div>
@@ -1147,7 +1152,7 @@ function CbtExamInner() {
               <div className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider">Candidate</div>
               <div className="font-display text-sm font-bold text-[var(--text)] truncate">Aspirant</div>
               <div className="text-xs text-[var(--text-3)] truncate">
-                Local profile · Mock #{mockNumber}
+                Local profile · {mockLabel}
               </div>
             </div>
           </div>

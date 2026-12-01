@@ -4,7 +4,7 @@ import { liveExams } from '../../data/exams';
 import type { ExamConfig } from '../../data/exams/types';
 import { titleWithBrand } from '../../site/lib/brand';
 import { routes } from '../../site/lib/routes';
-import { getTopicStats, getPyqWeightage, getPyqYears } from '../../site/lib/bank';
+import { getTopicStats, getPyqWeightage, getPyqYears, topicName } from '../../site/lib/bank';
 import { getExamProse } from '../../site/lib/examProse';
 import { examPagesFor } from '../../site/lib/examPages';
 import { examPageDecision } from '../../site/seo/indexing';
@@ -128,7 +128,7 @@ const relatedLinks = [
           >
             <span class="font-medium text-[var(--text)]">
               <span class="text-[var(--text-3)] mr-1.5">#{i + 1}</span>
-              {t.topic}
+              {topicName(t.topic)}
             </span>
             <span class="text-xs font-semibold text-[var(--brand)]">{t.count} PYQs →</span>
           </a>

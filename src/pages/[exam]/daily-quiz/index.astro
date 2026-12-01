@@ -41,8 +41,12 @@ const islandQuestions = quiz.questions.map((q) => ({
   explanation: q.explanation,
 }));
 
-const title = titleWithBrand(`${exam.name} Daily Quiz (${today}): 10 Questions`);
-const h1 = `${exam.name} Daily Quiz — ${today} (10 Questions with Answers)`;
+
+// '2026-12-01' → '1 December 2026' (readable date for titles/H1)
+const humanDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const todayLabel = humanDate(today);
+const title = titleWithBrand(`${exam.name} Daily Quiz (${todayLabel}): 10 Questions`);
+const h1 = `${exam.name} Daily Quiz — ${todayLabel} (10 Questions with Answers)`;
 const description = `Practise the ${exam.name} Daily Quiz (${today}) with 10 fresh questions, instant answers, explanations, and daily streak tracking.`;
 
 const breadcrumbs = [

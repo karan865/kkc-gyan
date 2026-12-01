@@ -4,45 +4,40 @@ export interface TypingPassage {
   text: string;
 }
 
-const BASE_PARAGRAPHS = [
-  'The Himalayan mountain range forms the northern boundary of India and plays a vital role in shaping the climate of the entire subcontinent. Its snow-covered peaks feed major perennial river systems such as the Indus, the Ganga, and the Brahmaputra, which sustain agriculture across the northern plains. Beyond water security, the mountains act as a natural barrier against cold central Asian winds during winter and intercept the moisture-laden southwest monsoon winds during summer, causing heavy rainfall across the foothills and the Gangetic basin.',
-  'Public administration in India operates through a federal structure where powers and responsibilities are divided between the Union government and the State governments. District collectors and magistrates serve as the primary link between policy formulation and grassroots implementation. Effective governance depends on transparent record keeping, timely delivery of welfare schemes, and responsive grievance redressal mechanisms that reach citizens in both urban centres and remote rural habitations.',
-  'India has made steady progress in renewable energy generation over the past decade, with solar and wind power accounting for a growing share of total installed capacity. Large solar parks in Rajasthan, Gujarat, and Madhya Pradesh harness abundant sunlight, while coastal states utilize offshore and onshore wind corridors. Transitioning toward cleaner energy sources reduces dependence on imported fossil fuels, lowers carbon emissions, and creates skilled employment opportunities in grid management and equipment manufacturing.',
-  'The Indian Constitution establishes an independent judiciary, a bicameral Parliament, and a system of fundamental rights that protect every citizen against arbitrary state action. Directive Principles of State Policy guide lawmakers toward building an equitable society with access to education, healthcare, and fair wages. Regular elections conducted by an autonomous Election Commission ensure peaceful transfers of power at the national, state, and local panchayat levels.',
-  'Digital public infrastructure has transformed financial inclusion and citizen services across India. Instant payment interfaces allow small vendors and rural households to transact securely without cash, while digital identity verification has streamlined the delivery of subsidies directly into bank accounts. Expanding reliable broadband connectivity to every gram panchayat remains essential so that students, farmers, and small businesses can participate fully in the modern digital economy.',
+/**
+ * 20 original practice paragraphs (written for this site), each on one topic.
+ * A passage = its own paragraph followed by three others (spread across the list), so every
+ * passage is ~2,000 characters, starts on its titled topic, and no two passages are the same.
+ */
+const PARAGRAPHS: { title: string; text: string }[] = [
+  { title: 'Himalayan River Systems', text: 'The Himalayan mountain range forms the northern boundary of India and plays a vital role in shaping the climate of the entire subcontinent. Its snow-covered peaks feed major perennial river systems such as the Indus, the Ganga, and the Brahmaputra, which sustain agriculture across the northern plains. Beyond water security, the mountains act as a natural barrier against cold central Asian winds during winter and intercept the moisture-laden southwest monsoon winds during summer.' },
+  { title: 'District Administration', text: 'Public administration in India operates through a federal structure where powers and responsibilities are divided between the Union government and the State governments. District collectors and magistrates serve as the primary link between policy formulation and grassroots implementation. Effective governance depends on transparent record keeping, timely delivery of welfare schemes, and responsive grievance redressal mechanisms that reach citizens in towns and remote villages alike.' },
+  { title: 'Renewable Energy Growth', text: 'India has made steady progress in renewable energy generation over the past decade, with solar and wind power accounting for a growing share of installed capacity. Large solar parks in western and central states harness abundant sunlight, while coastal regions use wind corridors. Moving toward cleaner sources reduces dependence on imported fuels, lowers emissions, and creates skilled jobs in grid management and equipment manufacturing.' },
+  { title: 'Constitutional Framework', text: 'The Indian Constitution establishes an independent judiciary, a bicameral Parliament, and fundamental rights that protect every citizen against arbitrary state action. Directive Principles of State Policy guide lawmakers toward an equitable society with access to education, healthcare, and fair wages. Regular elections conducted by an autonomous Election Commission ensure peaceful transfers of power at every level of government.' },
+  { title: 'Digital Public Infrastructure', text: 'Digital public infrastructure has changed how citizens receive services and make payments. Instant payment systems allow small vendors and rural households to transact securely without cash, while digital identity verification helps subsidies reach bank accounts directly. Extending reliable internet connectivity to every village remains essential so that students, farmers, and small businesses can take part in the digital economy.' },
+  { title: 'Monsoon and Agriculture', text: 'The southwest monsoon brings most of the annual rainfall to large parts of the country between June and September. Farmers time the sowing of kharif crops such as rice, cotton, and pulses to its arrival, and a delayed or weak monsoon can reduce harvests and raise food prices. Better weather forecasting, crop insurance, and micro irrigation help farmers manage the uncertainty that comes with rain-fed farming.' },
+  { title: 'Fiscal Policy and Budgets', text: 'Every year the government presents a budget that lists expected revenue and planned expenditure for the coming financial year. Taxes on income, goods, and services form the main source of revenue, while spending covers defence, infrastructure, education, health, and interest on past borrowing. Keeping the fiscal deficit under control allows the government to invest in long-term assets without placing an excessive burden on future taxpayers.' },
+  { title: 'Urban Transport Planning', text: 'Rapid urbanisation has increased the number of vehicles on city roads, leading to congestion, longer travel times, and poor air quality. Metro rail networks, dedicated bus corridors, and safe walking and cycling paths offer efficient alternatives to private cars. Planners now try to place homes, offices, and markets close to transit stations so that daily trips become shorter, cheaper, and less polluting.' },
+  { title: 'Forest Conservation', text: 'Forests regulate rainfall, protect soil from erosion, store carbon, and provide food and livelihood to millions of forest dwellers. Protected areas such as national parks and wildlife sanctuaries shelter endangered species, while community forest management gives local people a direct role in conservation. Preventing forest fires and illegal felling, and restoring degraded land, are central to keeping this green cover healthy.' },
+  { title: 'Space Research in India', text: 'Indian space research began with small sounding rockets and has grown into a programme that launches satellites for communication, weather monitoring, navigation, and earth observation. Missions to the Moon and Mars have shown that complex goals can be achieved on modest budgets. Satellite data now supports disaster warnings, crop estimates, fisheries advisories, and the mapping of land records in rural areas.' },
+  { title: 'Higher Education Reforms', text: 'Universities and colleges prepare young people for careers in science, commerce, the humanities, and public service. Recent reforms encourage flexible courses, multiple entry and exit options, and credit transfer between institutions. Improving faculty quality, research funding, and links with industry will help graduates gain the practical skills that employers expect in a changing job market.' },
+  { title: 'Rural Banking Networks', text: 'Access to banking in villages has improved through branch expansion, business correspondents, and zero balance savings accounts. Self help groups of women pool small savings and obtain credit for activities such as dairy, tailoring, and small shops. Regular financial literacy camps teach people how to save, borrow responsibly, and avoid fraud, which strengthens trust in formal institutions.' },
+  { title: 'Coastal Economy and Ports', text: 'India has a long coastline with major and minor ports that handle most of its international trade by volume. Fishing, salt production, shipbuilding, and coastal tourism support the economy of many states. Modernising port facilities, deepening channels, and improving road and rail links to the hinterland reduce the time and cost of moving goods to markets at home and abroad.' },
+  { title: 'Public Health Systems', text: 'A strong public health system rests on primary health centres, trained community health workers, and well-equipped district hospitals. Immunisation drives, safe drinking water, sanitation, and nutrition programmes prevent many diseases before they need costly treatment. Health insurance schemes help poor families meet hospital expenses, while digital health records make it easier for doctors to follow a patient over time.' },
+  { title: 'Water Resource Management', text: 'Growing demand from farms, industries, and cities is putting pressure on rivers and groundwater. Rainwater harvesting, check dams, and the revival of traditional tanks help recharge aquifers in dry regions. Efficient irrigation methods such as drip and sprinkler systems save water, and treating urban wastewater for reuse can reduce the amount of fresh water drawn from nature.' },
+  { title: 'Industrial Corridors', text: 'Industrial corridors connect manufacturing zones with ports, highways, and freight railway lines so that raw materials and finished goods move quickly. Planned clusters offer land, power, water, and approvals in one place, which attracts investors. These projects aim to create jobs for young workers and to spread industrial growth beyond a few large cities into smaller towns.' },
+  { title: 'Panchayati Raj Institutions', text: 'Panchayati Raj institutions bring democracy to the village level through elected gram panchayats, block samitis, and district councils. They plan local works such as roads, drains, schools, and water supply, and help identify beneficiaries of welfare schemes. Reserved seats for women and weaker sections have widened participation, and regular gram sabha meetings allow villagers to question how public money is spent.' },
+  { title: 'Scientific Temper and Innovation', text: 'Scientific temper means asking questions, testing ideas with evidence, and changing one\'s view when facts demand it. Schools encourage it through experiments, science fairs, and projects that solve local problems. Start ups and research laboratories turn new ideas into products, from low cost medical devices to farm tools, showing how curiosity and careful work can improve everyday life.' },
+  { title: 'Biodiversity Hotspots', text: 'India is home to a remarkable variety of plants and animals, spread across mountains, deserts, wetlands, grasslands, and coral reefs. Regions such as the Western Ghats and the eastern Himalayas contain many species found nowhere else. Protecting their habitats from fragmentation, pollution, and invasive species is necessary to preserve this natural wealth for future generations.' },
+  { title: 'Civil Services Ethics', text: 'Civil servants are expected to act with integrity, impartiality, and dedication to the public interest. They must follow the law, treat every citizen with fairness, and use public resources carefully. Transparency through the right to information, clear service standards, and honest record keeping builds public trust, while empathy helps officers understand the real problems faced by the people they serve.' },
 ];
 
-const TOPICS = [
-  'Himalayan River Systems',
-  'District Administration',
-  'Renewable Energy Growth',
-  'Constitutional Framework',
-  'Digital Public Infrastructure',
-  'Monsoon and Agriculture',
-  'Fiscal Policy and Budgets',
-  'Urban Transport Planning',
-  'Forest Conservation',
-  'Space Research in India',
-  'Higher Education Reforms',
-  'Rural Banking Networks',
-  'Coastal Economy and Ports',
-  'Public Health Systems',
-  'Water Resource Management',
-  'Industrial Corridors',
-  'Panchayati Raj Institutions',
-  'Scientific Temper and Innovation',
-  'Biodiversity Hotspots',
-  'Civil Services Ethics',
-];
-
-export const TYPING_PASSAGES: TypingPassage[] = TOPICS.map((title, idx) => {
-  const p1 = BASE_PARAGRAPHS[idx % BASE_PARAGRAPHS.length];
-  const p2 = BASE_PARAGRAPHS[(idx + 1) % BASE_PARAGRAPHS.length];
-  const p3 = BASE_PARAGRAPHS[(idx + 2) % BASE_PARAGRAPHS.length];
-  const p4 = BASE_PARAGRAPHS[(idx + 3) % BASE_PARAGRAPHS.length];
+export const TYPING_PASSAGES: TypingPassage[] = PARAGRAPHS.map((p, idx) => {
+  const n = PARAGRAPHS.length;
+  const parts = [idx, (idx + 5) % n, (idx + 10) % n, (idx + 15) % n].map((i) => PARAGRAPHS[i].text);
   return {
     id: `passage-${String(idx + 1).padStart(2, '0')}`,
-    title,
-    text: `${p1} ${p2} ${p3} ${p4}`,
+    title: p.title,
+    text: parts.join(' '),
   };
 });
