@@ -15,6 +15,7 @@ import { liveExams } from '../data/exams';
 import { EXAM_PREF_KEY, generateFocusCss } from '../site/lib/examFocus';
 import { ExamChooserSheet } from '../site/components/ExamChooserSheet';
 import { pageTypeForPath, phaseAllows, type PageType } from '../site/seo/launchPhase';
+import { isKeywordTargeted } from '../site/seo/keywordGate';
 
 interface AlternateLink {
   hreflang: 'en' | 'hi' | 'x-default';
@@ -60,7 +61,9 @@ const {
 const rawPath = Astro.url.pathname;
 const normalizedPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
 const pageType = pageTypeProp ?? pageTypeForPath(normalizedPath);
-const effectiveNoindex = noindex || (pageType !== null && !phaseAllows(pageType));
+// Keyword gate: pages without a filtered target keyword stay out of the index (see seo/keywordGate.ts).
+const keywordHeld = !isKeywordTargeted(normalizedPath);
+const effectiveNoindex = noindex || keywordHeld || (pageType !== null && !phaseAllows(pageType));
 const resolvedTitle = title;
 const resolvedDesc = description;
 // English pages that have a Hindi twin get hreflang links automatically (both directions are required).
@@ -138,6 +141,7 @@ const focusCss = generateFocusCss(examOptions.map((e) => e.slug));
     <title>{resolvedTitle}</title>
     <meta name="description" content={resolvedDesc} />
     {effectiveNoindex && <meta name="robots" content="noindex, follow" />}
+    {keywordHeld && <meta name="kkc-index-hold" content="no-target-keyword" />}
     {pageType && <meta name="kkc-page-type" content={pageType} />}
     {lastUpdated && <meta name="last-updated" content={lastUpdated} />}
     {BRAND.googleSiteVerification && (

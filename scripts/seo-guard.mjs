@@ -42,7 +42,7 @@ const pages = walk(dist, [], true).map((file) => {
   const main = html.match(/<main\b[\s\S]*?<\/main>/i)?.[0] || '';
   const mainText = strip(main);
   const ws = words(mainText);
-  return { file, url, html, main, mainText, ws, type: meta(html, 'kkc-page-type'), noindex: /\bnoindex\b/i.test(meta(html, 'robots')), sh: shingles(ws) };
+  return { file, url, html, main, mainText, ws, type: meta(html, 'kkc-page-type'), noindex: /\bnoindex\b/i.test(meta(html, 'robots')), held: meta(html, 'kkc-index-hold') !== '', sh: shingles(ws) };
 });
 const byPath = new Map(pages.map((p) => [p.url, p]));
 const xmlFiles = walk(dist).filter((f) => /sitemap.*\.xml$/i.test(path.basename(f)));
@@ -162,7 +162,9 @@ for (const p of indexable) {
     const href = attrs(m[0]).href || '';
     if (!href.startsWith('/') || href.startsWith('//') || href.startsWith('/app/')) continue;
     const target = normPath(href.split(/[?#]/)[0]);
-    if (byPath.has(target) && byPath.get(target).noindex) issue('G9', 'ERROR', p.url + ' links to noindex page ' + target);
+    // Keyword-held pages (src/site/seo/keywordGate.ts) are real, useful pages kept out of the index only
+    // until they target a researched keyword, so indexable pages may link to them.
+    if (byPath.has(target) && byPath.get(target).noindex && !byPath.get(target).held) issue('G9', 'ERROR', p.url + ' links to noindex page ' + target);
   }
   const alternates = [...p.html.matchAll(/<link\b[^>]*>/gi)].map((m) => attrs(m[0])).filter((a) => (a.rel || '').toLowerCase() === 'alternate' && a.hreflang && a.href);
   for (const alt of alternates) {
@@ -247,8 +249,9 @@ for (const p of indexable) {
     else if (share > 0.03) issue('G15', 'WARN', p.url + ' phrase "' + phrase + '" repeats ' + count + ' times (' + (share * 100).toFixed(1) + '%)');
   }
 }
-// Expected size of the phase-1 index. Lower bound 50 since 2026-12-02: PYQ pages were withdrawn (no verified source).
-if (indexable.length < 50 || indexable.length > 140) issue('G16', 'WARN', 'Phase ' + LAUNCH_PHASE + ' has ' + indexable.length + ' indexable URLs; expected 50-140');
+// Expected size of the phase-1 index. Lower bound 20 since 2026-12-02: PYQ pages were withdrawn (no verified source)
+// and the keyword gate (src/site/seo/keywordGate.ts) holds back pages with no researched target keyword.
+if (indexable.length < 20 || indexable.length > 140) issue('G16', 'WARN', 'Phase ' + LAUNCH_PHASE + ' has ' + indexable.length + ' indexable URLs; expected 20-140');
 
 for (let i = 1; i <= 16; i++) {
   const id = 'G' + i, e = errors.filter((x) => x.id === id), w = warnings.filter((x) => x.id === id);
