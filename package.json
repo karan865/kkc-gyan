@@ -17,6 +17,7 @@
     "seo:check": "node scripts/seo-check.mjs",
     "links:check": "node scripts/check-links.mjs && node scripts/check-legacy-links.mjs",
     "parity:check": "node scripts/check-seo-parity.mjs",
+    "seo:guard": "node scripts/seo-guard.mjs",
     "astro": "astro"
   },
   "dependencies": {

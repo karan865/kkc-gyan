@@ -1,0 +1,405 @@
+# SEO guard report
+
+- Date: 2026-12-02
+- Commit: 4fb6f97
+- Launch phase: 1
+- Built HTML pages: 318
+- Sitemap URLs: 85
+- Indexable URLs: 85
+- Near-duplicate pairs: 0
+
+| Check | Errors | Warnings | Result |
+|---|---:|---:|---|
+| G1 | 2 | 0 | FAIL |
+| G2 | 0 | 0 | PASS |
+| G3 | 27 | 0 | FAIL |
+| G4 | 0 | 0 | PASS |
+| G5 | 0 | 0 | PASS |
+| G6 | 0 | 0 | PASS |
+| G7 | 1 | 0 | FAIL |
+| G8 | 0 | 0 | PASS |
+| G9 | 231 | 0 | FAIL |
+| G10 | 0 | 0 | PASS |
+| G11 | 0 | 0 | PASS |
+| G12 | 79 | 0 | FAIL |
+| G13 | 0 | 0 | PASS |
+| G14 | 0 | 0 | PASS |
+| G15 | 0 | 2 | WARN |
+| G16 | 0 | 0 | PASS |
+
+## Boilerplate share by template
+
+- trust: 5 URLs; max 0.000; mean 0.000
+- daily-quiz-hub: 1 URLs; max 0.000; mean 0.000
+- editorial: 1 URLs; max 0.000; mean 0.000
+- exams: 1 URLs; max 0.000; mean 0.000
+- home: 1 URLs; max 0.000; mean 0.000
+- jharkhand-gk-topic: 4 URLs; max 0.082; mean 0.076
+- jharkhand-gk-hub: 1 URLs; max 0.000; mean 0.000
+- daily-quiz: 2 URLs; max 0.179; mean 0.178
+- exam-hub: 3 URLs; max 0.380; mean 0.239
+- exam-sectional: 12 URLs; max 0.104; mean 0.074
+- exam-mock: 2 URLs; max 0.576; mean 0.547
+- sample-paper: 3 URLs; max 0.124; mean 0.113
+- subject-practice: 13 URLs; max 0.126; mean 0.108
+- practice-hub: 2 URLs; max 0.087; mean 0.076
+- pyq-year-subject: 19 URLs; max 0.031; mean 0.019
+- pyq-year: 4 URLs; max 0.020; mean 0.012
+- pyq-hub: 2 URLs; max 0.304; mean 0.263
+- mobile-app: 1 URLs; max 0.000; mean 0.000
+- common-mock-hub: 1 URLs; max 0.000; mean 0.000
+- questions-topic: 3 URLs; max 0.082; mean 0.070
+- questions-hub: 1 URLs; max 0.000; mean 0.000
+- tool-hub: 3 URLs; max 0.000; mean 0.000
+
+## Near-duplicate pairs
+
+None
+
+## Errors
+
+- [G1] /jpsc/mock-test/ boilerplate share 0.519
+- [G1] /ssc-cgl/mock-test/ boilerplate share 0.576
+- [G3] /daily-quiz/ has 177 unique main words (< 250)
+- [G3] /jpsc/ has 154 unique main words (< 250)
+- [G3] /jpsc/mock-test/current-affairs/ has 176 unique main words (< 250)
+- [G3] /jpsc/mock-test/economy/ has 198 unique main words (< 250)
+- [G3] /jpsc/mock-test/general-awareness/ has 212 unique main words (< 250)
+- [G3] /jpsc/mock-test/geography/ has 178 unique main words (< 250)
+- [G3] /jpsc/mock-test/history/ has 187 unique main words (< 250)
+- [G3] /jpsc/mock-test/ has 169 unique main words (< 250)
+- [G3] /jpsc/mock-test/jharkhand-gk/ has 195 unique main words (< 250)
+- [G3] /jpsc/mock-test/polity/ has 164 unique main words (< 250)
+- [G3] /jpsc/mock-test/science/ has 169 unique main words (< 250)
+- [G3] /jpsc/practice/ has 237 unique main words (< 250)
+- [G3] /mobile-app/ has 161 unique main words (< 250)
+- [G3] /mock-test/ has 172 unique main words (< 250)
+- [G3] /questions/ has 150 unique main words (< 250)
+- [G3] /ssc/ has 184 unique main words (< 250)
+- [G3] /ssc-cgl/ has 143 unique main words (< 250)
+- [G3] /ssc-cgl/mock-test/english/ has 120 unique main words (< 250)
+- [G3] /ssc-cgl/mock-test/general-awareness/ has 120 unique main words (< 250)
+- [G3] /ssc-cgl/mock-test/ has 155 unique main words (< 250)
+- [G3] /ssc-cgl/mock-test/maths/ has 134 unique main words (< 250)
+- [G3] /ssc-cgl/mock-test/reasoning/ has 138 unique main words (< 250)
+- [G3] /ssc-cgl/practice/english/ has 202 unique main words (< 250)
+- [G3] /ssc-cgl/practice/general-awareness/ has 240 unique main words (< 250)
+- [G3] /ssc-cgl/practice/ has 196 unique main words (< 250)
+- [G3] /ssc-cgl/practice/reasoning/ has 243 unique main words (< 250)
+- [G3] /ssc-cgl/practice/tier-2-maths/ has 232 unique main words (< 250)
+- [G7] data/questions/prelims-gs1-science.json contains a placeholder
+- [G9] /daily-quiz/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/4/
+- [G9] /daily-quiz/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /questions/profit-and-loss/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /questions/profit-and-loss/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/7/
+- [G9] /questions/profit-and-loss/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /questions/profit-and-loss/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /questions/trigonometry/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /questions/trigonometry/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /questions/trigonometry/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /questions/trigonometry/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /questions/trigonometry/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /questions/trigonometry/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /questions/trigonometry/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /questions/trigonometry/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/daily-quiz/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/4/
+- [G9] /ssc-cgl/daily-quiz/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/daily-quiz/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/4/
+- [G9] /ssc-cgl/daily-quiz/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/2/
+- [G9] /ssc-cgl/daily-quiz/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/daily-quiz/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/daily-quiz/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/english/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/english/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/3/
+- [G9] /ssc-cgl/mock-test/english/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/english/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/3/
+- [G9] /ssc-cgl/mock-test/english/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/mock-test/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/maths/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/3/
+- [G9] /ssc-cgl/mock-test/maths/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/mock-test/maths/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/mock-test/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/2/
+- [G9] /ssc-cgl/mock-test/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/2/
+- [G9] /ssc-cgl/mock-test/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/7/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/7/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/6/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/2/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/4/
+- [G9] /ssc-cgl/mock-test/sample-paper/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/4/
+- [G9] /ssc-cgl/practice/english/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/4/
+- [G9] /ssc-cgl/practice/english/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/4/
+- [G9] /ssc-cgl/practice/english/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/4/
+- [G9] /ssc-cgl/practice/english/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/3/
+- [G9] /ssc-cgl/practice/english/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/2/
+- [G9] /ssc-cgl/practice/english/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/3/
+- [G9] /ssc-cgl/practice/english/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/practice/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/practice/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/practice/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/3/
+- [G9] /ssc-cgl/practice/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/practice/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/practice/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/practice/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/3/
+- [G9] /ssc-cgl/practice/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/practice/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/3/
+- [G9] /ssc-cgl/practice/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/4/
+- [G9] /ssc-cgl/practice/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/4/
+- [G9] /ssc-cgl/practice/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/3/
+- [G9] /ssc-cgl/practice/maths/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/practice/maths/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/practice/maths/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/5/
+- [G9] /ssc-cgl/practice/maths/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/3/
+- [G9] /ssc-cgl/practice/maths/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/4/
+- [G9] /ssc-cgl/practice/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/5/
+- [G9] /ssc-cgl/practice/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/5/
+- [G9] /ssc-cgl/practice/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/4/
+- [G9] /ssc-cgl/practice/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/5/
+- [G9] /ssc-cgl/practice/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/3/
+- [G9] /ssc-cgl/practice/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/3/
+- [G9] /ssc-cgl/practice/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/previous-year-papers/2023/english/ links to noindex page /ssc-cgl/previous-year-papers/2023/english/2/
+- [G9] /ssc-cgl/previous-year-papers/2023/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G9] /ssc-cgl/previous-year-papers/2023/maths/ links to noindex page /ssc-cgl/previous-year-papers/2023/maths/2/
+- [G9] /ssc-cgl/previous-year-papers/2023/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/2/
+- [G9] /ssc-cgl/previous-year-papers/2024/english/ links to noindex page /ssc-cgl/previous-year-papers/2024/english/2/
+- [G9] /ssc-cgl/previous-year-papers/2024/general-awareness/ links to noindex page /ssc-cgl/previous-year-papers/2024/general-awareness/2/
+- [G9] /ssc-cgl/previous-year-papers/2024/reasoning/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/2/
+- [G9] /ssc-cgl/previous-year-papers/ links to noindex page /ssc-cgl/previous-year-papers/2023/reasoning/2/
+- [G9] /ssc-cgl/previous-year-papers/ links to noindex page /ssc-cgl/previous-year-papers/2024/reasoning/3/
+- [G9] /ssc-cgl/previous-year-papers/ links to noindex page /ssc-cgl/previous-year-papers/2023/general-awareness/2/
+- [G12] /about/ contains unapproved AI source seo03-about (pending)
+- [G12] /contact/ contains unapproved AI source seo03-contact (pending)
+- [G12] /daily-quiz/ contains unapproved AI source examPageIntros (pending)
+- [G12] /editorial-policy/ contains unapproved AI source seo03-editorial (pending)
+- [G12] /jharkhand-gk/folk-culture-festivals-and-dance/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jharkhand-gk/forests-wildlife-and-environment/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jharkhand-gk/history-of-jharkhand/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jharkhand-gk/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jharkhand-gk/jharkhand-movement-and-freedom-fighters/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/daily-quiz/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/current-affairs/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/economy/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/general-awareness/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/geography/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/history/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/jharkhand-gk/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/polity/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/sample-paper/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/sample-paper/paper-2/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/mock-test/science/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/practice/current-affairs/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/practice/economy/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/practice/general-awareness/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/practice/geography/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/practice/history/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/practice/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/practice/jharkhand-gk/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/practice/polity/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/practice/science/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2016/general-awareness/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2016/history/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2016/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2016/jharkhand-gk/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2016/polity/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2016/science/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2021/economy/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2021/general-awareness/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2021/history/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2021/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2021/jharkhand-gk/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2021/polity/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/2021/science/ contains unapproved AI source examPageIntros (pending)
+- [G12] /jpsc/previous-year-papers/ contains unapproved AI source examPageIntros (pending)
+- [G12] /mobile-app/ contains unapproved AI source examPageIntros (pending)
+- [G12] /mock-test/ contains unapproved AI source examPageIntros (pending)
+- [G12] /questions/geometry/ contains unapproved AI source topicNotes (missing review row)
+- [G12] /questions/profit-and-loss/ contains unapproved AI source topicNotes (missing review row)
+- [G12] /questions/trigonometry/ contains unapproved AI source topicNotes (missing review row)
+- [G12] /ssc/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/daily-quiz/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/mock-test/english/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/mock-test/general-awareness/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/mock-test/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/mock-test/maths/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/mock-test/reasoning/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/mock-test/sample-paper/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/practice/english/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/practice/general-awareness/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/practice/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/practice/maths/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/practice/reasoning/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/practice/tier-2-maths/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2023/english/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2023/general-awareness/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2023/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2023/maths/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2023/reasoning/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2024/english/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2024/general-awareness/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2024/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2024/maths/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/2024/reasoning/ contains unapproved AI source examPageIntros (pending)
+- [G12] /ssc-cgl/previous-year-papers/ contains unapproved AI source examPageIntros (pending)
+- [G12] /tools/ contains unapproved AI source examPageIntros (pending)
+- [G12] /tools/photo-signature-resizer/ contains unapproved AI source examPageIntros (pending)
+- [G12] /tools/typing-test/ contains unapproved AI source examPageIntros (pending)
+
+## Warnings
+
+- [G15] /ssc-cgl/ phrase "ssc cgl" repeats 13 times (4.9%)
+- [G15] /ssc-cgl/mock-test/sample-paper/ phrase "full explanation" repeats 200 times (3.7%)
