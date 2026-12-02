@@ -61,6 +61,7 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
+  introSource={prose ? 'examPageIntros' : undefined}
   intro={prose?.body ?? `${exam.name} previous-year official cut-off marks by stage and category, with a tool to compare your mock test score.`}
   lastUpdated={exam.pageDates?.['cut-off'] ?? ''}
   sourceLabel={exam.cutoffs?.source?.label ?? exam.body.name}

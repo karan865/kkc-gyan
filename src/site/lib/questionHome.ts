@@ -14,6 +14,11 @@ export interface QuestionHome {
   indexable: boolean;
 }
 
+/** PYQ year-subject pages hold at most 50 questions, split evenly so the last page is never a short leftover. */
+export function pyqPageSize(total: number): number {
+  return Math.ceil(total / Math.max(1, Math.ceil(total / 50)));
+}
+
 let noteSlugs: Set<string> | null = null;
 let selectedQPages: ReturnType<typeof selectQuestionPages> | null = null;
 
@@ -45,7 +50,7 @@ function pyqHome(question: BankQuestion): QuestionHome | null {
   });
   const index = set.findIndex((item) => item._id === question._id);
   if (set.length < THRESHOLDS.pyqYearSubjectMin || index < 0) return null;
-  const page = Math.floor(index / Q_BATCH_SIZE) + 1;
+  const page = Math.floor(index / pyqPageSize(set.length)) + 1;
   return {
     href: routes.pyqYearSubject(question.examId, question.year, subjectSlug, page),
     kind: 'pyq',

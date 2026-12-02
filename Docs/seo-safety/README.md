@@ -22,6 +22,7 @@
 | `03_AUDIT_2026-12-02.md` | Risk scan of the current build: findings, evidence, severity, fix |
 | `04_LAUNCH_GATE.md` | Go/no-go checklist, phased indexing plan, post-launch monitoring and rollback triggers |
 | `05_KKCTOOLS_CHECKLIST.md` | How to check why kkctools.com dropped (owner) — and the lessons we apply here |
+| `06_REVIEW_AFTER_CODEX_2026-12-02.md` | What the review of Codex's SEO-01…06 work found and fixed, and what the owner still has to do |
 | `prompts/SEO-01 … SEO-06` | Step-by-step prompts for the coding agent |
 | `prompts/FINAL_CODEX_PROMPT.md` | One prompt that implements SEO-01 to SEO-05 and prepares SEO-06 |
 

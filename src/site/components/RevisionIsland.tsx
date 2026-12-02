@@ -446,10 +446,10 @@ function RevisionInner() {
             Great job! Mistakes you make in practice and mock tests will automatically appear here on their scheduled review date.
           </p>
           <div className="pt-3 flex justify-center gap-3">
-            <a href="/topics">
+            <a href={routes.app.topics()}>
               <Button size="default" className="shadow-[var(--sh-cta)]">Practise a topic</Button>
             </a>
-            <a href="/mock">
+            <a href={routes.app.mocks()}>
               <Button size="default" variant="outline-brand">Take a mock</Button>
             </a>
           </div>

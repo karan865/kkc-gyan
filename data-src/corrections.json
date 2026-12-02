@@ -1,0 +1,14 @@
+{
+  "_about": "Checked corrections applied by scripts/build-data.mjs after the source files are read. Key = question _id. correctOptionText must match one option exactly. Every entry says why it was changed and who checked it.",
+  "q_141130f91d02": {
+    "correctOptionText": "16 - 176",
+    "explanation": "In 12 - 144, 13 - 156 and 15 - 180 the second number is 12 times the first (12 × 12 = 144, 13 × 12 = 156, 15 × 12 = 180). For 16 the rule gives 16 × 12 = 192, not 176, so 16 - 176 is the odd pair.",
+    "reason": "Source key said 12 - 144 with an explanation that did not hold (15 × 12 is not n(n − 1)). Checked by Claude review, 2026-12-02."
+  },
+  "q_eb0d5df429f1": {
+    "questionText": "Find the minimum value of 9 sin² θ + 16 cosec² θ for 0° < θ ≤ 90°.",
+    "correctOptionText": "25",
+    "explanation": "Let s = sin² θ, so 0 < s ≤ 1 and the expression is 9s + 16/s. AM–GM would give 2√(9 × 16) = 24, but only when 9s = 16/s, i.e. s = 4/3, which is impossible. On 0 < s ≤ 1 the expression keeps falling as s grows, so the minimum is at s = 1 (θ = 90°): 9 + 16 = 25.",
+    "reason": "Source key said 24 (AM–GM without checking the equality condition), and the open range 0 < θ < 90° has no minimum at all. Range changed to 0° < θ ≤ 90° and key to 25. Checked by Claude review, 2026-12-02."
+  }
+}

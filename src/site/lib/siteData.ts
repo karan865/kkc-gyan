@@ -81,6 +81,8 @@ function hierarchy(): RawHierarchy {
 export function getTotalQuestions(): number {
   try {
     const m = JSON.parse(fs.readFileSync(path.resolve('./public/data/manifest.json'), 'utf8'));
+    // Clones (re-tagged copies and repeated source items) are not separate questions.
+    if (typeof m.uniqueQuestions === 'number') return m.uniqueQuestions;
     if (typeof m.totalQuestions === 'number') return m.totalQuestions;
   } catch {
     // fall through

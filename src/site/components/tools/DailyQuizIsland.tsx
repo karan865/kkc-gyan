@@ -1,4 +1,5 @@
 import * as React from 'react';
+import { DAILY_REBUILD } from '../../lib/dailyRebuild';
 import { ShareButton } from '../ShareButton';
 import { practiceApi } from '../../../mobile/services/api/practiceApi';
 
@@ -151,7 +152,7 @@ export const DailyQuizIsland: React.FC<Props> = ({
             )}
             {locked && !q.explanation && q.explanationHref && (
               <a className="inline-block text-xs font-semibold text-[var(--brand)] underline" href={q.explanationHref}>
-                Full explanation â†’
+                Full explanation →
               </a>
             )}
           </div>
@@ -165,7 +166,7 @@ export const DailyQuizIsland: React.FC<Props> = ({
               Quiz Complete: {correctCount}/{questions.length}
             </h3>
             <p className="text-xs text-[var(--text-2)]">
-              Come back tomorrow at 12:00 AM IST for 10 new questions.
+              {DAILY_REBUILD ? 'Come back tomorrow at 12:00 AM IST for 10 new questions.' : 'Try a mock test or topic practice next.'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

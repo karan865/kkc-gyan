@@ -5,8 +5,8 @@ import type { ExamConfig } from '../../data/exams/types';
 import { BRAND, titleWithBrand } from '../../site/lib/brand';
 import CommunityCta from '../../site/components/CommunityCta.astro';
 import { routes } from '../../site/lib/routes';
-import { getTopicStats, getQuestions, isPyq } from '../../site/lib/bank';
-import { getExamProse } from '../../site/lib/examProse';
+import { getTopicStats, getQuestions, getPyqYears, isPyq, subjectName, topicName } from '../../site/lib/bank';
+import { SUBJECT_SLUGS_BY_EXAM } from '../../data/exams/subjectSlugs';
 import { examPagesFor } from '../../site/lib/examPages';
 import { examPageDecision } from '../../site/seo/indexing';
 import { getDailyQuiz, istDateString } from '../../site/lib/dailyQuiz';
@@ -32,7 +32,6 @@ interface Props {
 
 const { exam } = Astro.props;
 const lastUpdated = exam.pageDates?.hub || '2026-12-01';
-const prose = await getExamProse(exam.slug, 'hub');
 
 const allQuestions = exam.hierarchyExamId ? getQuestions({ exam: exam.hierarchyExamId }) : [];
 const pyqCount = allQuestions.filter((q) => isPyq(q)).length;
@@ -40,12 +39,6 @@ const hindiCount = allQuestions.filter((q) => Boolean(q.questionText_hi?.trim())
 const topicStats = exam.hierarchyExamId ? getTopicStats(exam.hierarchyExamId) : [];
 const topicCount = topicStats.length;
 
-const subjectMap = new Map<string, { slug: string; total: number }>();
-for (const t of topicStats) {
-  const prev = subjectMap.get(t.subject) || { slug: t.subject, total: 0 };
-  prev.total += t.total;
-  subjectMap.set(t.subject, prev);
-}
 
 const atAGlanceRows: FactRow[] = [
   { label: 'Conducting Body', value: exam.body.name },
@@ -93,9 +86,36 @@ const itemListJsonLd = {
   })),
 };
 
-const pageTitle = titleWithBrand(`${exam.name} ${exam.cycleYear}: Syllabus, Mock Tests & PYQs`);
-const pageDesc = `${exam.fullName} (${exam.cycleYear}) preparation: ${allQuestions.length.toLocaleString('en-IN')} question records, ${hindiCount.toLocaleString('en-IN')} with Hindi text, topic practice and timed CBT mocks.`;
-const h1 = `${exam.name} ${exam.cycleYear}: Exam Pattern, Syllabus, Eligibility & Free Mock Tests`;
+// Per-subject coverage from the bank (clones excluded), linked to the static practice pages.
+const subjectRows = (SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? []).map((entry) => {
+  const stats = topicStats.filter((t) => t.subject === entry.subjectId);
+  return {
+    label: entry.label,
+    href: routes.examPage(exam.slug, 'practice') + `${entry.urlSlug}/`,
+    total: stats.reduce((n, t) => n + t.total, 0),
+    pyq: stats.reduce((n, t) => n + t.pyq, 0),
+    explained: stats.reduce((n, t) => n + t.explained, 0),
+    topics: stats.length,
+  };
+}).filter((row) => row.total > 0);
+const pyqYears = exam.hierarchyExamId ? getPyqYears(exam.hierarchyExamId) : [];
+const subjectLabel = new Map((SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? []).map((entry) => [entry.subjectId, entry.label]));
+const difficultyMix = allQuestions.reduce<Record<string, number>>((acc, q) => {
+  const d = q.difficulty || 'Unrated';
+  acc[d] = (acc[d] ?? 0) + 1;
+  return acc;
+}, {});
+const officialPapersUrl = exam.slug === 'jpsc' ? 'https://jpsc.gov.in/sam_question_paper.php' : exam.body.officialUrl;
+const largestTopics = [...topicStats].filter((t) => subjectLabel.has(t.subject)).sort((a, b) => b.total - a.total).slice(0, 15);
+const mockFormats = exam.pattern.stages.flatMap((stage) => stage.papers.filter((paper) => Boolean(paper.mockBlueprint)));
+const missingFactPages = [
+  ['syllabus', 'syllabus'], ['exam-pattern', 'exam pattern'], ['eligibility', 'eligibility'], ['cut-off', 'cut-off'],
+].filter(([key]) => !existingPages.has(key)).map(([, label]) => label);
+
+// The title and H1 name only what this page actually offers today.
+const pageTitle = titleWithBrand(`${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions`);
+const pageDesc = `${exam.fullName} (${exam.cycleYear}) preparation: ${allQuestions.length.toLocaleString('en-IN')} practice questions across ${subjectRows.length} subjects, ${hindiCount.toLocaleString('en-IN')} with Hindi text, plus timed CBT mocks.`;
+const h1 = `${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions`;
 ---
 
 <ContentShell
@@ -129,7 +149,7 @@ const h1 = `${exam.name} ${exam.cycleYear}: Exam Pattern, Syllabus, Eligibility 
   <StatPills
     items={[
       { label: 'Questions', value: allQuestions.length.toLocaleString('en-IN') },
-      { label: 'PYQs', value: pyqCount.toLocaleString('en-IN') },
+      ...(pyqCount > 0 ? [{ label: 'PYQs', value: pyqCount.toLocaleString('en-IN') }] : []),
       { label: 'Topics', value: topicCount },
       ...(hindiCount > 0 ? [{ label: 'Bilingual (HI)', value: hindiCount.toLocaleString('en-IN') }] : []),
     ]}
@@ -144,7 +164,7 @@ const h1 = `${exam.name} ${exam.cycleYear}: Exam Pattern, Syllabus, Eligibility 
 
   <CtaPanel
     title={`Start ${exam.name} Practice & Mock Tests`}
-    subtitle="Attempt full-length CBT simulations or practice topic-wise with instant explanations."
+    subtitle="Attempt a full-length CBT mock or practise topic-wise, with explanations where the question has one."
     buttons={[
       {
         label: 'Take Free Mock Test',
@@ -156,88 +176,120 @@ const h1 = `${exam.name} ${exam.cycleYear}: Exam Pattern, Syllabus, Eligibility 
     ]}
   />
 
-  {topicStats.length > 0 && (
-    <section class="space-y-4">
-      <h2 class="font-display text-xl font-bold text-[var(--text)]">
-        Practice by Subject
-      </h2>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {Array.from(subjectMap.values()).slice(0, 12).map((sub) => (
-          <a
-            href={routes.app.topics({ examSlug: exam.slug, subjectId: sub.slug })}
-            class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)] transition-colors flex items-center justify-between gap-3"
-          >
-            <span class="font-display text-sm font-bold text-[var(--text)] capitalize">
-              {sub.slug.replace(/-/g, ' ')}
-            </span>
-            <span class="text-xs font-semibold text-[var(--text-3)] shrink-0">
-              {sub.total} Qs
-            </span>
-          </a>
-        ))}
+  {subjectRows.length > 0 && (
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">What you can practise for {exam.name}</h2>
+      <p class="text-sm text-[var(--text-2)]">
+        Counts are for this site's question bank, after removing repeated copies.{pyqCount > 0 ? ' A question is marked PYQ only when it was checked against an official paper.' : ' These are practice questions; none is labelled as a previous-year question.'}
+      </p>
+      <div class="overflow-x-auto rounded-2xl border border-[var(--border)]">
+        <table class="w-full text-sm">
+          <thead class="bg-[var(--surface-2)] text-left text-xs text-[var(--text-3)]">
+            <tr><th class="p-3">Subject</th><th class="p-3 text-right">Questions</th>{pyqCount > 0 && <th class="p-3 text-right">Marked PYQ</th>}<th class="p-3 text-right">With explanation</th><th class="p-3 text-right">Topics</th></tr>
+          </thead>
+          <tbody>
+            {subjectRows.map((row) => (
+              <tr class="border-t border-[var(--border)]">
+                <td class="p-3"><a href={row.href} class="font-semibold text-[var(--brand)] hover:underline">{row.label}</a></td>
+                <td class="p-3 text-right">{row.total.toLocaleString('en-IN')}</td>
+                {pyqCount > 0 && <td class="p-3 text-right">{row.pyq.toLocaleString('en-IN')}</td>}
+                <td class="p-3 text-right">{row.explained.toLocaleString('en-IN')}</td>
+                <td class="p-3 text-right">{row.topics}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </section>
   )}
 
-  <section class="space-y-3">
-    <h2 class="font-display text-xl font-bold text-[var(--text)]">About {exam.name} {exam.cycleYear}</h2>
-    <p class="text-sm leading-relaxed text-[var(--text-2)]">
-      {exam.fullName} ({exam.name}) is conducted by {exam.body.name}. On this hub, you can browse subject-wise practice sets, attempt full-length CBT mock tests, track your topic-by-topic accuracy, and review past mistakes using spaced repetition. All practice history is saved locally on your device with no sign-up required.
-    </p>
-  </section>
+  {mockFormats[0] && (
+    <section class="space-y-2">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">Where to start</h2>
+      <ol class="list-decimal pl-5 space-y-1.5 text-sm text-[var(--text-2)]">
+        <li>Take the full-length <a href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: mockFormats[0].slug })} class="text-[var(--brand)] underline">{mockFormats[0].name}</a> mock ({mockFormats[0].questions} questions in {mockFormats[0].durationMinutes} minutes) and note which subject cost you the most marks.</li>
+        <li>Open that subject in the table above and start with its largest topics, listed below.</li>
+        <li>Repeat a sectional test for the subject a week later to see whether your score moved.</li>
+      </ol>
+    </section>
+  )}
+
+  {largestTopics.length > 0 && (
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">Largest {exam.name} topics in the bank</h2>
+      <p class="text-sm text-[var(--text-2)]">Each link opens a 10-question practice set on that topic. These are the topics with the most questions on this site, not a prediction of exam weightage.</p>
+      <ol class="grid sm:grid-cols-2 gap-2 list-decimal pl-5 text-sm text-[var(--text-2)]">
+        {largestTopics.map((t) => (
+          <li>
+            <a href={routes.app.practice({ topicId: t.topic, count: 10 })} class="font-semibold text-[var(--brand)] hover:underline">{topicName(t.topic)}</a>
+            <span class="text-[var(--text-3)]"> — {subjectLabel.get(t.subject)}, {t.total} questions{t.pyq > 0 ? `, ${t.pyq} marked PYQ` : ''}</span>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )}
+
+  {(mockFormats.length > 0 || pyqYears.length > 0) && (
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">Mock format and question years on this site</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm text-[var(--text-2)]">
+        {mockFormats.map((paper) => (
+          <li>
+            Full-length mock for <strong>{paper.name}</strong>: {paper.questions} questions, {paper.marks} marks, {paper.durationMinutes} minutes,{' '}
+            {paper.negativeMarks && paper.negativeMarks > 0 ? `${paper.negativeMarks} mark deducted per wrong answer` : 'no negative marking'}.
+          </li>
+        ))}
+        {pyqYears.map((y) => (
+          <li>
+            Marked previous-year questions from <strong>{y.year}</strong> ({y.total}):{' '}
+            {Object.entries(y.bySubject).sort((a, b) => b[1] - a[1]).map(([subject, n]) => `${subjectLabel.get(subject) ?? subjectName(subject)} ${n}`).join(', ')}.
+          </li>
+        ))}
+        {pyqYears.length > 0 && (
+          <li>Browse them by year and subject on the <a href={routes.examPage(exam.slug, 'previous-year-papers')} class="text-[var(--brand)] underline">{exam.name} previous year papers page</a>.</li>
+        )}
+      </ul>
+      <p class="text-xs text-[var(--text-3)]">
+        The mock format above is what our test uses. Confirm the current pattern in the official {exam.body.name} notice before your exam.
+      </p>
+    </section>
+  )}
 
   <section class="space-y-3">
     <h2 class="font-display text-xl font-bold text-[var(--text)]">Your {exam.name} Progress</h2>
     <ExamProgressIsland client:visible examSlug={exam.slug} />
   </section>
 
-  {prose && (
-    <section class="prose prose-sm max-w-3xl text-[var(--text-2)]">
-      <!-- Hub prose loaded from content collection -->
-    </section>
-  )}
-
   {exam.faqs && exam.faqs.length > 0 && <FaqList items={exam.faqs} />}
 
   <RelatedLinks
     title={`${exam.name} Resources & Guides`}
     items={[
-      {
-        title: `${exam.name} Syllabus`,
-        description: 'Topic-wise breakdown & PYQ weightage',
-        href: routes.examPage(exam.slug, 'syllabus'),
-        comingSoon: !existingPages.has('syllabus'),
-      },
-      {
-        title: `${exam.name} Exam Pattern`,
-        description: 'Marking scheme, sections & duration',
-        href: routes.examPage(exam.slug, 'exam-pattern'),
-        comingSoon: !existingPages.has('exam-pattern'),
-      },
-      {
-        title: `${exam.name} Eligibility`,
-        description: 'Age limit, relaxations & qualification',
-        href: routes.examPage(exam.slug, 'eligibility'),
-        comingSoon: !existingPages.has('eligibility'),
-      },
-      {
-        title: `${exam.name} Cut-off`,
-        description: 'Previous year category-wise cut-offs',
-        href: routes.examPage(exam.slug, 'cut-off'),
-        comingSoon: !existingPages.has('cut-off'),
-      },
-      {
-        title: `${exam.name} Previous Year Papers`,
-        description: 'Year-wise solved PYQ sets',
-        href: routes.examPage(exam.slug, 'previous-year-papers'),
-        comingSoon: !existingPages.has('previous-year-papers'),
-      },
-      {
-        title: `${exam.name} Mock Tests`,
-        description: 'Full-length & sectional CBT mocks',
-        href: routes.app.mocks(),
-        comingSoon: false,
-      },
+      ...(['syllabus', 'exam-pattern', 'eligibility', 'cut-off'] as const)
+        .filter((key) => existingPages.has(key))
+        .map((key) => ({ title: `${exam.name} ${key.replace('-', ' ')}`, href: routes.examPage(exam.slug, key) })),
+      ...(existingPages.has('previous-year-papers')
+        ? [{ title: `${exam.name} Previous Year Papers`, description: 'Questions grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') }]
+        : []),
+      { title: `${exam.name} Mock Tests`, description: 'Full-length and sectional CBT mocks', href: routes.examPage(exam.slug, 'mock-test') },
+      ...(existingPages.has('practice') ? [{ title: `${exam.name} Practice Questions`, description: 'Subject and topic practice sets with answers', href: routes.examPage(exam.slug, 'practice') }] : []),
+      { title: `${exam.name} Sample Paper`, description: 'A printable paper with an answer key', href: routes.samplePaper(exam.slug) },
+      ...(hasDailyQuiz && existingPages.has('daily-quiz') ? [{ title: `${exam.name} Daily Quiz`, description: "Today's 10-question quiz", href: routes.examPage(exam.slug, 'daily-quiz') }] : []),
     ]}
   />
+  <section class="space-y-2 rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5">
+    <h2 class="font-display text-lg font-bold text-[var(--text)]">Official {exam.name} sources</h2>
+    <p class="text-sm text-[var(--text-2)]">
+      Notifications, admit cards, answer keys and results come only from {exam.body.name}. Check the notice on <a href={exam.body.officialUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">{exam.body.officialUrl.replace('https://', '')}</a> for eligibility, age limits, fees and dates before you apply.
+      {exam.slug === 'jpsc' && <>Past JPSC papers are on the commission's <a href={officialPapersUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">previous question papers page</a>.</>}
+    </p>
+    <p class="text-sm text-[var(--text-2)]">
+      Difficulty mix of the {allQuestions.length.toLocaleString('en-IN')} questions here: {Object.entries(difficultyMix).sort((a, b) => b[1] - a[1]).map(([d, n]) => `${n.toLocaleString('en-IN')} ${d.toLowerCase()}`).join(', ')}.
+    </p>
+  </section>
+  {missingFactPages.length > 0 && (
+    <p class="text-xs text-[var(--text-3)]">
+      We publish {exam.name} {missingFactPages.join(', ')} pages only after checking them against the official {exam.body.name} notice.
+    </p>
+  )}
 </ContentShell>

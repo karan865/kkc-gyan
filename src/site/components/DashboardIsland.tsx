@@ -196,7 +196,7 @@ function DashboardInner() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <a href={`/exam/${activeExam.slug}/#syllabus`}>
+            <a href={`/${activeExam.slug}/practice/`}>
               <Button variant="secondary" size="default" className="gap-2">
                 <BookOpen className="size-4" />
                 Browse syllabus
@@ -651,7 +651,7 @@ function DashboardInner() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            <a href={`/exam/${activeExam.slug}/#syllabus`} className="text-xs font-semibold text-[var(--brand)] hover:underline">
+            <a href={`/${activeExam.slug}/practice/`} className="text-xs font-semibold text-[var(--brand)] hover:underline">
               Open exam syllabus →
             </a>
           </div>

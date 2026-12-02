@@ -115,7 +115,7 @@ function PerformanceInner() {
       <Breadcrumb
         items={[
           { label: 'Home', href: '/home' },
-          { label: activeExam.name, href: `/exam/${activeExam.slug}/` },
+          { label: activeExam.name, href: `/${activeExam.slug}/` },
           { label: 'Performance Analytics' },
         ]}
       />

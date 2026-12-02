@@ -1,0 +1,26 @@
+# Rebuilds the site every day so the daily quiz pages show the new date's questions.
+# Setup (one time, owner):
+#   1. Cloudflare dashboard → Workers & Pages → kkcgyan project → Settings → Builds → Deploy hooks → Add (branch: main).
+#   2. GitHub repo → Settings → Secrets and variables → Actions → New secret CF_PAGES_DEPLOY_HOOK = the hook URL.
+#   3. After two successful daily runs, set PUBLIC_DAILY_REBUILD=true in the Cloudflare Pages environment variables
+#      (Production), so the pages may say "new quiz every day".
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '35 18 * * *' # 18:35 UTC = 00:05 IST
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the Cloudflare Pages deploy hook
+        env:
+          HOOK: ${{ secrets.CF_PAGES_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "CF_PAGES_DEPLOY_HOOK is not set; nothing to do."
+            exit 0
+          fi
+          curl -fsS -X POST "$HOOK"

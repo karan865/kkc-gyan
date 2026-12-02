@@ -1,4 +1,5 @@
 ---
+import { DAILY_REBUILD } from '../../site/lib/dailyRebuild';
 import { liveExams } from '../../data/exams';
 import { BRAND, titleWithBrand } from '../../site/lib/brand';
 import { routes } from '../../site/lib/routes';
@@ -43,7 +44,7 @@ const breadcrumbs = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={`Fresh 10-question daily quizzes updated every day at 12:00 AM IST. Pick your exam below to start today's quiz and build your streak.`}
+  intro={DAILY_REBUILD ? `Fresh 10-question daily quizzes updated every day at 12:00 AM IST. Pick your exam below to start today's quiz and build your streak.` : `A 10-question quiz for each exam, set for the date shown. Pick your exam below to start and build your streak.`}
   lastUpdated={today}
 >
   <section class="space-y-8 mb-8">

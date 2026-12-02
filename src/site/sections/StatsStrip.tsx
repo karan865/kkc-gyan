@@ -24,7 +24,7 @@ export function StatsStrip({
           <Users className="size-7" strokeWidth={2} />
         </span>
         <div>
-          <b className="font-display text-2xl sm:text-[26px] lg:text-[clamp(20px,1.75vw,30px)] font-extrabold text-[var(--text)] tracking-tight block leading-tight lg:whitespace-nowrap">
+          <b className="font-display text-xl sm:text-[22px] lg:text-[clamp(18px,1.45vw,24px)] font-extrabold text-[var(--text)] tracking-tight block leading-tight lg:whitespace-nowrap">
             {questionsCount.toLocaleString('en-IN')}+
           </b>
           <span className="text-xs sm:text-sm text-[var(--text-2)] font-medium lg:whitespace-nowrap">Unique Questions</span>
@@ -37,7 +37,7 @@ export function StatsStrip({
           <FileText className="size-7" strokeWidth={2} />
         </span>
         <div>
-          <b className="font-display text-2xl sm:text-[26px] lg:text-[clamp(20px,1.75vw,30px)] font-extrabold text-[var(--text)] tracking-tight block leading-tight lg:whitespace-nowrap">
+          <b className="font-display text-xl sm:text-[22px] lg:text-[clamp(18px,1.45vw,24px)] font-extrabold text-[var(--text)] tracking-tight block leading-tight lg:whitespace-nowrap">
             {papersCount} Papers
           </b>
           <span className="text-xs sm:text-sm text-[var(--text-2)] font-medium lg:whitespace-nowrap">Full Exam Practice</span>
@@ -50,7 +50,7 @@ export function StatsStrip({
           <Layers className="size-7" strokeWidth={2} />
         </span>
         <div>
-          <b className="font-display text-2xl sm:text-[26px] lg:text-[clamp(20px,1.75vw,30px)] font-extrabold text-[var(--text)] tracking-tight block leading-tight lg:whitespace-nowrap">
+          <b className="font-display text-xl sm:text-[22px] lg:text-[clamp(18px,1.45vw,24px)] font-extrabold text-[var(--text)] tracking-tight block leading-tight lg:whitespace-nowrap">
             {modulesCount} Modules
           </b>
           <span className="text-xs sm:text-sm text-[var(--text-2)] font-medium lg:whitespace-nowrap">Cover All Topics</span>
@@ -63,7 +63,7 @@ export function StatsStrip({
           <Award className="size-7" strokeWidth={2} />
         </span>
         <div>
-          <b className="font-display text-2xl sm:text-[26px] lg:text-[clamp(20px,1.75vw,30px)] font-extrabold text-[var(--text)] tracking-tight block leading-tight lg:whitespace-nowrap">
+          <b className="font-display text-xl sm:text-[22px] lg:text-[clamp(18px,1.45vw,24px)] font-extrabold text-[var(--text)] tracking-tight block leading-tight lg:whitespace-nowrap">
             100% Free
           </b>
           <span className="text-xs sm:text-sm text-[var(--text-2)] font-medium lg:whitespace-nowrap">No Signup &bull; No Hidden Fees</span>

@@ -120,7 +120,7 @@ function SubjectInner() {
       <Breadcrumb
         items={[
           { label: 'Exams', href: '/exams' },
-          { label: activeExam.name, href: `/exam/${activeExam.slug}/` },
+          { label: activeExam.name, href: `/${activeExam.slug}/` },
           { label: subject?.name || 'Subject' },
         ]}
       />

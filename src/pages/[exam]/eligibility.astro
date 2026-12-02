@@ -55,6 +55,7 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
+  introSource={prose ? 'examPageIntros' : undefined}
   intro={prose?.body ?? `${exam.name} ${exam.cycleYear} age limit, category-wise age relaxation, educational qualification, and eligibility criteria.`}
   lastUpdated={exam.pageDates?.eligibility ?? ''}
   sourceLabel={elig?.source?.label ?? exam.body.name}

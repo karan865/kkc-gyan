@@ -3,8 +3,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import LastUpdated from '../site/components/LastUpdated.astro';
 import { BRAND, titleWithBrand } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
-import { EXAMS } from '../data/exams';
-import { getQuestions, getPyqYears } from '../site/lib/bank';
+import { liveExams } from '../data/exams';
+import { getQuestions, getPyqYears, isExplained } from '../site/lib/bank';
 
 const lastUpdated = '2026-12-02';
 const formatOwnerSince = (iso: string) => {
@@ -12,16 +12,18 @@ const formatOwnerSince = (iso: string) => {
   const monthName = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(month) - 1];
   return `${Number(day)} ${monthName} ${year}`;
 };
-const coverage = EXAMS.map((exam) => {
+const coverage = liveExams().map((exam) => {
   const questions = getQuestions({ exam: exam.slug });
   return {
     name: exam.name,
     total: questions.length,
-    withHindi: questions.filter((question) => Boolean(question.questionText_hi?.trim())).length,
+    explained: questions.filter((q) => isExplained(q)).length,
+    withHindi: questions.filter((q) => Boolean(q.questionText_hi?.trim())).length,
     pyqYears: getPyqYears(exam.slug).map(({ year }) => year).sort((a, b) => a - b),
   };
 });
-const description = `Meet ${BRAND.owner.name}, learn how ${BRAND.name} separates previous-year questions from site-written practice, and see the Hindi coverage recorded for each exam.`;
+const anyPyq = coverage.some((exam) => exam.pyqYears.length > 0);
+const description = `${BRAND.name} is run by ${BRAND.owner.name}. See what the site covers for each exam, how practice questions are prepared and checked, and how to report a mistake.`;
 ---
 
 <SiteLayout
@@ -35,44 +37,42 @@ const description = `Meet ${BRAND.owner.name}, learn how ${BRAND.name} separates
       <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">About {BRAND.name}</h1>
       <LastUpdated date={lastUpdated} />
       <p class="text-base leading-relaxed text-[var(--text-2)]">
-        {BRAND.owner.name} is a {BRAND.owner.role.toLowerCase()} and runs {BRAND.name}. The site provides question practice and CBT-format mocks for SSC CGL and JPSC preparation.
+        {BRAND.name} is run by {BRAND.owner.name}, a {BRAND.owner.role.toLowerCase()}, who has worked on it since {formatOwnerSince(BRAND.owner.since)}. It offers free practice questions and CBT-style mock tests for SSC CGL and JPSC, with no account needed: your answers and progress stay in your browser.
       </p>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">{BRAND.owner.name} has worked on {BRAND.name} since {formatOwnerSince(BRAND.owner.since)}.</p>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">The site is an independent preparation resource. It brings together question records, subject practice, timed mock interfaces and locally stored progress so learners can choose a short drill or a longer session without an account.</p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        {BRAND.name} is independent. It is not connected with the Staff Selection Commission, the Jharkhand Public Service Commission or any government body.
+      </p>
     </header>
 
     <section class="space-y-3" data-ai-source="seo03-about">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Why the site exists</h2>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        {BRAND.name} brings practice questions, timed mock interfaces and revision tools together for learners preparing for SSC CGL and JPSC. The platform is independent and is not affiliated with either commission or a government body.
-      </p>
-    </section>
-
-    <section class="space-y-3" data-ai-source="seo03-about">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Question sources and explanations</h2>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Questions labelled PYQ come from official examination papers for the years listed below. Other records are practice questions written for this site and are not presented as PYQs. Explanation depth varies: some answers have a short note, while others include more working.
-      </p>
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">What the site covers</h2>
       <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-2)]">
         {coverage.map((exam) => (
-          <li>{exam.name}: {exam.total.toLocaleString('en-IN')} question records; {exam.withHindi.toLocaleString('en-IN')} include Hindi question text; PYQ years represented: {exam.pyqYears.join(', ') || 'none recorded'}.</li>
+          <li>
+            <strong>{exam.name}</strong>: {exam.total.toLocaleString('en-IN')} practice questions, {exam.explained.toLocaleString('en-IN')} with a worked explanation{exam.withHindi > 0 ? `, ${exam.withHindi.toLocaleString('en-IN')} with Hindi question text` : ''}{exam.pyqYears.length ? `; previous-year questions from ${exam.pyqYears.join(', ')}` : ''}.
+          </li>
         ))}
       </ul>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">The numbers count each question once and are not official exam weightage.</p>
     </section>
 
     <section class="space-y-3" data-ai-source="seo03-about">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Corrections and editorial approach</h2>
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">How the questions are prepared</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Facts about exams are shown as verified only when supported by an official notice and a checked-on date. Reports about question errors are reviewed before a record is changed. Read the <a href={routes.editorialPolicy()} class="text-[var(--brand)] underline font-medium">editorial policy</a> for how sources, AI-assisted drafts and corrections are handled.
+        The questions are practice questions compiled for this site, and many of them, along with their explanations, were drafted with AI help. {anyPyq
+          ? 'A question is labelled as previous-year only after it has been matched word for word with the official paper.'
+          : 'None is labelled as a previous-year question: we add that label only after matching a question word for word with the official paper, and no paper has passed that check yet.'}
+      </p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Before publishing, the bank goes through automated checks: repeated questions removed, answer keys spread across the four options, and broken or filler questions dropped. Samples are then checked by hand. The <a href={routes.editorialPolicy()} class="text-[var(--brand)] underline font-medium">editorial policy</a> has the details and a record of corrections.
       </p>
     </section>
 
     <section class="space-y-3" data-ai-source="seo03-about">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Contact</h2>
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Found a mistake?</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        To report a question issue or ask about the site, use the <a href={routes.contact()} class="text-[var(--brand)] underline font-medium">contact page</a>. For exam dates, eligibility or results, check the relevant commission's notice.
+        Every question has a "Report an error" link that fills in its ID. You can also write through the <a href={routes.contact()} class="text-[var(--brand)] underline font-medium">contact page</a>. For exam dates, eligibility or results, rely on the commission's own notice.
       </p>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">Question records can be filtered by exam, subject, year and topic. Counts on this page describe the current site bank and are not official exam weightage or a forecast of future papers.</p>
     </section>
   </main>
 </SiteLayout>

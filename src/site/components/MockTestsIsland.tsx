@@ -157,7 +157,7 @@ function MockTestsInner() {
         <div className="container space-y-4">
           <Breadcrumb
             items={[
-              { label: activeExam.name, href: `/exam/${activeExam.slug}/` },
+              { label: activeExam.name, href: `/${activeExam.slug}/` },
               { label: 'Mock tests' },
             ]}
           />

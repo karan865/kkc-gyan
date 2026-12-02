@@ -81,7 +81,7 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
   return (
     <>
       <header className="site-header sticky top-0 z-40 h-[68px] w-full bg-white/94 backdrop-blur-md dark:bg-[#0f1626]/94">
-        <div className="mx-auto flex h-full w-full max-w-[1640px] items-center justify-between gap-2 xl:gap-3 px-4 sm:px-6 lg:px-6 xl:px-8">
+        <div className="mx-auto flex h-full w-full max-w-[1360px] items-center justify-between gap-2 xl:gap-3 px-4 sm:px-6 lg:px-10 xl:px-12">
           {/* Left: Brand Logo */}
           <div className="flex items-center gap-2 xl:gap-4 min-w-0">
             <a href="/" className="logo group flex items-center gap-2.5 shrink-0">
@@ -111,7 +111,7 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
                 {megaOpen && <MegaMenu onClose={() => setMegaOpen(false)} />}
               </div>
 
-              <a href={`/exam/${activeExam.slug}/#syllabus`} className={navClass('practice')}>
+              <a href={`/${activeExam.slug}/practice/`} className={navClass('practice')}>
                 Practice
               </a>
 
@@ -187,30 +187,14 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
 
           {/* Right: Search, Language, Dashboard button & Mobile hamburger */}
           <div className="flex items-center gap-2 xl:gap-3 shrink-0">
-            {/* Below 1536px: search icon button (the full bar needs the width) */}
+            {/* Compact search icon button — opens full CommandPalette on click */}
             <button
               type="button"
               onClick={() => setPaletteOpen(true)}
               aria-label="Open search dialog"
-              className="flex 2xl:hidden size-9.5 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-3)] transition-colors hover:border-[var(--brand)] hover:text-[var(--text)] cursor-pointer"
+              className="flex size-9.5 items-center justify-center rounded-xl border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text-3)] transition-colors hover:border-[var(--brand)] hover:text-[var(--text)] cursor-pointer"
             >
               <Search className="size-4" />
-            </button>
-
-            {/* 1536px+: search bar with full text & shortcut */}
-            <button
-              type="button"
-              onClick={() => setPaletteOpen(true)}
-              aria-label="Open search dialog"
-              className="header-search hidden 2xl:flex h-9.5 w-[clamp(200px,17vw,320px)] items-center gap-2.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 text-left transition-all hover:border-[var(--brand)] hover:ring-4 hover:ring-[var(--brand-50)] group cursor-pointer"
-            >
-              <Search className="size-4 shrink-0 text-[var(--text-3)] group-hover:text-[var(--brand)] transition-colors" />
-              <span className="flex-1 truncate text-left text-sm font-normal text-[var(--text-3)] group-hover:text-[var(--text)] whitespace-nowrap select-none">
-                Search exams, topics...
-              </span>
-              <kbd className="kbd ml-auto inline-flex items-center gap-0.5 rounded-full border border-[var(--border)] bg-[var(--surface-2)] px-2 py-0.5 text-xs font-semibold text-[var(--text-3)] whitespace-nowrap shrink-0 shadow-xs select-none">
-                Ctrl K
-              </kbd>
             </button>
 
             {/* Language Switcher Dropdown */}
@@ -219,7 +203,7 @@ function SiteHeaderInner({ activePage = '' }: SiteHeaderProps) {
                 <button
                   type="button"
                   aria-label="Change language"
-                  className="flex h-9.5 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:bg-[var(--surface-2)] shrink-0 cursor-pointer"
+                  className="hidden sm:flex h-9.5 items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3 text-xs font-semibold text-[var(--text)] transition-colors hover:border-[var(--brand)] hover:bg-[var(--surface-2)] shrink-0 cursor-pointer"
                 >
                   <Globe className="size-4 text-[var(--brand)] shrink-0" />
                   <span className="hidden sm:inline whitespace-nowrap">{langLabel}</span>

@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
+html {
+  font-size: 15.25px;
+}
+
 :root {
   /* canvas & surfaces */
   --bg: #f8f7fe;

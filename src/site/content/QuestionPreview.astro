@@ -1,5 +1,5 @@
 ---
-import { isPyq, renderMath, type BankQuestion } from '../lib/bank';
+import { isPyq, renderMath, topicName, type BankQuestion } from '../lib/bank';
 import { BRAND } from '../lib/brand';
 import { routes } from '../lib/routes';
 import { primaryQuestionHome, questionHasPrimaryExplanation } from '../lib/questionHome';
@@ -32,12 +32,12 @@ const reportHref = BRAND.contactEmail
     <span class="font-bold text-[var(--brand)]">Q{index}</span>
     <div class="flex flex-wrap items-center gap-2">
       {showPyq && q.year && (
-        <span class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200 font-semibold">
+        <span data-pyq-label class="px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-200 font-semibold">
           PYQ {q.year}
         </span>
       )}
       <span class="px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--text-3)] font-medium">
-        {q.topicId}
+        {topicName(q.topicId)}
       </span>
     </div>
   </div>
@@ -64,10 +64,8 @@ const reportHref = BRAND.contactEmail
           <div class="mt-2 leading-relaxed" set:html={renderMath(explanation)} />
         </details>
       ) : home?.indexable ? (
-        <a href={home.href} class="font-semibold text-[var(--brand)] underline underline-offset-2">Full explanation â†’</a>
-      ) : (
-        <span class="text-[var(--text-3)]">A full explanation is not published on an indexable page yet.</span>
-      )}
+        <a href={home.href} class="font-semibold text-[var(--brand)] underline underline-offset-2">Full explanation →</a>
+      ) : null}
     </div>
     <a href={reportHref} class="text-xs text-[var(--text-3)] hover:text-[var(--brand)] underline">
       Report an error

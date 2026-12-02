@@ -107,6 +107,22 @@ export interface TopicStat {
 
 let topicNames: Map<string, string> | null = null;
 /** Human topic name from hierarchy.json (falls back to a prettified slug). */
+let subjectNames: Map<string, string> | null = null;
+
+/** Display name of a bank subject slug, from hierarchy.json. */
+export function subjectName(slug: string): string {
+  if (!subjectNames) {
+    subjectNames = new Map();
+    try {
+      const h = JSON.parse(fs.readFileSync(path.resolve('./public/data/hierarchy.json'), 'utf8'));
+      for (const sub of h.subjects ?? []) subjectNames.set(sub.slug, sub.name);
+    } catch {
+      // fall through to the slug
+    }
+  }
+  return subjectNames.get(slug) ?? slug;
+}
+
 export function topicName(slug: string): string {
   if (!topicNames) {
     topicNames = new Map();
@@ -166,6 +182,11 @@ export function getPyqYears(exam: string): PyqYearStat[] {
     stat.bySubject[q.subjectId] = (stat.bySubject[q.subjectId] || 0) + 1;
   }
   return Array.from(map.values()).sort((a, b) => b.year - a.year);
+}
+
+/** True when the exam has at least one year-subject set of verified PYQs big enough for its own page. */
+export function hasVerifiedPyq(exam: string): boolean {
+  return getPyqYears(exam).some((y) => Object.values(y.bySubject).some((n) => n >= THRESHOLDS.pyqYearSubjectMin));
 }
 
 export interface PyqWeightageRow {

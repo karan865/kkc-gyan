@@ -106,14 +106,14 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
           {currentExam.name}
         </p>
         <a
-          href={`/exam/${currentExam.slug}/`}
+          href={`/${currentExam.slug}/`}
           onClick={onClose}
           className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--text-2)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]"
         >
           Exam overview
         </a>
         <a
-          href={`/exam/${currentExam.slug}/#syllabus`}
+          href={`/${currentExam.slug}/practice/`}
           onClick={onClose}
           className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--text-2)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]"
         >

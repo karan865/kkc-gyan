@@ -18,7 +18,7 @@ Indexable = in the sitemap and no robots noindex. Main text = `<main>` minus scr
 |---|---|---|
 | G1 | **Boilerplate share:** for each page type (`kkc-page-type` meta), 8-word shingles present on > 50% of that type's pages count as template. Share > 0.40 on any indexable page | ERROR |
 | G2 | **Near-duplicates:** any two indexable pages with shingle Jaccard ≥ 0.50 (print the pairs) | ERROR |
-| G3 | **Thin:** unique main words < 250, except `tool-*`, `trust`, `editorial`, `home`, `exams` types (≥ 120) | ERROR |
+| G3 | **Thin** (rule A4): unique main words < 250. Interactive types (`exam-mock`, `exam-sectional`, `common-mock-hub`, `practice-hub`, `subject-practice`, `daily-quiz*`, `tool-*`) need ≥ 150. `trust`, `editorial`, `home` and `exams` need ≥ 120. *(Corrected 2026-12-02: the first version gave tools 120 and interactive pages 250, which did not match A4.)* | ERROR |
 | G4 | **Duplicate full explanations:** the same explanation text (normalised, ≥ 120 chars) fully present on ≥ 2 indexable pages | ERROR |
 | G5 | **Phase:** an indexable page whose type is not allowed by `LAUNCH_PHASE` | ERROR |
 | G6 | **Claims lint** (SEO-03 list) in title, description or main text | ERROR |

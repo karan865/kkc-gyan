@@ -86,14 +86,18 @@ for (let i = 0; i < indexable.length; i++) for (let j = i + 1; j < indexable.len
 }
 
 // G3: unique main words. G4: identical full explanations. G5/G6: phase and claims.
+// 02_MUST_DO A4: >= 250 unique main words, OR a working interactive tool with >= 150 words of useful guidance.
+// Interactive = the page starts a mock, practice set, quiz or tool. Trust/legal and pure directory pages: >= 120.
 const shortTypes = new Set(['trust', 'editorial', 'home', 'exams']);
+const interactiveTypes = new Set(['exam-mock', 'exam-sectional', 'common-mock-hub', 'practice-hub', 'subject-practice',
+  'daily-quiz', 'daily-quiz-hub', 'tool-hub', 'tool-preset']);
 const claims = [
   /every question includes bilingual support/i, /verified answers/i, /step-by-step explanations/i,
   /official question paper/i, /100%\s+accurate/i, /guaranteed selection/i,
 ];
 const explanations = new Map();
 for (const p of indexable) {
-  const threshold = shortTypes.has(p.type) || /^tool-/.test(p.type) ? 120 : 250;
+  const threshold = shortTypes.has(p.type) ? 120 : interactiveTypes.has(p.type) ? 150 : 250;
   const unique = new Set(p.ws).size;
   if (unique < threshold) issue('G3', 'ERROR', p.url + ' has ' + unique + ' unique main words (< ' + threshold + ')');
   const pageType = pageTypeForPath(p.url);
@@ -111,7 +115,8 @@ for (const p of indexable) {
 for (const [content, refs] of explanations) if (new Set(refs).size > 1) issue('G4', 'ERROR', 'Repeated explanation (' + content.length + ' chars) on ' + [...new Set(refs)].join(', '));
 
 // G7: placeholders anywhere in distributable text assets.
-const placeholder = /to be confirmed|\bTBD\b|\blorem\b|\bplaceholder\b|example\.com|mailto:\s*(?=["'])/i;
+// example.com only counts in a link or an email address: a DNS explanation may mention it as an example.
+const placeholder = /to be confirmed|\bTBD\b|\blorem\b|\bplaceholder\b|@example\.com|https?:\/\/(?:www\.)?example\.com|mailto:\s*(?=["'])/i;
 for (const file of walk(dist)) {
   if (!/\.(html|xml|json|txt)$/i.test(file)) continue;
   let body = fs.readFileSync(file, 'utf8');
@@ -121,6 +126,12 @@ for (const file of walk(dist)) {
       .replace(/<style\b[\s\S]*?<\/style>/gi, ' ');
   }
   if (placeholder.test(body)) issue('G7', 'ERROR', path.relative(dist, file).replace(/\\/g, '/') + ' contains a placeholder');
+}
+// Unfinished-page wording in the visible main text of indexable pages.
+const unfinished = /\b(?:page|guide|section|content|note) is being prepared\b|\bcoming soon\b|\bwill be added soon\b|\bunder construction\b|\bTODO\b/i;
+for (const p of indexable) {
+  const m = p.mainText.match(unfinished);
+  if (m) issue('G7', 'ERROR', p.url + ' shows unfinished-page wording: "' + m[0] + '"');
 }
 
 // G8: JSON-LD types, visible ItemList links.
@@ -184,14 +195,24 @@ for (const p of pages.filter((x) => x.url.startsWith('/embed/'))) {
 // G12: any data-ai-source on an indexable page must resolve to an approved review-log row.
 const reviewText = fs.readFileSync(path.join(root, 'Docs/seo-safety/REVIEW_LOG.md'), 'utf8');
 const reviewStatuses = new Map();
-for (const row of reviewText.split(/\r?\n/).filter((line) => line.startsWith('|') && !line.startsWith('| Content') && !line.startsWith('|---'))) {
-  const cells = row.split('|').map((cell) => cell.trim());
-  if (cells.length >= 8) reviewStatuses.set(cells[1].replace(/\x60/g, ''), cells[6].toLowerCase());
+{
+  const rows = reviewText.split(/\r?\n/).filter((line) => line.startsWith('|') && !line.startsWith('|---'));
+  const header = (rows.shift() || '').split('|').map((cell) => cell.trim());
+  const keyCol = header.findIndex((cell) => /^key$/i.test(cell));
+  const statusCol = header.findIndex((cell) => /^status/i.test(cell));
+  if (keyCol < 0 || statusCol < 0) issue('G12', 'ERROR', 'REVIEW_LOG.md table needs "Key" and "Status" columns');
+  else for (const row of rows) {
+    const cells = row.split('|').map((cell) => cell.trim());
+    const key = (cells[keyCol] || '').replace(/\x60/g, '');
+    if (key && key !== '—') reviewStatuses.set(key, (cells[statusCol] || '').toLowerCase());
+  }
 }
 for (const p of indexable) {
   const keys = new Set([...p.html.matchAll(/\bdata-ai-source=["']([^"']+)["']/g)].map((m) => m[1]));
+  // A "PYQ" label is a factual claim: pages that show one need the owner's approved source check (row pyqLabels).
+  if (/^pyq-/.test(p.type) || /\bdata-pyq-label\b/.test(p.html)) keys.add('pyqLabels');
   for (const key of keys) {
-    const status = reviewStatuses.get(key) || [...reviewStatuses].find(([name]) => key.toLowerCase().includes(name.toLowerCase()))?.[1];
+    const status = reviewStatuses.get(key);
     if (status !== 'approved') issue('G12', 'ERROR', p.url + ' contains unapproved AI source ' + key + ' (' + (status || 'missing review row') + ')');
   }
 }
@@ -226,7 +247,8 @@ for (const p of indexable) {
     else if (share > 0.03) issue('G15', 'WARN', p.url + ' phrase "' + phrase + '" repeats ' + count + ' times (' + (share * 100).toFixed(1) + '%)');
   }
 }
-if (indexable.length < 80 || indexable.length > 140) issue('G16', 'WARN', 'Phase ' + LAUNCH_PHASE + ' has ' + indexable.length + ' indexable URLs; expected 80-140');
+// Expected size of the phase-1 index. Lower bound 50 since 2026-12-02: PYQ pages were withdrawn (no verified source).
+if (indexable.length < 50 || indexable.length > 140) issue('G16', 'WARN', 'Phase ' + LAUNCH_PHASE + ' has ' + indexable.length + ' indexable URLs; expected 50-140');
 
 for (let i = 1; i <= 16; i++) {
   const id = 'G' + i, e = errors.filter((x) => x.id === id), w = warnings.filter((x) => x.id === id);

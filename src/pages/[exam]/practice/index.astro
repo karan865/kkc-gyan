@@ -5,7 +5,7 @@ import type { ExamConfig } from '../../../data/exams/types';
 import { SUBJECT_SLUGS_BY_EXAM } from '../../../data/exams/subjectSlugs';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
-import { getQuestions, getSample, isPyq } from '../../../site/lib/bank';
+import { getQuestions, getSample, isPyq, hasVerifiedPyq } from '../../../site/lib/bank';
 import { getExamProse } from '../../../site/lib/examProse';
 import { examPageDecision } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
@@ -40,18 +40,20 @@ const subjectCards = subjectEntries.map((entry) => {
     total: qs.length,
     pyqCount,
     topics,
-    href: `/exam/${exam.slug}/`,
+    href: `/${exam.slug}/`,
     subjectUrl: `/${exam.slug}/practice/${entry.urlSlug}/`,
     sampleSetId: `sample-${exam.slug}-${entry.urlSlug}`,
   };
 });
 
 const pyqSamples = getSample({ exam: exam.slug, pyqOnly: true, explainedOnly: true }, 6, '42');
+// Without checked PYQs, show a cross-subject sample of explained practice questions instead.
+const practiceSamples = pyqSamples.length ? [] : getSample({ exam: exam.slug, explainedOnly: true }, 6, 'practice-hub');
 const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
 
 const title = titleWithBrand(`${exam.name} Practice Questions`);
 const h1 = `${exam.name} Practice Questions — Topic-wise with Answers (Free)`;
-const description = `Practise ${allQs.length} ${exam.name} questions across ${subjectEntries.length} subjects. Browse PYQ sets, compare topic counts, check answers and read explanations when provided.`;
+const description = `Practise ${allQs.length} ${exam.name} questions across ${subjectEntries.length} subjects. Compare topic counts, check answers and read explanations when provided.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -61,7 +63,7 @@ const breadcrumbs = [
 ];
 
 const relatedLinks = [
-  { title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') },
+  ...(hasVerifiedPyq(exam.slug) ? [{ title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') }] : []),
   { title: `Start ${exam.name} Mock Test`, description: 'Timed full-length CBT simulation', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }) },
 ];
 ---
@@ -74,7 +76,8 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={prose?.body ?? `Free topic-wise ${exam.name} practice questions with detailed explanations and previous-year questions.`}
+  introSource={prose ? 'examPageIntros' : undefined}
+  intro={prose?.body ?? `Free topic-wise ${exam.name} practice questions with answers, and worked explanations where the question has one.`}
   lastUpdated={exam.pageDates?.practice ?? ''}
 >
   <ExamSubnav slot="subnav" exam={exam} current="practice" />
@@ -88,7 +91,7 @@ const relatedLinks = [
           <div>
             <h3 class="text-base font-bold text-[var(--text)]">{card.label}</h3>
             <p class="text-xs text-[var(--text-3)] mt-0.5">
-              {card.total} questions · {card.pyqCount} PYQs · {card.topics} topics
+              {card.total} questions{card.pyqCount > 0 ? ` · ${card.pyqCount} PYQs` : ''} · {card.topics} topics
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -109,6 +112,14 @@ const relatedLinks = [
       ))}
     </div>
   </section>
+
+  {practiceSamples.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-1">Sample questions from across the subjects</h2>
+      <p class="text-sm text-[var(--text-2)] mb-3">Try these before opening a subject; the answer is shown under each question.</p>
+      <QuestionPreviewList questions={practiceSamples} />
+    </section>
+  )}
 
   {/* Sample PYQs */}
   {pyqSamples.length > 0 && (

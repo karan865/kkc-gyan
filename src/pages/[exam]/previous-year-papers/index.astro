@@ -65,12 +65,26 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={prose?.body ?? `Questions from ${exam.name} previous-year exams, grouped by year and subject, with answers and explanations.`}
+  introSource={prose ? 'examPageIntros' : undefined}
+  intro={prose?.body ?? (qualifyingYears.length ? `Questions from ${exam.name} previous-year exams, grouped by year and subject, with answers and explanations.` : `Where to find official ${exam.name} previous-year papers, and how this site labels previous-year questions.`)}
   lastUpdated={exam.pageDates?.['previous-year-papers'] ?? ''}
 >
   <ExamSubnav slot="subnav" exam={exam} current="previous-year-papers" />
 
+  {qualifyingYears.length === 0 && (
+    <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2">
+      <h2 class="text-lg font-bold text-[var(--text)]">No checked previous-year papers here yet</h2>
+      <p class="text-sm text-[var(--text-2)]">
+        We label a question as previous-year only after matching it, word for word, with the official paper. No {exam.name} paper has passed that check yet, so the questions on this site are practice questions.
+      </p>
+      <p class="text-sm text-[var(--text-2)]">
+        Official papers and answer keys are published by {exam.body.name}: <a href={exam.slug === 'jpsc' ? 'https://jpsc.gov.in/sam_question_paper.php' : exam.body.officialUrl} target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">{exam.slug === 'jpsc' ? 'JPSC previous question papers' : exam.body.officialUrl.replace('https://', '')}</a>.
+      </p>
+    </section>
+  )}
+
   {/* Year cards */}
+  {qualifyingYears.length > 0 && (
   <section class="mb-8">
     <h2 class="text-lg font-bold text-[var(--text)] mb-3">PYQs by Year</h2>
     <div class="grid sm:grid-cols-2 gap-4">
@@ -107,6 +121,7 @@ const relatedLinks = [
       ))}
     </div>
   </section>
+  )}
 
   {/* Sample paper (print / PDF) */}
   <section class="mb-8">
@@ -128,7 +143,7 @@ const relatedLinks = [
     <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
       <h2 class="text-base font-bold text-[var(--text)] mb-1">JPSC Mains Question Papers</h2>
       <p class="text-xs text-[var(--text-2)]">
-        JPSC Mains is descriptive (essay and long-answer format). Mains papers and model answers are coming soon.
+        JPSC Mains is descriptive (essay and long-answer format). This site covers Prelims papers only.
       </p>
     </section>
   )}

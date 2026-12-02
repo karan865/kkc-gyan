@@ -5,7 +5,7 @@ import { BRAND, titleWithBrand } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
 
 const lastUpdated = '2026-12-02';
-const description = `Read how ${BRAND.name} labels PYQs and practice, handles answer explanations, uses AI drafts, checks exam facts and records corrections.`;
+const description = `How ${BRAND.name} prepares and checks practice questions, uses AI, labels previous-year questions, handles exam facts and records corrections.`;
 ---
 
 <SiteLayout
@@ -19,50 +19,63 @@ const description = `Read how ${BRAND.name} labels PYQs and practice, handles an
       <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">Editorial Policy</h1>
       <LastUpdated date={lastUpdated} />
       <p class="text-base leading-relaxed text-[var(--text-2)]">
-        This page explains how {BRAND.name} labels questions, handles explanations, uses AI-assisted drafts and records corrections. It describes the site's intended editorial process; a pending review-log row is not evidence that a person has reviewed that material.
+        This page explains how {BRAND.name} prepares its questions and notes, how AI is used, what we check before publishing, and how mistakes are corrected. {BRAND.name} is run by {BRAND.owner.name}.
       </p>
     </header>
 
     <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Question sources</h2>
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Practice questions and previous-year labels</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Questions labelled PYQ are taken from official examination papers for the years recorded with those entries. Practice questions are written for this site and are kept separate from PYQs. A practice question is not relabelled as a previous-year question because it resembles an exam question.
+        The questions on this site are practice questions compiled for SSC CGL and JPSC preparation. We call a question "previous-year" (PYQ) only when it has been matched word for word with the paper the commission published for that year, and the source is recorded. A practice question is never relabelled as a PYQ because it looks like an exam question.
+      </p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        Official papers and answer keys are published by the commissions: <a href="https://ssc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">ssc.gov.in</a> and <a href="https://jpsc.gov.in/sam_question_paper.php" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">jpsc.gov.in (previous question papers)</a>.
       </p>
     </section>
 
     <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Answer keys and explanations</h2>
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">How AI is used</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Each question record has a stored correct-option key. Explanations vary in length and detail, and some records do not have a full worked solution. The site does not claim that every answer has been independently verified by an exam expert. Reports are checked against the question and available source before a correction is made.
+        AI tools helped draft many practice questions and explanations, the topic notes, Hindi translations, typing passages and page text. AI output is not published as-is. It goes through the checks below, and the formulas and worked examples in topic notes are checked line by line. Hindi pages are kept out of search results until a Hindi reader has reviewed them.
       </p>
     </section>
 
     <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Use of AI and human review</h2>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        AI tools have assisted with drafts of topic notes, Hindi translations, typing passages and page introductions. These drafts require a human review for factual accuracy, clarity and language quality before they are treated as approved. The review log records the content, reviewer, date and status; pending or rejected entries are not represented as reviewed. Hindi text requires a Hindi-native reviewer.
-      </p>
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Checks before publishing</h2>
+      <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-2)]">
+        <li>The same question is never shown twice.</li>
+        <li>Correct answers are spread across options A–D, so a pattern can't give the answer away.</li>
+        <li>We remove questions with filler options, broken wording, or Hindi and English mixed in one sentence.</li>
+        <li>The PYQ label is removed from any question we cannot match to an official paper.</li>
+        <li>Random samples of questions are solved by hand to check the key and the explanation.</li>
+      </ul>
     </section>
 
     <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Exam facts and sources</h2>
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Exam facts</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        Dates, eligibility rules, fees, marks and other exam facts should be checked against an official commission notice. A fact is described as verified only when its page identifies an official source and a checked-on date. If that evidence is missing, the site keeps the fact unverified and does not fill the gap with an estimate.
+        Dates, eligibility rules, fees, vacancies and cut-offs are published only after they are checked against an official commission notice, with the source and the date we checked it. Until then a fact is not presented as verified, its page is kept out of search results, and we do not fill gaps with estimates. The mock test formats describe our tests; confirm the current pattern in the official notice.
       </p>
     </section>
 
     <section class="space-y-3">
       <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Corrections</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        To report an issue, email <a class="text-[var(--brand)] underline" href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a> with the question ID or page URL and the reason for the correction. There is no fixed response-time promise. When a report is confirmed, the underlying record is corrected and the change is recorded in the review or change log. Unconfirmed reports are not silently presented as verified corrections.
+        Use the "Report an error" link under any question, or email <a class="text-[var(--brand)] underline" href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a> with the page URL and what is wrong. A confirmed mistake is fixed in the question bank and listed below. We do not promise a response time.
       </p>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Independence</h2>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        {BRAND.name} is an independent preparation resource. It is not affiliated with the Staff Selection Commission, the Jharkhand Public Service Commission or any government body. Official notices and decisions remain the responsibility of the respective commission.
-      </p>
+      <h3 class="font-semibold text-[var(--text-1)]">Correction record</h3>
+      <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-2)]">
+        <li>
+          <strong>2 December 2026</strong>, review of the whole bank:
+          <ul class="list-[circle] pl-5 mt-1 space-y-1">
+            <li>removed 652 repeated copies and 205 low-quality questions;</li>
+            <li>removed the PYQ label from all questions, because none could be matched to an official paper;</li>
+            <li>rewrote 261 awkward fill-in questions;</li>
+            <li>fixed two wrong answer keys (an odd-pair reasoning question and a trigonometry minimum-value question);</li>
+            <li>rewrote the geometry, profit-and-loss and trigonometry notes.</li>
+          </ul>
+        </li>
+      </ul>
     </section>
 
     <p class="text-sm text-[var(--text-2)]">Questions about this policy? Visit the <a href={routes.contact()} class="text-[var(--brand)] underline">contact page</a> or read <a href={routes.about()} class="text-[var(--brand)] underline">About {BRAND.name}</a>.</p>

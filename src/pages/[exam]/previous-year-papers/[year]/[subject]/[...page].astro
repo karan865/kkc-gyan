@@ -7,6 +7,7 @@ import { titleWithBrand } from '../../../../../site/lib/brand';
 import { routes } from '../../../../../site/lib/routes';
 import { getPyqYears, getQuestions, type BankQuestion } from '../../../../../site/lib/bank';
 import { decide, THRESHOLDS } from '../../../../../site/seo/indexing';
+import { pyqPageSize } from '../../../../../site/lib/questionHome';
 import ContentShell from '../../../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../../../site/content/ExamSubnav.astro';
 import QuestionPreviewList from '../../../../../site/content/QuestionPreviewList.astro';
@@ -28,7 +29,7 @@ export const getStaticPaths: GetStaticPaths = ({ paginate }) => {
         if (qs.length < THRESHOLDS.pyqYearSubjectMin) continue;
         paths.push(
           ...paginate(qs, {
-            pageSize: 50,
+            pageSize: pyqPageSize(qs.length),
             params: {
               exam: exam.slug,
               year: String(y.year),
@@ -54,14 +55,13 @@ const { page, exam, year, subjectEntry } = Astro.props;
 const decision = decide([
   [exam.status === 'live', 'exam not live'],
   [page.total >= THRESHOLDS.pyqYearSubjectMin, `< ${THRESHOLDS.pyqYearSubjectMin} PYQs`],
-  [page.currentPage === 1, 'page-n held noindex until duplicate-page review'],
 ]);
 
 const pageSuffix = page.currentPage > 1 ? ` (Page ${page.currentPage})` : '';
 const withTrailingSlash = (href: string | undefined) => href && !href.endsWith('/') ? `${href}/` : href;
 const title = titleWithBrand(`${exam.name} ${year} ${subjectEntry.urlSlug} PYQs${pageSuffix}`);
 const h1 = `${exam.name} ${year} ${subjectEntry.label} Questions${pageSuffix}`;
-const description = `Page ${page.currentPage} holds ${page.end - page.start} ${subjectEntry.label} PYQs for ${exam.name} ${year}; check the answer key and any explanation supplied with each record.`;
+const description = `Page ${page.currentPage} holds ${page.end - page.start + 1} ${subjectEntry.label} PYQs for ${exam.name} ${year}; check the answer key and any explanation supplied with each record.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },

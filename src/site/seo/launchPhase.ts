@@ -1,5 +1,5 @@
 export type PageType =
-  | 'home' | 'exams' | 'exam-hub' | 'trust' | 'editorial'
+  | 'home' | 'exams' | 'exam-hub' | 'exam-family-hub' | 'trust' | 'editorial'
   | 'exam-mock' | 'exam-sectional' | 'sample-paper' | 'common-mock-hub' | 'common-sectional' | 'ssc-mock-hub'
   | 'practice-hub' | 'subject-practice' | 'pyq-hub' | 'pyq-year' | 'pyq-year-subject' | 'pyq-year-subject-page-n'
   | 'daily-quiz' | 'daily-quiz-hub' | 'tool-hub' | 'tool-preset'
@@ -14,17 +14,17 @@ export const PHASE_TYPES: Record<1 | 2 | 3, PageType[]> = {
     'home', 'exams', 'exam-hub', 'trust', 'editorial', 'exam-mock', 'exam-sectional', 'sample-paper',
     'common-mock-hub', 'practice-hub', 'subject-practice', 'pyq-hub', 'pyq-year', 'pyq-year-subject',
     'pyq-year-subject-page-n', 'daily-quiz', 'daily-quiz-hub', 'tool-hub', 'tool-preset', 'questions-hub',
-    'questions-topic', 'jharkhand-gk-hub', 'jharkhand-gk-topic', 'fact-page', 'mobile-app',
+    'questions-topic', 'jharkhand-gk-hub', 'jharkhand-gk-topic', 'fact-page',
   ],
   2: [
-    'home', 'exams', 'exam-hub', 'trust', 'editorial', 'exam-mock', 'exam-sectional', 'sample-paper',
+    'home', 'exams', 'exam-hub', 'exam-family-hub', 'trust', 'editorial', 'exam-mock', 'exam-sectional', 'sample-paper',
     'common-mock-hub', 'practice-hub', 'subject-practice', 'pyq-hub', 'pyq-year', 'pyq-year-subject',
     'pyq-year-subject-page-n', 'daily-quiz', 'daily-quiz-hub', 'tool-hub', 'tool-preset', 'questions-hub',
     'questions-subject-hub', 'questions-topic', 'jharkhand-gk-hub', 'jharkhand-gk-topic', 'hindi', 'books',
     'fact-page', 'update-page', 'mobile-app', 'notes',
   ],
   3: [
-    'home', 'exams', 'exam-hub', 'trust', 'editorial', 'exam-mock', 'exam-sectional', 'sample-paper',
+    'home', 'exams', 'exam-hub', 'exam-family-hub', 'trust', 'editorial', 'exam-mock', 'exam-sectional', 'sample-paper',
     'common-mock-hub', 'common-sectional', 'ssc-mock-hub', 'practice-hub', 'subject-practice', 'pyq-hub',
     'pyq-year', 'pyq-year-subject', 'pyq-year-subject-page-n', 'daily-quiz', 'daily-quiz-hub', 'tool-hub',
     'tool-preset', 'questions-hub', 'questions-subject-hub', 'questions-topic', 'q-page', 'jharkhand-gk-hub',
@@ -46,7 +46,9 @@ export function pageTypeForPath(path: string): PageType | null {
   if (p === '/mock-test/cbt-exam-demo/') return 'common-sectional';
   if (/^\/mock-test\/(english|maths|reasoning|general-awareness)\/$/.test(p)) return 'common-sectional';
   if (p === '/ssc/mock-test/') return 'ssc-mock-hub';
-  if (p === '/ssc/' || p === '/jpsc/') return 'exam-hub';
+  // /ssc/ lists exam families (one live exam today) and has no indexable inbound links: held to phase 2.
+  if (p === '/ssc/') return 'exam-family-hub';
+  if (p === '/jpsc/') return 'exam-hub';
   if (p === '/ssc/exam-calendar/' || p === '/jpsc/exam-calendar/') return 'fact-page';
   if (p === '/daily-quiz/') return 'daily-quiz-hub';
   if (p.startsWith('/daily-quiz/')) return 'daily-quiz';

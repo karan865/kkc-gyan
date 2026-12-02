@@ -5,6 +5,7 @@ import type { ExamConfig } from '../../../data/exams/types';
 import { SUBJECT_SLUGS_BY_EXAM } from '../../../data/exams/subjectSlugs';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
+import { getQuestions, getTopicStats, hasVerifiedPyq } from '../../../site/lib/bank';
 import { getExamProse } from '../../../site/lib/examProse';
 import { examPageDecision } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
@@ -29,13 +30,24 @@ const prose = await getExamProse(exam.slug, 'mock-test');
 const subjectEntries = (SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? []).filter(
   (s) => s.urlSlug !== 'tier-2-maths',
 );
+const sectionMinutes = exam.slug === 'ssc-cgl' ? 15 : 30;
+const topicStats = getTopicStats(exam.slug);
+const sectionInfo = Object.fromEntries(subjectEntries.map((entry) => [entry.urlSlug, {
+  bank: getQuestions({ exam: exam.slug, subject: entry.subjectId }).length,
+  topics: topicStats.filter((t) => t.subject === entry.subjectId).length,
+}]));
 const mockPapers = exam.pattern.stages.flatMap((s) =>
   s.papers.filter((p) => Boolean(p.mockBlueprint)),
 );
 
+// Papers with a known question count and marks, for the scoring table.
+const scoredPapers = mockPapers.flatMap((paper) =>
+  paper.questions && paper.marks ? [{ ...paper, questions: paper.questions, marks: paper.marks }] : [],
+);
+
 const title = titleWithBrand(`${exam.name} Mock Test ${exam.cycleYear} Free Online (CBT)`);
 const h1 = `${exam.name} Mock Test ${exam.cycleYear} — Free Full-Length & Sectional Mocks`;
-const description = `Attempt free ${exam.name} ${exam.cycleYear} mock tests in a real CBT interface with instant score analysis, negative marking, and detailed solutions.`;
+const description = `Free ${exam.name} ${exam.cycleYear} mock tests: ${mockPapers.length} full-length ${mockPapers.length === 1 ? 'paper' : 'papers'} and ${subjectEntries.length} sectional tests in a CBT-style interface, with score breakdown and answer review.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -46,7 +58,7 @@ const breadcrumbs = [
 
 const relatedLinks = [
   { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
-  { title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') },
+  ...(hasVerifiedPyq(exam.slug) ? [{ title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') }] : []),
 ];
 ---
 
@@ -58,7 +70,8 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={prose?.body ?? `Free ${exam.name} ${exam.cycleYear} mock tests with real CBT interface, instant results, and offline PWA support — no registration required.`}
+  introSource={prose ? 'examPageIntros' : undefined}
+  intro={prose?.body ?? `Free ${exam.name} ${exam.cycleYear} mock tests in a CBT-style interface: ${mockPapers.length} full-length ${mockPapers.length === 1 ? 'paper' : 'papers'} and ${subjectEntries.length} sectional tests of 25 questions each. No registration is needed, and results stay on this device.`}
   lastUpdated={exam.pageDates?.['mock-test'] ?? ''}
 >
   <ExamSubnav slot="subnav" exam={exam} current="mock-test" />
@@ -97,8 +110,11 @@ const relatedLinks = [
             href={`/${exam.slug}/mock-test/${entry.urlSlug}/`}
             class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between text-sm transition"
           >
-            <span class="font-semibold text-[var(--text)]">{entry.label}</span>
-            <span class="text-xs font-semibold text-[var(--brand)]">Open →</span>
+            <span>
+              <span class="block font-semibold text-[var(--text)]">{entry.label}</span>
+              <span class="block text-xs text-[var(--text-3)] mt-0.5">25 questions in {sectionMinutes} min · drawn from {sectionInfo[entry.urlSlug].bank} questions across {sectionInfo[entry.urlSlug].topics} topics</span>
+            </span>
+            <span class="text-xs font-semibold text-[var(--brand)] shrink-0">Open →</span>
           </a>
         ))}
       </div>
@@ -121,16 +137,49 @@ const relatedLinks = [
     </a>
   </section>
 
-  <section class="my-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3">
-    <h2 class="text-lg font-bold text-[var(--text)]">How Our {exam.name} Mock Tests Work</h2>
-    <ol class="list-decimal list-inside space-y-1.5 text-sm text-[var(--text-2)]">
-      <li><strong>Select a full-length or sectional test:</strong> Every mock mirrors the official {exam.name} question count, sectional timing, and negative marking scheme.</li>
-      <li><strong>Practise in a real CBT interface:</strong> Use Save &amp; Next, Mark for Review, Clear Response, and keyboard shortcuts (1–4, C, M, Arrow keys) just like exam day.</li>
-      <li><strong>Auto-save &amp; offline support:</strong> Your progress is saved locally in your browser so you never lose answers on an accidental reload, and the app works offline as a PWA.</li>
-      <li><strong>Scorecard and answer review:</strong> Submit to see your score and subject-wise breakdown, then review answers with explanations where available.</li>
-      <li><strong>No registration or paywall:</strong> Start any full-length or sectional {exam.name} mock test immediately, and review your past attempts anytime from this device, even when offline.</li>
-    </ol>
-  </section>
+  {scoredPapers.length > 0 && (
+    <section class="my-8 space-y-3">
+      <h2 class="text-lg font-bold text-[var(--text)]">How each {exam.name} mock is scored</h2>
+      <div class="overflow-x-auto rounded-[var(--r-lg)] border border-[var(--border)]">
+        <table class="w-full text-sm">
+          <thead class="bg-[var(--surface-2)] text-left text-xs text-[var(--text-3)]">
+            <tr><th class="p-3">Paper</th><th class="p-3 text-right">Questions</th><th class="p-3 text-right">Per correct</th><th class="p-3 text-right">Per wrong</th><th class="p-3 text-right">Time</th></tr>
+          </thead>
+          <tbody>
+            {scoredPapers.map((paper) => (
+              <tr class="border-t border-[var(--border)]">
+                <td class="p-3 font-semibold">{paper.name}</td>
+                <td class="p-3 text-right">{paper.questions}</td>
+                <td class="p-3 text-right">+{(paper.marks / paper.questions).toLocaleString('en-IN')}</td>
+                <td class="p-3 text-right">{paper.negativeMarks && paper.negativeMarks > 0 ? `−${paper.negativeMarks}` : '0'}</td>
+                <td class="p-3 text-right">{paper.durationMinutes} min</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {scoredPapers.map((paper) => {
+        const perQ = paper.marks / paper.questions;
+        const neg = paper.negativeMarks ?? 0;
+        const right = Math.round(paper.questions * 0.6);
+        const wrong = Math.round(paper.questions * 0.2);
+        return (
+          <p class="text-sm text-[var(--text-2)]">
+            Example for {paper.name}: {right} right, {wrong} wrong and {paper.questions - right - wrong} left blank gives{' '}
+            {right} × {perQ.toLocaleString('en-IN')}{neg > 0 ? ` − ${wrong} × ${neg}` : ''} ={' '}
+            <strong>{(right * perQ - wrong * neg).toLocaleString('en-IN')} out of {paper.marks}</strong>.
+            {neg > 0 ? ' A guess only helps if you can rule out at least one option.' : ' With no negative marking, leave nothing blank.'}
+          </p>
+        );
+      })}
+      <p class="text-sm text-[var(--text-2)]">
+        Use a sectional test to work on one subject against the clock. Use the full-length mock to practise moving between subjects and pacing yourself across the whole paper.
+      </p>
+      <p class="text-xs text-[var(--text-3)]">
+        This is the format our mock uses. Check the official {exam.body.name} notice for the current pattern before your exam. Your answers and scores stay in this browser; there is no sign-up.
+      </p>
+    </section>
+  )}
 
   {exam.faqs && exam.faqs.length > 0 && <FaqList items={exam.faqs.slice(0, 4)} />}
   <RelatedLinks items={relatedLinks} />

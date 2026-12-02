@@ -62,6 +62,7 @@ const indexableTopics = new Set(allTopics.filter((item) => {
 }).map((item) => item.slug));
 const examSlugs = topic?.sources.some((source) => source.startsWith('prelims-')) ? ['jpsc'] : ['ssc-cgl'];
 const allExamSlugs = topic?.sources.some((source) => source.startsWith('prelims-')) && topic.sources.some((source) => !source.startsWith('prelims-')) ? ['ssc-cgl', 'jpsc'] : examSlugs;
+const examLabel = allExamSlugs.map((exam) => (exam === 'jpsc' ? 'JPSC' : 'SSC CGL')).join(' & ');
 const examPracticeLinks = allExamSlugs.map((exam) => {
   let subjectSlug: string = topic?.subject ?? 'general-awareness';
   if (exam === 'ssc-cgl') subjectSlug = ({ maths: 'maths', reasoning: 'reasoning', english: 'english', 'general-awareness': 'general-awareness', 'indian-history': 'general-awareness', 'indian-geography': 'general-awareness', 'indian-economy': 'general-awareness', 'general-science': 'general-awareness' } as const)[topic?.subject ?? 'general-awareness'];
@@ -82,10 +83,10 @@ const noteSubconcepts = String(note?.body ?? '')
   .slice(0, 2);
 const topicYears = [...new Set(questions.filter(isPyq).map((q) => q.year).filter((year): year is number => Boolean(year)))].sort((a, b) => a - b);
 const liveTopicNames = liveHubTopics.map((item) => item.name);
-const topicIntro = `${topicLabel} has ${questions.length} records in the current bank, including ${pyqCount} questions labelled as previous-year questions. ${topicYears.length ? `${topicLabel} PYQs currently carry these years: ${topicYears.join(', ')}.` : `${topicLabel} has no year-tagged PYQs in this bank.`} The note covers ${noteSubconcepts.length ? noteSubconcepts.join(' and ') : topicLabel}, followed by a sample from the available question records.`;
+const topicIntro = `${topicLabel} has ${questions.length} practice questions in the current bank${pyqCount > 0 ? `, including ${pyqCount} previous-year questions from ${topicYears.join(', ')}` : ''}. The note covers ${noteSubconcepts.length ? noteSubconcepts.join(' and ') : topicLabel}, followed by a sample from the available question records.`;
 const description = kind === 'hub'
   ? `${hub.name} includes ${liveHubTopics.length} published topics: ${liveTopicNames.slice(0, 5).join(', ') || 'none meet current checks yet'}.`
-  : `${questions.length} ${topicLabel} questions include ${pyqCount} PYQs and ${explainedCount} explanations. Years represented: ${topicYears.join(', ') || 'not labelled'}. Review ${noteSubconcepts.join(', ') || topicLabel} examples.`;
+  : `${questions.length} ${topicLabel} practice questions with answers, ${explainedCount} with worked explanations. Review ${noteSubconcepts.join(', ') || topicLabel} examples.`;
 const hubIntro = `${hub.name} includes ${liveHubTopics.length} topic pages that currently meet the question-count, explanation and note checks. The available topics include ${liveTopicNames.join(', ')}. Use this subject page to choose a focused set; the shared bank counts describe this site’s records and are not official exam weightage.`;
 const intro = kind === 'hub' ? hubIntro : topicIntro;
 ---
@@ -93,7 +94,7 @@ const intro = kind === 'hub' ? hubIntro : topicIntro;
   <main id="main-content" class="container max-w-5xl py-10 space-y-8">
     <header class="space-y-3">
       <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">{kind === 'hub' ? 'Question subject' : `${hubTopics.length ? topic?.subject.replaceAll('-', ' ') : ''} practice`}</p>
-      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text)]">{kind === 'hub' ? `${hub.name} Questions for SSC and JPSC` : `${topicLabel} Questions with Answers & Explanations (SSC, JPSC & Other Exams)`}</h1>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text)]">{kind === 'hub' ? `${hub.name} Questions for SSC and JPSC` : `${topicLabel} Questions with Answers & Explanations (${examLabel})`}</h1>
       <p class="max-w-3xl leading-relaxed text-[var(--text-2)]">{intro}</p>
     </header>
 
@@ -108,7 +109,7 @@ const intro = kind === 'hub' ? hubIntro : topicIntro;
               const scope = [...new Set(qs.map((q) => q.examId))].join(' ') || 'common';
               return <a data-exam-scope={scope} href={routes.questionTopic(item.slug)} class="flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)]"><span class="font-semibold text-[var(--text)]">{item.name}</span><span class="text-xs text-[var(--text-3)]">{qs.length} questions</span></a>;
             })}
-            {comingSoonTopics.length > 0 && <details class="sm:col-span-2 rounded-xl border border-dashed border-[var(--border)] px-4 py-3 text-sm text-[var(--text-2)]"><summary class="cursor-pointer font-semibold">{comingSoonTopics.length} more topics coming soon</summary><p class="mt-2 text-xs text-[var(--text-3)]">{comingSoonTopics.map((item) => item.name).join(', ')}</p></details>}
+            {comingSoonTopics.length > 0 && <details class="sm:col-span-2 rounded-xl border border-dashed border-[var(--border)] px-4 py-3 text-sm text-[var(--text-2)]"><summary class="cursor-pointer font-semibold">{comingSoonTopics.length} more topics in the practice app</summary><p class="mt-2 text-xs text-[var(--text-3)]">{comingSoonTopics.map((item) => item.name).join(', ')}</p></details>}
           </div>
         </section>
         <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 space-y-2">
@@ -119,12 +120,12 @@ const intro = kind === 'hub' ? hubIntro : topicIntro;
         <section class="space-y-3">
           <h2 class="font-display text-xl font-bold text-[var(--text)]">Build a focused {hub.name.toLowerCase()} practice session</h2>
           <p class="text-sm leading-relaxed text-[var(--text-2)]">Build a focused {hub.name.toLowerCase()} session around {liveTopicNames.slice(0, 2).join(' and ') || 'the available topics'}. Before opening a longer set, note which method you expect to use, then compare it with the answer after attempting each question. This makes the topic choice and the review step part of one session.</p>
-          <p class="text-sm leading-relaxed text-[var(--text-2)]">This hub currently has {liveHubTopics.length} published {hub.name.toLowerCase()} topics. {comingSoonTopics.length ? `${comingSoonTopics.length} other topics are shown as coming soon because they do not yet meet the page checks.` : `Every topic in this subject currently has a published page.`} The counts describe this site's shared question bank, not official exam weightage.</p>
+          <p class="text-sm leading-relaxed text-[var(--text-2)]">This hub currently has {liveHubTopics.length} published {hub.name.toLowerCase()} topics. {comingSoonTopics.length ? `${comingSoonTopics.length} other topics can be practised in the app; they get their own page once they meet the page checks.` : `Every topic in this subject currently has a published page.`} The counts describe this site's shared question bank, not official exam weightage.</p>
         </section>
       </>
     ) : (
       <>
-        <StatPills items={[{ label: 'questions', value: questions.length }, { label: 'PYQs', value: pyqCount }, { label: 'exams represented', value: allExamSlugs.length }, { label: 'explained', value: explainedCount }, ...Object.entries(topicStats).map(([label, value]) => ({ label: `${label.toLowerCase()} difficulty`, value }))]} />
+        <StatPills items={[{ label: 'questions', value: questions.length }, ...(pyqCount > 0 ? [{ label: 'PYQs', value: pyqCount }] : []), { label: allExamSlugs.length === 1 ? 'exam' : 'exams', value: examLabel }, { label: 'explained', value: explainedCount }, ...Object.entries(topicStats).map(([label, value]) => ({ label: `${label.toLowerCase()} difficulty`, value }))]} />
         <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
           <h2 class="font-display text-xl font-bold text-[var(--text)]">{topicLabel}: concept note</h2>
           <ReviewedBy contentKey={`topicNotes:${slug}`} />
@@ -136,7 +137,7 @@ const intro = kind === 'hub' ? hubIntro : topicIntro;
           <div class="flex flex-wrap gap-3"><a class="rounded-xl bg-[var(--brand)] px-4 py-2.5 text-sm font-bold text-white" href={routes.app.practice({ topicId: topicIds[0], count: 10 })}>Practise 10 more</a><a class="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2.5 text-sm font-bold text-[var(--text)]" href={routes.app.practice({ topicId: topicIds[0], count: 25 })}>Practise 25</a></div>
         </section>
         <section class="space-y-3"><h2 class="font-display text-xl font-bold text-[var(--text)]">Asked in</h2><div class="flex flex-wrap gap-2">{examPracticeLinks.map(({ exam, href }) => <a class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold text-[var(--brand)]" href={href}>{exam === 'ssc-cgl' ? 'SSC CGL practice' : 'JPSC practice'}</a>)}</div></section>
-        <section class="space-y-3"><h2 class="font-display text-xl font-bold text-[var(--text)]">Related {hub.name} topics</h2><div class="flex flex-wrap gap-2">{related.map((item) => indexableTopics.has(item.slug) ? <a href={routes.questionTopic(item.slug)} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">{item.name}</a> : <span class="rounded-full border border-dashed border-[var(--border)] bg-[var(--surface-2)] px-3 py-1.5 text-sm text-[var(--text-3)]">{item.name} · Coming soon</span>)}</div></section>
+        {related.some((item) => indexableTopics.has(item.slug)) && <section class="space-y-3"><h2 class="font-display text-xl font-bold text-[var(--text)]">Related {hub.name} topics</h2><div class="flex flex-wrap gap-2">{related.filter((item) => indexableTopics.has(item.slug)).map((item) => <a href={routes.questionTopic(item.slug)} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">{item.name}</a>)}</div></section>}
         <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-4 text-sm text-[var(--text-2)]"><p>This page currently includes {questions.length} matching questions, of which {explainedCount} have explanations meeting the site’s minimum length. Difficulty: Easy {topicStats.Easy ?? 0}, Medium {topicStats.Medium ?? 0}, Hard {topicStats.Hard ?? 0}.</p></section>
       </>
     )}

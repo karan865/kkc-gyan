@@ -1,6 +1,7 @@
 import type { ExamConfig, ExamPageKey } from '../../data/exams/types';
 import { examPageDecision } from '../seo/indexing';
 import { routes } from './routes';
+import { hasVerifiedPyq } from './bank';
 
 export interface ExamSubnavItem {
   key: ExamPageKey;
@@ -55,7 +56,7 @@ export function examPagesFor(exam: ExamConfig): ExamSubnavItem[] {
       href: routes.examPage(exam.slug, 'practice'),
     });
   }
-  if (examPageDecision(exam, 'previous-year-papers').index) {
+  if (examPageDecision(exam, 'previous-year-papers').index && hasVerifiedPyq(exam.slug)) {
     items.push({
       key: 'previous-year-papers',
       label: 'PYQs',

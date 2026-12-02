@@ -63,6 +63,7 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
+  introSource={prose ? 'examPageIntros' : undefined}
   intro={prose?.body ?? `Complete ${exam.name} ${exam.cycleYear} exam pattern, marking scheme, sectional timing, and selection stages.`}
   lastUpdated={exam.pageDates?.['exam-pattern'] ?? ''}
   sourceLabel={exam.pattern.source?.label ?? exam.body.name}

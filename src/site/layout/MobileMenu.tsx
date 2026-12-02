@@ -100,7 +100,7 @@ export function MobileMenu({
             </button>
 
             <button
-              onClick={() => handleNav(`/exam/${activeExam.slug}/#syllabus`)}
+              onClick={() => handleNav(`/${activeExam.slug}/practice/`)}
               className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm font-semibold text-[var(--text)] hover:bg-[var(--surface-2)]"
             >
               <span className="flex items-center gap-2.5">

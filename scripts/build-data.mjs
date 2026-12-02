@@ -38,6 +38,75 @@ function stripSourceTag(str) {
   return out || String(str || '');
 }
 
+// --- Displayed option order -------------------------------------------------------------------------------
+const OPTION_KEYS = ['A', 'B', 'C', 'D'];
+// Explanation or option text that names an option letter ("Error is in (B)", "Both A and B", "option c").
+const LETTER_REF_RE = /\b(?:option|answer|choice|statement)s?\s*\(?\s*[a-d]\s*\)?(?![a-z])|\(\s*[a-d]\s*\)|\b[a-d]\s*(?:and|&|,)\s*[a-d]\b|\bboth\s*\(?[a-d]\)?\s*and\b|\bonly\s*\(?[a-d]\)?(?:\s|$)/i;
+// Options that conventionally keep their slot ("None of the above", "No improvement", "Cannot be determined").
+const POSITIONAL_OPTION_RE = /^(?:all|none|both|neither)\b.*\b(?:above|these|of them)\b|^no (?:improvement|error|substitution|correction)\b|^can(?:not|'?t) be determined|^data (?:inadequate|insufficient)|^(?:none|all)$/i;
+
+function seededRandom(seedText) {
+  let a = parseInt(sha1Hex(seedText).slice(0, 8), 16) >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function applyOptionOrder(record, order) {
+  // order[i] = the old key that moves into slot OPTION_KEYS[i]
+  const en = Object.fromEntries(OPTION_KEYS.map((k) => [k, record['option' + k]]));
+  const hi = Object.fromEntries(OPTION_KEYS.map((k) => [k, record['option' + k + '_hi']]));
+  OPTION_KEYS.forEach((slot, i) => {
+    record['option' + slot] = en[order[i]];
+    if (hi[order[i]] === undefined) delete record['option' + slot + '_hi'];
+    else record['option' + slot + '_hi'] = hi[order[i]];
+  });
+  record.correctAnswer = OPTION_KEYS[order.indexOf(record.correctAnswer)];
+}
+
+/** Returns 'aligned' | 'shuffled' | 'kept'. Mutates record options + correctAnswer (Hindi options move with them). */
+function reorderOptions(record) {
+  const texts = OPTION_KEYS.map((k) => String(record['option' + k] || '').trim());
+  if (texts.some((t) => LETTER_REF_RE.test(t))) return 'kept';
+  const positional = texts.map((t) => POSITIONAL_OPTION_RE.test(t));
+  const stem = String(record.questionText || '');
+
+  // Error-spotting stems label their parts "(A) / (B) / …": list options in the stem's order so letters match.
+  if (/\(A\)/.test(stem) && /\(B\)/.test(stem)) {
+    const movable = OPTION_KEYS.filter((_, i) => !positional[i]);
+    const at = Object.fromEntries(movable.map((k) => [k, stem.indexOf(texts[OPTION_KEYS.indexOf(k)])]));
+    if (movable.length >= 3 && movable.every((k) => at[k] >= 0)) {
+      const sorted = [...movable].sort((x, y) => at[x] - at[y]);
+      const order = OPTION_KEYS.map((k, i) => (positional[i] ? k : null));
+      let next = 0;
+      for (let i = 0; i < 4; i++) if (order[i] === null) order[i] = sorted[next++];
+      if (order.some((k, i) => k !== OPTION_KEYS[i])) applyOptionOrder(record, order);
+      return 'aligned';
+    }
+  }
+
+  // An explanation that names letters would become wrong after a shuffle.
+  if (LETTER_REF_RE.test(String(record.explanation || '')) || LETTER_REF_RE.test(String(record.explanation_hi || ''))) return 'kept';
+
+  const free = OPTION_KEYS.filter((_, i) => !positional[i]);
+  if (free.length < 2) return 'kept';
+  const rand = seededRandom(`options|${record.cloneOf ?? record._id}`);
+  const shuffled = [...free];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  const order = OPTION_KEYS.map((k, i) => (positional[i] ? k : null));
+  let next = 0;
+  for (let i = 0; i < 4; i++) if (order[i] === null) order[i] = shuffled[next++];
+  applyOptionOrder(record, order);
+  return 'shuffled';
+}
+
 function normaliseDifficulty(val) {
   const s = String(val || 'Medium').trim().toLowerCase();
   if (s === 'easy') return 'Easy';
@@ -978,6 +1047,155 @@ function main() {
     }
   }
 
+  // Some source files repeat the same item behind different internal tags ("[Id-23] …", "[Id-28] …").
+  // The tag is part of the ID hash, so the copies survive the dedup above. Keep one canonical record per
+  // identical displayed question (its ID is unchanged) and drop the other copies from the published data,
+  // so no page, practice set or mock shows the same question twice. (Removed 2026-12-02, before launch:
+  // no saved attempts referenced the dropped IDs.)
+  const displayKey = (r) => [r.subjectId, normaliseText(r.questionText), normaliseText(r.optionA), normaliseText(r.optionB),
+    normaliseText(r.optionC), normaliseText(r.optionD), r.correctAnswer].join('|');
+  const displayGroups = new Map();
+  for (const { record } of dedupMap.values()) {
+    const key = displayKey(record);
+    if (!displayGroups.has(key)) displayGroups.set(key, []);
+    displayGroups.get(key).push(record);
+  }
+  let displayCloneCount = 0;
+  const repeatedCopies = new Set();
+  for (const group of displayGroups.values()) {
+    if (group.length < 2) continue;
+    group.sort((a, b) => a._id.localeCompare(b._id));
+    // Prefer the copy whose source text had no tag (its ID is the hash of the displayed stem).
+    const untaggedId = (r) => 'q_' + sha1Hex(`${r.subjectId}|${normaliseText(r.questionText)}`).slice(0, 12);
+    const canonical = group.find((r) => r._id === untaggedId(r)) ?? group[0];
+    for (const r of group) {
+      if (r === canonical) continue;
+      repeatedCopies.add(r);
+      displayCloneCount++;
+    }
+  }
+  for (const [key, entry] of [...dedupMap]) {
+    if (!repeatedCopies.has(entry.record)) continue;
+    dedupMap.delete(key);
+    sourceStats[entry.source].valid--;
+    sourceStats[entry.source].duplicates++;
+  }
+
+  // A "PYQ" label is a factual claim and needs evidence: the question, as worded, must appear in an official paper.
+  // Web check on 2026-12-02 (sample per exam/subject/year): none of the SSC "PYQ 2023/2024" items was found in an
+  // SSC CGL paper (one matched an SSC CHSL 2023 paper); the JPSC "OFFICIAL_PYQ" items are reworded, and the one
+  // topic found in a JPSC paper (Mahuadanr, 2016) sits in a different paper with different wording. So no set is
+  // verified. List a set here only with the official source (paper PDF or answer key) after checking each question.
+  const VERIFIED_PYQ_SETS = {
+    // 'jpsc|2021': 'https://jpsc.gov.in/sam_question_paper.php — Civil Services PT 2021, GS I + II, checked by <name> on <date>',
+  };
+  const unverifiedPyq = [];
+  for (const { record } of dedupMap.values()) {
+    if (record.questionType !== 'PYQ') continue;
+    if (VERIFIED_PYQ_SETS[`${record.examId}|${record.year}`]) continue;
+    unverifiedPyq.push(record._id);
+    record.questionType = 'PRACTICE';
+    delete record.year;
+  }
+
+  // Within a verified set, items whose three wrong options are the same filler set as at least two other questions in
+  // the same topic (e.g. "Opposite meaning / Minor inconvenience / Sudden anger") are templated, not exam papers.
+  const wrongOptionsKey = (r) => r.topicId + '|' + ['A', 'B', 'C', 'D'].filter((k) => k !== r.correctAnswer)
+    .map((k) => normaliseText(r['option' + k])).sort().join('|');
+  const wrongOptionUse = new Map();
+  for (const { record } of dedupMap.values()) {
+    if (record.cloneOf) continue;
+    const key = wrongOptionsKey(record);
+    wrongOptionUse.set(key, (wrongOptionUse.get(key) || 0) + 1);
+  }
+  const demotedPyq = [];
+  for (const { record } of dedupMap.values()) {
+    if (record.questionType !== 'PYQ' || (wrongOptionUse.get(wrongOptionsKey(record)) || 0) < 3) continue;
+    demotedPyq.push(`${record._id} ${record.subjectId}/${record.topicId} (${record.year ?? 'no year'}): ${record.questionText.slice(0, 90).replace(/\s+/g, ' ')}`);
+    record.questionType = 'PRACTICE';
+    delete record.year;
+  }
+
+  // --- Quality pass (review of 2026-12-02) ---------------------------------------------------------------------
+  // Drop items that cannot be repaired: filler wrong options ("Opposite meaning / Sudden anger", "Part A / Part D"),
+  // stems that leak their options or rule ("(Options: 121, 169...)", "where the relation is product…"), and
+  // generated Jharkhand items that mix Hindi words into an English sentence or option. Repair generated
+  // fill-in templates ("Which of the following correctly completes the statement: X?") into "X ____.", and fix
+  // ordinals such as "21th". IDs are not touched.
+  const FILLER_OPTION_TEXTS = new Set(['opposite meaning', 'minor inconvenience', 'sudden anger', 'part a', 'part d']);
+  const BROKEN_STEM_RE = /\(Options:|where the relation is/i;
+  const DEVANAGARI_RE = /[ऀ-ॿ]/;
+  const LATIN_WORD_RE = /[A-Za-z]{3,}/g;
+  const QUOTED_RE = /[“"‘'][^”"’']*[”"’']/g;
+  const FILL_IN_TEMPLATES = [
+    /^Which of the following correctly completes the statement:\s*([\s\S]+?)\s*\??\s*$/,
+    /^Which option correctly identifies the answer to the following Jharkhand tribal-society fact:\s*([\s\S]+?)\s*\??\s*$/,
+    /^Consider the following statement:\s*[“"]([\s\S]+?)[”"]\.\s*Which option gives the correct conclusion\?\s*$/,
+  ];
+  const fixOrdinals = (text) => String(text).replace(/\b(\d+)(st|nd|rd|th)\b/g, (m, n) => {
+    const v = Number(n);
+    const suffix = v % 100 >= 11 && v % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[v % 10] ?? 'th');
+    return n + suffix;
+  });
+  const lowQualityRemoved = [];
+  const qualityStats = { templatesRewritten: 0, ordinalsFixed: 0 };
+  for (const [key, entry] of [...dedupMap]) {
+    const r = entry.record;
+    const wrong = OPTION_KEYS.filter((k) => k !== r.correctAnswer).map((k) => String(r['option' + k]).trim().toLowerCase());
+    const latinWords = (String(r.questionText).match(LATIN_WORD_RE) || []).length;
+    let reason = null;
+    if (wrong.filter((o) => FILLER_OPTION_TEXTS.has(o)).length >= 2) reason = 'filler wrong options';
+    else if (BROKEN_STEM_RE.test(r.questionText)) reason = 'stem leaks its options or rule';
+    else if (latinWords >= 3 && DEVANAGARI_RE.test(String(r.questionText).replace(QUOTED_RE, ' '))) reason = 'Hindi words inside an English stem';
+    else if (OPTION_KEYS.some((k) => DEVANAGARI_RE.test(String(r['option' + k])) && /[A-Za-z]{3,}/.test(String(r['option' + k])))) reason = 'option mixes Hindi and English';
+    if (reason) {
+      lowQualityRemoved.push(`${r._id} ${r.subjectId}/${r.topicId}: ${reason} — ${String(r.questionText).slice(0, 90).replace(/\s+/g, ' ')}`);
+      dedupMap.delete(key);
+      sourceStats[entry.source].valid--;
+      sourceStats[entry.source].invalid++;
+      continue;
+    }
+    for (const re of FILL_IN_TEMPLATES) {
+      const m = String(r.questionText).match(re);
+      if (!m) continue;
+      r.questionText = `${m[1].trim().replace(/[?.:\s]+$/, '')} ____.`;
+      qualityStats.templatesRewritten++;
+      break;
+    }
+    for (const field of ['questionText', 'optionA', 'optionB', 'optionC', 'optionD', 'explanation']) {
+      if (typeof r[field] !== 'string') continue;
+      const fixed = fixOrdinals(r[field]);
+      if (fixed !== r[field]) { r[field] = fixed; qualityStats.ordinalsFixed++; }
+    }
+  }
+
+  // Checked corrections (data-src/corrections.json): wrong keys or explanations found in review.
+  const corrections = JSON.parse(readText('corrections.json'));
+  const recordsById = new Map([...dedupMap.values()].map(({ record }) => [record._id, record]));
+  let correctionsApplied = 0;
+  for (const [id, fix] of Object.entries(corrections)) {
+    if (id.startsWith('_')) continue;
+    const r = recordsById.get(id);
+    if (!r) throw new Error(`corrections.json: question ${id} not found`);
+    if (fix.questionText) r.questionText = fix.questionText;
+    if (fix.explanation) r.explanation = fix.explanation;
+    if (fix.correctOptionText) {
+      const key = OPTION_KEYS.find((k) => String(r['option' + k]).trim() === fix.correctOptionText);
+      if (!key) throw new Error(`corrections.json: ${id} has no option "${fix.correctOptionText}"`);
+      r.correctAnswer = key;
+    }
+    correctionsApplied++;
+  }
+
+  // Source files store most correct answers as option A (about two thirds of the bank), so "always pick A" would
+  // score well. Fix the displayed order once, deterministically (seeded by the question ID, so every build gives the
+  // same order), for every consumer: static pages, practice, mocks and review.
+  const optionOrderStats = { aligned: 0, shuffled: 0, kept: 0 };
+  for (const { record } of dedupMap.values()) {
+    const result = reorderOptions(record);
+    optionOrderStats[result]++;
+  }
+
   // Group by subject
   const questionsBySubject = new Map();
   for (const { record } of dedupMap.values()) {
@@ -990,6 +1208,7 @@ function main() {
   // Update hierarchy counts
   const topicCounts = new Map();
   for (const q of [...dedupMap.values()].map((x) => x.record)) {
+    if (q.cloneOf) continue;
     const sub = hierarchy.subjectBySlug.get(q.subjectId);
     sub.totalQuestions++;
     if (!topicCounts.has(q.topicId)) {
@@ -1054,6 +1273,7 @@ function main() {
 
   const perSubject = {};
   let totalQuestions = 0;
+  let uniqueQuestions = 0;
   for (const sub of hierarchy.subjects) {
     const list = (questionsBySubject.get(sub.slug) || []).sort((a, b) => a._id.localeCompare(b._id));
     if (list.length === 0) continue;
@@ -1066,6 +1286,7 @@ function main() {
       hash: sha1Hex(jsonStr).slice(0, 10),
     };
     totalQuestions += list.length;
+    uniqueQuestions += list.filter((q) => !q.cloneOf).length;
   }
 
   const hierarchyPayload = {
@@ -1084,6 +1305,7 @@ function main() {
     version: contentHash,
     builtAt: new Date().toISOString(),
     totalQuestions,
+    uniqueQuestions,
     perSubject,
   };
   fs.writeFileSync(path.join(OUT_DIR, 'manifest.json'), JSON.stringify(manifest), 'utf8');
@@ -1153,6 +1375,12 @@ function main() {
     `- **Difficulty distribution:** Easy ${diffCounts.Easy} · Medium ${diffCounts.Medium} · Hard ${diffCounts.Hard}`,
     `- **Unanswered legacy export check:** ${missingFromS1Note}`,
     `- **Re-tag clones:** ${retagClonesCount}`,
+    `- **Repeated copies removed (same displayed question and options, behind different source tags):** ${displayCloneCount}`,
+    `- **Unique questions shown on the site (clones excluded):** ${uniqueQuestions}`,
+    `- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** ${unverifiedPyq.length}`,
+    `- **PYQ labels removed (templated filler options, see list below):** ${demotedPyq.length}`,
+    `- **Low-quality items removed (see list below):** ${lowQualityRemoved.length}; generated fill-in stems rewritten: ${qualityStats.templatesRewritten}; ordinal fixes: ${qualityStats.ordinalsFixed}; checked corrections applied (data-src/corrections.json): ${correctionsApplied}`,
+    `- **Displayed option order:** ${optionOrderStats.shuffled} shuffled (seeded by ID), ${optionOrderStats.aligned} aligned to the stem's (A)/(B) labels, ${optionOrderStats.kept} kept as stored (explanation or options name a letter)`,
     '',
     '## Per-Source Summary',
     '',
@@ -1190,6 +1418,16 @@ function main() {
       const ok = avail >= m.quota ? '✅ OK' : `⚠️ Shortfall (${avail}/${m.quota})`;
       return `| ${m.paper} | ${avail} | ${m.quota} | ${ok} |`;
     }),
+    '',
+    `## PYQ labels removed (${demotedPyq.length})`,
+    '',
+    'These items carried a PYQ label but share their three wrong options with at least two other questions in the same topic, so they are templated practice items. They are now PRACTICE with no year. Restore a label only with the official paper as evidence.',
+    '',
+    ...(demotedPyq.length ? demotedPyq.map((d) => `- ${d}`) : ['- None']),
+    '',
+    `## Low-quality items removed (${lowQualityRemoved.length})`,
+    '',
+    ...(lowQualityRemoved.length ? lowQualityRemoved.map((d) => `- ${d}`) : ['- None']),
     '',
     `## Excluded Invalid Records (${invalidDetails.length})`,
     '',

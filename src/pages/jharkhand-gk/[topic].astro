@@ -30,7 +30,7 @@ const decision = decide([
   [explainedCount >= THRESHOLDS.topicMinExplained, `< ${THRESHOLDS.topicMinExplained} explained (${explainedCount})`],
 ]);
 
-const samples = qs.slice(0, 15);
+const samples = qs.slice(0, 20);
 const title = titleWithBrand(`${topic.title.split(/[,&]/)[0].trim()} GK Questions`);
 const h1 = `${topic.title} — Jharkhand GK Questions with Answers`;
 const hindiCount = qs.filter((question) => Boolean(question.questionText_hi?.trim())).length;

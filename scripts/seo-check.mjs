@@ -68,7 +68,10 @@ for (const { full, urlPath } of pages) {
 
   if (!/<html[^>]*\blang=["'][^"']+["']/i.test(html)) errs.push('missing <html lang>');
 
-  const title = (html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim();
+  // Decode entities so "&amp;" counts as one character, as in search results.
+  const title = (html.match(/<title>([\s\S]*?)<\/title>/i)?.[1] ?? '')
+    .replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .trim();
   if (!title) errs.push('missing <title>');
   else {
     if (/(?:…|&hellip;|&#8230;|&#x2026;)\s*$/i.test(title)) errs.push('title ends with ellipsis');

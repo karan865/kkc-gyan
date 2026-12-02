@@ -194,7 +194,7 @@ function AllExamsInner() {
 
               {/* Action Buttons */}
               <div className="mt-6 pt-5 border-t border-[var(--border)] flex items-center justify-between gap-3">
-                <a href={`/exam/${exam.slug}/`}>
+                <a href={`/${exam.slug}/`}>
                   <Button variant="outline-brand" size="sm" className="gap-1.5">
                     View syllabus
                     <ArrowRight className="size-3.5" />

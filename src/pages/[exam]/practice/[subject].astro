@@ -5,7 +5,7 @@ import type { ExamConfig } from '../../../data/exams/types';
 import { SUBJECT_SLUGS_BY_EXAM, type SubjectSlugEntry } from '../../../data/exams/subjectSlugs';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
-import { getQuestions, getSample, getTopicStats, isPyq, topicName } from '../../../site/lib/bank';
+import { getQuestions, getSample, getTopicStats, isPyq, topicName, hasVerifiedPyq } from '../../../site/lib/bank';
 import { decide, THRESHOLDS } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
@@ -56,8 +56,17 @@ const topicNotes = new Set((await getCollection('topicNotes')).map((entry) => en
 const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
 
 const title = titleWithBrand(`${exam.name} ${subjectEntry.urlSlug.replaceAll('-', ' ')} Questions`);
-const h1 = `${exam.name} ${subjectEntry.label} Questions with Answers (PYQ + Practice)`;
-const description = `Practise ${allSubjectQs.length} ${exam.name} ${subjectEntry.urlSlug} questions, including ${pyqCount} PYQs across ${topicStats.length} topics; review worked answers and continue with focused practice.`;
+const h1 = pyqCount > 0 ? `${exam.name} ${subjectEntry.label} Questions with Answers (PYQ + Practice)` : `${exam.name} ${subjectEntry.label} Practice Questions with Answers`;
+const explainedInSubject = allSubjectQs.filter((q) => isExplained(q)).length;
+const descriptionBase = `${exam.name} ${subjectEntry.label}: ${allSubjectQs.length} practice questions${pyqCount > 0 ? ` (${pyqCount} PYQs)` : ''}, ${explainedInSubject} with worked explanations.`;
+// Name the biggest topics while the snippet stays within 155 characters: each subject page gets its own description.
+const topicNamesBySize = [...topicStats].sort((x, y) => y.total - x.total).map((t) => topicName(t.topic));
+let description = descriptionBase;
+for (let n = topicNamesBySize.length; n >= 1; n--) {
+  const candidate = `${descriptionBase} Topics: ${topicNamesBySize.slice(0, n).join(', ')}${n < topicNamesBySize.length ? ' and more' : ''}.`;
+  if (candidate.length <= 155) { description = candidate; break; }
+}
+if (description === descriptionBase) description = `${descriptionBase} Each question shows its answer, with the working where available.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -69,7 +78,7 @@ const breadcrumbs = [
 
 const relatedLinks = [
   { title: `All ${exam.name} Subjects`, description: 'Back to practice hub', href: routes.examPage(exam.slug, 'practice') },
-  { title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') },
+  ...(hasVerifiedPyq(exam.slug) ? [{ title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') }] : []),
 ];
 ---
 
@@ -81,7 +90,7 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={`Practise ${allSubjectQs.length} ${exam.name} ${subjectEntry.label} questions across ${topicStats.length} topics, including ${pyqCount} previous-year questions. Review the answer explanations provided with individual records.`}
+  intro={`Practise ${allSubjectQs.length} ${exam.name} ${subjectEntry.label} questions across ${topicStats.length} topics${pyqCount > 0 ? `, including ${pyqCount} previous-year questions` : ''}. Review the answer explanations provided with individual records.`}
   lastUpdated={exam.pageDates?.practice ?? ''}
 >
   <ExamSubnav slot="subnav" exam={exam} current="practice" />
@@ -89,7 +98,7 @@ const relatedLinks = [
   <StatPills
     items={[
       { label: 'Questions', value: String(allSubjectQs.length) },
-      { label: 'PYQs', value: String(pyqCount) },
+      ...(pyqCount > 0 ? [{ label: 'PYQs', value: String(pyqCount) }] : []),
       { label: 'Topics', value: String(topicStats.length) },
       { label: 'Hindi', value: hasHindi ? 'Available' : 'English only' },
     ]}
@@ -104,7 +113,7 @@ const relatedLinks = [
           <tr>
             <th class="px-4 py-2.5">Topic</th>
             <th class="px-4 py-2.5">Questions</th>
-            <th class="px-4 py-2.5">PYQs</th>
+            {pyqCount > 0 && <th class="px-4 py-2.5">PYQs</th>}
             <th class="px-4 py-2.5 text-right">Practise</th>
           </tr>
         </thead>
@@ -117,7 +126,7 @@ const relatedLinks = [
               return <tr>
               <td class="px-4 py-2.5 font-medium text-[var(--text)]">{topicName(t.topic)}</td>
               <td class="px-4 py-2.5 text-[var(--text-2)]">{t.total}</td>
-              <td class="px-4 py-2.5 text-[var(--text-2)]">{t.pyq}</td>
+              {pyqCount > 0 && <td class="px-4 py-2.5 text-[var(--text-2)]">{t.pyq}</td>}
               <td class="px-4 py-2.5 text-right">
                 {ready && publicTopic ? (
                   <a
@@ -127,7 +136,7 @@ const relatedLinks = [
                     Practise →
                   </a>
                 ) : (
-                  <span class="text-xs text-[var(--text-3)]">{t.total > 0 ? 'Practice →' : 'Coming soon'}</span>
+                  <span class="text-xs text-[var(--text-3)]">{t.total > 0 ? 'Practice →' : 'No questions yet'}</span>
                 )}
               </td>
               </tr>;

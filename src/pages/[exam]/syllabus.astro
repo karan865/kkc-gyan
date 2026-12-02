@@ -81,6 +81,7 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
+  introSource={prose ? 'examPageIntros' : undefined}
   intro={prose?.body ?? `Topic-wise ${exam.name} syllabus mapped directly to our free practice bank and previous-year question weightage.`}
   lastUpdated={exam.pageDates?.syllabus ?? ''}
   sourceLabel={exam.syllabus.source?.label ?? exam.body.name}

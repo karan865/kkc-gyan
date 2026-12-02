@@ -15,6 +15,8 @@ interface Props {
   description: string;
   h1: string;
   intro?: string;
+  /** REVIEW_LOG key, set only when the intro is AI-written prose (not a code template). */
+  introSource?: string;
   breadcrumbs: BreadcrumbItem[];
   decision: IndexDecision;
   lastUpdated: string;
@@ -34,6 +36,7 @@ const {
   description,
   h1,
   intro,
+  introSource,
   breadcrumbs,
   decision,
   lastUpdated,
@@ -94,7 +97,7 @@ const isDev = import.meta.env.DEV;
           )}
         </div>
         {intro && (
-          <div data-ai-source="examPageIntros" class="prose prose-sm max-w-3xl text-[var(--text-2)] pt-1" set:html={intro} />
+          <div data-ai-source={introSource} class="prose prose-sm max-w-3xl text-[var(--text-2)] pt-1" set:html={intro} />
         )}
       </div>
     </header>

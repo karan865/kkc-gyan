@@ -3,13 +3,20 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 import { routes } from '../../site/lib/routes';
 import { publicTopics, SUBJECT_HUBS } from '../../data/topics';
 import { getCollection } from 'astro:content';
-import { getTopicQuestions, isExplained } from '../../site/lib/bank';
+import { getTopicQuestions, isExplained, isPyq } from '../../site/lib/bank';
 import { THRESHOLDS } from '../../site/seo/indexing';
 import { titleWithBrand, BRAND } from '../../site/lib/brand';
 
 const title = titleWithBrand('SSC Practice Sets and Topic Questions');
 const description = 'Browse SSC and JPSC practice questions by subject, then open topic sets with answers, explanation notes, bank counts, and direct links to focused practice.';
-const notes = new Set((await getCollection('topicNotes')).map((entry) => entry.data.topic));
+const noteEntries = await getCollection('topicNotes');
+const notes = new Set(noteEntries.map((entry) => entry.data.topic));
+// Section headings of each topic note ("Key Formulas", "Worked Examples", …) show what a topic page covers.
+const noteHeadings = new Map(noteEntries.map((entry) => [entry.data.topic, [...(entry.body ?? '').matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => m[1].trim())]));
+const topicCounts = new Map(publicTopics().map((topic) => {
+  const qs = getTopicQuestions(topic.sources);
+  return [topic.slug, { total: qs.length, pyq: qs.filter(isPyq).length, explained: qs.filter((q) => isExplained(q)).length }];
+}));
 const publishedTopics = publicTopics().filter((topic) => {
   const questions = getTopicQuestions(topic.sources);
   return notes.has(topic.slug) && questions.length >= THRESHOLDS.topicMinQuestions && questions.filter(isExplained).length >= THRESHOLDS.topicMinExplained;
@@ -33,20 +40,44 @@ const itemListJsonLd = {
     </header>
     <section class="space-y-4">
       <h2 class="font-display text-xl font-bold text-[var(--text)]">Available topic question pages</h2>
-      <p class="text-sm text-[var(--text-2)]">These links open topic pages that currently meet the question, explanation and note checks. Other topics remain unlinked until they meet those checks.</p>
+      <p class="text-sm text-[var(--text-2)]">Each page has a concept note, a sample of questions with answers, and explanations.</p>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {publishedTopics.map((topic) => {
+          const c = topicCounts.get(topic.slug);
+          const headings = noteHeadings.get(topic.slug) ?? [];
+          return (
+            <a href={routes.questionTopic(topic.slug)} class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)] space-y-1">
+              <span class="block font-display font-bold text-[var(--text)]">{topic.name}</span>
+              <span class="block text-xs text-[var(--text-3)]">{c?.total ?? 0} questions · {c?.explained ?? 0} explained{c?.pyq ? ` · ${c.pyq} marked PYQ` : ''}</span>
+              {headings.length > 0 && <span class="block text-xs text-[var(--text-2)]">Note covers: {headings.join(', ')}</span>}
+            </a>
+          );
+        })}
+      </div>
+    </section>
+    <section class="space-y-4">
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">All practice topics by subject</h2>
+      <p class="text-sm text-[var(--text-2)]">Every topic below opens a 10-question practice set in the app; topics with their own page link there instead. Numbers are questions in this site's bank.</p>
       {SUBJECT_HUBS.map((hub) => {
-        const topics = publishedTopics.filter((topic) => topic.subject === hub.slug);
-        return topics.length > 0 ? <section class="space-y-2"><h3 class="font-semibold text-[var(--text)]">{hub.name}</h3><div class="flex flex-wrap gap-2">{topics.map((topic) => <a href={routes.questionTopic(topic.slug)} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">{topic.name}</a>)}</div></section> : null;
+        const topics = publicTopics().filter((topic) => topic.subject === hub.slug && (topicCounts.get(topic.slug)?.total ?? 0) > 0);
+        return topics.length > 0 ? (
+          <section class="space-y-2">
+            <h3 class="font-semibold text-[var(--text)]">{hub.name}</h3>
+            <div class="flex flex-wrap gap-2">
+              {topics.map((topic) => (
+                <a href={publishedTopics.includes(topic) ? routes.questionTopic(topic.slug) : routes.app.practice({ topicId: topic.sources[0], count: 10 })} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">
+                  {topic.name} <span class="text-[var(--text-3)]">({topicCounts.get(topic.slug)?.total})</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        ) : null;
       })}
     </section>
     <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 space-y-2">
       <h2 class="font-display text-lg font-bold text-[var(--text)]">How to use these practice sets</h2>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">Select a topic with a published page, then answer a small set before reading its explanation. Previous-year questions are identified only when their records are explicitly marked as PYQ.</p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">Select a topic with a published page, then answer a small set before reading its explanation. A question is labelled previous-year only after it has been checked against the official paper.</p>
       <a class="text-sm font-semibold text-[var(--brand)] underline" href={routes.app.practice()}>Open free practice</a>
-    </section>
-    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
-      <h2 class="font-display text-lg font-bold text-[var(--text)]">What the topic list includes</h2>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">A topic appears here only when its page has a matching set of questions, enough explanations that meet the site’s minimum length, and a topic note. These checks describe the material available on this site; they do not certify an official exam weight, guarantee a future question, or replace the notification and syllabus for your exam.</p>
     </section>
     <section class="space-y-3">
       <h2 class="font-display text-xl font-bold text-[var(--text)]">A practical way to use the question bank</h2>

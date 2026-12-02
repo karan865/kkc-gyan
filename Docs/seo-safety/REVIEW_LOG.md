@@ -1,8 +1,11 @@
-# Human review log for AI-written text
+# Human review log for AI-written text and factual labels
 
-Every piece of AI-written prose that appears on an **indexable** page must have an `approved` row here before that page can be indexable. `npm run seo:guard` reads the **Status** column.
+`npm run seo:guard` (check G12) reads this table. An indexable page that carries a key from the **Key** column can only pass when that key's row says `approved`.
 
-**Reviewer:** a real person (the owner or someone they trust). For Hindi, a Hindi-native reviewer.
+- **AI prose**: pages tag those blocks with `data-ai-source="<key>"`.
+- **PYQ labels**: any page that shows a "PYQ <year>" badge, and every previous-year-papers page, needs `pyqLabels`.
+
+**Reviewer:** a real person (the owner or someone they trust). For Hindi, a Hindi-native reviewer. Don't write `approved` without actually reading the content: the row is the evidence.
 
 **What to check:**
 
@@ -12,17 +15,16 @@ Every piece of AI-written prose that appears on an **indexable** page must have 
 - no claims we can't defend;
 - not generic filler.
 
-| Content (file or pattern) | Pages it appears on | Language | Reviewer | Date | Status (`pending` / `approved` / `rejected`) | Notes |
-|---|---|---|---|---|---|---|
-| `src/content/topics/*.md` (topic notes) | `/questions/<topic>/` | en | | | pending | |
-| `src/content/exam-pages/**/*.md` (page intros) | exam pages | en | | | pending | |
-| `src/content/exam-pages/**/*.hi.md` + `src/site/i18n/hi.ts` + `*Hi` config strings | `/hi/*` | hi | | | pending | Needs a Hindi-native reviewer |
-| `src/data/exams/*.ts` → `faqs` | exam hubs | en/hi | | | pending | |
-| `src/data/tools/typingPassages.ts` | typing test pages | en | | | pending | |
-| `src/content/topics/jharkhand-*.md` (Jharkhand notes) | `/jharkhand-gk/*` | en/hi | | | pending | |
-| Templated titles/descriptions (generators in page files) | all templated pages | en/hi | | | pending | Review 20 random samples |
-| `seo03-about` | `/about/` | en | | | pending | Owner should confirm the profile and wording before indexing |
-| `seo03-contact` | `/contact/` | en | | | pending | Check the email link and correction instructions |
-| `seo03-editorial` | `/editorial-policy/` | en | | | pending | Check this description of the actual editorial process |
-| `examPageIntros` | exam pages | en | | | pending | Review generated intros against each exam's source content |
-| `examFaqs` | exam pages | en/hi | | | pending | Review the FAQ text and supporting facts |
+| Key | Content (file or pattern) | Pages it appears on | Language | Reviewer | Date | Status (`pending` / `approved` / `rejected`) | Notes |
+|---|---|---|---|---|---|---|---|
+| `pyqLabels` | `questionType: "PYQ"` + `year` in `data-src/ssc/**` and `data-src/jpsc/**` | PYQ pages, plus any page with a "PYQ 2023"-style badge | en | | | pending | **Blocks launch.** Name the source of each year's papers (official SSC/JPSC paper or answer key PDF, or a named book) in Notes. 2026-12-02: the build removed the PYQ label from 115 templated items with filler options (list in `data-src/BUILD_REPORT.md`). The SSC sets still have no stated source. If the source can't be shown, tell Claude/Codex to relabel them as practice. |
+| `topicNotes` | `src/content/topics/*.md` | `/questions/<topic>/` | en | | | pending | Check formulas, worked examples and claims in each note |
+| `seo03-about` | `src/pages/about.astro` | `/about/` | en | | | pending | Owner confirms the profile and wording |
+| `seo03-contact` | `src/pages/contact.astro` | `/contact/` | en | | | pending | Send a test email to the address; check the correction instructions |
+| `seo03-editorial` | `src/pages/editorial-policy.astro` | `/editorial-policy/` | en | | | pending | Does it describe the real process? |
+| `examFaqs` | `src/data/exams/*.ts` → `faqs` | exam pages | en/hi | | | pending | Review the FAQ text and supporting facts (no FAQ currently renders) |
+| `examPageIntros` | `src/content/exam-pages/**/*.md` | exam pages | en | | | n/a | 2026-12-02: all 18 files were one-line placeholders ("This page is being prepared…") and were deleted. Add a row review here before adding real intro files back |
+| — | `src/content/exam-pages/**/*.hi.md` + `src/site/i18n/hi.ts` + `*Hi` config strings | `/hi/*` | hi | | | pending | Needs a Hindi-native reviewer before Hindi pages enter phase 2 |
+| — | `src/data/tools/typingPassages.ts` | typing test pages | en | | | pending | |
+| — | `src/content/topics/jharkhand-*.md` | `/jharkhand-gk/*` | en/hi | | | pending | |
+| — | Templated titles, descriptions and intros (strings in page files) | all templated pages | en/hi | | | pending | Review 20 random samples |

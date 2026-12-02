@@ -35,7 +35,7 @@ export const ExamChip: React.FC<ExamChipProps> = ({ exams }) => {
     };
   }, [exams]);
 
-  const activeLabel = exams.find((e) => e.slug === current)?.name ?? 'Choose exam';
+  const activeName = exams.find((e) => e.slug === current)?.name;
 
   const select = (slug: string | null) => {
     setFocusExam(slug);
@@ -52,7 +52,7 @@ export const ExamChip: React.FC<ExamChipProps> = ({ exams }) => {
         aria-haspopup="listbox"
         className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold border border-[var(--border)] bg-[var(--surface-2)] text-[var(--text)] hover:border-[var(--brand)] transition-colors"
       >
-        <span>{activeLabel}</span>
+        {activeName ? <span>{activeName}</span> : <><span className="hidden min-[420px]:inline">Choose exam</span><span className="min-[420px]:hidden">Exam</span></>}
         <span aria-hidden="true">▾</span>
       </button>
 
