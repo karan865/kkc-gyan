@@ -9,6 +9,8 @@ export interface BankQuestion {
   paperId?: string;
   subjectId: string;
   topicId: string;
+  passageId?: string;
+  passageText?: string;
   questionText: string;
   questionText_hi?: string;
   optionA: string;
@@ -39,6 +41,7 @@ export interface QuestionFilter {
   withHindi?: boolean;
   explainedOnly?: boolean;
   dedupeClones?: boolean;
+  excludeIds?: ReadonlySet<string>;
 }
 
 let cachedQuestions: BankQuestion[] | null = null;
@@ -81,6 +84,7 @@ export function getQuestions(filter: QuestionFilter = {}): BankQuestion[] {
     if (filter.pyqOnly && !isPyq(q)) return false;
     if (filter.withHindi && !q.questionText_hi?.trim()) return false;
     if (filter.explainedOnly && !isExplained(q)) return false;
+    if (filter.excludeIds?.has(q._id)) return false;
     if (dedupe) {
       const key = q.cloneOf ?? q._id;
       if (seenOrig.has(key)) return false;

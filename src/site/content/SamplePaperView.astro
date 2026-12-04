@@ -11,12 +11,31 @@ import { PrintButton } from '../components/PrintButton';
 interface Props {
   exam: ExamConfig;
   paperSlug: string;
+  setNumber?: number;
+  sectionSlug?: string;
 }
 
-const { exam, paperSlug } = Astro.props;
+const { exam, paperSlug, setNumber, sectionSlug } = Astro.props;
 
-const paper = buildSamplePaper(exam.slug, paperSlug);
-const config = getPaperConfig(exam.slug, paperSlug);
+const paper = buildSamplePaper(exam.slug, paperSlug, undefined, { set: setNumber, section: sectionSlug });
+const baseConfig = getPaperConfig(exam.slug, paperSlug);
+const matchedSection = sectionSlug
+  ? baseConfig.sections.find((s) => paper.sections[0]?.name && s.name === paper.sections[0].name)
+  : undefined;
+const config = sectionSlug
+  ? {
+      ...baseConfig,
+      subtitle: `${paper.sections[0]?.name ?? sectionSlug} — 25 questions, 15 minutes`,
+      totalQuestions: paper.totalQuestions,
+      durationText: `${matchedSection ? 15 : 15} min`,
+      sections: paper.sections.map((s) => ({
+        name: s.name,
+        qs: s.questions.length,
+        marks: s.questions.length * baseConfig.correctMarks,
+        time: '15 min',
+      })),
+    }
+  : baseConfig;
 const setId = samplePaperSetId(exam.slug, paperSlug);
 
 const PAPER_LABELS: Record<string, string> = {
@@ -26,8 +45,13 @@ const PAPER_LABELS: Record<string, string> = {
 };
 const paperLabel = PAPER_LABELS[paperSlug] ?? paperSlug;
 
-const mockHref = routes.app.mockInstructions({ examSlug: exam.slug, paperSlug });
-const practiseHref = routes.app.practice({ set: setId });
+const mockHref = routes.app.mockInstructions({
+  examSlug: exam.slug,
+  paperSlug,
+  ...(sectionSlug ? { section: sectionSlug } : {}),
+  ...(setNumber !== undefined ? { set: setNumber } : {}),
+});
+const practiseHref = setNumber === undefined ? routes.app.practice({ set: setId }) : null;
 
 // Running question number across sections (continuous, like a real paper).
 let runningIndex = 1;
@@ -106,17 +130,19 @@ const answerRows = sectionsWithIndex.flatMap((section) =>
     >
       Attempt online as a timed mock →
     </a>
-    <a
-      href={practiseHref}
-      class="inline-flex items-center px-4 py-2 rounded-[var(--r-md)] text-sm font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand)]"
-    >
-      Practise this paper
-    </a>
+    {practiseHref && (
+      <a
+        href={practiseHref}
+        class="inline-flex items-center px-4 py-2 rounded-[var(--r-md)] text-sm font-semibold border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand)]"
+      >
+        Practise this paper
+      </a>
+    )}
   </div>
 </section>
 
 <div class="mb-8">
-  <PrintButton client:idle label={`${exam.name} ${paperLabel}`} />
+  <PrintButton client:idle label={`${exam.name} ${sectionSlug ? `${paper.sections[0]?.name ?? sectionSlug} ` : `${paperLabel} `}${setNumber !== undefined ? `Set ${setNumber}` : ''}`.trim()} />
 </div>
 
 <div class="space-y-10">

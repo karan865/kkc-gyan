@@ -30,7 +30,7 @@
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "Evaluate: (cos 1° * cos 2° * cos 3° * ... * cos 179°).",
+    "questionText": "Evaluate: (cos 1° * cos 2° * cos 3° *... * cos 179°).",
     "options": [
       "0",
       "1",
@@ -68,7 +68,7 @@
       "1/3"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "sec theta + tan theta = 3, sec theta - tan theta = 1/3. Adding: 2 sec theta = 3 + 1/3 = 10/3 => sec theta = 5/3 => cos theta = 3/5. Therefore, sin theta = sqrt(1 - (3/5)²) = 4/5.",
+    "explanation": "sec theta + tan theta = 3, sec theta - tan theta = 1/3. Adding: 2 sec theta = 3 + 1/3 = 10/3 => sec theta = 5/3 => cos theta = 3/5. Therefore, sin theta = √(1 - (3/5)²) = 4/5.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
@@ -128,7 +128,7 @@
       "25"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The maximum value of a sin theta + b cos theta is sqrt(a² + b²). Maximum = sqrt(3² + 4²) = sqrt(9 + 16) = sqrt(25) = 5.",
+    "explanation": "The maximum value of a sin theta + b cos theta is √(a² + b²). Maximum = √(3² + 4²) = √(9 + 16) = √25 = 5.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -143,7 +143,7 @@
       "48"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The minimum value of a sin² theta + b cosec² theta is 2 * sqrt(a * b) = 2 * sqrt(9 * 16) = 2 * sqrt(144) = 2 * 12 = 24.",
+    "explanation": "The minimum value of a sin² theta + b cosec² theta is 2 * √(a * b) = 2 * √(9 * 16) = 2 * √144 = 2 * 12 = 24.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2022,
@@ -248,7 +248,7 @@
       "12.5 m"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Difference in heights = 11 - 6 = 5 m. Horizontal distance = 12 m. Distance between tops = sqrt(5² + 12²) = sqrt(25 + 144) = sqrt(169) = 13 m.",
+    "explanation": "Difference in heights = 11 - 6 = 5 m. Horizontal distance = 12 m. Distance between tops = √(5² + 12²) = √(25 + 144) = √169 = 13 m.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -968,7 +968,7 @@
       "24 m"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "h = 20√(3) × \\tan 30^° = 20 m}. Total height = 20 + 1.6 = 21.6 m}. \"\"\" with open(target_file, \"w\", encoding=\"utf-8\") as f: f.write(md_content) print(f\"Successfully rearranged and formatted {target_file} with all 105 premium questions!\")",
+    "explanation": "h = 20√3 × tan 30° = 20 m. Total height = 20 + 1.6 = 21.6 m.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,

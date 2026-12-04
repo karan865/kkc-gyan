@@ -1,15 +1,15 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import LastUpdated from '../site/components/LastUpdated.astro';
-import { BRAND, titleWithBrand } from '../site/lib/brand';
+import { BRAND } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
 
-const lastUpdated = '2026-12-02';
+const lastUpdated = '2026-12-04';
 const description = `Contact ${BRAND.name} at ${BRAND.contactEmail} to report a question issue, site bug or correction. Include the page URL or question ID when available.`;
 ---
 
 <SiteLayout
-  title={titleWithBrand(`Contact ${BRAND.name}`)}
+  title="Contact KKC Gyan: Report a Question Error or Bug"
   description={description}
   breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Contact' }]}
   lastUpdated={lastUpdated}
@@ -47,6 +47,13 @@ const description = `Contact ${BRAND.name} at ${BRAND.contactEmail} to report a 
     <section class="space-y-3" data-ai-source="seo03-contact">
       <h2 class="font-display text-xl font-bold text-[var(--text-1)]">What happens to a report</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">Reports can be checked against the displayed record and any source you share. A correction may update the record or its explanation when the evidence supports a change. Sending a report does not guarantee a response time or a particular outcome.</p>
+      {/* TODO (owner): add your real working-day response commitment here once confirmed (e.g. "We usually reply within N working days."). */}
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        <a href={`${routes.editorialPolicy()}#correction-record`} class="text-[var(--brand)] underline font-medium">
+          See the corrections we have made
+        </a>
+        .
+      </p>
     </section>
 
     <section class="space-y-3" data-ai-source="seo03-contact">

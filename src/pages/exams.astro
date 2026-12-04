@@ -1,6 +1,7 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import LastUpdated from '../site/components/LastUpdated.astro';
+import RelatedLinks from '../site/content/RelatedLinks.astro';
 import { BRAND, titleWithBrand } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
 import { getExamQuestionTotal, getTotalQuestions } from '../site/lib/siteData';
@@ -8,7 +9,7 @@ import { getQuestions } from '../site/lib/bank';
 import { decide, THRESHOLDS } from '../site/seo/indexing';
 import { ArrowRight, Award, Landmark } from 'lucide-react';
 
-const lastUpdated = '2026-12-01';
+const lastUpdated = '2026-12-04';
 const totalQuestions = getTotalQuestions();
 const sscQuestions = getExamQuestionTotal('ssc-cgl');
 const jpscQuestions = getExamQuestionTotal('jpsc');
@@ -20,7 +21,7 @@ const exams = [
     slug: 'ssc-cgl',
     name: 'SSC CGL (Tier I & II)',
     shortDesc:
-      `Staff Selection Commission Combined Graduate Level exam. Explore Tier I and Tier II subjects, ${sscQuestions.toLocaleString('en-IN')} question records (${sscHindi.toLocaleString('en-IN')} with Hindi text), and timed CBT mock interfaces.`,
+      `Staff Selection Commission Combined Graduate Level exam. Explore Tier I and Tier II subjects, ${sscQuestions.toLocaleString('en-IN')} question records${sscHindi > 0 ? ` (${sscHindi.toLocaleString('en-IN')} with Hindi text)` : ' (English only for now)'}, and timed CBT mock interfaces.`,
     questions: sscQuestions,
     papers: 'Tier I + Tier II',
     href: routes.examHub('ssc-cgl'),
@@ -46,9 +47,9 @@ const itemListJsonLd = {
 ---
 
 <SiteLayout
-  title={titleWithBrand('All Exams — Free Mock Tests & Syllabus')}
+  title={titleWithBrand('Online Government Exam Practice: SSC CGL & JPSC')}
   jsonLd={[itemListJsonLd]}
-  description={`Compare ${exams.map((exam) => exam.name).join(' and ')}: ${totalQuestions.toLocaleString('en-IN')} practice questions, exam hubs, subject sets, and free CBT mock tests.`}
+  description={`Free online practice for two government exams, SSC CGL and JPSC: ${totalQuestions.toLocaleString('en-IN')} questions, timed CBT mock tests and daily quizzes. Compare both exams. No login.`}
   activePage="exams"
   breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'All Exams' }]}
   lastUpdated={lastUpdated}
@@ -59,11 +60,11 @@ const itemListJsonLd = {
     <div class="container space-y-10">
       <header class="space-y-3 max-w-3xl">
         <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text)]">
-          All Government Exams
+          Online Government Exam Practice: SSC CGL and JPSC
         </h1>
         <LastUpdated date={lastUpdated} />
         <p class="text-base leading-relaxed text-[var(--text-2)]">
-          Choose an examination to open its subject practice, PYQ sets and timed mock interfaces. Across the two exam banks there are {totalQuestions.toLocaleString('en-IN')} question records; Hindi text coverage differs by exam. Progress tracking is stored on this device.
+          Choose an exam to open its subject practice, daily quiz and timed mock tests. Across the two exam banks there are {totalQuestions.toLocaleString('en-IN')} question records; Hindi text coverage differs by exam. Progress tracking is stored on this device.
         </p>
       </header>
 
@@ -108,17 +109,68 @@ const itemListJsonLd = {
         ))}
       </section>
 
+      <section class="space-y-3">
+        <h2 class="font-display text-xl font-bold text-[var(--text)]">Compare the two exams</h2>
+        <div class="overflow-x-auto rounded-2xl border border-[var(--border)] bg-[var(--surface)]">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-[var(--surface-2)] text-xs text-[var(--text-3)]">
+              <tr>
+                <th class="p-3">Detail</th>
+                <th class="p-3">SSC CGL</th>
+                <th class="p-3">JPSC CCE</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] text-[var(--text-2)]">
+              <tr>
+                <th scope="row" class="p-3 font-semibold text-[var(--text)]">Conducted by</th>
+                <td class="p-3">
+                  Staff Selection Commission (<a href="https://ssc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">ssc.gov.in</a>)
+                </td>
+                <td class="p-3">
+                  Jharkhand Public Service Commission (<a href="https://jpsc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">jpsc.gov.in</a>)
+                </td>
+              </tr>
+              <tr>
+                <th scope="row" class="p-3 font-semibold text-[var(--text)]">Our mocks</th>
+                <td class="p-3">Tier 1 full-length + 4 sectional (25 Qs/15 min)</td>
+                <td class="p-3">Prelims Paper I and Paper II (our mock format)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="p-3 font-semibold text-[var(--text)]">Questions on this site</th>
+                <td class="p-3">{sscQuestions.toLocaleString('en-IN')}</td>
+                <td class="p-3">{jpscQuestions.toLocaleString('en-IN')}</td>
+              </tr>
+              <tr>
+                <th scope="row" class="p-3 font-semibold text-[var(--text)]">Hindi on this site</th>
+                <td class="p-3">{sscHindi > 0 ? `${sscHindi.toLocaleString('en-IN')} questions` : 'Not yet'}</td>
+                <td class="p-3">{jpscHindi.toLocaleString('en-IN')} questions</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-6 space-y-3 max-w-3xl">
         <h2 class="font-display text-lg font-bold text-[var(--text)]">
           How to Use Each Exam Hub
         </h2>
         <p class="text-sm leading-relaxed text-[var(--text-2)]">
-          Inside each exam hub, you will find a structured breakdown of subjects and topics, difficulty-filtered practice modes (Easy, Medium, Hard), and timed mock tests that mirror the real exam interface. You can also generate a daily study plan or review your past mistakes using our built-in spaced repetition queue. No account or sign-up is required — your entire preparation history stays private on your device.
+          Inside each exam hub, use difficulty-filtered practice (<a href={routes.app.difficulty()} class="text-[var(--brand)] underline">Easy, Medium, Hard</a>), a <a href={routes.app.plan()} class="text-[var(--brand)] underline">daily study plan</a>, and the <a href={routes.app.revision()} class="text-[var(--brand)] underline">mistake revision queue</a> alongside full-length and sectional CBT mocks. No sign-up is required — progress stays private on your device.
         </p>
-        <p class="text-sm leading-relaxed text-[var(--text-2)]">
-          Each exam page is organized by tier or paper so you can focus on the exact syllabus you are preparing for. Whether you are building speed in Quantitative Aptitude and Reasoning for SSC CGL or mastering Jharkhand-specific General Knowledge for JPSC Prelims, you can switch exams at any time without losing your saved bookmarks or performance history.
+        <p class="text-xs text-[var(--text-3)]">
+          KKC Gyan covers SSC CGL and JPSC today. Other exams are added only when their question bank is ready.
         </p>
       </section>
+
+      <RelatedLinks
+        items={[
+          { title: 'SSC CGL Exam Hub', description: 'Tier 1 mocks, subject practice sets & typing test', href: routes.examHub('ssc-cgl') },
+          { title: 'JPSC Exam Hub', description: 'Prelims Paper I & II banks in Hindi + English', href: routes.examHub('jpsc') },
+          { title: 'Free Online Mock Tests', description: 'All SSC CGL and JPSC CBT mock screens', href: '/mock-test/' },
+          { title: 'Daily Quiz', description: 'Today’s 10-question quizzes for both exams', href: '/daily-quiz/' },
+          { title: 'All Practice Topics', description: 'Browse topic-wise questions across subjects', href: routes.questions() },
+        ]}
+      />
     </div>
   </main>
 </SiteLayout>

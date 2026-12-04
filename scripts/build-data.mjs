@@ -493,6 +493,8 @@ function parseS1(hierarchy) {
           difficulty: item.difficulty,
           questionType: item.questionType,
           year: item.year,
+          passageId: item.passageId,
+          passageText: item.passageText,
         });
       }
     }
@@ -975,6 +977,8 @@ function main() {
     const correctAnswer = String(raw.correctAnswer || '').trim().toUpperCase();
     const explanation = String(raw.explanation || '').trim();
     const difficulty = normaliseDifficulty(raw.difficulty);
+    const passageId = cleanOptionalString(raw.passageId);
+    const passageText = cleanOptionalString(raw.passageText);
 
     const opts = [optionA, optionB, optionC, optionD];
     const distinctOpts = new Set(opts.map((o) => o.toLowerCase()));
@@ -987,6 +991,7 @@ function main() {
     else if (distinctOpts.size < 4) failReason = 'Duplicate options';
     else if (!['A', 'B', 'C', 'D'].includes(correctAnswer)) failReason = `Invalid correctAnswer: ${correctAnswer}`;
     else if (!explanation) failReason = 'Empty explanation';
+    else if (Boolean(passageId) !== Boolean(passageText)) failReason = 'passageId and passageText must both be set';
 
     if (failReason) {
       st.invalid++;
@@ -995,8 +1000,9 @@ function main() {
     }
 
     const normStem = normaliseText(questionText);
-    const dedupKey = `${sub.slug}|${normStem}`;
-    const _id = 'q_' + sha1Hex(`${sub.slug}|${normStem}`).slice(0, 12);
+    const dedupSeed = passageId ? `${sub.slug}|${passageId}|${normStem}` : `${sub.slug}|${normStem}`;
+    const dedupKey = dedupSeed;
+    const _id = 'q_' + sha1Hex(dedupSeed).slice(0, 12);
     // Source files prefix some stems with internal tags like "[Q12]" or "[OWS-3]". Strip them for display
     // AFTER computing _id/dedupKey, so question IDs (and users' saved progress) stay unchanged.
     const displayText = stripSourceTag(questionText);
@@ -1008,6 +1014,8 @@ function main() {
       paperId: sub.paperId.slug,
       subjectId: sub.slug,
       topicId: top.slug,
+      passageId,
+      passageText,
       questionText: displayText,
       questionText_hi: raw.questionText_hi ? stripSourceTag(cleanOptionalString(raw.questionText_hi)) : undefined,
       optionA,
@@ -1052,7 +1060,7 @@ function main() {
   // identical displayed question (its ID is unchanged) and drop the other copies from the published data,
   // so no page, practice set or mock shows the same question twice. (Removed 2026-12-02, before launch:
   // no saved attempts referenced the dropped IDs.)
-  const displayKey = (r) => [r.subjectId, normaliseText(r.questionText), normaliseText(r.optionA), normaliseText(r.optionB),
+  const displayKey = (r) => [r.subjectId, r.passageId || '', normaliseText(r.questionText), normaliseText(r.optionA), normaliseText(r.optionB),
     normaliseText(r.optionC), normaliseText(r.optionD), r.correctAnswer].join('|');
   const displayGroups = new Map();
   for (const { record } of dedupMap.values()) {
@@ -1066,7 +1074,8 @@ function main() {
     if (group.length < 2) continue;
     group.sort((a, b) => a._id.localeCompare(b._id));
     // Prefer the copy whose source text had no tag (its ID is the hash of the displayed stem).
-    const untaggedId = (r) => 'q_' + sha1Hex(`${r.subjectId}|${normaliseText(r.questionText)}`).slice(0, 12);
+    const untaggedId = (r) =>
+      'q_' + sha1Hex(r.passageId ? `${r.subjectId}|${r.passageId}|${normaliseText(r.questionText)}` : `${r.subjectId}|${normaliseText(r.questionText)}`).slice(0, 12);
     const canonical = group.find((r) => r._id === untaggedId(r)) ?? group[0];
     for (const r of group) {
       if (r === canonical) continue;

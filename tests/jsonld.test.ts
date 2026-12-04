@@ -53,4 +53,20 @@ describe('JSON-LD structured data on built pages', () => {
       expect(itemList?.itemListElement?.length).toBeGreaterThan(0);
     },
   );
+
+  it('about/index.html includes valid Person JSON-LD and no banned schema types', () => {
+    const blocks = extractJsonLd('about/index.html') as Array<{ '@type'?: string | string[]; '@graph'?: Array<{ '@type'?: string | string[] }> }>;
+    const graph = blocks.flatMap((b) => b['@graph'] ?? [b]);
+    expect(graph.some((node) => node['@type'] === 'Person')).toBe(true);
+    const banned = new Set(['FAQPage', 'HowTo', 'QAPage', 'Quiz', 'Course', 'Product', 'AboutPage', 'ContactPage']);
+    for (const page of [...samplePages, 'about/index.html', 'contact/index.html']) {
+      const pBlocks = extractJsonLd(page) as Array<{ '@type'?: string | string[]; '@graph'?: Array<{ '@type'?: string | string[] }> }>;
+      for (const node of pBlocks.flatMap((b) => b['@graph'] ?? [b])) {
+        const types = Array.isArray(node['@type']) ? node['@type'] : [node['@type']];
+        for (const t of types) {
+          expect(banned.has(String(t)), `${page} has banned JSON-LD ${t}`).toBe(false);
+        }
+      }
+    }
+  });
 });

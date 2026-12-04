@@ -1,8 +1,10 @@
 ---
-import { hasVerifiedPyq } from '../../../../site/lib/bank';
+import { getQuestions, hasVerifiedPyq } from '../../../../site/lib/bank';
 import type { GetStaticPaths } from 'astro';
 import { liveExams } from '../../../../data/exams';
 import type { ExamConfig } from '../../../../data/exams/types';
+import { SUBJECT_SLUGS_BY_EXAM } from '../../../../data/exams/subjectSlugs';
+import { computeMockSetCount } from '../../../../engine/mockSets';
 import { titleWithBrand } from '../../../../site/lib/brand';
 import { routes } from '../../../../site/lib/routes';
 import { decide } from '../../../../site/seo/indexing';
@@ -17,7 +19,10 @@ import SamplePaperView from '../../../../site/content/SamplePaperView.astro';
 import RelatedLinks from '../../../../site/content/RelatedLinks.astro';
 
 export const getStaticPaths: GetStaticPaths = () => {
-  const paths: { params: { exam: string; paper: string }; props: { exam: ExamConfig; paperSlug: string } }[] = [];
+  const paths: {
+    params: { exam: string; paper: string };
+    props: { exam: ExamConfig; paperSlug: string; setNumber?: number; sectionSlug?: string; sectionLabel?: string };
+  }[] = [];
   for (const exam of liveExams()) {
     const primary = primaryMockPaperSlug(exam);
     for (const paper of examMockPapers(exam)) {
@@ -27,6 +32,37 @@ export const getStaticPaths: GetStaticPaths = () => {
         props: { exam, paperSlug: paper.slug },
       });
     }
+
+    if (exam.slug === 'ssc-cgl') {
+      const primaryPaperObj = examMockPapers(exam)[0];
+      const tier1Counts = (primaryPaperObj?.sections ?? []).map((s) =>
+        s.subjectSlug ? getQuestions({ exam: exam.slug, subject: s.subjectSlug }).length : 0,
+      );
+      const fullSetCount = computeMockSetCount(tier1Counts, 25);
+      for (let n = 1; n <= fullSetCount; n++) {
+        paths.push({
+          params: { exam: exam.slug, paper: `set-${n}` },
+          props: { exam, paperSlug: primary, setNumber: n },
+        });
+      }
+
+      for (const entry of SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? []) {
+        if (entry.urlSlug !== 'maths' && entry.urlSlug !== 'reasoning') continue;
+        const count = computeMockSetCount([getQuestions({ exam: exam.slug, subject: entry.subjectId }).length], 25);
+        for (let n = 1; n <= count; n++) {
+          paths.push({
+            params: { exam: exam.slug, paper: `${entry.urlSlug}-set-${n}` },
+            props: {
+              exam,
+              paperSlug: primary,
+              setNumber: n,
+              sectionSlug: entry.subjectId,
+              sectionLabel: entry.shortLabel ?? entry.titleLabel,
+            },
+          });
+        }
+      }
+    }
   }
   return paths;
 };
@@ -34,37 +70,49 @@ export const getStaticPaths: GetStaticPaths = () => {
 interface Props {
   exam: ExamConfig;
   paperSlug: string;
+  setNumber?: number;
+  sectionSlug?: string;
+  sectionLabel?: string;
 }
 
-const { exam, paperSlug } = Astro.props;
-const built = buildSamplePaper(exam.slug, paperSlug);
+const { exam, paperSlug, setNumber, sectionSlug, sectionLabel } = Astro.props;
+const built = buildSamplePaper(exam.slug, paperSlug, undefined, { set: setNumber, section: sectionSlug });
 
 const PAPER_LABELS: Record<string, string> = {
   'tier-1': 'Tier 1',
   'paper-1': 'Paper 1',
   'paper-2': 'Paper 2',
 };
-const paperLabel = PAPER_LABELS[paperSlug] ?? paperSlug;
+const paperLabel = setNumber !== undefined
+  ? `${sectionLabel ? `${sectionLabel} Practice` : `${PAPER_LABELS[paperSlug] ?? paperSlug} Practice`} Set ${setNumber}`
+  : (PAPER_LABELS[paperSlug] ?? paperSlug);
 
 const decision = decide([
   [exam.status === 'live', 'exam not live'],
   [built.totalQuestions > 0, 'no explained questions in bank'],
 ]);
 
-const title = titleWithBrand(`${exam.name} Sample Paper (${paperLabel}) with Answer Key`);
-const h1 = `${exam.name} Sample Paper (${paperLabel}) with Answer Key — Free PDF`;
-const description = `Free ${exam.name} ${paperLabel} sample paper with an answer key and available explanations. Print or save as PDF, then try it as a timed CBT mock.`;
+const title = setNumber !== undefined
+  ? titleWithBrand(`${exam.name} ${paperLabel} PDF with Answers`)
+  : titleWithBrand(`${exam.name} Sample Paper (${paperLabel}) with Answer Key`);
+const h1 = setNumber !== undefined
+  ? `${exam.name} ${paperLabel} — Questions & Answer Key (PDF)`
+  : `${exam.name} Sample Paper (${paperLabel}) with Answer Key — Free PDF`;
+const description = setNumber !== undefined
+  ? `Printable ${exam.name} ${paperLabel} (${built.totalQuestions} questions) with answer key and matching timed online test.`
+  : `Free ${exam.name} ${paperLabel} sample paper with an answer key and available explanations. Print or save as PDF, then try it as a timed CBT mock.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
   { label: 'Exams', href: routes.exams() },
   { label: exam.name, href: routes.examHub(exam.slug) },
-  { label: 'Mock Tests', href: routes.examPage(exam.slug, 'mock-test') },
-  { label: 'Sample Paper', href: routes.samplePaper(exam.slug) },
+  { label: setNumber !== undefined ? 'Practice' : 'Mock Tests', href: routes.examPage(exam.slug, setNumber !== undefined ? 'practice' : 'mock-test') },
+  ...(setNumber !== undefined ? [] : [{ label: 'Sample Paper', href: routes.samplePaper(exam.slug) }]),
   { label: paperLabel },
 ];
 
 const relatedLinks = [
+  { title: `${exam.name} Practice Hub`, description: 'Subject practice sets and topic questions', href: routes.examPage(exam.slug, 'practice') },
   { title: `${exam.name} Mock Tests`, description: 'Full-length and sectional CBT mocks', href: routes.examPage(exam.slug, 'mock-test') },
   ...(hasVerifiedPyq(exam.slug) ? [{ title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') }] : []),
 ];
@@ -78,12 +126,14 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={`A complete ${exam.name} ${paperLabel} sample paper built from our free question bank, with a full answer key and explanations. Use the print button to save a clean PDF, or attempt it online as a timed mock.`}
+  intro={setNumber !== undefined
+    ? `A printable ${exam.name} ${paperLabel} (${built.totalQuestions} questions) with answers at the end, matching online Practice Set ${setNumber}.`
+    : `A complete ${exam.name} ${paperLabel} sample paper built from our free question bank, with a full answer key and explanations. Use the print button to save a clean PDF, or attempt it online as a timed mock.`}
   lastUpdated={exam.pageDates?.['mock-test'] ?? ''}
 >
-  <ExamSubnav slot="subnav" exam={exam} current="mock-test" />
+  <ExamSubnav slot="subnav" exam={exam} current={setNumber !== undefined ? 'practice' : 'mock-test'} />
 
-  <SamplePaperView exam={exam} paperSlug={paperSlug} />
+  <SamplePaperView exam={exam} paperSlug={paperSlug} setNumber={setNumber} sectionSlug={sectionSlug} />
 
   <RelatedLinks items={relatedLinks} />
 </ContentShell>

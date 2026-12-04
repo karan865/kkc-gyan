@@ -8,6 +8,7 @@ import { loadHierarchy, getTopicBySlug, getSubjectBySlug, getQuestionsByIds } fr
 import { orderQuestionsByIds } from '../lib/setLoader';
 import { routes } from '../lib/routes';
 import { RichText } from './RichText';
+import { PassageBox } from './PassageBox';
 import { Breadcrumb } from './Breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -439,6 +440,7 @@ function PracticeInner() {
             </div>
 
             <div className="space-y-3">
+              <PassageBox passageText={currentQ.passageText} />
               {(!isHindi || isBoth) && (
                 <div className="font-display text-base sm:text-lg font-semibold text-[var(--text)] leading-relaxed">
                   <RichText text={currentQ.questionText || (currentQ as any).textEn || ''} />

@@ -50,8 +50,9 @@ function CbtInstructionsInner() {
 
   const [existingSession, setExistingSession] = React.useState<MockSession | null>(null);
   const [completedAttemptsCount, setCompletedAttemptsCount] = React.useState(0);
-  // Variant from the landing pages: ?section=<subjectSlug> (sectional test) or ?demo=true (CBT demo)
+  // Variant from the landing pages: ?section=<subjectSlug>, ?set=<n> (fixed set), or ?demo=true (CBT demo)
   const [section, setSection] = React.useState<string | null>(null);
+  const [setNumber, setSetNumber] = React.useState<number | undefined>(undefined);
   const [demo, setDemo] = React.useState(false);
   const [variantBlueprint, setVariantBlueprint] = React.useState<MockBlueprint | null>(null);
 
@@ -60,10 +61,13 @@ function CbtInstructionsInner() {
     const e = params.get('examSlug') || activeExam.slug || 'ssc-cgl';
     const p = params.get('paperSlug') || (e === 'jpsc' ? 'paper-1' : 'tier-1');
     const sec = params.get('section') || null;
+    const rawSet = Number(params.get('set'));
+    const parsedSet = Number.isInteger(rawSet) && rawSet >= 1 ? rawSet : undefined;
     const isDemo = params.get('demo') === 'true' || params.get('demo') === '1';
     setExamSlug(e);
     setPaperSlug(p);
     setSection(sec);
+    setSetNumber(isDemo ? undefined : parsedSet);
     setDemo(isDemo);
 
     if (sec || isDemo) {
@@ -74,9 +78,10 @@ function CbtInstructionsInner() {
       setVariantBlueprint(null);
     }
 
-    // Same kind of attempt as the one being started (full / sectional of this subject / demo)
+    // Same kind of attempt as the one being started (full / fixed set / sectional / demo)
     const sameKind = (s: MockSession) => {
       if (isDemo) return isDemoSession(s);
+      if ((s.setNumber ?? undefined) !== (isDemo ? undefined : parsedSet)) return false;
       if (sec) return isSectionalSession(s) && s.sections?.[0]?.subjectSlug === sec;
       return isFullMockSession(s);
     };
@@ -112,14 +117,18 @@ function CbtInstructionsInner() {
   const basePaperConfig = getPaperConfig(examSlug, paperSlug);
   // Sectional / demo: counts, time and sections come from the variant blueprint the engine will use.
   const paperConfig = React.useMemo(() => {
-    if (!variantBlueprint) return basePaperConfig;
+    if (!variantBlueprint) {
+      return setNumber !== undefined
+        ? { ...basePaperConfig, title: `${basePaperConfig.title} — Mock ${setNumber}` }
+        : basePaperConfig;
+    }
     const bp = variantBlueprint;
     const totalQuestions = bp.sections.reduce((n, s) => n + s.quota, 0);
     const minutes = bp.totalDurationMinutes;
     const marks = bp.scoringConfig.correctMarks;
     return {
       ...basePaperConfig,
-      title: bp.examTitle,
+      title: !demo && setNumber !== undefined ? `${bp.examTitle} (Test ${setNumber})` : bp.examTitle,
       subtitle: demo
         ? 'A short 12-question demo of the real computer-based test screen. Not counted in your history or stats.'
         : `One subject, ${totalQuestions} questions, ${minutes} minutes — same interface and marking as the full mock.`,
@@ -162,6 +171,7 @@ function CbtInstructionsInner() {
         testType: isSsc ? 'TIER_1' : paperSlug === 'paper-2' ? 'JPSC_PAPER_2' : 'JPSC_PAPER_1',
         ...(section ? { section } : {}),
         ...(demo ? { demo: true } : {}),
+        ...(setNumber !== undefined ? { set: setNumber } : {}),
       });
 
       // Save mode for this attempt
@@ -176,7 +186,9 @@ function CbtInstructionsInner() {
         }
       } catch {}
 
-      window.location.replace(routes.app.mockTest({ session: startRes.sessionId }));
+      window.location.replace(
+        routes.app.mockTest({ session: startRes.sessionId, ...(setNumber !== undefined ? { set: setNumber } : {}) })
+      );
     } catch (err: any) {
       setError(err?.message || 'Failed to start mock test. Please try again.');
       setLoading(false);
@@ -581,7 +593,13 @@ function CbtInstructionsInner() {
                 <div className="text-xs font-semibold text-[var(--text-3)] uppercase tracking-wider">Candidate Profile</div>
                 <div className="font-display text-base font-bold text-[var(--text)]">Aspirant</div>
                 <div className="text-xs text-[var(--text-3)]">
-                  {demo ? 'CBT Demo' : section ? `Sectional test · attempt ${completedAttemptsCount + 1}` : `Mock #${completedAttemptsCount + 1}`} · {activeExam.name}
+                  {demo
+                    ? 'CBT Demo'
+                    : section
+                      ? `Sectional${setNumber !== undefined ? ` Test ${setNumber}` : ''} · attempt ${completedAttemptsCount + 1}`
+                      : setNumber !== undefined
+                        ? `Mock ${setNumber} · attempt ${completedAttemptsCount + 1}`
+                        : `Mock #${completedAttemptsCount + 1}`} · {activeExam.name}
                 </div>
               </div>
             </div>

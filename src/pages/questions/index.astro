@@ -1,26 +1,44 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { routes } from '../../site/lib/routes';
-import { publicTopics, SUBJECT_HUBS } from '../../data/topics';
+import { buildTopicDirectoryGroups, publicTopics } from '../../data/topics';
+import { sscCglConfig } from '../../data/exams/ssc-cgl';
+import { computeMockSetCount } from '../../engine/mockSets';
 import { getCollection } from 'astro:content';
-import { getTopicQuestions, isExplained, isPyq } from '../../site/lib/bank';
+import { getQuestions, getTopicQuestions, isExplained, isPyq } from '../../site/lib/bank';
 import { THRESHOLDS } from '../../site/seo/indexing';
 import { titleWithBrand, BRAND } from '../../site/lib/brand';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
 
-const title = titleWithBrand('SSC Practice Sets and Topic Questions');
-const description = 'Browse SSC and JPSC practice questions by subject, then open topic sets with answers, explanation notes, bank counts, and direct links to focused practice.';
+const title = titleWithBrand('SSC Practice Sets by Topic: Free Questions with Answers');
+const description = 'Free SSC practice sets by topic: 10-question sets for SSC CGL maths, reasoning, English and GK topics, plus JPSC. Answers and explanations, no login.';
 const noteEntries = await getCollection('topicNotes');
 const notes = new Set(noteEntries.map((entry) => entry.data.topic));
 // Section headings of each topic note ("Key Formulas", "Worked Examples", …) show what a topic page covers.
 const noteHeadings = new Map(noteEntries.map((entry) => [entry.data.topic, [...(entry.body ?? '').matchAll(/^#{2,3}\s+(.+)$/gm)].map((m) => m[1].trim())]));
-const topicCounts = new Map(publicTopics().map((topic) => {
+const allTopics = publicTopics();
+const topicCounts = new Map(allTopics.map((topic) => {
   const qs = getTopicQuestions(topic.sources);
   return [topic.slug, { total: qs.length, pyq: qs.filter(isPyq).length, explained: qs.filter((q) => isExplained(q)).length }];
 }));
-const publishedTopics = publicTopics().filter((topic) => {
+const publishedTopics = allTopics.filter((topic) => {
   const questions = getTopicQuestions(topic.sources);
   return notes.has(topic.slug) && questions.length >= THRESHOLDS.topicMinQuestions && questions.filter(isExplained).length >= THRESHOLDS.topicMinExplained;
 });
+const publishedSlugs = new Set(publishedTopics.map((topic) => topic.slug));
+const activeTopicGroups = buildTopicDirectoryGroups(
+  allTopics.filter((topic) => (topicCounts.get(topic.slug)?.total ?? 0) > 0),
+);
+const SSC_GROUP_SLUGS = new Set(['maths-tier-1', 'maths-tier-2', 'reasoning', 'english', 'general-awareness']);
+const sscGroups = activeTopicGroups.filter((g) => SSC_GROUP_SLUGS.has(g.slug));
+const jpscGroups = activeTopicGroups.filter((g) => !SSC_GROUP_SLUGS.has(g.slug));
+const sscTier1Paper = sscCglConfig.pattern.stages[0]?.papers[0];
+const sscSetCount = computeMockSetCount(
+  (sscTier1Paper?.sections ?? []).map((s) =>
+    s.subjectSlug ? getQuestions({ exam: 'ssc-cgl', subject: s.subjectSlug }).length : 0,
+  ),
+  25,
+);
 const itemListJsonLd = {
   '@type': 'ItemList',
   itemListElement: publishedTopics.map((topic, i) => ({
@@ -31,58 +49,99 @@ const itemListJsonLd = {
   })),
 };
 ---
-<SiteLayout title={title} description={description} jsonLd={[itemListJsonLd]} breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Questions' }]} activePage="exams" pageType="questions-hub">
+<SiteLayout title={title} description={description} jsonLd={[itemListJsonLd]} breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'Questions' }]} activePage="exams" pageType="questions-hub" lastUpdated="2026-12-04">
   <main id="main-content" class="container max-w-5xl py-10 space-y-8">
     <header class="space-y-3">
       <p class="text-xs font-bold uppercase tracking-wider text-[var(--brand)]">Shared question bank</p>
-      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text)]">SSC Practice Sets and Topic Questions</h1>
-      <p class="max-w-3xl leading-relaxed text-[var(--text-2)]">Browse free practice by subject and topic for SSC, JPSC and other competitive exams. Topic pages show questions from the shared bank, with answers and explanations where available. Question counts describe this bank and do not predict an exam paper.</p>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text)]">SSC Practice Sets by Topic (with Answers)</h1>
+      <p class="max-w-3xl leading-relaxed text-[var(--text-2)]">Browse free practice by subject and topic for SSC and JPSC. Topic pages show questions from the shared bank, with answers and explanations where available. Question counts describe this bank and do not predict an exam paper.</p>
     </header>
+
+    {publishedTopics.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-bold text-[var(--text)]">Topic pages with concept notes</h2>
+        <div class="grid sm:grid-cols-2 gap-3">
+          {publishedTopics.map((topic) => {
+            const c = topicCounts.get(topic.slug);
+            const headings = noteHeadings.get(topic.slug) ?? [];
+            return (
+              <a href={routes.questionTopic(topic.slug)} class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)] space-y-1">
+                <span class="block font-display font-bold text-[var(--text)]">{topic.name}</span>
+                <span class="block text-xs text-[var(--text-3)]">{c?.total ?? 0} questions · {c?.explained ?? 0} explained</span>
+                {headings.length > 0 && <span class="block text-xs text-[var(--text-2)]">Note covers: {headings.join(', ')}</span>}
+              </a>
+            );
+          })}
+        </div>
+      </section>
+    )}
+
+    {/* SSC CGL topics first */}
     <section class="space-y-4">
-      <h2 class="font-display text-xl font-bold text-[var(--text)]">Available topic question pages</h2>
-      <p class="text-sm text-[var(--text-2)]">Each page has a concept note, a sample of questions with answers, and explanations.</p>
-      <div class="grid sm:grid-cols-2 gap-3">
-        {publishedTopics.map((topic) => {
-          const c = topicCounts.get(topic.slug);
-          const headings = noteHeadings.get(topic.slug) ?? [];
-          return (
-            <a href={routes.questionTopic(topic.slug)} class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)] space-y-1">
-              <span class="block font-display font-bold text-[var(--text)]">{topic.name}</span>
-              <span class="block text-xs text-[var(--text-3)]">{c?.total ?? 0} questions · {c?.explained ?? 0} explained{c?.pyq ? ` · ${c.pyq} marked PYQ` : ''}</span>
-              {headings.length > 0 && <span class="block text-xs text-[var(--text-2)]">Note covers: {headings.join(', ')}</span>}
-            </a>
-          );
-        })}
-      </div>
-    </section>
-    <section class="space-y-4">
-      <h2 class="font-display text-xl font-bold text-[var(--text)]">All practice topics by subject</h2>
-      <p class="text-sm text-[var(--text-2)]">Every topic below opens a 10-question practice set in the app; topics with their own page link there instead. Numbers are questions in this site's bank.</p>
-      {SUBJECT_HUBS.map((hub) => {
-        const topics = publicTopics().filter((topic) => topic.subject === hub.slug && (topicCounts.get(topic.slug)?.total ?? 0) > 0);
-        return topics.length > 0 ? (
-          <section class="space-y-2">
-            <h3 class="font-semibold text-[var(--text)]">{hub.name}</h3>
-            <div class="flex flex-wrap gap-2">
-              {topics.map((topic) => (
-                <a href={publishedTopics.includes(topic) ? routes.questionTopic(topic.slug) : routes.app.practice({ topicId: topic.sources[0], count: 10 })} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">
-                  {topic.name} <span class="text-[var(--text-3)]">({topicCounts.get(topic.slug)?.total})</span>
+      <h2 class="font-display text-xl font-bold text-[var(--text)]">SSC CGL topics by subject</h2>
+      <p class="text-sm text-[var(--text-2)]">Every topic below opens a 10-question practice set in the app (or its topic note page where available).</p>
+      {sscGroups.map((group) => (
+        <section class="space-y-2">
+          <h3 class="font-semibold text-[var(--text)]">{group.name}</h3>
+          <div class="flex flex-wrap gap-2">
+            {group.topics.map((topic) => {
+              const c = topicCounts.get(topic.slug);
+              return (
+                <a href={publishedSlugs.has(topic.slug) ? routes.questionTopic(topic.slug) : routes.app.practice({ topicId: topic.sources[0], count: 10 })} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">
+                  {topic.name} · <span class="text-[var(--text-3)]">{c?.total ?? 0} questions · {c?.explained ?? 0} explained</span>
                 </a>
-              ))}
+              );
+            })}
+          </div>
+        </section>
+      ))}
+    </section>
+
+    {/* Numbered practice sets pointer */}
+    <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 flex flex-wrap items-center justify-between gap-3">
+      <p class="text-sm text-[var(--text-2)]">
+        <strong class="text-[var(--text)]">Want a full 100-question practice set?</strong> Try our fixed 100-question SSC CGL sets online or as printable PDFs.
+      </p>
+      <a href={routes.examPage('ssc-cgl', 'practice')} class="text-sm font-semibold text-[var(--brand)] underline shrink-0">
+        See SSC CGL Practice Sets 1–{sscSetCount} →
+      </a>
+    </section>
+
+    {/* JPSC topics second */}
+    {jpscGroups.length > 0 && (
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-bold text-[var(--text)]">JPSC topics by subject</h2>
+        {jpscGroups.map((group) => (
+          <section class="space-y-2">
+            <h3 class="font-semibold text-[var(--text)]">{group.name}</h3>
+            <div class="flex flex-wrap gap-2">
+              {group.topics.map((topic) => {
+                const c = topicCounts.get(topic.slug);
+                return (
+                  <a href={publishedSlugs.has(topic.slug) ? routes.questionTopic(topic.slug) : routes.app.practice({ topicId: topic.sources[0], count: 10 })} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">
+                    {topic.name} · <span class="text-[var(--text-3)]">{c?.total ?? 0} questions · {c?.explained ?? 0} explained</span>
+                  </a>
+                );
+              })}
             </div>
           </section>
-        ) : null;
-      })}
-    </section>
+        ))}
+      </section>
+    )}
+
     <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface-2)] p-5 space-y-2">
       <h2 class="font-display text-lg font-bold text-[var(--text)]">How to use these practice sets</h2>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">Select a topic with a published page, then answer a small set before reading its explanation. A question is labelled previous-year only after it has been checked against the official paper.</p>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">Pick one topic that needs attention, try a 10-question set before checking explanations, and revisit mistakes later. Question counts describe the records available on this site and do not predict exam weightage.</p>
       <a class="text-sm font-semibold text-[var(--brand)] underline" href={routes.app.practice()}>Open free practice</a>
     </section>
-    <section class="space-y-3">
-      <h2 class="font-display text-xl font-bold text-[var(--text)]">A practical way to use the question bank</h2>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">Start with the exam or subject you are preparing for, then choose one topic that needs attention. Try a small set without looking at the explanation first. After answering, read the working and identify whether a missed question came from a concept gap, a calculation, a rushed reading or an avoidable guess. This helps turn a practice session into a clear next step.</p>
-      <p class="text-sm leading-relaxed text-[var(--text-2)]">Question counts and labels describe the records available on this site; check official notifications for exam rules, syllabus changes and other decisions that affect your preparation.</p>
-    </section>
+
+    <RelatedLinks
+      items={[
+        { title: 'SSC CGL Practice Sets', description: 'Subject hubs and 100-question PDF/online sets', href: routes.examPage('ssc-cgl', 'practice') },
+        { title: 'SSC CGL Mock Tests', description: 'Full-length Tier 1 mocks and 25-Q sectionals', href: routes.examPage('ssc-cgl', 'mock-test') },
+        { title: 'JPSC Practice Questions', description: 'Bilingual Prelims practice across 8 subjects', href: routes.examPage('jpsc', 'practice') },
+        { title: 'Daily Quiz', description: 'Today’s 10-question SSC CGL and JPSC quizzes', href: '/daily-quiz/' },
+      ]}
+    />
   </main>
 </SiteLayout>

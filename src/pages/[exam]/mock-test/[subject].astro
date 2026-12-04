@@ -1,12 +1,19 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
 import { liveExams } from '../../../data/exams';
 import type { ExamConfig } from '../../../data/exams/types';
 import { SUBJECT_SLUGS_BY_EXAM, type SubjectSlugEntry } from '../../../data/exams/subjectSlugs';
+import { SUBJECT_PAGE_TITLES } from '../../../data/exams/pageTitles';
+import { publicTopics } from '../../../data/topics';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
-import { getQuestions, getSample, getTopicStats, topicName } from '../../../site/lib/bank';
+import { computeMockSetCount } from '../../../engine/mockSets';
+import { getQuestions, getSample, getTopicQuestions, getTopicStats, isExplained, topicName } from '../../../site/lib/bank';
+import { getExamProse } from '../../../site/lib/examProse';
+import { getPracticeSampleIds } from '../../../site/lib/practiceSamples';
 import { decide, THRESHOLDS } from '../../../site/seo/indexing';
+import { isKeywordTargeted } from '../../../site/seo/keywordGate';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
 import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
@@ -32,6 +39,8 @@ interface Props {
 }
 
 const { exam, subjectEntry } = Astro.props;
+const isSscCgl = exam.slug === 'ssc-cgl';
+const shortName = subjectEntry.shortLabel ?? subjectEntry.titleLabel;
 const qs = getQuestions({ exam: exam.slug, subject: subjectEntry.subjectId });
 const decision = decide([
   [exam.status === 'live', 'exam not live'],
@@ -39,8 +48,36 @@ const decision = decide([
 ]);
 
 const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
-const sampleQs = getSample({ exam: exam.slug, subject: subjectEntry.subjectId, explainedOnly: true }, 8, '99');
-const durationMin = exam.slug === 'ssc-cgl' ? 15 : 30;
+const practiceSampleIds = getPracticeSampleIds(exam.slug, subjectEntry.subjectId);
+const sampleSeed = `mock-sample-${exam.slug}-${subjectEntry.urlSlug}`;
+const clozeSamples =
+  isSscCgl && subjectEntry.urlSlug === 'english'
+    ? getSample(
+        { exam: exam.slug, subject: subjectEntry.subjectId, topic: 'cloze_test', explainedOnly: true, excludeIds: practiceSampleIds },
+        1,
+        sampleSeed,
+      )
+    : [];
+const sampleExcludeIds = new Set([...practiceSampleIds, ...clozeSamples.map((q) => q._id)]);
+const remainingSampleCount = Math.max(0, 8 - clozeSamples.length);
+const explainedSamples = getSample(
+  { exam: exam.slug, subject: subjectEntry.subjectId, explainedOnly: true, excludeIds: sampleExcludeIds },
+  remainingSampleCount,
+  sampleSeed,
+);
+const extraSamples = explainedSamples.length >= remainingSampleCount
+  ? explainedSamples
+  : getSample({ exam: exam.slug, subject: subjectEntry.subjectId, excludeIds: sampleExcludeIds }, remainingSampleCount, sampleSeed);
+const sampleQs = [...clozeSamples, ...extraSamples];
+
+const proseEntry = await getExamProse(exam.slug, `mock-test/${subjectEntry.urlSlug}`);
+const proseRendered = proseEntry ? await render(proseEntry) : null;
+const proseAiKey = proseEntry ? `examPageIntro-${exam.slug}-mock-test-${subjectEntry.urlSlug}` : undefined;
+
+const durationMin = isSscCgl ? 15 : 30;
+const sectionalSetCount = isSscCgl ? computeMockSetCount([qs.length], 25) : 0;
+const sectionalSetNumbers = Array.from({ length: sectionalSetCount }, (_, idx) => idx + 1);
+
 // What the 25 questions are drawn from: this subject's topics in the bank (clones excluded).
 const sectionTopics = getTopicStats(exam.slug)
   .filter((t) => t.subject === subjectEntry.subjectId)
@@ -49,10 +86,31 @@ const sectionPyq = sectionTopics.reduce((n, t) => n + t.pyq, 0);
 const primaryPaper = exam.pattern.stages[0]?.papers[0];
 const perCorrect = primaryPaper?.marks && primaryPaper.questions ? primaryPaper.marks / primaryPaper.questions : 0;
 const perWrong = primaryPaper?.negativeMarks ?? 0;
+const sectionMarks = perCorrect > 0 ? 25 * perCorrect : 0;
 
-const title = titleWithBrand(`${exam.name} ${subjectEntry.urlSlug.replaceAll('-', ' ')} Mock Test`);
-const h1 = `${exam.name} ${subjectEntry.label} Mock Test — 25 Questions, ${durationMin} Minutes (Free)`;
-const description = `Try a free ${exam.name} ${subjectEntry.label} mock: 25 questions, ${durationMin} minutes, CBT timer and score breakdown with answer review for practice.`;
+// Topic-note lookup for "Read the note" links (Maths chapters with notes that are either indexable or keyword-held).
+const publicTopicBySource = new Map(
+  publicTopics().flatMap((item) => item.sources.map((source) => [source, item] as const)),
+);
+const topicNotes = new Set((await getCollection('topicNotes')).map((entry) => entry.data.topic));
+const safeNoteHrefForTopic = (sourceTopicSlug: string): string | null => {
+  if (!isSscCgl || subjectEntry.urlSlug !== 'maths') return null;
+  const pt = publicTopicBySource.get(sourceTopicSlug);
+  if (!pt || !topicNotes.has(pt.slug)) return null;
+  const href = routes.questionTopic(pt.slug);
+  const topicQs = getTopicQuestions(pt.sources);
+  const indexable =
+    topicQs.length >= THRESHOLDS.topicMinQuestions &&
+    topicQs.filter(isExplained).length >= THRESHOLDS.topicMinExplained;
+  // Never link from an indexable page to an un-held noindex page (G8/G9).
+  if (!indexable && isKeywordTargeted(href)) return null;
+  return href;
+};
+
+const pageMeta = SUBJECT_PAGE_TITLES[`${exam.slug}/mock-test/${subjectEntry.urlSlug}`];
+const title = titleWithBrand(pageMeta?.title ?? `${exam.name} ${subjectEntry.titleLabel} Mock Test`);
+const h1 = pageMeta?.h1 ?? `${exam.name} ${subjectEntry.label} Mock Test — 25 Questions, ${durationMin} Minutes (Free)`;
+const description = pageMeta?.description ?? `Try a free ${exam.name} ${subjectEntry.label} mock: 25 questions, ${durationMin} minutes, CBT timer and score breakdown with answer review for practice.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -62,10 +120,54 @@ const breadcrumbs = [
   { label: subjectEntry.label },
 ];
 
-const relatedLinks = [
-  { title: `All ${exam.name} Mock Tests`, description: 'Full-length and sectional mocks', href: routes.examPage(exam.slug, 'mock-test') },
-  { title: `${subjectEntry.label} Practice`, description: 'Topic-wise practice questions', href: `/${exam.slug}/practice/${subjectEntry.urlSlug}/` },
-];
+const otherSectionalLinks = (SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? [])
+  .filter((s) => s.urlSlug !== 'tier-2-maths' && s.urlSlug !== subjectEntry.urlSlug)
+  .map((s) => ({
+    title: `${exam.name} ${s.shortLabel ?? s.titleLabel} Mock Test`,
+    description: `25 Qs in ${durationMin} minutes`,
+    href: `/${exam.slug}/mock-test/${s.urlSlug}/`,
+  }));
+
+const sscPracticeLinkBySlug: Record<string, { title: string; description: string; href: string }> = {
+  english: {
+    title: 'SSC CGL Practice Questions',
+    description: 'Browse all SSC CGL subject practice sets',
+    href: routes.examPage('ssc-cgl', 'practice'),
+  },
+  'general-awareness': {
+    title: 'SSC CGL GK questions with answers',
+    description: 'Topic-wise General Awareness practice with solutions',
+    href: '/ssc-cgl/practice/general-awareness/',
+  },
+  maths: {
+    title: 'SSC CGL maths questions with solutions',
+    description: 'Quantitative Aptitude practice set with worked explanations',
+    href: '/ssc-cgl/practice/maths/',
+  },
+  reasoning: {
+    title: 'SSC CGL reasoning practice set with answers',
+    description: 'General Intelligence & Reasoning questions by topic',
+    href: '/ssc-cgl/practice/reasoning/',
+  },
+};
+
+const relatedLinks = isSscCgl
+  ? [
+      sscPracticeLinkBySlug[subjectEntry.urlSlug] ?? {
+        title: `${shortName} Practice`,
+        description: 'Topic-wise practice questions',
+        href: routes.examPage('ssc-cgl', 'practice'),
+      },
+      { title: 'All SSC CGL Mock Tests', description: 'Full-length Tier 1 mocks and sectional tests', href: routes.examPage('ssc-cgl', 'mock-test') },
+      ...otherSectionalLinks,
+      subjectEntry.urlSlug === 'maths'
+        ? { title: 'SSC CGL Topic Question Bank', description: 'Browse topic directories across subjects', href: routes.questions() }
+        : { title: 'SSC CGL Daily Quiz', description: '10 mixed questions every day', href: routes.examPage('ssc-cgl', 'daily-quiz') },
+    ]
+  : [
+      { title: `All ${exam.name} Mock Tests`, description: 'Full-length and sectional mocks', href: routes.examPage(exam.slug, 'mock-test') },
+      { title: `${subjectEntry.label} Practice`, description: 'Topic-wise practice questions', href: `/${exam.slug}/practice/${subjectEntry.urlSlug}/` },
+    ];
 ---
 
 <ContentShell
@@ -77,57 +179,200 @@ const relatedLinks = [
   breadcrumbs={breadcrumbs}
   h1={h1}
   intro={`Timed ${exam.name} ${subjectEntry.label} sectional test: 25 questions in ${durationMin} minutes, then a score breakdown and answer review (with explanations where the question has one).`}
-  lastUpdated={exam.pageDates?.['mock-test'] ?? ''}
+  lastUpdated={pageMeta ? '2026-12-04' : (exam.pageDates?.['mock-test'] ?? '')}
 >
   <ExamSubnav slot="subnav" exam={exam} current="mock-test" />
 
+  {/* Start card + marking box */}
   <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-wrap items-center justify-between gap-4">
-    <div>
-      <h2 class="text-base font-bold text-[var(--text)]">{exam.name} {subjectEntry.label} Sectional Test</h2>
-      <p class="text-xs text-[var(--text-3)] mt-0.5">
-        25 questions · {durationMin} minutes · Real CBT interface · {qs.length} questions in bank
+    <div class="space-y-1.5">
+      <h2 class="text-base font-bold text-[var(--text)]">
+        {isSscCgl ? `${exam.name} ${shortName} Sectional Test (Random Set)` : `${exam.name} ${subjectEntry.label} Sectional Test`}
+      </h2>
+      <p class="text-xs text-[var(--text-3)]">
+        25 Qs · {durationMin} min{sectionMarks > 0 ? ` · ${sectionMarks} marks` : ''} ·{' '}
+        {perCorrect > 0
+          ? `+${perCorrect.toLocaleString('en-IN')} / ${perWrong > 0 ? `−${perWrong}` : '0 negative'}`
+          : 'CBT interface'}{' '}
+        · Auto-submits at {durationMin}:00 · {qs.length} questions in bank · No login
       </p>
     </div>
     <a
       href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug, section: subjectEntry.subjectId })}
       class="px-4 py-2 rounded-[var(--r-md)] text-sm font-semibold bg-[var(--brand)] text-white hover:opacity-90"
     >
-      Start Sectional Test →
+      Start {shortName} Test →
     </a>
   </section>
 
+  {/* Numbered deterministic non-overlapping sectional tests */}
+  {isSscCgl && sectionalSetNumbers.length > 0 && (
+    <section class="mb-8" id="sectional-set-list" data-subject-id={subjectEntry.subjectId} data-max-marks={String(sectionMarks || 50)}>
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">
+        Numbered {shortName} Tests ({shortName} Test 1–{sectionalSetCount})
+      </h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {sectionalSetNumbers.map((setNum) => (
+          <div class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="text-sm font-bold text-[var(--text)]">{shortName} Test {setNum}</h3>
+                <span
+                  data-sectional-set-badge={setNum}
+                  class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                ></span>
+              </div>
+              <p class="text-xs text-[var(--text-3)] mt-0.5">25 Qs · {durationMin} min</p>
+            </div>
+            <a
+              href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug, section: subjectEntry.subjectId, set: setNum })}
+              class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90 shrink-0"
+            >
+              Start Test {setNum} →
+            </a>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {/* Quick topic chips on General Awareness */}
+  {isSscCgl && subjectEntry.urlSlug === 'general-awareness' && sectionTopics.length > 0 && (
+    <section class="mb-8 space-y-3">
+      <h2 class="text-lg font-bold text-[var(--text)]">Topic Quizzes in GK</h2>
+      <div class="flex flex-wrap gap-2">
+        {sectionTopics.map((t) => (
+          <a
+            href={routes.app.practice({ subjectId: subjectEntry.subjectId, topicId: t.topic, count: 10 })}
+            class="px-3 py-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] text-xs font-semibold text-[var(--text)] transition"
+          >
+            {topicName(t.topic)} ({t.total})
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
   {sectionTopics.length > 0 && (
     <section class="mb-8 space-y-3">
-      <h2 class="text-lg font-bold text-[var(--text)]">Topics this sectional test draws from</h2>
+      <h2 class="text-lg font-bold text-[var(--text)]">
+        {isSscCgl && subjectEntry.urlSlug === 'maths' ? 'Chapter-wise maths tests' : 'Topics this sectional test draws from'}
+      </h2>
       <p class="text-sm text-[var(--text-2)]">
-        Each attempt picks 25 questions at random from the {qs.length} {subjectEntry.label} questions below{perCorrect > 0 ? `, scored at +${perCorrect.toLocaleString('en-IN')} per correct answer${perWrong > 0 ? ` and −${perWrong} per wrong answer` : ' with no negative marking'}` : ''}. A second attempt gives a different set.
+        Each attempt picks 25 questions from the {qs.length} {subjectEntry.label} questions below{perCorrect > 0 ? `, scored at +${perCorrect.toLocaleString('en-IN')} per correct answer${perWrong > 0 ? ` and −${perWrong} per wrong answer` : ' with no negative marking'}` : ''}.
       </p>
       <div class="overflow-x-auto rounded-[var(--r-lg)] border border-[var(--border)]">
         <table class="w-full text-sm">
           <thead class="bg-[var(--surface-2)] text-left text-xs text-[var(--text-3)]">
-            <tr><th class="p-3">Topic</th><th class="p-3 text-right">Questions</th>{sectionPyq > 0 && <th class="p-3 text-right">Marked PYQ</th>}<th class="p-3 text-right">With explanation</th></tr>
+            <tr>
+              <th class="p-3">{isSscCgl && subjectEntry.urlSlug === 'maths' ? 'Chapter' : 'Topic'}</th>
+              <th class="p-3 text-right">Questions</th>
+              {sectionPyq > 0 && <th class="p-3 text-right">Marked PYQ</th>}
+              <th class="p-3 text-right">With explanation</th>
+              <th class="p-3 text-right">Practise this topic</th>
+            </tr>
           </thead>
           <tbody>
-            {sectionTopics.map((t) => (
-              <tr class="border-t border-[var(--border)]">
-                <td class="p-3">{topicName(t.topic)}</td>
-                <td class="p-3 text-right">{t.total}</td>
-                {sectionPyq > 0 && <td class="p-3 text-right">{t.pyq}</td>}
-                <td class="p-3 text-right">{t.explained}</td>
-              </tr>
-            ))}
+            {sectionTopics.map((t) => {
+              const noteHref = safeNoteHrefForTopic(t.topic);
+              return (
+                <tr class="border-t border-[var(--border)]">
+                  <td class="p-3">
+                    <span class="font-medium text-[var(--text)]">{topicName(t.topic)}</span>
+                    {noteHref && (
+                      <a
+                        href={noteHref}
+                        class="ml-2 text-xs font-semibold text-[var(--brand)] underline underline-offset-2"
+                      >
+                        Read the note →
+                      </a>
+                    )}
+                  </td>
+                  <td class="p-3 text-right">{t.total}</td>
+                  {sectionPyq > 0 && <td class="p-3 text-right">{t.pyq}</td>}
+                  <td class="p-3 text-right">{t.explained}</td>
+                  <td class="p-3 text-right">
+                    <a
+                      href={routes.app.practice({ subjectId: subjectEntry.subjectId, topicId: t.topic, count: 10 })}
+                      class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] hover:border-[var(--brand)] text-[var(--brand)]"
+                    >
+                      Practise (10 Qs) →
+                    </a>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
     </section>
   )}
 
+  {proseRendered && (
+    <section
+      class="my-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3"
+      data-ai-source={proseAiKey}
+    >
+      <h2 class="text-lg font-bold text-[var(--text)]">Section strategy &amp; common traps</h2>
+      <div class="text-sm text-[var(--text-2)] leading-relaxed space-y-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_a]:text-[var(--brand)] [&_a]:underline [&_code]:text-xs [&_code]:bg-[var(--surface-2)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded">
+        <proseRendered.Content />
+      </div>
+    </section>
+  )}
+
   {sampleQs.length > 0 && (
-    <section class="mb-8">
-      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Sample Questions</h2>
-      <QuestionPreviewList questions={sampleQs} />
+    <section class="mb-8 space-y-3">
+      <div>
+        <h2 class="text-lg font-bold text-[var(--text)]">Sample Questions</h2>
+        <p class="text-xs text-[var(--text-3)] mt-1">
+          Question and options preview only — answers and explanations are shown after you submit a test or on the practice page.
+        </p>
+      </div>
+      <QuestionPreviewList questions={sampleQs} showAnswer={false} />
     </section>
   )}
 
   <RelatedLinks items={relatedLinks} />
 </ContentShell>
+
+{isSscCgl && (
+  <script>
+    import { getMockSessions } from '../../../engine/storage';
+    import { isDemoSession, isSectionalSession } from '../../../engine/blueprintVariants';
+
+    const host = document.getElementById('sectional-set-list');
+    const subjectId = host?.dataset.subjectId;
+    const sectionMaxMarks = host?.dataset.maxMarks || '50';
+    if (subjectId) {
+      getMockSessions()
+        .then((sessions) => {
+          const bestBySet = new Map<number, number>();
+          for (const s of Object.values(sessions)) {
+            if (
+              s.status === 'COMPLETED' &&
+              s.examSlug === 'ssc-cgl' &&
+              !isDemoSession(s) &&
+              isSectionalSession(s) &&
+              s.sections?.[0]?.subjectSlug === subjectId &&
+              typeof s.setNumber === 'number' &&
+              s.scoreSummary
+            ) {
+              const prev = bestBySet.get(s.setNumber);
+              if (prev === undefined || s.scoreSummary.totalScore > prev) {
+                bestBySet.set(s.setNumber, s.scoreSummary.totalScore);
+              }
+            }
+          }
+          document.querySelectorAll<HTMLElement>('[data-sectional-set-badge]').forEach((el) => {
+            const setNum = Number(el.dataset.sectionalSetBadge);
+            const best = bestBySet.get(setNum);
+            if (best !== undefined) {
+              el.textContent = `Attempted · ${best}/${sectionMaxMarks}`;
+              el.classList.remove('hidden');
+            }
+          });
+        })
+        .catch(() => {});
+    }
+  </script>
+)}

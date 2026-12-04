@@ -89,7 +89,7 @@ function MockTestsInner() {
       questions: 100,
       marks: 200,
       duration: '60 Minutes (4 × 15 min)',
-      languages: 'English, Hindi',
+      languages: 'English',
       sectionsSubtitle: 'Sections: Reasoning · General Awareness · Quantitative Aptitude · English',
     },
     {
@@ -107,7 +107,7 @@ function MockTestsInner() {
       marks: 200,
       duration: '120 Minutes',
       languages: 'English, Hindi',
-      sectionsSubtitle: '8 GS subjects with official quotas · continuous timer',
+      sectionsSubtitle: '8 GS subjects, balanced to our question bank · continuous timer',
     },
     {
       id: 'jpsc-paper-2',
@@ -168,11 +168,11 @@ function MockTestsInner() {
                 Full-Length Mock Tests
               </h1>
               <p className="mt-2 text-sm text-[var(--text-2)] leading-relaxed">
-                Full-length papers in a real computer-based test interface with sectional timers, colour-coded question palette, and instant scorecard with bilingual solutions.
+                Full-length papers in a real computer-based test interface with sectional timers, colour-coded question palette, and instant scorecard with answer explanations.
               </p>
               <div className="flex flex-wrap items-center gap-2 mt-4">
                 <Badge variant="brand" className="text-xs">All tests 100% Free</Badge>
-                <Badge variant="neutral" className="text-xs">Bilingual: English & Hindi</Badge>
+                <Badge variant="neutral" className="text-xs">Hindi for JPSC · English for SSC</Badge>
                 <Badge variant="neutral" className="text-xs">{completedSessions.length} attempts completed</Badge>
               </div>
             </div>
@@ -544,7 +544,7 @@ function MockTestsInner() {
               <h4 className="font-display text-sm font-bold text-[var(--text)]">Real Exam Experience</h4>
             </div>
             <p className="text-sm text-[var(--text-2)] leading-relaxed">
-              Sectional timers, official colour-coded question shapes, Save & Next, and Mark for Review — engineered precisely like the SSC & JPSC computer-based test portal.
+              Sectional timers, colour-coded question palette, Save & Next, and Mark for Review for timed SSC & JPSC mock practice.
             </p>
           </div>
         </aside>

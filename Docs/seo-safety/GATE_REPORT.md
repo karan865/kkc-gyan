@@ -1,9 +1,9 @@
 # SEO guard report
 
-- Date: 2026-12-02
-- Commit: f442534
+- Date: 2026-12-04
+- Commit: 0d922d9
 - Launch phase: 1
-- Built HTML pages: 266
+- Built HTML pages: 291
 - Sitemap URLs: 22
 - Indexable URLs: 22
 - Near-duplicate pairs: 0
@@ -21,7 +21,7 @@
 | G9 | 0 | 0 | PASS |
 | G10 | 0 | 0 | PASS |
 | G11 | 0 | 0 | PASS |
-| G12 | 3 | 0 | FAIL |
+| G12 | 0 | 0 | PASS |
 | G13 | 0 | 0 | PASS |
 | G14 | 0 | 0 | PASS |
 | G15 | 0 | 0 | PASS |
@@ -34,14 +34,14 @@
 - editorial: 1 URLs; max 0.000; mean 0.000
 - exams: 1 URLs; max 0.000; mean 0.000
 - home: 1 URLs; max 0.000; mean 0.000
-- exam-hub: 2 URLs; max 0.279; mean 0.265
-- practice-hub: 2 URLs; max 0.111; mean 0.103
+- exam-hub: 2 URLs; max 0.213; mean 0.208
+- practice-hub: 2 URLs; max 0.017; mean 0.011
 - common-mock-hub: 1 URLs; max 0.000; mean 0.000
 - questions-hub: 1 URLs; max 0.000; mean 0.000
 - daily-quiz: 1 URLs; max 0.000; mean 0.000
-- exam-sectional: 4 URLs; max 0.152; mean 0.137
+- exam-sectional: 4 URLs; max 0.161; mean 0.128
 - exam-mock: 1 URLs; max 0.000; mean 0.000
-- subject-practice: 3 URLs; max 0.123; mean 0.111
+- subject-practice: 3 URLs; max 0.052; mean 0.042
 - tool-hub: 1 URLs; max 0.000; mean 0.000
 
 ## Near-duplicate pairs
@@ -50,9 +50,7 @@ None
 
 ## Errors
 
-- [G12] /about/ contains unapproved AI source seo03-about (pending)
-- [G12] /contact/ contains unapproved AI source seo03-contact (pending)
-- [G12] /editorial-policy/ contains unapproved AI source seo03-editorial (pending)
+None
 
 ## Warnings
 

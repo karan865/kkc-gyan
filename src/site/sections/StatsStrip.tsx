@@ -53,7 +53,7 @@ export function StatsStrip({
           <b className="font-display text-xl sm:text-[22px] lg:text-[clamp(18px,1.45vw,24px)] font-extrabold text-[var(--text)] tracking-tight block leading-tight lg:whitespace-nowrap">
             {modulesCount} Modules
           </b>
-          <span className="text-xs sm:text-sm text-[var(--text-2)] font-medium lg:whitespace-nowrap">Cover All Topics</span>
+          <span className="text-xs sm:text-sm text-[var(--text-2)] font-medium lg:whitespace-nowrap">Topics covered</span>
         </div>
       </div>
 

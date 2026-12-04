@@ -38,7 +38,7 @@
       "4.5 km"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "By Pythagoras theorem, distance = sqrt(4\u00b2 + 3\u00b2) = sqrt(16 + 9) = sqrt(25) = 5 km.",
+    "explanation": "By Pythagoras theorem, distance = √(4² + 3²) = √(16 + 9) = √25 = 5 km.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -113,7 +113,7 @@
       "5 km North-West"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Net North = 10 - 6 = 4 km. Net East = 3 km. Distance = sqrt(4\u00b2 + 3\u00b2) = 5 km in the North-East direction.",
+    "explanation": "Net North = 10 - 6 = 4 km. Net East = 3 km. Distance = √(4² + 3²) = 5 km in the North-East direction.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
@@ -128,7 +128,7 @@
       "South"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "At 12 o'clock, 12 is usually North, but here it is rotated 45\u00b0 clockwise to North-East. At 1:30, the hour hand is between 1 and 2 (45\u00b0 past 12 normally = North-East). With 45\u00b0 rotation, it points East.",
+    "explanation": "At 12 o'clock, 12 is usually North, but here it is rotated 45° clockwise to North-East. At 1:30, the hour hand is between 1 and 2 (45° past 12 normally = North-East). With 45° rotation, it points East.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,

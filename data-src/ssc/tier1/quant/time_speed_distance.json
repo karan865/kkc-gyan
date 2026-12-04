@@ -8,7 +8,7 @@
       "200 m"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Relative speed} = 54 - 42 = 12 km/h} = 12 × 5/18 = 10/3 m/s}. Total distance } (2L) = 10/3 × 60 = 200 m}. Length of each train } L = 200/2 = 100 m}.",
+    "explanation": "Relative speed = 54 - 42 = 12 km/h = 12 × 5/18 = 10/3 m/s. Total distance (2L) = 10/3 × 60 = 200 m. Length of each train L = 200/2 = 100 m.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,

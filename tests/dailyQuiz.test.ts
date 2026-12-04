@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { getDailyQuiz, istDateString, getRecentDates } from '../src/site/lib/dailyQuiz';
+import { getPracticeSampleIds } from '../src/site/lib/practiceSamples';
 
 describe('dailyQuiz', () => {
   it('returns the same 10 questions deterministically for a given date', () => {
@@ -22,6 +23,14 @@ describe('dailyQuiz', () => {
     expect(istDateString(new Date('2026-12-01T18:29:00Z'))).toBe('2026-12-01');
     // 2026-12-01 18:31 UTC = 00:01 IST on 2026-12-02
     expect(istDateString(new Date('2026-12-01T18:31:00Z'))).toBe('2026-12-02');
+  });
+
+  it('excludes questions already shown as samples on practice subject pages (G6)', () => {
+    const sampleIds = getPracticeSampleIds('ssc-cgl');
+    expect(sampleIds.size).toBeGreaterThanOrEqual(30);
+    const quiz = getDailyQuiz('ssc-cgl', '2026-12-04');
+    expect(quiz.questions.length).toBe(10);
+    expect(quiz.questions.filter((q) => sampleIds.has(q._id))).toEqual([]);
   });
 
   it('returns recent archive dates newest first', () => {

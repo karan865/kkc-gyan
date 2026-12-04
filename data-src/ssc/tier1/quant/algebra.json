@@ -300,7 +300,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If x + 1/x = 5, find the value of x^5 + 1/x^5.",
+    "questionText": "If x + 1/x = 5, find the value of x⁵ + 1/x⁵.",
     "options": [
       "2525",
       "2520",
@@ -308,7 +308,7 @@
       "2500"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "(x² + 1/x²) = 5² - 2 = 23. (x³ + 1/x³) = 5³ - 3(5) = 110. (x² + 1/x²)(x³ + 1/x³) = x^5 + 1/x^5 + (x + 1/x) => 23 * 110 = x^5 + 1/x^5 + 5 => 2530 - 5 = 2525.",
+    "explanation": "(x² + 1/x²) = 5² - 2 = 23. (x³ + 1/x³) = 5³ - 3(5) = 110. (x² + 1/x²)(x³ + 1/x³) = x⁵ + 1/x⁵ + (x + 1/x) => 23 * 110 = x⁵ + 1/x⁵ + 5 => 2530 - 5 = 2525.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -383,7 +383,7 @@
       "2"
     ],
     "correctAnswerIndex": 1,
-    "explanation": "(a² - 8a + 16) + (b² - 8b + 16) + (c² + 16c + 64) = 0 ⇒ (a - 4)² + (b - 4)² + (c + 8)² = 0. Thus a = 4, b = 4, c = -8. √(ab - bc + ca) = √(16 - (-32) + (-32)) = √(16) = 4.",
+    "explanation": "(a² - 8a + 16) + (b² - 8b + 16) + (c² + 16c + 64) = 0 ⇒ (a - 4)² + (b - 4)² + (c + 8)² = 0. Thus a = 4, b = 4, c = -8. √(ab - bc + ca) = √(16 - (-32) + (-32)) = √16 = 4.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -465,7 +465,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If x = 2 + √(3), find the value of x^6 + x⁴ + x² + 1/x³.",
+    "questionText": "If x = 2 + √3, find the value of x⁶ + x⁴ + x² + 1/x³.",
     "options": [
       "52",
       "56",
@@ -473,7 +473,7 @@
       "48"
     ],
     "correctAnswerIndex": 1,
-    "explanation": "x^6 + x⁴ + x² + 1/x³ = (x³ + 1/x³) + (x + 1/x). Since x = 2 + √(3), 1/x = 2 - √(3) ⇒ x + 1/x = 4. x³ + 1/x³ = 4³ - 3(4) = 52. Total = 52 + 4 = 56.",
+    "explanation": "x⁶ + x⁴ + x² + 1/x³ = (x³ + 1/x³) + (x + 1/x). Since x = 2 + √3, 1/x = 2 - √3 ⇒ x + 1/x = 4. x³ + 1/x³ = 4³ - 3(4) = 52. Total = 52 + 4 = 56.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -495,15 +495,15 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If x = √(5) + 2, find the value of x³ - 1/x³.",
+    "questionText": "If x = √5 + 2, find the value of x³ - 1/x³.",
     "options": [
       "76",
-      "18√(5)",
+      "18√5",
       "72",
-      "34√(5)"
+      "34√5"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "1/x = √(5) - 2 ⇒ x - 1/x = (√(5) + 2) - (√(5) - 2) = 4. x³ - 1/x³ = (x - 1/x)³ + 3(x - 1/x) = 4³ + 3(4) = 64 + 12 = 76.",
+    "explanation": "1/x = √5 - 2 ⇒ x - 1/x = (√5 + 2) - (√5 - 2) = 4. x³ - 1/x³ = (x - 1/x)³ + 3(x - 1/x) = 4³ + 3(4) = 64 + 12 = 76.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -512,13 +512,13 @@
   {
     "questionText": "If x + 1/x = 5, find the value of x² - 1/x².",
     "options": [
-      "5√(21)",
+      "5√21",
       "25",
-      "10√(21)",
-      "5√(23)"
+      "10√21",
+      "5√23"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The correct answer is option (A): 5√(21).",
+    "explanation": "The correct answer is option (A): 5√21.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -540,15 +540,15 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If x + 1/x = √(5), find the value of x³ + 1/x³.",
+    "questionText": "If x + 1/x = √5, find the value of x³ + 1/x³.",
     "options": [
-      "2√(5)",
-      "3√(5)",
-      "4√(5)",
-      "5√(5)"
+      "2√5",
+      "3√5",
+      "4√5",
+      "5√5"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The correct answer is option (A): 2√(5).",
+    "explanation": "The correct answer is option (A): 2√5.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -600,7 +600,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If 2^x = 3^y = 6^{-z}, find the value of (1/x + 1/y + 1/z).",
+    "questionText": "If 2^x = 3^y = 6^(-z), find the value of (1/x + 1/y + 1/z).",
     "options": [
       "0",
       "1",
@@ -615,7 +615,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "Find the value of √{6 + √{6 + √(6 + ... \\infty)}}.",
+    "questionText": "Find the value of √(6 + √(6 + √(6 + ... ∞))).",
     "options": [
       "3",
       "2",
@@ -630,7 +630,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "Find the value of √{20 - √{20 - √(20 - ... \\infty)}}.",
+    "questionText": "Find the value of √(20 - √(20 - √(20 - ... ∞))).",
     "options": [
       "4",
       "5",
@@ -645,7 +645,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If a = √(3) + √(2) and b = √(3) - √(2), find the value of a² + b².",
+    "questionText": "If a = √3 + √2 and b = √3 - √2, find the value of a² + b².",
     "options": [
       "10",
       "12",
@@ -660,11 +660,11 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If x = 3 + 2√(2), find the value of √(x) - \\frac{1}{√(x)}.",
+    "questionText": "If x = 3 + 2√2, find the value of √x - 1/√x.",
     "options": [
       "2",
       "1",
-      "2√(2)",
+      "2√2",
       "4"
     ],
     "correctAnswerIndex": 0,
@@ -870,15 +870,15 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If x = 2 - √(3), find the value of x³ - 1/x³.",
+    "questionText": "If x = 2 - √3, find the value of x³ - 1/x³.",
     "options": [
-      "-30√(3)",
-      "-18√(3)",
-      "30√(3)",
-      "18√(3)"
+      "-30√3",
+      "-18√3",
+      "30√3",
+      "18√3"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The correct answer is option (A): -30√(3).",
+    "explanation": "The correct answer is option (A): -30√3.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -915,7 +915,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If x + 1/x = √(3), find the value of x^{18} + x^{12} + x^6 + 1.",
+    "questionText": "If x + 1/x = √3, find the value of x¹⁸ + x¹² + x⁶ + 1.",
     "options": [
       "0",
       "1",
@@ -1035,7 +1035,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "If x + 1/x = 2, find the value of x²⁰²⁶ + \\frac{1}{x²⁰²⁶}.",
+    "questionText": "If x + 1/x = 2, find the value of x²⁰²⁶ + 1/x²⁰²⁶.",
     "options": [
       "2",
       "1",

@@ -10,6 +10,8 @@ export interface Question {
   _id: string;
   subjectId: string;
   topicId: string;
+  passageId?: string;
+  passageText?: string;
   questionText: string;
   questionText_hi?: string;
   optionA: string;

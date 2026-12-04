@@ -1,33 +1,52 @@
 ---
-import { DAILY_REBUILD } from '../../site/lib/dailyRebuild';
 import { liveExams } from '../../data/exams';
+import { SUBJECT_SLUGS_BY_EXAM } from '../../data/exams/subjectSlugs';
 import { BRAND, titleWithBrand } from '../../site/lib/brand';
 import { routes } from '../../site/lib/routes';
+import { getQuestions } from '../../site/lib/bank';
 import { getDailyQuiz, istDateString } from '../../site/lib/dailyQuiz';
+import { humanDate, shortDate } from '../../site/lib/dates';
 import { decide } from '../../site/seo/indexing';
 import ContentShell from '../../site/content/ContentShell.astro';
 import QuestionPreviewList from '../../site/content/QuestionPreviewList.astro';
 import RelatedLinks from '../../site/content/RelatedLinks.astro';
 
 const today = istDateString();
-const exams = liveExams();
+const todayLabel = humanDate(today);
+const compactDate = shortDate(today);
+
+// Put SSC CGL first on this hub per plan 04 §2.1.
+const exams = [...liveExams()].sort((a, b) => (a.slug === 'ssc-cgl' ? -1 : b.slug === 'ssc-cgl' ? 1 : 0));
 const quizzes = exams.map((exam) => ({
   exam,
   quiz: getDailyQuiz(exam.slug, today),
 }));
 const availableQuizzes = quizzes.filter(({ quiz }) => quiz.questions.length === 10);
 
+const sscSubjectQuizzes = (SUBJECT_SLUGS_BY_EXAM['ssc-cgl'] ?? [])
+  .filter((entry) => entry.urlSlug !== 'tier-2-maths')
+  .map((entry) => ({
+    label: `SSC CGL ${entry.shortLabel ?? entry.titleLabel} quiz`,
+    count: getQuestions({ exam: 'ssc-cgl', subject: entry.subjectId }).length,
+    href: entry.urlSlug === 'english' ? '/ssc-cgl/mock-test/english/' : `/ssc-cgl/practice/${entry.urlSlug}/`,
+  }));
+
 const decision = decide([[availableQuizzes.length > 0, 'no complete daily quizzes available']]);
 const itemListJsonLd = {
-  '@type': 'ItemList', name: `Daily quizzes for ${today}`,
+  '@type': 'ItemList',
+  name: `Daily quizzes for ${todayLabel}`,
   itemListElement: availableQuizzes.map(({ exam }, index) => ({
-    '@type': 'ListItem', position: index + 1, name: `${exam.name} Daily Quiz`,
+    '@type': 'ListItem',
+    position: index + 1,
+    name: `${exam.name} Daily Quiz`,
     url: `${BRAND.siteUrl}${routes.examPage(exam.slug, 'daily-quiz')}`,
   })),
 };
-const title = titleWithBrand(`Daily Quiz (${today}): SSC CGL & JPSC`);
-const h1 = `Daily Quiz for Govt Exams — ${today}`;
-const description = `Practise the free 10-question Daily Quiz (${today}) for SSC CGL and JPSC with instant answers, explanations, and daily streak tracking.`;
+
+const title = titleWithBrand(`SSC Quiz Today (${compactDate}): Free Daily SSC CGL & JPSC Quiz`);
+const h1 = `Free SSC Quiz Today: Daily SSC CGL & JPSC Quiz (${todayLabel})`;
+const description = "Today's free SSC quiz: 10 SSC CGL questions from Maths, Reasoning, English and GK, plus a 10-question JPSC quiz. Answers and explanations. No login.";
+const intro = 'A new 10-question SSC CGL quiz and JPSC quiz every day. No login is needed. Pick a quiz, answer, then check the explanations; your streak is kept on this device.';
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -44,33 +63,64 @@ const breadcrumbs = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={DAILY_REBUILD ? `Fresh 10-question daily quizzes updated every day at 12:00 AM IST. Pick your exam below to start today's quiz and build your streak.` : `A 10-question quiz for each exam, set for the date shown. Pick your exam below to start and build your streak.`}
+  intro={intro}
   lastUpdated={today}
 >
-  <section class="space-y-8 mb-8">
+  <section class="space-y-6 mb-8">
     {availableQuizzes.map(({ exam, quiz }) => (
-      <div data-exam-scope={exam.slug} class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-4">
+      <div
+        data-exam-scope={exam.slug}
+        class={`${exam.slug === 'ssc-cgl' ? 'p-6 border-[var(--brand)]/40' : 'p-5 border-[var(--border)]'} rounded-[var(--r-lg)] border bg-[var(--surface)] space-y-4`}
+      >
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-lg font-bold text-[var(--text)]">{exam.name} Daily Quiz ({today})</h2>
+            <h2 class={`${exam.slug === 'ssc-cgl' ? 'text-xl' : 'text-lg'} font-bold text-[var(--text)]`}>
+              {exam.name} Daily Quiz ({todayLabel})
+            </h2>
             <p class="text-xs text-[var(--text-3)]">10 questions · Instant explanations · Streak tracking</p>
           </div>
           <a
             href={routes.examPage(exam.slug, 'daily-quiz')}
             class="px-4 py-2 rounded-[var(--r-md)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
           >
-            Start {exam.name} Quiz →
+            Start today's {exam.name} quiz →
           </a>
         </div>
-        <QuestionPreviewList questions={quiz.questions.slice(0, 3)} />
+        <QuestionPreviewList
+          questions={quiz.questions.slice(0, 2)}
+          showAnswer={false}
+          showExplanation={false}
+        />
       </div>
     ))}
   </section>
 
+  {sscSubjectQuizzes.length > 0 && (
+    <section class="mb-8 space-y-3">
+      <h2 class="text-lg font-bold text-[var(--text)]">SSC quizzes by subject</h2>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {sscSubjectQuizzes.map((sq) => (
+          <a
+            href={sq.href}
+            class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between gap-2 text-sm transition"
+          >
+            <span>
+              <span class="font-semibold text-[var(--text)]">{sq.label}</span>
+              <span class="block text-xs text-[var(--text-3)] mt-0.5">{sq.count.toLocaleString('en-IN')} questions</span>
+            </span>
+            <span class="text-xs font-semibold text-[var(--brand)] shrink-0">Open →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
   <RelatedLinks
     items={[
-      { title: 'Free Mock Tests', description: 'Full-length and sectional CBT mocks', href: '/mock-test/' },
-      { title: 'All Exams', description: 'Browse all live exams on KKC Gyan', href: routes.exams() },
+      { title: 'SSC CGL Daily Quiz', description: "Today's 10 mixed Tier 1 questions with answers", href: routes.examPage('ssc-cgl', 'daily-quiz') },
+      { title: 'JPSC Exam Hub', description: 'JPSC Prelims mocks and bilingual practice banks', href: routes.examHub('jpsc') },
+      { title: 'SSC CGL Mock Tests', description: 'Full-length Tier 1 mocks and 25-Q sectionals', href: routes.examPage('ssc-cgl', 'mock-test') },
+      { title: 'All Practice Topics', description: 'Topic-wise 10-question sets for SSC and JPSC', href: routes.questions() },
     ]}
   />
 </ContentShell>

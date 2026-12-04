@@ -152,6 +152,11 @@ export interface ExamConfig {
     documents?: string[];
   };
   faqs?: { q: string; a: string; qHi?: string; aHi?: string }[];
+  hubMeta?: {
+    title?: string;
+    h1?: string;
+    description?: string;
+  };
   toolPresets?: { photo?: string; typing?: string[] };
   related?: string[];
   pageDates?: Partial<Record<ExamPageKey, string>>;

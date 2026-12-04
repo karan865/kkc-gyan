@@ -8,26 +8,51 @@ interface Props {
   q: BankQuestion;
   index: number;
   lang?: 'en' | 'hi';
+  showAnswer?: boolean;
+  showExplanation?: boolean;
+  showBilingualHindi?: boolean;
+  showPassage?: boolean;
+  passageNote?: string;
 }
 
-const { q, index, lang = 'en' } = Astro.props;
+const {
+  q,
+  index,
+  lang = 'en',
+  showAnswer = true,
+  showExplanation,
+  showBilingualHindi = false,
+  showPassage = true,
+  passageNote,
+} = Astro.props;
 const text = lang === 'hi' && q.questionText_hi ? q.questionText_hi : q.questionText;
 const options = [
-  { key: 'A', val: lang === 'hi' && q.optionA_hi ? q.optionA_hi : q.optionA },
-  { key: 'B', val: lang === 'hi' && q.optionB_hi ? q.optionB_hi : q.optionB },
-  { key: 'C', val: lang === 'hi' && q.optionC_hi ? q.optionC_hi : q.optionC },
-  { key: 'D', val: lang === 'hi' && q.optionD_hi ? q.optionD_hi : q.optionD },
+  { key: 'A', val: lang === 'hi' && q.optionA_hi ? q.optionA_hi : q.optionA, hi: q.optionA_hi },
+  { key: 'B', val: lang === 'hi' && q.optionB_hi ? q.optionB_hi : q.optionB, hi: q.optionB_hi },
+  { key: 'C', val: lang === 'hi' && q.optionC_hi ? q.optionC_hi : q.optionC, hi: q.optionC_hi },
+  { key: 'D', val: lang === 'hi' && q.optionD_hi ? q.optionD_hi : q.optionD, hi: q.optionD_hi },
 ];
 const explanation = lang === 'hi' && q.explanation_hi ? q.explanation_hi : q.explanation;
 const home = primaryQuestionHome(q);
-const showFullExplanation = Boolean(home?.indexable && questionHasPrimaryExplanation(q, Astro.url.pathname));
+const showFullExplanation =
+  showAnswer &&
+  Boolean(explanation) &&
+  (showExplanation !== undefined
+    ? showExplanation
+    : Boolean(home?.indexable && questionHasPrimaryExplanation(q, Astro.url.pathname)));
+const showHindiUnderEnglish = showBilingualHindi && lang === 'en' && Boolean(q.questionText_hi?.trim());
 const showPyq = isPyq(q);
 const reportHref = BRAND.contactEmail
   ? `mailto:${BRAND.contactEmail}?subject=${encodeURIComponent(`Question error report: ${q._id}`)}`
   : routes.contact();
 ---
 
-<article class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4" data-qnum={index} data-correct-answer={q.correctAnswer}>
+<article
+  class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-4"
+  data-qnum={index}
+  {...(showAnswer ? { 'data-correct-answer': q.correctAnswer } : {})}
+  {...(showFullExplanation ? { 'data-explained-id': q._id } : {})}
+>
   <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
     <span class="font-bold text-[var(--brand)]">Q{index}</span>
     <div class="flex flex-wrap items-center gap-2">
@@ -42,31 +67,52 @@ const reportHref = BRAND.contactEmail
     </div>
   </div>
 
-  <div class="text-sm sm:text-base font-medium text-[var(--text)] leading-relaxed" set:html={renderMath(text)} />
+  <div class="space-y-1.5">
+    {q.passageText && showPassage ? (
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 mb-2 space-y-1">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--brand)]">Passage</p>
+        <div class="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed whitespace-pre-line" set:html={renderMath(q.passageText)} />
+      </div>
+    ) : passageNote ? (
+      <p class="text-xs italic text-[var(--text-3)] mb-1">{passageNote}</p>
+    ) : null}
+    <div class="text-sm sm:text-base font-medium text-[var(--text)] leading-relaxed" set:html={renderMath(text)} />
+    {showHindiUnderEnglish && q.questionText_hi && (
+      <div lang="hi" class="text-sm text-[var(--text-2)] leading-relaxed" set:html={renderMath(q.questionText_hi)} />
+    )}
+  </div>
 
   <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
     {options.map((opt) => (
       <li class="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] px-3.5 py-2.5 text-[var(--text-2)]">
         <strong class="text-[var(--text)] mr-1.5">{opt.key}.</strong>
         <span set:html={renderMath(opt.val)} />
+        {showHindiUnderEnglish && opt.hi && (
+          <span lang="hi" class="block text-xs text-[var(--text-3)] mt-0.5" set:html={renderMath(opt.hi)} />
+        )}
       </li>
     ))}
   </ul>
 
   <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
-    <div class="flex-1 min-w-[220px] rounded-xl bg-[var(--surface-2)] p-3.5 text-xs sm:text-sm space-y-2 text-[var(--text-2)]">
-      <p class="font-bold text-emerald-700 dark:text-emerald-400">
-        Correct Answer: {q.correctAnswer} — <span set:html={renderMath(options.find((opt) => opt.key === q.correctAnswer)?.val ?? '')} />
-      </p>
-      {showFullExplanation && explanation ? (
-        <details>
-          <summary class="cursor-pointer font-bold text-[var(--brand)] hover:underline">Full explanation</summary>
-          <div class="mt-2 leading-relaxed" set:html={renderMath(explanation)} />
-        </details>
-      ) : home?.indexable ? (
-        <a href={home.href} class="font-semibold text-[var(--brand)] underline underline-offset-2">Full explanation →</a>
-      ) : null}
-    </div>
+    {showAnswer ? (
+      <div class="flex-1 min-w-[220px] rounded-xl bg-[var(--surface-2)] p-3.5 text-xs sm:text-sm space-y-2 text-[var(--text-2)]">
+        <p class="font-bold text-emerald-700 dark:text-emerald-400">
+          Correct Answer: {q.correctAnswer} — <span set:html={renderMath(options.find((opt) => opt.key === q.correctAnswer)?.val ?? '')} />
+        </p>
+        {showFullExplanation && explanation ? (
+          <details>
+            <summary class="cursor-pointer font-bold text-[var(--brand)] hover:underline">Full explanation</summary>
+            <div class="mt-2 leading-relaxed" set:html={renderMath(explanation)} />
+            {showBilingualHindi && q.explanation_hi?.trim() && (
+              <div lang="hi" class="mt-2 text-xs text-[var(--text-3)] leading-relaxed" set:html={renderMath(q.explanation_hi)} />
+            )}
+          </details>
+        ) : showExplanation === undefined && home?.indexable ? (
+          <a href={home.href} class="font-semibold text-[var(--brand)] underline underline-offset-2">Full explanation →</a>
+        ) : null}
+      </div>
+    ) : <span />}
     <a href={reportHref} class="text-xs text-[var(--text-3)] hover:text-[var(--brand)] underline">
       Report an error
     </a>

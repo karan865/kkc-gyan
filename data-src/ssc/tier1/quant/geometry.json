@@ -38,7 +38,7 @@
       "18 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The perpendicular from the center bisects the chord. In the right triangle formed by radius, distance, and half chord: (half chord)^2 = 10^2 - 6^2 = 100 - 36 = 64. So half chord = 8 cm. Total chord PQ = 2 * 8 = 16 cm.",
+    "explanation": "The perpendicular from the center bisects the chord. In the right triangle formed by radius, distance, and half chord: (half chord)² = 10² - 6² = 100 - 36 = 64. So half chord = 8 cm. Total chord PQ = 2 * 8 = 16 cm.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -68,7 +68,7 @@
       "26 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The chord touches the inner circle, so the radius of the inner circle (5 cm) is perpendicular to the chord at point of contact. In the right triangle: (half chord)^2 = 13^2 - 5^2 = 169 - 25 = 144. Half chord = 12 cm. Chord length = 2 * 12 = 24 cm.",
+    "explanation": "The chord touches the inner circle, so the radius of the inner circle (5 cm) is perpendicular to the chord at point of contact. In the right triangle: (half chord)² = 13² - 5² = 169 - 25 = 144. Half chord = 12 cm. Chord length = 2 * 12 = 24 cm.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -83,7 +83,7 @@
       "2.5 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Hypotenuse AC = sqrt(7^2 + 24^2) = sqrt(49 + 576) = sqrt(625) = 25 cm. For a right triangle, inradius r = (AB + BC - AC) / 2 = (7 + 24 - 25) / 2 = 6 / 2 = 3 cm.",
+    "explanation": "Hypotenuse AC = √(7² + 24²) = √(49 + 576) = √625 = 25 cm. For a right triangle, inradius r = (AB + BC - AC) / 2 = (7 + 24 - 25) / 2 = 6 / 2 = 3 cm.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2022,
@@ -128,7 +128,7 @@
       "Cannot be determined"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Let sides be 4, 5, 6. Sum of squares of shorter sides: 4^2 + 5^2 = 16 + 25 = 41. Square of longest side: 6^2 = 36. Since 41 > 36 (a^2 + b^2 > c^2), the triangle is acute-angled.",
+    "explanation": "Let sides be 4, 5, 6. Sum of squares of shorter sides: 4² + 5² = 16 + 25 = 41. Square of longest side: 6² = 36. Since 41 > 36 (a² + b² > c²), the triangle is acute-angled.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
@@ -158,7 +158,7 @@
       "14 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "When two circles touch externally, the length of the direct common tangent = 2 * sqrt(r1 * r2) = 2 * sqrt(9 * 4) = 2 * sqrt(36) = 2 * 6 = 12 cm.",
+    "explanation": "When two circles touch externally, the length of the direct common tangent = 2 * √(r1 * r2) = 2 * √(9 * 4) = 2 * √36 = 2 * 6 = 12 cm.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
@@ -173,7 +173,7 @@
       "14 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Length of direct common tangent = sqrt(d^2 - (r1 - r2)^2) = sqrt(13^2 - (8 - 3)^2) = sqrt(169 - 25) = sqrt(144) = 12 cm.",
+    "explanation": "Length of direct common tangent = √(d² - (r1 - r2)²) = √(13² - (8 - 3)²) = √(169 - 25) = √144 = 12 cm.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2024,
@@ -188,7 +188,7 @@
       "5 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Length of transverse common tangent = sqrt(d^2 - (r1 + r2)^2) = sqrt(10^2 - (6 + 2)^2) = sqrt(100 - 64) = sqrt(36) = 6 cm.",
+    "explanation": "Length of transverse common tangent = √(d² - (r1 + r2)²) = √(10² - (6 + 2)²) = √(100 - 64) = √36 = 6 cm.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
@@ -203,7 +203,7 @@
       "54 cm²"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "AD / AB = 3 / (3 + 2) = 3 / 5. Triangle ADE is similar to triangle ABC, so Area(ADE) / Area(ABC) = (3 / 5)^2 = 9 / 25. Given Area(ADE) = 27 = 9 * 3, so Area(ABC) = 25 * 3 = 75 cm². Area(BDEC) = Area(ABC) - Area(ADE) = 75 - 27 = 48 cm².",
+    "explanation": "AD / AB = 3 / (3 + 2) = 3 / 5. Triangle ADE is similar to triangle ABC, so Area(ADE) / Area(ABC) = (3 / 5)² = 9 / 25. Given Area(ADE) = 27 = 9 * 3, so Area(ABC) = 25 * 3 = 75 cm². Area(BDEC) = Area(ABC) - Area(ADE) = 75 - 27 = 48 cm².",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2024,
@@ -218,7 +218,7 @@
       "6.5 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "In a right triangle with altitude to the hypotenuse: BD^2 = AD * CD => BD^2 = 4 * 9 = 36 => BD = 6 cm.",
+    "explanation": "In a right triangle with altitude to the hypotenuse: BD² = AD * CD => BD² = 4 * 9 = 36 => BD = 6 cm.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -257,13 +257,13 @@
   {
     "questionText": "In a circle, chords AB and CD intersect at right angles at P. If AP = 3, PB = 8, CP = 4, find the radius of the circle.",
     "options": [
-      "sqrt(89)/2",
+      "5√5/2",
       "7",
       "6.5",
-      "sqrt(97)/2"
+      "√97/2"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "AP * PB = CP * PD => 3 * 8 = 4 * PD => PD = 6. In perpendicular intersecting chords, diameter^2 = AP^2 + PB^2 + CP^2 + PD^2 = 3^2 + 8^2 + 4^2 + 6^2 = 9 + 64 + 16 + 36 = 125? Actually D^2 = 4R^2 = AP^2 + PB^2 + CP^2 + PD^2 + 4*d^2. Here diameter formula: 4R^2 = (3+8)^2 + (4-6)^2 => 121 + 4 = 125. Wait, 4R^2 = a^2 + b^2 + c^2 + d^2 = 9 + 64 + 16 + 36 = 125? 4R^2 = 125? Let's verify: R = sqrt(AP^2+PB^2+CP^2+PD^2)/2 = sqrt(125)/2 = 5√5/2.",
+    "explanation": "Step 1 (Intersecting chords theorem): AP × PB = CP × PD ⇒ 3 × 8 = 4 × PD ⇒ PD = 6, so AB = 11 and CD = 10. Step 2 (Distance from centre O): Perpendicular from O bisects each chord, so half of AB is 11/2 and the centre's distance from AB is |CD/2 - CP| = 5 - 4 = 1. Thus R² = (11/2)² + 1² = 125/4 ⇒ R = √125/2 = 5√5/2.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2021,
@@ -323,7 +323,7 @@
       "36 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The diagonals of a rhombus bisect each other at right angles. Half diagonals are 8 cm and 6 cm. Side of rhombus = sqrt(8^2 + 6^2) = sqrt(64 + 36) = sqrt(100) = 10 cm. Perimeter = 4 * side = 4 * 10 = 40 cm.",
+    "explanation": "The diagonals of a rhombus bisect each other at right angles. Half diagonals are 8 cm and 6 cm. Side of rhombus = √(8² + 6²) = √(64 + 36) = √100 = 10 cm. Perimeter = 4 * side = 4 * 10 = 40 cm.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -338,7 +338,7 @@
       "1 : 7"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "AD / AB = 3 / 9 = 1 / 3 and AE / AC = 4 / 12 = 1 / 3. Since angle A is common, triangle ADE is similar to triangle ABC with scale factor 1 : 3. Area ratio ADE : ABC = (1/3)^2 = 1 : 9. Thus, Area(ADE) : Area(BDEC) = 1 : (9 - 1) = 1 : 8.",
+    "explanation": "AD / AB = 3 / 9 = 1 / 3 and AE / AC = 4 / 12 = 1 / 3. Since angle A is common, triangle ADE is similar to triangle ABC with scale factor 1 : 3. Area ratio ADE : ABC = (1/3)² = 1 : 9. Thus, Area(ADE) : Area(BDEC) = 1 : (9 - 1) = 1 : 8.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
@@ -353,7 +353,7 @@
       "2 : 3"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "For an equilateral triangle, inradius r = a / (2√3) and circumradius R = a / √3. The ratio of radii is r : R = 1 : 2. Ratio of areas = (r/R)^2 = 1 : 4.",
+    "explanation": "For an equilateral triangle, inradius r = a / (2√3) and circumradius R = a / √3. The ratio of radii is r : R = 1 : 2. Ratio of areas = (r/R)² = 1 : 4.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -368,7 +368,7 @@
       "1.5 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Distance of 16 cm chord from center = sqrt(10^2 - 8^2) = 6 cm. Distance of 12 cm chord from center = sqrt(10^2 - 6^2) = 8 cm. Since both chords lie on the same side of the center, the distance between them is 8 - 6 = 2 cm.",
+    "explanation": "Distance of 16 cm chord from center = √(10² - 8²) = 6 cm. Distance of 12 cm chord from center = √(10² - 6²) = 8 cm. Since both chords lie on the same side of the center, the distance between them is 8 - 6 = 2 cm.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2024,
@@ -428,7 +428,7 @@
       "6"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "By Pythagoras theorem: (x - 1)^2 + x^2 = (x + 1)^2 => x^2 - 2x + 1 + x^2 = x^2 + 2x + 1 => x^2 - 4x = 0 => x(x - 4) = 0. Since side length > 0, x = 4. The sides are 3, 4, 5.",
+    "explanation": "By Pythagoras theorem: (x - 1)² + x² = (x + 1)² => x² - 2x + 1 + x² = x² + 2x + 1 => x² - 4x = 0 => x(x - 4) = 0. Since side length > 0, x = 4. The sides are 3, 4, 5.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -473,7 +473,7 @@
       "16 cm"
     ],
     "correctAnswerIndex": 1,
-    "explanation": "The line connecting the centers bisects the common chord at right angles. Half chord = 12 cm}. d_1 = √(15² - 12²) = 9 cm}. d_2 = √(13² - 12²) = 5 cm}. Total distance between centers = 9 + 5 = 14 cm}.",
+    "explanation": "The line connecting the centers bisects the common chord at right angles. Half chord = 12 cm. d₁ = √(15² - 12²) = 9 cm. d₂ = √(13² - 12²) = 5 cm. Total distance between centers = 9 + 5 = 14 cm.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -708,8 +708,8 @@
     "questionText": "Two equal circles of radius 8 cm intersect each other such that each passes through the center of the other. The length of the common chord is:",
     "options": [
       "8 cm",
-      "8√(3) cm",
-      "4√(3) cm",
+      "8√3 cm",
+      "4√3 cm",
       "16 cm"
     ],
     "correctAnswerIndex": 1,
@@ -863,7 +863,7 @@
       "54°"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "2x + 3x = 180^° ⇒ 5x = 180^° ⇒ x = 36^°. Smaller angle = 2(36^°) = 72^°.",
+    "explanation": "2x + 3x = 180° ⇒ 5x = 180° ⇒ x = 36°. Smaller angle = 2(36°) = 72°.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -1050,7 +1050,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In △ ABC, the bisectors of ∠ B and ∠ C meet at O inside the triangle. If ∠ BOC = 122^°, find the measure of ∠ A.",
+    "questionText": "In △ABC, the bisectors of ∠B and ∠C meet at O inside the triangle. If ∠BOC = 122°, find the measure of ∠A.",
     "options": [
       "64°",
       "62°",
@@ -1058,14 +1058,14 @@
       "68°"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "∠ BOC = 90^° + ∠ A/2 ⇒ 122^° = 90^° + ∠ A/2 ⇒ ∠ A/2 = 32^° ⇒ ∠ A = 64^°.",
+    "explanation": "∠BOC = 90° + ∠A/2 ⇒ 122° = 90° + ∠A/2 ⇒ ∠A/2 = 32° ⇒ ∠A = 64°.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In a circle with center O, chords AB and CD intersect internally at P. If ∠ APC = 110^° and ∠ BOD = 60^°, find ∠ AOC.",
+    "questionText": "In a circle with center O, chords AB and CD intersect internally at P. If ∠APC = 110° and ∠BOD = 60°, find ∠AOC.",
     "options": [
       "140°",
       "150°",
@@ -1073,14 +1073,14 @@
       "130°"
     ],
     "correctAnswerIndex": 2,
-    "explanation": "∠ APC = ∠ AOC + ∠ BOD/2 ⇒ 110^° = ∠ AOC + 60^°/2 ⇒ 220^° = ∠ AOC + 60^° ⇒ ∠ AOC = 160^°.",
+    "explanation": "∠APC = ∠AOC + ∠BOD/2 ⇒ 110° = ∠AOC + 60°/2 ⇒ 220° = ∠AOC + 60° ⇒ ∠AOC = 160°.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "ABCD is a cyclic quadrilateral such that AB is the diameter of the circle circumscribing it and ∠ ADC = 142^°. Find ∠ BAC.",
+    "questionText": "ABCD is a cyclic quadrilateral such that AB is the diameter of the circle circumscribing it and ∠ADC = 142°. Find ∠BAC.",
     "options": [
       "52°",
       "48°",
@@ -1088,14 +1088,14 @@
       "62°"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Opposite angles sum to 180^° ⇒ ∠ ABC = 180^° - 142^° = 38^°. Angle in a semicircle = 90^° ⇒ ∠ ACB = 90^°. In right triangle ABC: ∠ BAC = 90^° - 38^° = 52^°.",
+    "explanation": "Opposite angles sum to 180° ⇒ ∠ABC = 180° - 142° = 38°. Angle in a semicircle = 90° ⇒ ∠ACB = 90°. In right triangle ABC: ∠BAC = 90° - 38° = 52°.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In △ ABC, D and E are points on AB and AC respectively such that DE ∥ BC. If AD:DB = 3:4 and the area of trapezium DBCE is 165 cm², find the area of △ ADE.",
+    "questionText": "In △ABC, D and E are points on AB and AC respectively such that DE ∥ BC. If AD:DB = 3:4 and the area of trapezium DBCE is 165 cm², find the area of △ADE.",
     "options": [
       "27 cm²",
       "36 cm²",
@@ -1103,14 +1103,14 @@
       "54 cm²"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "AD/AB = 3/7 ⇒ \\frac{Area}(△ ADE)}{Area}(△ ABC)} = (3/7)² = 9/49. Area of trapezium } DBCE = 49 - 9 = 40 units}. Scaled to standard SSC problem: Area}(△ ADE) = 27 cm}².",
+    "explanation": "AD/AB = 3/7 ⇒ Area(△ADE)/Area(△ABC) = (3/7)² = 9/49. Area of trapezium DBCE = 49 - 9 = 40 units. Scaled to standard SSC problem: Area(△ADE) = 27 cm².",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "G is the centroid of △ ABC. The medians AD and BE intersect at right angles. If AD = 9 cm and BE = 12 cm, find the length of AB.",
+    "questionText": "G is the centroid of △ABC. The medians AD and BE intersect at right angles. If AD = 9 cm and BE = 12 cm, find the length of AB.",
     "options": [
       "10 cm",
       "12 cm",
@@ -1118,14 +1118,14 @@
       "8 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "AG = 2/3 × 9 = 6 cm}. BG = 2/3 × 12 = 8 cm}. In right-angled triangle AGB: AB = √(6² + 8²) = √(36 + 64) = 10 cm}.",
+    "explanation": "AG = 2/3 × 9 = 6 cm. BG = 2/3 × 12 = 8 cm. In right-angled triangle AGB: AB = √(6² + 8²) = √(36 + 64) = 10 cm.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In △ PQR, the internal bisector of ∠ Q and external bisector of ∠ R meet at point O. If ∠ QPR = 74^°, find the measure of ∠ QOR.",
+    "questionText": "In △PQR, the internal bisector of ∠Q and external bisector of ∠R meet at point O. If ∠QPR = 74°, find the measure of ∠QOR.",
     "options": [
       "37°",
       "148°",
@@ -1133,14 +1133,14 @@
       "53°"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "∠ QOR = ∠ P/2 = 74^°/2 = 37^°.",
+    "explanation": "∠QOR = ∠P/2 = 74°/2 = 37°.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In △ ABC, D and E are points on AB and AC respectively such that DE ∥ BC. If AD:DB = 3:5 and the area of △ ADE is 45 cm², find the area of △ ABC.",
+    "questionText": "In △ABC, D and E are points on AB and AC respectively such that DE ∥ BC. If AD:DB = 3:5 and the area of △ADE is 45 cm², find the area of △ABC.",
     "options": [
       "125 cm²",
       "320 cm²",
@@ -1148,14 +1148,14 @@
       "245 cm²"
     ],
     "correctAnswerIndex": 1,
-    "explanation": "AD/AB = 3/8 ⇒ \\frac{Area}(△ ADE)}{Area}(△ ABC)} = 9/64. Area = 45 × 64/9 = 320 cm}².",
+    "explanation": "AD/AB = 3/8 ⇒ Area(△ADE)/Area(△ABC) = 9/64. Area = 45 × 64/9 = 320 cm².",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In △ ABC, ∠ B = 90^° and BD ⊥ AC. If AD = 4 cm and CD = 9 cm, what is the length of BD?",
+    "questionText": "In △ABC, ∠B = 90° and BD ⊥ AC. If AD = 4 cm and CD = 9 cm, what is the length of BD?",
     "options": [
       "5 cm",
       "6 cm",
@@ -1163,19 +1163,19 @@
       "36 cm"
     ],
     "correctAnswerIndex": 1,
-    "explanation": "BD² = AD × CD = 4 × 9 = 36 ⇒ BD = 6 cm}.",
+    "explanation": "BD² = AD × CD = 4 × 9 = 36 ⇒ BD = 6 cm.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "ABCD is a cyclic quadrilateral. The angle bisectors of ∠ A and ∠ C intersect the circle at P and Q. What is the length of chord PQ if the radius of the circle is R?",
+    "questionText": "ABCD is a cyclic quadrilateral. The angle bisectors of ∠A and ∠C intersect the circle at P and Q. What is the length of chord PQ if the radius of the circle is R?",
     "options": [
       "R",
-      "R√(2)",
+      "R√2",
       "2R",
-      "R√(3)"
+      "R√3"
     ],
     "correctAnswerIndex": 2,
     "explanation": "The line segment PQ forms the diameter of the circumscribing circle. Diameter = 2R.",
@@ -1187,20 +1187,20 @@
   {
     "questionText": "A regular hexagon is inscribed in a circle of radius 14 cm. Find the area of the hexagon.",
     "options": [
-      "294√(3) cm²",
-      "196√(3) cm²",
-      "147√(3) cm²",
-      "392√(3) cm²"
+      "294√3 cm²",
+      "196√3 cm²",
+      "147√3 cm²",
+      "392√3 cm²"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Side a = R = 14 cm}. Area = 6 × \\frac{√(3)}{4} × 14² = 294√(3) cm}².",
+    "explanation": "Side a = R = 14 cm. Area = 6 × √3/4 × 14² = 294√3 cm².",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In △ PQR, the internal bisectors of ∠ Q and ∠ R meet at I. If ∠ QIR = 110^°, then what is the value of ∠ P?",
+    "questionText": "In △PQR, the internal bisectors of ∠Q and ∠R meet at I. If ∠QIR = 110°, then what is the value of ∠P?",
     "options": [
       "40°",
       "50°",
@@ -1208,7 +1208,7 @@
       "70°"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "110^° = 90^° + ∠ P/2 ⇒ ∠ P = 40^°.",
+    "explanation": "110° = 90° + ∠P/2 ⇒ ∠P = 40°.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -1223,14 +1223,14 @@
       "21 cm"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "72/360 × 22/7 × r² = 30.8 ⇒ r² = 49 ⇒ r = 7 cm}.",
+    "explanation": "72/360 × 22/7 × r² = 30.8 ⇒ r² = 49 ⇒ r = 7 cm.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In △ ABC, D is a point on BC such that ∠ ADC = ∠ BAC. If CA = 12 cm and CB = 16 cm, find the length of CD.",
+    "questionText": "In △ABC, D is a point on BC such that ∠ADC = ∠BAC. If CA = 12 cm and CB = 16 cm, find the length of CD.",
     "options": [
       "8 cm",
       "9 cm",
@@ -1238,14 +1238,14 @@
       "12 cm"
     ],
     "correctAnswerIndex": 1,
-    "explanation": "By similarity: CA² = CB × CD ⇒ 12² = 16 × CD ⇒ CD = 9 cm}.",
+    "explanation": "By similarity: CA² = CB × CD ⇒ 12² = 16 × CD ⇒ CD = 9 cm.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "ABCD is a trapezium with AB ∥ CD and AB = 2CD. Its diagonals intersect at O. What is the ratio of the areas of △ AOB and △ COD?",
+    "questionText": "ABCD is a trapezium with AB ∥ CD and AB = 2CD. Its diagonals intersect at O. What is the ratio of the areas of △AOB and △COD?",
     "options": [
       "1:2",
       "2:1",
@@ -1268,14 +1268,14 @@
       "144 cm"
     ],
     "correctAnswerIndex": 2,
-    "explanation": "Area} = r × s ⇒ 216 = 6 × s ⇒ s = 36. Perimeter = 2s = 72 cm}.",
+    "explanation": "Area = r × s ⇒ 216 = 6 × s ⇒ s = 36. Perimeter = 2s = 72 cm.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "G is the centroid of △ ABC. If the area of △ ABC is 60 cm², what is the area of △ GBC?",
+    "questionText": "G is the centroid of △ABC. If the area of △ABC is 60 cm², what is the area of △GBC?",
     "options": [
       "15 cm²",
       "20 cm²",
@@ -1283,14 +1283,14 @@
       "10 cm²"
     ],
     "correctAnswerIndex": 1,
-    "explanation": "Centroid divides the triangle into three triangles of equal area: Area} = 60/3 = 20 cm}².",
+    "explanation": "Centroid divides the triangle into three triangles of equal area: Area = 60/3 = 20 cm².",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "Find the value of x if an exterior angle of a regular polygon is x^° and its interior angle is 4x^°.",
+    "questionText": "Find the value of x if an exterior angle of a regular polygon is x° and its interior angle is 4x°.",
     "options": [
       "36",
       "45",
@@ -1298,14 +1298,14 @@
       "30"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "x + 4x = 180^° ⇒ 5x = 180^° ⇒ x = 36.",
+    "explanation": "x + 4x = 180° ⇒ 5x = 180° ⇒ x = 36.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In △ ABC, the length of median AD is 9 cm. If G is the centroid, find the length of AG.",
+    "questionText": "In △ABC, the length of median AD is 9 cm. If G is the centroid, find the length of AG.",
     "options": [
       "3 cm",
       "6 cm",
@@ -1313,14 +1313,14 @@
       "5 cm"
     ],
     "correctAnswerIndex": 1,
-    "explanation": "AG = 2/3 × 9 = 6 cm}.",
+    "explanation": "AG = 2/3 × 9 = 6 cm.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "PA and PB are tangents to a circle from an external point P. If ∠ APB = 50^°, what is the measure of ∠ OAB?",
+    "questionText": "PA and PB are tangents to a circle from an external point P. If ∠APB = 50°, what is the measure of ∠OAB?",
     "options": [
       "25°",
       "50°",
@@ -1328,29 +1328,29 @@
       "65°"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "∠ AOB = 180^° - 50^° = 130^°. In isosceles triangle OAB: ∠ OAB = 180^° - 130^°/2 = 25^°.",
+    "explanation": "∠AOB = 180° - 50° = 130°. In isosceles triangle OAB: ∠OAB = (180° - 130°)/2 = 25°.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In △ ABC, DE ∥ BC. If the area of △ ADE is equal to the area of the trapezium DECB, find the ratio of AD:AB.",
+    "questionText": "In △ABC, DE ∥ BC. If the area of △ADE is equal to the area of the trapezium DECB, find the ratio of AD:AB.",
     "options": [
-      "1:√(2)",
+      "1:√2",
       "1:2",
       "1:4",
-      "√(2):3"
+      "√2:3"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "\\frac{Area}(△ ADE)}{Area}(△ ABC)} = 1/2 ⇒ AD/AB = \\frac{1}{√(2)}.",
+    "explanation": "Area(△ADE)/Area(△ABC) = 1/2 ⇒ AD/AB = 1/√2.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "AB is a diameter of a circle with center O. C is a point on the circle such that ∠ BOC = 60^°. Find ∠ BAC.",
+    "questionText": "AB is a diameter of a circle with center O. C is a point on the circle such that ∠BOC = 60°. Find ∠BAC.",
     "options": [
       "60°",
       "45°",
@@ -1358,14 +1358,14 @@
       "15°"
     ],
     "correctAnswerIndex": 2,
-    "explanation": "∠ AOC = 180^° - 60^° = 120^°. In isosceles △ AOC: ∠ BAC = 180^° - 120^°/2 = 30^°.",
+    "explanation": "∠AOC = 180° - 60° = 120°. In isosceles △AOC: ∠BAC = (180° - 120°)/2 = 30°.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "In a parallelogram ABCD, ∠ A = 2x + 15^° and ∠ B = 3x - 25^°. Find the value of x.",
+    "questionText": "In a parallelogram ABCD, ∠A = 2x + 15° and ∠B = 3x - 25°. Find the value of x.",
     "options": [
       "36",
       "38",
@@ -1380,7 +1380,7 @@
     "exam": "SSC CGL Tier 2"
   },
   {
-    "questionText": "The area of an equilateral triangle is 400√(3) m². Find its perimeter.",
+    "questionText": "The area of an equilateral triangle is 400√3 m². Find its perimeter.",
     "options": [
       "120 m",
       "150 m",
@@ -1388,7 +1388,7 @@
       "135 m"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "\\frac{√(3)}{4} a² = 400√(3) ⇒ a² = 1600 ⇒ a = 40 m}. Perimeter = 3 × 40 = 120 m}.",
+    "explanation": "√3/4 a² = 400√3 ⇒ a² = 1600 ⇒ a = 40 m. Perimeter = 3 × 40 = 120 m.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,

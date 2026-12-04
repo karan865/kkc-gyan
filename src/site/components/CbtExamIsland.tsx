@@ -30,6 +30,7 @@ import { PaletteButton } from './PaletteButton';
 import { LogoMark } from './LogoMark';
 import { getQuestionStatus } from './examStatus';
 import { RichText } from './RichText';
+import { PassageBox } from './PassageBox';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type {
@@ -111,10 +112,20 @@ function CbtExamInner() {
   // Mobile Bottom Sheet Palette
   const [showMobilePalette, setShowMobilePalette] = React.useState(false);
 
-  // Mock number (completed attempts of this paper + 1), multi-tab lock, JPSC palette filter
+  // Mock number (completed attempts of this paper + 1, or fixed set number), multi-tab lock, JPSC palette filter
   const [mockNumber, setMockNumber] = React.useState(1);
+  const [fixedSetNumber, setFixedSetNumber] = React.useState<number | undefined>(undefined);
   const [testKind, setTestKind] = React.useState<'full' | 'sectional' | 'demo'>('full');
-  const mockLabel = testKind === 'demo' ? 'Demo' : testKind === 'sectional' ? 'Sectional test' : `Mock #${mockNumber}`;
+  const mockLabel =
+    testKind === 'demo'
+      ? 'Demo'
+      : testKind === 'sectional'
+        ? fixedSetNumber !== undefined
+          ? `Sectional Test ${fixedSetNumber}`
+          : 'Sectional test'
+        : fixedSetNumber !== undefined
+          ? `Mock ${fixedSetNumber}`
+          : `Mock #${mockNumber}`;
   const [readOnly, setReadOnly] = React.useState(false);
   const [paletteFilter, setPaletteFilter] = React.useState<'subject' | 'all'>('subject');
   const [timerAnnouncement, setTimerAnnouncement] = React.useState('');
@@ -204,6 +215,7 @@ function CbtExamInner() {
           localStorage.setItem(`mock:visited:${sessionId}`, JSON.stringify(visited));
         } catch {}
 
+        setFixedSetNumber(res.session.setNumber);
         // Mock number = completed attempts of this paper + 1
         try {
           const all = await getMockSessions();
@@ -1011,6 +1023,7 @@ function CbtExamInner() {
 
           {/* Question Text & Options Scrollable View */}
           <div className="grow overflow-y-auto p-6 sm:p-10 space-y-6 max-w-4xl">
+            <PassageBox passageText={currentQ.passageText} />
             {/* Question Text */}
             <div className="space-y-4">
               {(!isHindi || isBoth) && (

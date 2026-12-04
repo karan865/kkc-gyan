@@ -11,6 +11,8 @@ export interface WebQuestion {
   paperId: string;
   subjectId: string;
   topicId: string;
+  passageId?: string;
+  passageText?: string;
   questionText: string;
   questionText_hi?: string;
   optionA: string;
@@ -148,6 +150,7 @@ export interface MockSession {
   examSlug: string;
   paperSlug: string;
   examTitle?: string;
+  setNumber?: number;
   scoringConfig: {
     correctMarks: number;
     wrongMarks: number;

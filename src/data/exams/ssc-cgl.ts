@@ -99,14 +99,20 @@ export const sscCglConfig: ExamConfig = {
   cycle: { verified: false, label: 'SSC CGL 2026' },
   howToApply: { verified: false, steps: [] },
   related: ['jpsc'],
+  hubMeta: {
+    title: 'SSC CGL 2026: Full Form, Mock Tests & Practice Questions',
+    h1: 'SSC CGL 2026: Free Mock Tests & Practice Questions',
+    description:
+      'SSC CGL (Staff Selection Commission – Combined Graduate Level) 2026: what the exam is, plus free mock tests and {total} practice questions. No login.',
+  },
   pageDates: {
-    hub: '2026-12-01',
+    hub: '2026-12-04',
     syllabus: '2026-12-01',
     'exam-pattern': '2026-12-01',
     eligibility: '2026-12-01',
     'cut-off': '2026-12-01',
-    practice: '2026-12-01',
+    practice: '2026-12-04',
     'previous-year-papers': '2026-12-01',
-    'mock-test': '2026-12-01',
+    'mock-test': '2026-12-04',
   },
 };

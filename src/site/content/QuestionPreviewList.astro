@@ -8,15 +8,54 @@ interface Props {
   setId?: string;
   lang?: 'en' | 'hi';
   startIndex?: number;
+  showAnswer?: boolean;
+  showExplanation?: boolean;
+  showBilingualHindi?: boolean;
 }
 
-const { questions, setId, lang = 'en', startIndex = 1 } = Astro.props;
+const {
+  questions,
+  setId,
+  lang = 'en',
+  startIndex = 1,
+  showAnswer = true,
+  showExplanation,
+  showBilingualHindi = false,
+} = Astro.props;
+
+const passageMeta = (() => {
+  const firstByPassage = new Map<string, number>();
+  return questions.map((q, idx) => {
+    const qNum = startIndex + idx;
+    if (!q.passageText) return { showPassage: true, passageNote: undefined as string | undefined };
+    const pid = q.passageId;
+    if (!pid) return { showPassage: true, passageNote: undefined as string | undefined };
+    const prevSame = idx > 0 && questions[idx - 1]?.passageId === pid;
+    if (!firstByPassage.has(pid)) firstByPassage.set(pid, qNum);
+    if (prevSame) {
+      return {
+        showPassage: false,
+        passageNote: `Refer to the passage shown with Q${firstByPassage.get(pid)} above.`,
+      };
+    }
+    return { showPassage: true, passageNote: undefined as string | undefined };
+  });
+})();
 ---
 
 {questions.length > 0 && (
   <div class="space-y-4">
     {questions.map((q, idx) => (
-      <QuestionPreview q={q} index={startIndex + idx} lang={lang} />
+      <QuestionPreview
+        q={q}
+        index={startIndex + idx}
+        lang={lang}
+        showAnswer={showAnswer}
+        showExplanation={showExplanation}
+        showBilingualHindi={showBilingualHindi}
+        showPassage={passageMeta[idx].showPassage}
+        passageNote={passageMeta[idx].passageNote}
+      />
     ))}
     {setId && (
       <div class="pt-2">

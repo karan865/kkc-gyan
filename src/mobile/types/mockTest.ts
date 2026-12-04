@@ -5,6 +5,8 @@ export interface MockQuestion {
   sectionIndex: number;
   subjectSlug: string;
   topicId: string;
+  passageId?: string;
+  passageText?: string;
   questionText: string;
   questionText_hi?: string;
   optionA: string;
@@ -35,6 +37,7 @@ export interface MockStartResponse {
   examSlug?: string;
   paperSlug?: string;
   examTitle?: string;
+  setNumber?: number;
   totalQuestions: number;
   totalDurationMinutes: number;
   currentSectionIndex: number;
@@ -102,6 +105,8 @@ export interface MockReviewQuestion {
   sectionIndex: number;
   subjectSlug: string;
   topicId: string;
+  passageId?: string;
+  passageText?: string;
   questionText: string;
   questionText_hi?: string;
   optionA: string;

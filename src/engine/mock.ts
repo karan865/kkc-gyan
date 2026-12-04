@@ -9,6 +9,7 @@ import {
 import { getMarkedMap, getMockSessions, setMockSessions } from './storage';
 import { newId } from './ids';
 import { shuffle } from './random';
+import { sliceFixedSetQuestions } from './mockSets';
 import { resolveMockBlueprint } from './mockBlueprints';
 import { recordMockTestAttempts } from './performance';
 import type { MockSectionStored, MockSession, WebQuestion } from './types';
@@ -38,6 +39,8 @@ function sanitizeMockQuestion(
     sectionIndex,
     subjectSlug,
     topicId: q.topicId,
+    ...(q.passageId ? { passageId: q.passageId } : {}),
+    ...(q.passageText ? { passageText: q.passageText } : {}),
     questionText: q.questionText,
     ...(q.questionText_hi ? { questionText_hi: q.questionText_hi } : {}),
     optionA: q.optionA,
@@ -61,6 +64,7 @@ export async function startMockTest(
         paperId?: string;
         section?: string;
         demo?: boolean;
+        set?: number;
       }
     | string
 ): Promise<MockStartResponse> {
@@ -69,6 +73,15 @@ export async function startMockTest(
 
   const hierarchy = await loadHierarchy();
   const blueprint = resolveMockBlueprint(hierarchy, normParams);
+
+  let fixedSet: number | undefined;
+  if (normParams.set !== undefined && !normParams.demo) {
+    const parsed = Number(normParams.set);
+    if (!Number.isInteger(parsed) || parsed < 1) {
+      throw new ApiError('Invalid mock set number', 400);
+    }
+    fixedSet = parsed;
+  }
 
   const poolsBySlot: Array<{
     slot: (typeof blueprint.sections)[number];
@@ -88,12 +101,36 @@ export async function startMockTest(
         400
       );
     }
-    const shuffled = shuffle(questions);
-    const takeCount = Math.min(slot.quota, shuffled.length);
+    let picked: WebQuestion[];
+    let remaining: WebQuestion[];
+    if (fixedSet !== undefined) {
+      const sliced = sliceFixedSetQuestions(
+        questions,
+        blueprint.examSlug,
+        blueprint.paperSlug,
+        slot.subjectSlug,
+        fixedSet,
+        slot.quota
+      );
+      const neededEnd = fixedSet * slot.quota;
+      if (blueprint.strictQuotas && neededEnd > sliced.totalAvailable) {
+        throw new ApiError(
+          `Cannot start mock test: Set ${fixedSet} is not available for ${slot.name} (${sliced.totalAvailable}/${neededEnd} questions)`,
+          400
+        );
+      }
+      picked = sliced.picked;
+      remaining = sliced.remaining;
+    } else {
+      const shuffled = shuffle(questions);
+      const takeCount = Math.min(slot.quota, shuffled.length);
+      picked = shuffled.slice(0, takeCount);
+      remaining = shuffled.slice(takeCount);
+    }
     poolsBySlot.push({
       slot,
-      picked: shuffled.slice(0, takeCount),
-      remaining: shuffled.slice(takeCount),
+      picked,
+      remaining,
     });
   }
 
@@ -183,7 +220,8 @@ export async function startMockTest(
     testType: blueprint.testType,
     examSlug: blueprint.examSlug,
     paperSlug: blueprint.paperSlug,
-    examTitle: blueprint.examTitle,
+    examTitle: fixedSet !== undefined ? `${blueprint.examTitle} — Set ${fixedSet}` : blueprint.examTitle,
+    ...(fixedSet !== undefined ? { setNumber: fixedSet } : {}),
     scoringConfig: blueprint.scoringConfig,
     status: 'IN_PROGRESS',
     isContinuous: blueprint.isContinuous,
@@ -205,6 +243,7 @@ export async function startMockTest(
     examSlug: session.examSlug,
     paperSlug: session.paperSlug,
     examTitle: session.examTitle,
+    ...(session.setNumber !== undefined ? { setNumber: session.setNumber } : {}),
     totalQuestions: sanitizedQuestions.length,
     totalDurationMinutes: session.totalDurationMinutes,
     currentSectionIndex: 0,
@@ -258,6 +297,7 @@ export async function getStartResponse(sessionId: string): Promise<{
       examSlug: session.examSlug,
       paperSlug: session.paperSlug,
       examTitle: session.examTitle,
+      ...(session.setNumber !== undefined ? { setNumber: session.setNumber } : {}),
       totalQuestions: questions.length,
       totalDurationMinutes: session.totalDurationMinutes,
       currentSectionIndex: session.currentSectionIndex,
@@ -561,6 +601,8 @@ export async function getMockReview(sessionId: string): Promise<MockReviewRespon
         sectionIndex: s.sectionIndex,
         subjectSlug: s.subjectSlug,
         topicId: q.topicId,
+        ...(q.passageId ? { passageId: q.passageId } : {}),
+        ...(q.passageText ? { passageText: q.passageText } : {}),
         questionText: q.questionText,
         questionText_hi: q.questionText_hi,
         optionA: q.optionA,
@@ -656,6 +698,8 @@ export async function getMarkedQuestions(
       sectionIndex: 0,
       subjectSlug: q.subjectId,
       topicId: q.topicId,
+      ...(q.passageId ? { passageId: q.passageId } : {}),
+      ...(q.passageText ? { passageText: q.passageText } : {}),
       questionText: q.questionText,
       questionText_hi: q.questionText_hi,
       optionA: q.optionA,
@@ -694,6 +738,8 @@ export async function getMarkedQuestions(
       sectionIndex: secInfo?.sectionIndex ?? 0,
       subjectSlug: secInfo?.subjectSlug ?? q.subjectId,
       topicId: q.topicId,
+      ...(q.passageId ? { passageId: q.passageId } : {}),
+      ...(q.passageText ? { passageText: q.passageText } : {}),
       questionText: q.questionText,
       questionText_hi: q.questionText_hi,
       optionA: q.optionA,

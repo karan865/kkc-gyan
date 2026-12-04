@@ -73,7 +73,7 @@
       "1.5% loss"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "When SP of two items is identical with equal profit% and loss% x, there is always an overall loss of (x^2 / 100)% = (100 / 100)% = 1% loss.",
+    "explanation": "When SP of two items is identical with equal profit% and loss% x, there is always an overall loss of (x² / 100)% = (100 / 100)% = 1% loss.",
     "difficulty": "Hard",
     "year": 2023
   },
@@ -99,7 +99,7 @@
       "50%"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Overall Multiplier} = 1.40 × 0.85 × 1000/800 = 1.19 × 1.25 = 1.4875. Overall Profit} = 48.75\\%.",
+    "explanation": "Overall Multiplier = 1.40 × 0.85 × 1000/800 = 1.19 × 1.25 = 1.4875. Overall Profit = 48.75%.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,

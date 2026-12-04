@@ -7,6 +7,7 @@ import { mockTestApi } from '../../mobile/services/api/mockTestApi';
 import { practiceApi } from '../../mobile/services/api/practiceApi';
 import { Breadcrumb } from './Breadcrumb';
 import { RichText } from './RichText';
+import { PassageBox } from './PassageBox';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { MockReviewQuestion } from '../../mobile/types/mockTest';
@@ -289,6 +290,7 @@ function BookmarksInner() {
 
               {/* Question Text */}
               <div className="space-y-3">
+                <PassageBox passageText={selectedQ.passageText} />
                 {(!isHindi || isBoth) && (
                   <div className="font-display text-base font-semibold text-[var(--text)] leading-relaxed">
                     <RichText text={selectedQ.questionText} />

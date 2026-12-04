@@ -1,4 +1,5 @@
 import { getQuestions, type BankQuestion } from './bank';
+import { getPracticeSampleIds } from './practiceSamples';
 
 /** Returns YYYY-MM-DD in Asia/Kolkata (IST = UTC+5:30). */
 export function istDateString(date: Date = new Date()): string {
@@ -78,7 +79,10 @@ export interface DailyQuizResult {
 }
 
 export function getDailyQuiz(exam: string, dateStr: string = istDateString()): DailyQuizResult {
-  const pool = getQuestions({ exam, explainedOnly: true });
+  const practiceIds = getPracticeSampleIds(exam);
+  const rawPool = getQuestions({ exam, explainedOnly: true });
+  const filteredPool = rawPool.filter((q) => !practiceIds.has(q._id));
+  const pool = filteredPool.length >= 10 ? filteredPool : rawPool;
   const shuffled = seededShuffle(pool, `daily-${exam}-v1`);
   const balanced = interleaveBySubject(shuffled);
 

@@ -1,12 +1,12 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import LastUpdated from '../site/components/LastUpdated.astro';
-import { BRAND, titleWithBrand } from '../site/lib/brand';
+import { BRAND } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
 import { liveExams } from '../data/exams';
 import { getQuestions, getPyqYears, isExplained } from '../site/lib/bank';
 
-const lastUpdated = '2026-12-02';
+const lastUpdated = '2026-12-04';
 const formatOwnerSince = (iso: string) => {
   const [year, month, day] = iso.split('-');
   const monthName = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][Number(month) - 1];
@@ -24,11 +24,19 @@ const coverage = liveExams().map((exam) => {
 });
 const anyPyq = coverage.some((exam) => exam.pyqYears.length > 0);
 const description = `${BRAND.name} is run by ${BRAND.owner.name}. See what the site covers for each exam, how practice questions are prepared and checked, and how to report a mistake.`;
+const personJsonLd = {
+  '@type': 'Person',
+  '@id': `${BRAND.siteUrl}/about/#person`,
+  name: BRAND.owner.name,
+  jobTitle: BRAND.owner.role,
+  url: `${BRAND.siteUrl}/about/`,
+};
 ---
 
 <SiteLayout
-  title={titleWithBrand(`About ${BRAND.name}`)}
+  title="About KKC Gyan: Who Runs It and How Questions Are Checked"
   description={description}
+  jsonLd={[personJsonLd]}
   breadcrumbs={[{ label: 'Home', href: routes.home() }, { label: 'About' }]}
   lastUpdated={lastUpdated}
 >
@@ -37,12 +45,21 @@ const description = `${BRAND.name} is run by ${BRAND.owner.name}. See what the s
       <h1 class="font-display text-3xl font-extrabold tracking-tight text-[var(--text-1)]">About {BRAND.name}</h1>
       <LastUpdated date={lastUpdated} />
       <p class="text-base leading-relaxed text-[var(--text-2)]">
-        {BRAND.name} is run by {BRAND.owner.name}, a {BRAND.owner.role.toLowerCase()}, who has worked on it since {formatOwnerSince(BRAND.owner.since)}. It offers free practice questions and CBT-style mock tests for SSC CGL and JPSC, with no account needed: your answers and progress stay in your browser.
+        {BRAND.name} is run by {BRAND.owner.name}, a {BRAND.owner.role.toLowerCase()}, who has worked on it since {formatOwnerSince(BRAND.owner.since)}. The site offers free practice questions and CBT-style mock tests for SSC CGL and JPSC with no login: your answers and progress stay in your browser. Samples of the question bank are checked by hand by the owner.
       </p>
+      {/* TODO (owner): extend the paragraph above with any true personal exam-prep background, and list reviewer names + roles here if anyone else checks questions. */}
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
         {BRAND.name} is independent. It is not connected with the Staff Selection Commission, the Jharkhand Public Service Commission or any government body.
       </p>
     </header>
+
+    <section class="space-y-3" data-ai-source="seo03-about">
+      <h2 id="why-kkc-gyan-exists" class="font-display text-xl font-bold text-[var(--text-1)]">Why KKC Gyan exists</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-2)]">
+        {/* TODO (owner): replace/expand with 3–4 true sentences explaining why you built KKC Gyan, why SSC CGL and JPSC came first, and what "free, no login, progress on your device" means in practice. */}
+        {BRAND.name} focuses on free, distraction-free exam practice for SSC CGL and JPSC without mandatory registration walls, keeping test history and revision queues on your device.
+      </p>
+    </section>
 
     <section class="space-y-3" data-ai-source="seo03-about">
       <h2 class="font-display text-xl font-bold text-[var(--text-1)]">What the site covers</h2>
@@ -66,6 +83,15 @@ const description = `${BRAND.name} is run by ${BRAND.owner.name}. See what the s
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
         Before publishing, the bank goes through automated checks: repeated questions removed, answer keys spread across the four options, and broken or filler questions dropped. Samples are then checked by hand. The <a href={routes.editorialPolicy()} class="text-[var(--brand)] underline font-medium">editorial policy</a> has the details and a record of corrections.
       </p>
+    </section>
+
+    <section class="space-y-3" data-ai-source="seo03-about">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Sources we use</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-[var(--text-2)]">
+        <li>Official Staff Selection Commission notices and papers on <a href="https://ssc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">ssc.gov.in</a> (each verified fact carries its checked-on date).</li>
+        <li>Official Jharkhand Public Service Commission notices and papers on <a href="https://jpsc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">jpsc.gov.in</a>.</li>
+        {/* TODO (owner): mention NCERT textbooks here only if actually used to verify GK explanations. */}
+      </ul>
     </section>
 
     <section class="space-y-3" data-ai-source="seo03-about">

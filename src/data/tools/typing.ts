@@ -41,6 +41,17 @@ export const TYPING_PRESETS: TypingPreset[] = [
   },
 ];
 
+export const PRACTICE_PRESET: TypingPreset = {
+  id: 'general-practice',
+  urlSlug: 'practice',
+  exam: 'General practice',
+  title: 'Free typing practice (not an official SSC preset)',
+  language: 'en',
+  allowBackspace: true,
+  notes: ["This mode uses no official limits. Check the latest SSC notice for your exam's rules."],
+  verified: false,
+};
+
 export function getTypingPreset(urlSlug: string): TypingPreset | undefined {
   return TYPING_PRESETS.find((p) => p.urlSlug === urlSlug);
 }

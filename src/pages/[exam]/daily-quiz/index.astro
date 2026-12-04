@@ -3,9 +3,12 @@ import { DAILY_REBUILD } from '../../../site/lib/dailyRebuild';
 import type { GetStaticPaths } from 'astro';
 import { liveExams } from '../../../data/exams';
 import type { ExamConfig } from '../../../data/exams/types';
+import { SUBJECT_SLUGS_BY_EXAM } from '../../../data/exams/subjectSlugs';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
+import { getQuestions, getTopicStats, topicName } from '../../../site/lib/bank';
 import { getDailyQuiz, getRecentDates, istDateString } from '../../../site/lib/dailyQuiz';
+import { humanDate, shortDate } from '../../../site/lib/dates';
 import { decide } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
@@ -13,7 +16,7 @@ import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro
 import { PrintButton } from '../../../site/components/PrintButton';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
 import { DailyQuizIsland } from '../../../site/components/tools/DailyQuizIsland';
-import { primaryQuestionHome, questionHasPrimaryExplanation } from '../../../site/lib/questionHome';
+import { primaryQuestionHome } from '../../../site/lib/questionHome';
 
 export const getStaticPaths: GetStaticPaths = () => {
   return liveExams().map((exam) => ({
@@ -27,6 +30,7 @@ interface Props {
 }
 
 const { exam } = Astro.props;
+const isSscCgl = exam.slug === 'ssc-cgl';
 const today = istDateString();
 const quiz = getDailyQuiz(exam.slug, today);
 const recentDates = getRecentDates(14, today);
@@ -40,17 +44,40 @@ const islandQuestions = quiz.questions.map((q) => ({
   question: q.questionText,
   options: [q.optionA, q.optionB, q.optionC, q.optionD],
   correctOptionIndex: ['A', 'B', 'C', 'D'].indexOf(q.correctAnswer),
-  explanation: questionHasPrimaryExplanation(q, Astro.url.pathname) ? q.explanation : undefined,
+  explanation: q.explanation,
   explanationHref: primaryQuestionHome(q)?.href,
 }));
 
-
-// '2026-12-01' → '1 December 2026' (readable date for titles/H1)
-const humanDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const todayLabel = humanDate(today);
-const title = titleWithBrand(`${exam.name} Daily Quiz (${todayLabel}): 10 Questions`);
-const h1 = `${exam.name} Daily Quiz — ${todayLabel} (10 Questions with Answers)`;
-const description = `Practise the ${exam.name} Daily Quiz (${today}) with 10 fresh questions, instant answers, explanations, and daily streak tracking.`;
+const compactDate = shortDate(today);
+
+const title = titleWithBrand(`${exam.name} Practice Quiz Today (${compactDate}): 10 Free Questions`);
+const h1 = `${exam.name} Practice Quiz: Daily Quiz for ${todayLabel} (10 Questions with Answers)`;
+const description = isSscCgl
+  ? `Free SSC CGL practice quiz for ${todayLabel}: 10 questions across Maths, Reasoning, English & GK with answers, plus topic quizzes. No login.`
+  : `Free ${exam.name} practice quiz for ${todayLabel}: 10 mixed General Studies & Jharkhand GK questions with answers and topic quizzes. No login.`;
+const intro = isSscCgl
+  ? 'A new 10-question SSC Combined Graduate Level (CGL) practice quiz every day, mixed across the four Tier 1 subjects. Answer first, then open the answers below to check.'
+  : DAILY_REBUILD
+    ? `New ${exam.name} quiz every day at 12:00 AM IST. Answer all 10 questions below to build your daily streak, or expand the answers below for quick revision.`
+    : `A 10-question ${exam.name} quiz for the date shown. Answer all 10 questions below to build your streak, or expand the answers below for quick revision.`;
+
+const subjectQuizzes = (SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? [])
+  .filter((s) => s.urlSlug !== 'tier-2-maths')
+  .map((entry) => ({
+    urlSlug: entry.urlSlug,
+    shortLabel: entry.shortLabel ?? entry.titleLabel,
+    bankCount: getQuestions({ exam: exam.slug, subject: entry.subjectId }).length,
+    // English has no indexed practice subject page (G8), so link to the practice hub.
+    practiceHref: isSscCgl && entry.urlSlug === 'english'
+      ? routes.examPage(exam.slug, 'practice')
+      : `/${exam.slug}/practice/${entry.urlSlug}/`,
+    mockHref: `/${exam.slug}/mock-test/${entry.urlSlug}/`,
+  }));
+
+const topTopics = getTopicStats(exam.slug)
+  .sort((a, b) => b.total - a.total)
+  .slice(0, 12);
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -59,11 +86,18 @@ const breadcrumbs = [
   { label: 'Daily Quiz' },
 ];
 
-const relatedLinks = [
-  { title: 'All Daily Quizzes', description: 'Today’s quizzes for every exam', href: '/daily-quiz/' },
-  { title: `${exam.name} Mock Tests`, description: 'Full-length and sectional CBT mocks', href: routes.examPage(exam.slug, 'mock-test') },
-  { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
-];
+const relatedLinks = isSscCgl
+  ? [
+      { title: 'SSC CGL Mock Tests', description: 'Fixed full-length Tier 1 mocks and 25-Q sectional tests', href: routes.examPage('ssc-cgl', 'mock-test') },
+      { title: 'SSC CGL Practice Hub', description: 'Subject and topic practice questions with solutions', href: routes.examPage('ssc-cgl', 'practice') },
+      { title: 'All Daily Quizzes', description: 'Today’s quizzes for every exam', href: '/daily-quiz/' },
+      { title: 'SSC CGL Exam Hub', description: 'Overview, bank stats, and preparation tools', href: routes.examHub('ssc-cgl') },
+    ]
+  : [
+      { title: 'All Daily Quizzes', description: 'Today’s quizzes for every exam', href: '/daily-quiz/' },
+      { title: `${exam.name} Mock Tests`, description: 'Full-length and sectional CBT mocks', href: routes.examPage(exam.slug, 'mock-test') },
+      { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
+    ];
 ---
 
 <ContentShell
@@ -74,7 +108,7 @@ const relatedLinks = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro={DAILY_REBUILD ? `New ${exam.name} quiz every day at 12:00 AM IST. Answer all 10 questions below to build your daily streak, or expand the static answers for quick revision.` : `A 10-question ${exam.name} quiz for the date shown. Answer all 10 questions below to build your streak, or expand the static answers for quick revision.`}
+  intro={intro}
   lastUpdated={today}
 >
   <ExamSubnav slot="subnav" exam={exam} current="daily-quiz" />
@@ -97,14 +131,60 @@ const relatedLinks = [
   {/* Static HTML fallback for crawlers & no-JS */}
   <details class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
     <summary class="text-sm font-bold text-[var(--text)] cursor-pointer">
-      View All 10 Questions &amp; Explanations (Static Text)
+      Today's 10 questions with answers and explanations
     </summary>
     <div class="mt-4">
-      <QuestionPreviewList questions={quiz.questions} />
+      <QuestionPreviewList questions={quiz.questions} showExplanation={true} />
     </div>
   </details>
 
-  {/* Previous 14 days */}
+  {/* Subject-wise practice quizzes */}
+  {subjectQuizzes.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Subject-wise {exam.name} practice quizzes</h2>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {subjectQuizzes.map((sq) => (
+          <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-[var(--text)]">{sq.shortLabel} quiz</h3>
+              <p class="text-xs text-[var(--text-3)] mt-0.5">{sq.bankCount} questions in the bank</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+              <a href={sq.practiceHref} class="text-[var(--brand)] hover:underline">
+                Practise {sq.shortLabel} →
+              </a>
+              <a href={sq.mockHref} class="text-[var(--text-2)] hover:text-[var(--brand)] hover:underline">
+                25-Q timed test →
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {/* Topic-wise 10-question quizzes */}
+  {topTopics.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Topic-wise quizzes (10 questions each)</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {topTopics.map((t) => (
+          <a
+            href={routes.app.practice({ subjectId: t.subject, topicId: t.topic, count: 10 })}
+            class="p-3 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between gap-2 text-sm transition"
+          >
+            <span>
+              <span class="block font-semibold text-[var(--text)]">{topicName(t.topic)}</span>
+              <span class="block text-xs text-[var(--text-3)] mt-0.5">{t.total} questions in bank</span>
+            </span>
+            <span class="text-xs font-semibold text-[var(--brand)] shrink-0">10-Q quiz →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {/* Previous 14 days (kept below subject/topic blocks per G9) */}
   <section class="mb-8">
     <h2 class="text-base font-bold text-[var(--text)] mb-2">Previous Quizzes (Last 14 Days)</h2>
     <div class="flex flex-wrap gap-2">

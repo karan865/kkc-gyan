@@ -42,9 +42,9 @@ export const routes = {
       studyPlanItemId?: string;
       set?: string;
     }) => `/app/practice/${qs(q)}`,
-    topics: (q: {
+    topics: (q?: {
       examSlug?: string;
-      subjectId: string;
+      subjectId?: string;
       subjectName?: string;
       topicId?: string;
       studyPlanItemId?: string;
@@ -64,8 +64,9 @@ export const routes = {
       paperSlug: string;
       section?: string;
       demo?: boolean;
+      set?: number;
     }) => `/app/mock/instructions/${qs(q)}`,
-    mockTest: (q?: Q) => `/app/mock/test/${qs(q)}`,
+    mockTest: (q?: { session?: string; set?: number } | Q) => `/app/mock/test/${qs(q)}`,
     mockResult: (session: string) => `/app/mock/result/${qs({ session })}`,
     mockReview: (session: string) => `/app/mock/review/${qs({ session })}`,
   },

@@ -140,6 +140,8 @@ export async function startRevisionSession(
       _id: q._id,
       subjectId: q.subjectId,
       topicId: q.topicId,
+      ...(q.passageId ? { passageId: q.passageId } : {}),
+      ...(q.passageText ? { passageText: q.passageText } : {}),
       questionText: q.questionText,
       ...(q.questionText_hi ? { questionText_hi: q.questionText_hi } : {}),
       optionA: q.optionA,

@@ -95,6 +95,13 @@ const siteGraph: Record<string, unknown>[] = [
     name: BRAND.name,
     url: `${BRAND.siteUrl}/`,
     logo: `${BRAND.siteUrl}/pwa-512x512.png`,
+    founder: {
+      '@type': 'Person',
+      '@id': `${BRAND.siteUrl}/about/#person`,
+      name: BRAND.owner.name,
+      jobTitle: BRAND.owner.role,
+      url: `${BRAND.siteUrl}/about/`,
+    },
   },
   {
     '@type': 'WebSite',

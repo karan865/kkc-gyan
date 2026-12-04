@@ -1,22 +1,48 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import { liveExams } from '../../data/exams';
+import { sscCglConfig } from '../../data/exams/ssc-cgl';
+import { jpscConfig } from '../../data/exams/jpsc';
+import { SUBJECT_SLUGS_BY_EXAM } from '../../data/exams/subjectSlugs';
+import { computeMockSetCount } from '../../engine/mockSets';
 import { BRAND, titleWithBrand } from '../../site/lib/brand';
 import { routes } from '../../site/lib/routes';
+import { getQuestions } from '../../site/lib/bank';
 import { decide } from '../../site/seo/indexing';
 import ContentShell from '../../site/content/ContentShell.astro';
+import RelatedLinks from '../../site/content/RelatedLinks.astro';
 
 const exams = liveExams();
 const decision = decide([[exams.length > 0, 'no live exams']]);
+
+const sscPrimaryPaper = sscCglConfig.pattern.stages[0]?.papers[0];
+const sscSectionCounts = (sscPrimaryPaper?.sections ?? []).map((s) =>
+  s.subjectSlug ? getQuestions({ exam: 'ssc-cgl', subject: s.subjectSlug }).length : 0,
+);
+const sscSetCount = computeMockSetCount(sscSectionCounts, 25);
+const sscSetNumbers = Array.from({ length: sscSetCount }, (_, idx) => idx + 1);
+const sscSectionals = (SUBJECT_SLUGS_BY_EXAM['ssc-cgl'] ?? []).filter((s) => s.urlSlug !== 'tier-2-maths');
+const jpscPapers = jpscConfig.pattern.stages.flatMap((s) => s.papers.filter((p) => Boolean(p.mockBlueprint)));
+const hasCbtScreenshot = fs.existsSync(path.resolve('public/img/cbt-screen.png'));
+
 const itemListJsonLd = {
-  '@type': 'ItemList', name: 'Exam mock test pages',
+  '@type': 'ItemList',
+  name: 'Exam mock test pages',
   itemListElement: [
-    ...exams.map((exam, index) => ({ '@type': 'ListItem', position: index + 1, name: `${exam.name} Mock Tests`, url: `${BRAND.siteUrl}${routes.examPage(exam.slug, 'mock-test')}` })),
+    { '@type': 'ListItem', position: 1, name: 'SSC CGL Mock Tests', url: `${BRAND.siteUrl}${routes.examPage('ssc-cgl', 'mock-test')}` },
+    ...sscSectionals.map((entry, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 2,
+      name: `SSC CGL ${entry.shortLabel ?? entry.titleLabel} Mock Test`,
+      url: `${BRAND.siteUrl}/ssc-cgl/mock-test/${entry.urlSlug}/`,
+    })),
   ],
 };
 
-const title = titleWithBrand('Free Online Mock Tests for SSC CGL & JPSC');
-const h1 = 'Free Online Mock Tests — Full-Length, Sectional & CBT Demo';
-const description = 'Browse free online mock test pages for SSC CGL and JPSC, with full-length exam simulations, section options, score summaries and answer review.';
+const title = titleWithBrand('Free Online Mock Test: SSC CGL & JPSC CBT Mocks, No Login');
+const h1 = 'Free Online Mock Tests: SSC CGL and JPSC (Full-Length & Sectional)';
+const description = 'Free online mock tests in a CBT exam screen: SSC CGL Tier 1 full mocks and sectional tests, JPSC Prelims Paper I and II. Score, answer review, no login.';
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -32,11 +58,125 @@ const breadcrumbs = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro="Choose an exam mock page to see its available full-length and subject-specific tests. Sessions run in the CBT interface and provide an answer review after completion."
-  lastUpdated="2026-12-01"
+  intro="Every mock below opens in a computer-based test screen with a question palette, section timer and Mark for Review. No account is needed; results stay on this device."
+  lastUpdated="2026-12-04"
 >
+  {/* All mock tests (single unified catalog from exam configs + set builder) */}
+  <section class="mb-8 space-y-6">
+    <h2 class="text-lg font-bold text-[var(--text)]">All mock tests</h2>
+
+    <div class="space-y-3" data-exam-scope="ssc-cgl">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-bold text-[var(--text)]">SSC CGL Mock Tests</h3>
+        <a href={routes.examPage('ssc-cgl', 'mock-test')} class="text-xs font-semibold text-[var(--brand)] hover:underline">
+          Open SSC CGL mock hub →
+        </a>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {sscPrimaryPaper && sscSetNumbers.map((setNum) => (
+          <a
+            href={routes.app.mockInstructions({ examSlug: 'ssc-cgl', paperSlug: sscPrimaryPaper.slug, set: setNum })}
+            class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between gap-2 text-sm transition"
+          >
+            <span>
+              <span class="font-semibold text-[var(--text)]">Tier 1 Mock {setNum}</span>
+              <span class="block text-xs text-[var(--text-3)] mt-0.5">
+                {sscPrimaryPaper.questions} Qs · {sscPrimaryPaper.durationMinutes} min · {sscPrimaryPaper.marks} marks · −{sscPrimaryPaper.negativeMarks}
+              </span>
+            </span>
+            <span class="text-xs font-semibold text-[var(--brand)] shrink-0">Start →</span>
+          </a>
+        ))}
+        {sscPrimaryPaper && (
+          <a
+            href={routes.app.mockInstructions({ examSlug: 'ssc-cgl', paperSlug: sscPrimaryPaper.slug })}
+            class="p-3.5 rounded-[var(--r-lg)] border border-dashed border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--brand)] flex items-center justify-between gap-2 text-sm transition"
+          >
+            <span>
+              <span class="font-semibold text-[var(--text)]">Random Tier 1 mock</span>
+              <span class="block text-xs text-[var(--text-3)] mt-0.5">
+                {sscPrimaryPaper.questions} Qs · {sscPrimaryPaper.durationMinutes} min · {sscPrimaryPaper.marks} marks · −{sscPrimaryPaper.negativeMarks}
+              </span>
+            </span>
+            <span class="text-xs font-semibold text-[var(--brand)] shrink-0">Start →</span>
+          </a>
+        )}
+        {sscSectionals.map((entry) => (
+          <a
+            href={`/ssc-cgl/mock-test/${entry.urlSlug}/`}
+            class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between gap-2 text-sm transition"
+          >
+            <span>
+              <span class="font-semibold text-[var(--text)]">{entry.shortLabel ?? entry.titleLabel} Sectional</span>
+              <span class="block text-xs text-[var(--text-3)] mt-0.5">25 Qs · 15 min</span>
+            </span>
+            <span class="text-xs font-semibold text-[var(--brand)] shrink-0">Open →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="space-y-3" data-exam-scope="jpsc">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-base font-bold text-[var(--text)]">JPSC Prelims Mock Tests</h3>
+        <a href={routes.examPage('jpsc', 'mock-test')} class="text-xs font-semibold text-[var(--brand)] hover:underline">
+          Open JPSC mock page →
+        </a>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {jpscPapers.map((paper) => (
+          <a
+            href={routes.app.mockInstructions({ examSlug: 'jpsc', paperSlug: paper.slug })}
+            class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between gap-2 text-sm transition"
+          >
+            <span>
+              <span class="font-semibold text-[var(--text)]">
+                {paper.slug === 'paper-1' ? 'Prelims Paper I: General Studies' : 'Prelims Paper II: Jharkhand Special'}
+              </span>
+              <span class="block text-xs text-[var(--text-3)] mt-0.5">
+                {paper.questions} Qs · {paper.durationMinutes} min · {paper.marks} marks · in our mock format
+              </span>
+            </span>
+            <span class="text-xs font-semibold text-[var(--brand)] shrink-0">Start →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* How the CBT mock screen works */}
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">How the CBT mock screen works</h2>
+    <ul class="list-disc list-inside space-y-1.5">
+      <li><strong class="text-[var(--text)]">Palette status colours:</strong> track answered, not answered, and not visited questions at a glance.</li>
+      <li><strong class="text-[var(--text)]">Mark for Review:</strong> flag uncertain questions so you can revisit them before time runs out.</li>
+      <li><strong class="text-[var(--text)]">Section timer and auto-submit:</strong> SSC Tier 1 sections lock at 15:00 each; JPSC uses a continuous 120-minute timer.</li>
+      <li><strong class="text-[var(--text)]">Review after submit:</strong> inspect your topic-wise scorecard and full answer review on this device.</li>
+    </ul>
+    {/* TODO (owner): save a clean CBT screen capture at public/img/cbt-screen.png to display below. */}
+    {hasCbtScreenshot && (
+      <div class="pt-2">
+        <img
+          src="/img/cbt-screen.png"
+          width="1200"
+          height="675"
+          loading="lazy"
+          alt="KKC Gyan CBT mock test screen with question palette and timer"
+          class="rounded-[var(--r-md)] border border-[var(--border)] w-full h-auto"
+        />
+      </div>
+    )}
+  </section>
+
+  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] space-y-2 text-sm text-[var(--text-2)]">
+    <h2 class="text-base font-bold text-[var(--text)]">Choose a mock that matches your goal</h2>
+    <p>Use a full-length mock when you want to practise moving between sections and reviewing an entire paper. Choose a sectional test when you want to isolate one subject against the clock. Before starting, check the exam-specific page for the paper structure and scoring rules used by that mock.</p>
+    <p>After submitting, revisit each incorrect or skipped response to separate concept gaps from calculation slips or rushed reading, then practise the weakest topics next.</p>
+  </section>
+
+  {/* Exam hubs summary (shortened below the test list per plan 09) */}
   <section class="mb-8">
-    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Exam-wise Mock Tests</h2>
+    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Exam mock pages</h2>
     <div class="grid sm:grid-cols-2 gap-4">
       {exams.map((exam) => (
         <a
@@ -45,26 +185,24 @@ const breadcrumbs = [
           class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] transition"
         >
           <h3 class="text-base font-bold text-[var(--text)]">{exam.name} Mock Tests</h3>
-          <p class="text-xs text-[var(--text-2)] mt-1">{exam.summary}</p>
-          <span class="inline-block mt-3 text-xs font-semibold text-[var(--brand)]">Open {exam.name} Mocks →</span>
+          <p class="text-xs text-[var(--text-2)] mt-1">
+            {exam.slug === 'ssc-cgl'
+              ? `Tier 1 full-length mocks (Mock 1–${sscSetCount} + random) and 4 sectional mocks.`
+              : 'JPSC Prelims Paper I (GS) and Paper II (Jharkhand Special) mocks.'}
+          </p>
+          <span class="inline-block mt-2.5 text-xs font-semibold text-[var(--brand)]">Open {exam.name} Mocks →</span>
         </a>
       ))}
     </div>
   </section>
 
-  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
-    <h2 class="text-base font-bold text-[var(--text)]">Why Practise Free Mock Tests on KKC Gyan?</h2>
-    <p>
-      Every mock test on KKC Gyan runs in a realistic Computer-Based Test (CBT) interface with sectional timers, question palette status indicators, Mark for Review, and keyboard shortcuts. No account or registration is required, and all your attempts are saved locally on your device.
-    </p>
-    <p>
-      Open an exam-specific mock page for its available full-length and sectional options. Results include an answer review after each session.</p>
-  </section>
-
-  <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] space-y-2 text-sm text-[var(--text-2)]">
-    <h2 class="text-base font-bold text-[var(--text)]">Choose a mock that matches your revision goal</h2>
-    <p>Use a full-length mock when you want to practise moving between sections and reviewing an entire paper. Choose a subject test when you want to isolate one area, such as quantitative aptitude or general awareness. Before starting, check the exam-specific page for the paper structure and session settings that apply to that test.</p>
-    <p>After submitting, revisit each incorrect or skipped response and write down the reason for the miss. Separate concept gaps from calculation slips and rushed reading. Use that short review to decide which topic to practise next, rather than repeating a full test without a plan.</p>
-  </section>
-
+  <RelatedLinks
+    items={[
+      { title: 'SSC CGL Mock Tests', description: 'Tier 1 mocks, sectionals and model PDF', href: routes.examPage('ssc-cgl', 'mock-test') },
+      { title: 'JPSC Exam Hub', description: 'Prelims Paper I & II banks in Hindi + English', href: routes.examHub('jpsc') },
+      { title: 'SSC CGL Daily Quiz', description: '10 mixed questions every day', href: routes.examPage('ssc-cgl', 'daily-quiz') },
+      { title: 'All Practice Topics', description: 'Browse topic-wise questions across subjects', href: routes.questions() },
+      { title: 'All Exams', description: 'Compare SSC CGL and JPSC on KKC Gyan', href: routes.exams() },
+    ]}
+  />
 </ContentShell>

@@ -1,24 +1,24 @@
 # Data Build Report
 
-- **Built at:** 2026-12-02T17:36:51.967Z
-- **Content version hash:** `79396dcaedb1`
-- **Total valid unique questions:** **4138**
-- **Bilingual (Hindi) coverage:** 1784 / 4138 (43.1%)
-- **Difficulty distribution:** Easy 1489 · Medium 1458 · Hard 764
-- **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 1434 stems not in S1 (ignored as they lack answers).
+- **Built at:** 2026-12-04T04:17:26.739Z
+- **Content version hash:** `dc69f92b2da4`
+- **Total valid unique questions:** **4185**
+- **Bilingual (Hindi) coverage:** 1784 / 4185 (42.6%)
+- **Difficulty distribution:** Easy 1513 · Medium 1480 · Hard 765
+- **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 1455 stems not in S1 (ignored as they lack answers).
 - **Re-tag clones:** 427
 - **Repeated copies removed (same displayed question and options, behind different source tags):** 652
-- **Unique questions shown on the site (clones excluded):** 3711
-- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 1328
+- **Unique questions shown on the site (clones excluded):** 3758
+- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 1325
 - **PYQ labels removed (templated filler options, see list below):** 0
 - **Low-quality items removed (see list below):** 205; generated fill-in stems rewritten: 261; ordinal fixes: 19; checked corrections applied (data-src/corrections.json): 2
-- **Displayed option order:** 3255 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 438 kept as stored (explanation or options name a letter)
+- **Displayed option order:** 3302 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 438 kept as stored (explanation or options name a letter)
 
 ## Per-Source Summary
 
 | Source | Parsed | Valid (kept) | Invalid | Duplicates removed |
 |---|---:|---:|---:|---:|
-| S1 | 1643 | 877 | 97 | 669 |
+| S1 | 1693 | 924 | 97 | 672 |
 | S2 | 85 | 83 | 0 | 2 |
 | S3 | 265 | 265 | 0 | 0 |
 | S4 | 600 | 600 | 0 | 0 |
@@ -81,9 +81,9 @@
 | jpsc | mains-paper-6 | `mains-p6-sci-group-c` | GROUP C — AGRICULTURE SCIENCE | 0 |
 | jpsc | mains-paper-6 | `mains-p6-sci-group-d` | GROUP D — ENVIRONMENTAL SCIENCE | 0 |
 | jpsc | mains-paper-6 | `mains-p6-sci-group-e` | GROUP E — SCIENCE & TECHNOLOGY DEVELOPMENT | 0 |
-| ssc-cgl | tier-1 | `quantitative-aptitude` | Quantitative Aptitude | 424 |
+| ssc-cgl | tier-1 | `quantitative-aptitude` | Quantitative Aptitude | 421 |
 | ssc-cgl | tier-1 | `reasoning` | General Intelligence & Reasoning | 291 |
-| ssc-cgl | tier-1 | `english` | English Comprehension | 75 |
+| ssc-cgl | tier-1 | `english` | English Comprehension | 125 |
 | ssc-cgl | tier-1 | `general-awareness` | General Awareness | 170 |
 | ssc-cgl | tier-2-paper-1 | `ssc-t2-maths` | Mathematical Abilities (Tier 2) | 265 |
 | ssc-cgl | tier-2-paper-1 | `ssc-t2-reasoning` | Reasoning & Intelligence (Tier 2) | 0 |
@@ -101,7 +101,7 @@
 | `quantitative-aptitude` | `number_system` | Number System | 40 | 0 | 0 | 40 |
 | `quantitative-aptitude` | `time_speed_distance` | Time, Speed & Distance | 40 | 0 | 0 | 40 |
 | `quantitative-aptitude` | `compound_interest` | Compound Interest | 1 | 0 | 0 | 1 |
-| `quantitative-aptitude` | `algebra` | Algebra | 65 | 14 | 3 | 48 |
+| `quantitative-aptitude` | `algebra` | Algebra | 62 | 14 | 3 | 45 |
 | `quantitative-aptitude` | `geometry` | Geometry | 92 | 20 | 9 | 63 |
 | `quantitative-aptitude` | `mensuration` | Mensuration (2D & 3D) | 32 | 15 | 9 | 8 |
 | `quantitative-aptitude` | `trigonometry` | Trigonometry | 63 | 17 | 7 | 39 |
@@ -118,6 +118,8 @@
 | `english` | `synonyms_antonyms` | Synonyms & Antonyms | 13 | 9 | 2 | 2 |
 | `english` | `sentence_improvement` | Sentence Improvement | 8 | 2 | 5 | 1 |
 | `english` | `active_passive` | Active & Passive Voice | 5 | 5 | 0 | 0 |
+| `english` | `cloze_test` | Cloze Test | 25 | 10 | 12 | 3 |
+| `english` | `reading_comprehension` | Reading Comprehension | 25 | 14 | 10 | 1 |
 | `general-awareness` | `polity` | Indian Polity & Constitution | 87 | 79 | 6 | 2 |
 | `general-awareness` | `history` | Indian History & Culture | 28 | 24 | 3 | 1 |
 | `general-awareness` | `geography` | Geography (India & World) | 18 | 16 | 1 | 1 |
@@ -173,8 +175,8 @@
 |---|---:|---:|---|
 | SSC Tier-1: reasoning | 291 | 25 | ✅ OK |
 | SSC Tier-1: general-awareness | 170 | 25 | ✅ OK |
-| SSC Tier-1: quantitative-aptitude | 424 | 25 | ✅ OK |
-| SSC Tier-1: english | 75 | 25 | ✅ OK |
+| SSC Tier-1: quantitative-aptitude | 421 | 25 | ✅ OK |
+| SSC Tier-1: english | 125 | 25 | ✅ OK |
 | JPSC P1: prelims-gs1-history | 986 | 15 | ✅ OK |
 | JPSC P1: prelims-gs1-geography | 60 | 10 | ✅ OK |
 | JPSC P1: prelims-gs1-polity | 60 | 10 | ✅ OK |

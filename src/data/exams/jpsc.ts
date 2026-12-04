@@ -99,13 +99,19 @@ export const jpscConfig: ExamConfig = {
   cycle: { verified: false, label: 'JPSC Combined Civil Services' },
   howToApply: { verified: false, steps: [] },
   related: ['ssc-cgl'],
+  hubMeta: {
+    title: 'JPSC Full Form, Exam & Free Mock Tests (Hindi + English)',
+    h1: 'JPSC (Jharkhand Public Service Commission): Free Mock Tests & Practice',
+    description:
+      'JPSC full form: Jharkhand Public Service Commission. Free JPSC prelims mocks and {total} practice questions ({hindi} in Hindi + English). No login.',
+  },
   pageDates: {
-    hub: '2026-12-01',
+    hub: '2026-12-04',
     syllabus: '2026-12-01',
     'exam-pattern': '2026-12-01',
     eligibility: '2026-12-01',
     'cut-off': '2026-12-01',
-    practice: '2026-12-01',
+    practice: '2026-12-04',
     'previous-year-papers': '2026-12-01',
     'mock-test': '2026-12-01',
   },

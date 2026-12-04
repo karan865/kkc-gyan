@@ -53,7 +53,7 @@ const jsonLd = {
       'inLanguage': ['en-IN', 'hi-IN'],
     },
     {
-      '@type': 'EducationalOrganization',
+      '@type': 'Organization',
       '@id': `${BRAND.siteUrl}/#organization`,
       'name': BRAND.name,
       'url': `${BRAND.siteUrl}/`,
@@ -65,10 +65,10 @@ const jsonLd = {
 ---
 
 <SiteLayout
-  title={`${BRAND.name} — Free Govt Exam Mock Tests & Practice`}
-  description={`SSC CGL and JPSC practice with ${totalQuestions.toLocaleString('en-IN')} question records, timed mock interfaces, daily quizzes, revision tools and local progress tracking.`}
+  title={`${BRAND.name}: Free SSC CGL & JPSC Mock Tests and Practice`}
+  description={`Free SSC CGL and JPSC practice: ${totalQuestions.toLocaleString('en-IN')} questions, CBT-style mock tests, daily quizzes and a typing test. No login; progress stays on your device.`}
   activePage="home"
-  lastUpdated="2026-12-01"
+  lastUpdated="2026-12-04"
   preloadHierarchy={true}
 >
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
@@ -101,17 +101,16 @@ const jsonLd = {
             </div>
 
             <h1 class="hero-h1 mt-[clamp(16px,1.6vw,28px)] font-display font-extrabold text-[var(--text)]">
-              <span class="block lg:whitespace-nowrap">Your Complete Prep for</span>
-              <span class="block whitespace-nowrap">
-                <span class="relative inline-block text-[var(--blue)]">
-                  SSC CGL
-                  <svg class="absolute left-[2%] top-[100%] h-[0.22em] w-[86%] overflow-visible" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M3 11C60 3 140 1 197 6" stroke="#7c3aed" stroke-width="7" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" />
-                  </svg>
-                </span>
-                <span> &amp; </span>
-                <span class="text-[var(--green)]">JPSC</span>
+              <span>Free </span>
+              <span class="relative inline-block text-[var(--blue)]">
+                SSC CGL
+                <svg class="absolute left-[2%] top-[100%] h-[0.22em] w-[86%] overflow-visible" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+                  <path d="M3 11C60 3 140 1 197 6" stroke="#7c3aed" stroke-width="7" stroke-linecap="round" fill="none" vector-effect="non-scaling-stroke" />
+                </svg>
               </span>
+              <span> &amp; </span>
+              <span class="text-[var(--green)]">JPSC</span>
+              <span> Mock Tests, Practice and Daily Quiz</span>
             </h1>
 
             <ul class="mt-[clamp(18px,2vw,36px)] flex flex-wrap items-center gap-x-[clamp(16px,1.9vw,36px)] gap-y-2 text-[clamp(15px,1.12vw,21px)] font-semibold text-[var(--text)]" aria-label="How it works">
@@ -137,7 +136,7 @@ const jsonLd = {
             <div class="mt-[clamp(20px,2.2vw,40px)] flex flex-wrap items-center gap-x-[clamp(14px,1.3vw,24px)] gap-y-2 text-[clamp(13px,0.9vw,16px)] font-medium text-[var(--text)]">
               <span class="inline-flex items-center gap-[0.55em]">
                 <Zap className="size-[1.35em] text-[var(--brand)]" strokeWidth={2.2} />
-                English &amp; हिंदी
+                Hindi for JPSC
               </span>
               <span class="hidden h-[1.6em] w-px bg-[var(--border-strong)] sm:inline-block" aria-hidden="true"></span>
               <span class="inline-flex items-center gap-[0.55em]">
@@ -358,7 +357,7 @@ const jsonLd = {
               Full-length mock tests
             </h2>
             <p class="mt-2 text-sm text-[var(--text-2)]">
-              Computer-based test interface, sectional timers and instant analysis — exactly like exam day.
+              Computer-based test screen with section timers and a topic-wise result.
             </p>
           </div>
           <a href={routes.app.mocks()} class="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--brand)] hover:underline">
@@ -375,11 +374,11 @@ const jsonLd = {
             title="SSC CGL Tier-I Full Mock"
             meta="100 Questions · 200 Marks · 60 Minutes"
             badges={[
-              { text: 'English, Hindi', variant: 'neutral' },
+              { text: 'English', variant: 'neutral' },
               { text: '-0.50 negative', variant: 'danger' },
             ]}
             bullets={[
-              '4 sectional timers (15 min each)',
+              '4 sections, 15 min each (our mock format)',
               'Reasoning, GA, Quant, English',
               'Unlimited attempts, fresh questions',
             ]}
@@ -397,7 +396,7 @@ const jsonLd = {
               { text: 'No negative', variant: 'success' },
             ]}
             bullets={[
-              '8 GS subjects with official quotas',
+              '8 GS subjects, balanced to our question bank',
               'Single continuous timer',
               'Review available answer notes',
             ]}
@@ -581,7 +580,7 @@ const jsonLd = {
               tone="pink"
               offset={true}
               title="Real exam experience"
-              description="CBT interface with sectional timers, palette and marking exactly like the actual exam."
+              description="CBT interface with section timers, question palette and marking."
             >
               <Timer slot="icon" className="size-6" />
             </FeatureCard>
@@ -643,7 +642,7 @@ const jsonLd = {
               3. Take mock tests
             </h3>
             <p class="mt-2 text-sm text-[var(--text-3)] leading-relaxed">
-              Full official simulation with strict section timing.
+              Timed mock tests with section timing and instant scorecards.
             </p>
           </div>
 

@@ -99,7 +99,7 @@
       "360%"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Volume proportional to r^2 * h. New r = 2.5r, new h = 0.8h. New V = (2.5)^2 * 0.8 = 6.25 * 0.8 = 5.0. Increase = 5 - 1 = 4 = 400%.",
+    "explanation": "Volume proportional to r² * h. New r = 2.5r, new h = 0.8h. New V = (2.5)² * 0.8 = 6.25 * 0.8 = 5.0. Increase = 5 - 1 = 4 = 400%.",
     "difficulty": "Hard",
     "year": 2023
   },
@@ -138,7 +138,7 @@
       "18 kg"
     ],
     "correctAnswerIndex": 1,
-    "explanation": "Pulp is constant. Pulp in fresh grapes} = 20\\% × 68 = 13.6 kg}. In dried grapes, pulp is (100 - 15)\\% = 85\\%. Weight of dried grapes} = 13.6/0.85 = 16 kg}.",
+    "explanation": "Pulp is constant. Pulp in fresh grapes = 20% × 68 = 13.6 kg. In dried grapes, pulp is (100 - 15)% = 85%. Weight of dried grapes = 13.6/0.85 = 16 kg.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,

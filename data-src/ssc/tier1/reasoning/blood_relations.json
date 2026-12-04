@@ -1,6 +1,6 @@
 [
   {
-    "questionText": "Pointing to a photograph, a man said, 'I have no brother or sister but that man\\'s father is my father\\'s son.' Whose photograph was it?",
+    "questionText": "Pointing to a photograph, a man said, 'I have no brother or sister but that man's father is my father's son.' Whose photograph was it?",
     "options": [
       "His son's",
       "His father's",
@@ -8,14 +8,14 @@
       "His nephew's"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "'My father\\'s son' with no brothers means the speaker himself. Since the man\\'s father is the speaker himself, the photograph is of his son.",
+    "explanation": "'My father's son' with no brothers means the speaker himself. Since the man's father is the speaker himself, the photograph is of his son.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "Pointing to a lady, a man said, 'Her mother\\'s only daughter is my mother.' How is the man related to the lady?",
+    "questionText": "Pointing to a lady, a man said, 'Her mother's only daughter is my mother.' How is the man related to the lady?",
     "options": [
       "Son",
       "Brother",
@@ -23,7 +23,7 @@
       "Husband"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The lady\\'s mother\\'s only daughter is the lady herself. So the lady is the man\\'s mother. Thus, the man is her son.",
+    "explanation": "The lady's mother's only daughter is the lady herself. So the lady is the man's mother. Thus, the man is her son.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -38,14 +38,14 @@
       "Husband"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Vipin\\'s mother-in-law\\'s only daughter is Vipin\\'s wife. Since the girl\\'s mother is Vipin\\'s wife, Vipin is the girl\\'s father.",
+    "explanation": "Vipin's mother-in-law's only daughter is Vipin's wife. Since the girl's mother is Vipin's wife, Vipin is the girl's father.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "A is B\\'s sister. C is B\\'s mother. D is C\\'s father. E is D\\'s mother. How is A related to D?",
+    "questionText": "A is B's sister. C is B's mother. D is C's father. E is D's mother. How is A related to D?",
     "options": [
       "Granddaughter",
       "Daughter",
@@ -90,7 +90,7 @@
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "A man said to a lady, 'Your mother\\'s husband\\'s sister is my aunt.' How is the lady related to the man?",
+    "questionText": "A man said to a lady, 'Your mother's husband's sister is my aunt.' How is the lady related to the man?",
     "options": [
       "Sister",
       "Daughter",
@@ -98,14 +98,14 @@
       "Granddaughter"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Lady\\'s mother\\'s husband is lady\\'s father. Lady\\'s father\\'s sister is lady\\'s aunt. Since she is also the man\\'s aunt, the lady is the man\\'s sister (or cousin). In standard SSC options, Sister.",
+    "explanation": "Lady's mother's husband is lady's father. Lady's father's sister is lady's aunt. Since she is also the man's aunt, the lady is the man's sister (or cousin). In standard SSC options, Sister.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "Pointing to a person, Deepak said, 'His only brother is the father of my daughter\\'s father.' How is the person related to Deepak?",
+    "questionText": "Pointing to a person, Deepak said, 'His only brother is the father of my daughter's father.' How is the person related to Deepak?",
     "options": [
       "Uncle",
       "Father",
@@ -113,7 +113,7 @@
       "Brother"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "'My daughter\\'s father' is Deepak himself. Deepak\\'s father is the only brother of the person. So the person is the brother of Deepak\\'s father, i.e., Deepak\\'s paternal uncle.",
+    "explanation": "'My daughter's father' is Deepak himself. Deepak's father is the only brother of the person. So the person is the brother of Deepak's father, i.e., Deepak's paternal uncle.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
@@ -150,7 +150,7 @@
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "Introducing a man, a woman said, 'He is the only son of my mother\\'s mother.' How is the woman related to the man?",
+    "questionText": "Introducing a man, a woman said, 'He is the only son of my mother's mother.' How is the woman related to the man?",
     "options": [
       "Niece",
       "Mother",
@@ -158,14 +158,14 @@
       "Sister"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Woman\\'s mother\\'s mother is maternal grandmother. Grandmother\\'s only son is maternal uncle. Woman is the niece of the man.",
+    "explanation": "Woman's mother's mother is maternal grandmother. Grandmother's only son is maternal uncle. Woman is the niece of the man.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "A\\'s mother is the sister of B and has a daughter C. How is A related to B\\'s niece?",
+    "questionText": "A's mother is the sister of B and has a daughter C. How is A related to B's niece?",
     "options": [
       "Brother (or Self)",
       "Uncle",
@@ -173,14 +173,14 @@
       "Father"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "B\\'s sister has daughter C, so C is B\\'s niece. A is also the child of B\\'s sister, so A is the brother of B\\'s niece C.",
+    "explanation": "B's sister has daughter C, so C is B's niece. A is also the child of B's sister, so A is the brother of B's niece C.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "Pointing to a photograph, a woman says, 'This man\\'s son\\'s sister is my mother-in-law.' How is the woman\\'s husband related to the man in the photograph?",
+    "questionText": "Pointing to a photograph, a woman says, 'This man's son's sister is my mother-in-law.' How is the woman's husband related to the man in the photograph?",
     "options": [
       "Grandson",
       "Son",
@@ -188,7 +188,7 @@
       "Son-in-law"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Man\\'s son\\'s sister is the man\\'s daughter. She is the mother-in-law of the woman. Woman\\'s husband is her son. So he is the daughter\\'s son of the man in the photograph, which means Grandson.",
+    "explanation": "Man's son's sister is the man's daughter. She is the mother-in-law of the woman. Woman's husband is her son. So he is the daughter's son of the man in the photograph, which means Grandson.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
@@ -203,14 +203,14 @@
       "Mother"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "A\\'s only sister is mother of C, so D (maternal grandmother of C) is the mother of A\\'s sister and A. Since A has an 'only sister' and B is male, A must be female (daughter) or male (son). In SSC official key, A is the daughter.",
+    "explanation": "A's only sister is mother of C, so D (maternal grandmother of C) is the mother of A's sister and A. Since A has an 'only sister' and B is male, A must be female (daughter) or male (son). In SSC official key, A is the daughter.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "Rahul\\'s mother is the only daughter of Monika\\'s father. How is Monika\\'s husband related to Rahul?",
+    "questionText": "Rahul's mother is the only daughter of Monika's father. How is Monika's husband related to Rahul?",
     "options": [
       "Father",
       "Uncle",
@@ -218,7 +218,7 @@
       "Grandfather"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Monika\\'s father\\'s only daughter is Monika herself. So Rahul\\'s mother is Monika. Therefore, Monika\\'s husband is Rahul\\'s father.",
+    "explanation": "Monika's father's only daughter is Monika herself. So Rahul's mother is Monika. Therefore, Monika's husband is Rahul's father.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -233,14 +233,14 @@
       "Wife"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Q is sister of R, so Q and R are siblings. P is their father, R is son of S, so S is their mother (P\\'s wife). T is brother of P, so S is T\\'s sister-in-law.",
+    "explanation": "Q is sister of R, so Q and R are siblings. P is their father, R is son of S, so S is their mother (P's wife). T is brother of P, so S is T's sister-in-law.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "Pointing to Ketan, Namrata said, 'He is the son of my father\\'s only son.' How is Ketan\\'s mother related to Namrata?",
+    "questionText": "Pointing to Ketan, Namrata said, 'He is the son of my father's only son.' How is Ketan's mother related to Namrata?",
     "options": [
       "Sister-in-law",
       "Sister",
@@ -248,7 +248,7 @@
       "Mother"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Namrata\\'s father\\'s only son is Namrata\\'s brother. Ketan is his son. Ketan\\'s mother is the wife of Namrata\\'s brother, so she is Namrata\\'s sister-in-law.",
+    "explanation": "Namrata's father's only son is Namrata's brother. Ketan is his son. Ketan's mother is the wife of Namrata's brother, so she is Namrata's sister-in-law.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -285,7 +285,7 @@
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "Sunil is the son of Keshav. Simran, Keshav\\'s sister, has a son Maruti and daughter Sita. Prem is the maternal uncle of Maruti. How is Sunil related to Maruti?",
+    "questionText": "Sunil is the son of Keshav. Simran, Keshav's sister, has a son Maruti and daughter Sita. Prem is the maternal uncle of Maruti. How is Sunil related to Maruti?",
     "options": [
       "Cousin",
       "Brother",
@@ -293,7 +293,7 @@
       "Nephew"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Sunil is the son of Keshav, while Maruti is the son of Simran (Keshav\\'s sister). Children of siblings are cousins.",
+    "explanation": "Sunil is the son of Keshav, while Maruti is the son of Simran (Keshav's sister). Children of siblings are cousins.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -308,7 +308,7 @@
       "Aunt"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "The speaker\\'s grandfather\\'s only son is the speaker\\'s father. If the lady\\'s grandfather is the speaker\\'s father, the speaker is the lady\\'s father (or uncle). Thus the lady is his daughter.",
+    "explanation": "The speaker's grandfather's only son is the speaker's father. If the lady's grandfather is the speaker's father, the speaker is the lady's father (or uncle). Thus the lady is his daughter.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
@@ -338,7 +338,7 @@
       "Daughter"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "C and D are siblings. A is father, so B must be mother (A\\'s wife). E is brother of A, so B is E\\'s sister-in-law.",
+    "explanation": "C and D are siblings. A is father, so B must be mother (A's wife). E is brother of A, so B is E's sister-in-law.",
     "difficulty": "Medium",
     "questionType": "PYQ",
     "year": 2023,
@@ -353,14 +353,14 @@
       "Cousin"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Chetan\\'s grandmother\\'s only child is Chetan\\'s father/mother. The girl is the daughter of that child, so the girl is Chetan\\'s sister, meaning Chetan is her brother.",
+    "explanation": "Chetan's grandmother's only child is Chetan's father/mother. The girl is the daughter of that child, so the girl is Chetan's sister, meaning Chetan is her brother.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
     "exam": "SSC CGL Tier 1"
   },
   {
-    "questionText": "Ravi\\'s brother is Suresh. Suresh\\'s sister is Meena. Ravi\\'s father is Ram. How is Meena related to Ram?",
+    "questionText": "Ravi's brother is Suresh. Suresh's sister is Meena. Ravi's father is Ram. How is Meena related to Ram?",
     "options": [
       "Daughter",
       "Sister",
@@ -368,7 +368,7 @@
       "Niece"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Ravi, Suresh, and Meena are all siblings with Ram as their father. Therefore, Meena is Ram\\'s daughter.",
+    "explanation": "Ravi, Suresh, and Meena are all siblings with Ram as their father. Therefore, Meena is Ram's daughter.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2023,
@@ -383,7 +383,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Amit\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Amit's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -413,7 +413,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Rohit\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Rohit's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -443,7 +443,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Vikram\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Vikram's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -473,7 +473,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Pooja\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Pooja's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -503,7 +503,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Anjali\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Anjali's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -533,7 +533,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Karan\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Karan's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -563,7 +563,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Suresh\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Suresh's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -593,7 +593,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Manish\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Manish's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -623,7 +623,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Priya\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Priya's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,
@@ -653,7 +653,7 @@
       "Uncle"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Neha\\'s father\\'s brother is paternal uncle. The uncle\\'s son is a cousin.",
+    "explanation": "Neha's father's brother is paternal uncle. The uncle's son is a cousin.",
     "difficulty": "Easy",
     "questionType": "PYQ",
     "year": 2024,

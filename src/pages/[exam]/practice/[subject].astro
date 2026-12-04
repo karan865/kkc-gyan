@@ -1,12 +1,19 @@
 ---
 import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
 import { liveExams } from '../../../data/exams';
 import type { ExamConfig } from '../../../data/exams/types';
 import { SUBJECT_SLUGS_BY_EXAM, type SubjectSlugEntry } from '../../../data/exams/subjectSlugs';
+import { SUBJECT_PAGE_TITLES } from '../../../data/exams/pageTitles';
+import { publicTopics } from '../../../data/topics';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
-import { getQuestions, getSample, getTopicStats, isPyq, topicName, hasVerifiedPyq } from '../../../site/lib/bank';
+import { computeMockSetCount } from '../../../engine/mockSets';
+import { getQuestions, getTopicQuestions, getTopicStats, isExplained, isPyq, topicName, hasVerifiedPyq } from '../../../site/lib/bank';
+import { getExamProse } from '../../../site/lib/examProse';
+import { getGroupedSubjectSamples } from '../../../site/lib/practiceSamples';
 import { decide, THRESHOLDS } from '../../../site/seo/indexing';
+import { isKeywordTargeted } from '../../../site/seo/keywordGate';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
 import StatPills from '../../../site/content/StatPills.astro';
@@ -14,9 +21,6 @@ import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro
 import { PrintButton } from '../../../site/components/PrintButton';
 import CtaPanel from '../../../site/content/CtaPanel.astro';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
-import { getCollection } from 'astro:content';
-import { publicTopics } from '../../../data/topics';
-import { getTopicQuestions, isExplained } from '../../../site/lib/bank';
 
 export const getStaticPaths: GetStaticPaths = () => {
   const paths: { params: { exam: string; subject: string }; props: { exam: ExamConfig; subjectEntry: SubjectSlugEntry } }[] = [];
@@ -38,6 +42,8 @@ interface Props {
 }
 
 const { exam, subjectEntry } = Astro.props;
+const isSscCgl = exam.slug === 'ssc-cgl';
+const shortName = subjectEntry.shortLabel ?? subjectEntry.titleLabel;
 const allSubjectQs = getQuestions({ exam: exam.slug, subject: subjectEntry.subjectId });
 const explainedCount = allSubjectQs.filter((q) => (q.explanation?.trim().length ?? 0) >= THRESHOLDS.explanationMinChars).length;
 const decision = decide([
@@ -47,26 +53,58 @@ const decision = decide([
 ]);
 
 const pyqCount = allSubjectQs.filter(isPyq).length;
-const topicStats = getTopicStats(exam.slug).filter((t) => t.subject === subjectEntry.subjectId);
+const topicStats = getTopicStats(exam.slug)
+  .filter((t) => t.subject === subjectEntry.subjectId)
+  .sort((a, b) => b.total - a.total);
 const hasHindi = topicStats.some((t) => t.withHindi > 0);
-const sampleQs = getSample({ exam: exam.slug, subject: subjectEntry.subjectId, explainedOnly: true }, 10, '101');
-const sampleSetId = `sample-${exam.slug}-${subjectEntry.urlSlug}`;
+const topicGroups = getGroupedSubjectSamples(exam.slug, subjectEntry.subjectId, {
+  targetCount: 30,
+  maxPerTopic: subjectEntry.subjectId === 'quantitative-aptitude' ? 4 : 5,
+});
+const totalSampled = topicGroups.reduce((n, g) => n + g.questions.length, 0);
+
 const publicTopicBySource = new Map(publicTopics().flatMap((item) => item.sources.map((source) => [source, item] as const)));
 const topicNotes = new Set((await getCollection('topicNotes')).map((entry) => entry.data.topic));
-const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
+const safeNoteHrefForTopic = (sourceTopicSlug: string): string | null => {
+  if (!isSscCgl || subjectEntry.urlSlug !== 'maths') return null;
+  const pt = publicTopicBySource.get(sourceTopicSlug);
+  if (!pt || !topicNotes.has(pt.slug)) return null;
+  const href = routes.questionTopic(pt.slug);
+  const topicQs = getTopicQuestions(pt.sources);
+  const indexable =
+    topicQs.length >= THRESHOLDS.topicMinQuestions &&
+    topicQs.filter(isExplained).length >= THRESHOLDS.topicMinExplained;
+  if (!indexable && isKeywordTargeted(href)) return null;
+  return href;
+};
 
-const title = titleWithBrand(`${exam.name} ${subjectEntry.urlSlug.replaceAll('-', ' ')} Questions`);
-const h1 = pyqCount > 0 ? `${exam.name} ${subjectEntry.label} Questions with Answers (PYQ + Practice)` : `${exam.name} ${subjectEntry.label} Practice Questions with Answers`;
+const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
+const practiceSetCount =
+  isSscCgl && (subjectEntry.urlSlug === 'maths' || subjectEntry.urlSlug === 'reasoning')
+    ? computeMockSetCount([allSubjectQs.length], 25)
+    : 0;
+const practiceSetNumbers = Array.from({ length: practiceSetCount }, (_, idx) => idx + 1);
+const showSetsBeforeTopics = isSscCgl && subjectEntry.urlSlug === 'reasoning' && practiceSetNumbers.length > 0;
+const showSetsAfterSamples = isSscCgl && subjectEntry.urlSlug === 'maths' && practiceSetNumbers.length > 0;
+
+const proseEntry = await getExamProse(exam.slug, `practice/${subjectEntry.urlSlug}`);
+const proseRendered = proseEntry ? await render(proseEntry) : null;
+const proseAiKey = proseEntry ? `examPageIntro-${exam.slug}-practice-${subjectEntry.urlSlug}` : undefined;
+
+const pageMeta = SUBJECT_PAGE_TITLES[`${exam.slug}/practice/${subjectEntry.urlSlug}`];
+const title = titleWithBrand(pageMeta?.title ?? `${exam.name} ${subjectEntry.titleLabel} Questions`);
+const h1 = pageMeta?.h1 ?? (pyqCount > 0 ? `${exam.name} ${subjectEntry.label} Questions with Answers (PYQ + Practice)` : `${exam.name} ${subjectEntry.label} Practice Questions with Answers`);
 const explainedInSubject = allSubjectQs.filter((q) => isExplained(q)).length;
 const descriptionBase = `${exam.name} ${subjectEntry.label}: ${allSubjectQs.length} practice questions${pyqCount > 0 ? ` (${pyqCount} PYQs)` : ''}, ${explainedInSubject} with worked explanations.`;
 // Name the biggest topics while the snippet stays within 155 characters: each subject page gets its own description.
-const topicNamesBySize = [...topicStats].sort((x, y) => y.total - x.total).map((t) => topicName(t.topic));
-let description = descriptionBase;
+const topicNamesBySize = topicStats.map((t) => topicName(t.topic));
+let autoDescription = descriptionBase;
 for (let n = topicNamesBySize.length; n >= 1; n--) {
   const candidate = `${descriptionBase} Topics: ${topicNamesBySize.slice(0, n).join(', ')}${n < topicNamesBySize.length ? ' and more' : ''}.`;
-  if (candidate.length <= 155) { description = candidate; break; }
+  if (candidate.length <= 155) { autoDescription = candidate; break; }
 }
-if (description === descriptionBase) description = `${descriptionBase} Each question shows its answer, with the working where available.`;
+if (autoDescription === descriptionBase) autoDescription = `${descriptionBase} Each question shows its answer, with the working where available.`;
+const description = pageMeta?.description ?? autoDescription;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -76,10 +114,38 @@ const breadcrumbs = [
   { label: subjectEntry.label },
 ];
 
-const relatedLinks = [
-  { title: `All ${exam.name} Subjects`, description: 'Back to practice hub', href: routes.examPage(exam.slug, 'practice') },
-  ...(hasVerifiedPyq(exam.slug) ? [{ title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') }] : []),
-];
+const ctaMockHref =
+  isSscCgl && subjectEntry.urlSlug !== 'tier-2-maths'
+    ? routes.examPage(exam.slug, `mock-test/${subjectEntry.urlSlug}`)
+    : routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug });
+const ctaButtonLabel =
+  isSscCgl && subjectEntry.urlSlug === 'general-awareness'
+    ? 'Take the 25-question SSC CGL GK quiz'
+    : isSscCgl && subjectEntry.urlSlug !== 'tier-2-maths'
+      ? `Start 25-Q ${shortName} Sectional Mock`
+      : 'Start Free Mock Test';
+
+const relatedLinks = isSscCgl
+  ? [
+      { title: 'All SSC CGL Subjects', description: 'SSC CGL Practice Hub & full 100-Q sets', href: routes.examPage('ssc-cgl', 'practice') },
+      ...['maths', 'reasoning', 'general-awareness']
+        .filter((s) => s !== subjectEntry.urlSlug)
+        .map((s) => {
+          const entry = (SUBJECT_SLUGS_BY_EXAM['ssc-cgl'] ?? []).find((item) => item.urlSlug === s)!;
+          return {
+            title: `SSC CGL ${entry.shortLabel ?? entry.titleLabel} Questions`,
+            description: 'Grouped topic questions with worked explanations',
+            href: `/ssc-cgl/practice/${s}/`,
+          };
+        }),
+      subjectEntry.urlSlug === 'maths'
+        ? { title: 'SSC CGL Mock Tests', description: 'Tier 1 full-length & sectional CBT mocks', href: routes.examPage('ssc-cgl', 'mock-test') }
+        : { title: 'SSC CGL Daily Quiz', description: '10 mixed questions every day', href: routes.examPage('ssc-cgl', 'daily-quiz') },
+    ]
+  : [
+      { title: `All ${exam.name} Subjects`, description: 'Back to practice hub', href: routes.examPage(exam.slug, 'practice') },
+      ...(hasVerifiedPyq(exam.slug) ? [{ title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') }] : []),
+    ];
 ---
 
 <ContentShell
@@ -100,77 +166,195 @@ const relatedLinks = [
       { label: 'Questions', value: String(allSubjectQs.length) },
       ...(pyqCount > 0 ? [{ label: 'PYQs', value: String(pyqCount) }] : []),
       { label: 'Topics', value: String(topicStats.length) },
-      { label: 'Hindi', value: hasHindi ? 'Available' : 'English only' },
+      { label: 'Language', value: hasHindi ? 'English + Hindi' : 'English only' },
     ]}
   />
 
+  {/* Reasoning Practice Sets 1..N (placed above topic table per plan 21) */}
+  {showSetsBeforeTopics && (
+    <section class="my-8 space-y-3">
+      <h2 class="text-lg font-bold text-[var(--text)]">{shortName} Practice Sets 1–{practiceSetCount}</h2>
+      <p class="text-sm text-[var(--text-2)]">
+        Fixed non-overlapping 25-question sets — print any set with answers or attempt it online in 15 minutes.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {practiceSetNumbers.map((setNum) => (
+          <div class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-2.5">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--text)]">{shortName} Practice Set {setNum}</h3>
+              <p class="text-xs text-[var(--text-3)] mt-0.5">25 questions · answers at the end</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug, section: subjectEntry.subjectId, set: setNum })}
+                class="px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+              >
+                Attempt online (15 min)
+              </a>
+              <a
+                href={routes.samplePaper(exam.slug, `${subjectEntry.urlSlug}-set-${setNum}`)}
+                class="px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--text)] hover:border-[var(--brand)]"
+              >
+                Print / Save as PDF
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
   {/* Topics table */}
   <section class="my-8">
-    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Topics in {subjectEntry.label}</h2>
+    <h2 class="text-lg font-bold text-[var(--text)] mb-3">
+      {isSscCgl && subjectEntry.urlSlug === 'maths' ? 'Chapters in Maths' : `Topics in ${subjectEntry.label}`}
+    </h2>
     <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
       <table class="w-full text-sm text-left">
         <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
           <tr>
-            <th class="px-4 py-2.5">Topic</th>
+            <th class="px-4 py-2.5">{isSscCgl && subjectEntry.urlSlug === 'maths' ? 'Chapter' : 'Topic'}</th>
             <th class="px-4 py-2.5">Questions</th>
             {pyqCount > 0 && <th class="px-4 py-2.5">PYQs</th>}
             <th class="px-4 py-2.5 text-right">Practise</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-[var(--border)]">
-          {topicStats.map((t) => (
-            (() => {
-              const publicTopic = publicTopicBySource.get(t.topic);
-              const publicQs = publicTopic ? getTopicQuestions(publicTopic.sources) : [];
-              const ready = Boolean(publicTopic && topicNotes.has(publicTopic.slug) && publicQs.length >= THRESHOLDS.topicMinQuestions && publicQs.filter(isExplained).length >= THRESHOLDS.topicMinExplained);
-              return <tr>
-              <td class="px-4 py-2.5 font-medium text-[var(--text)]">{topicName(t.topic)}</td>
-              <td class="px-4 py-2.5 text-[var(--text-2)]">{t.total}</td>
-              {pyqCount > 0 && <td class="px-4 py-2.5 text-[var(--text-2)]">{t.pyq}</td>}
-              <td class="px-4 py-2.5 text-right">
-                {ready && publicTopic ? (
-                  <a
-                    href={routes.questionTopic(publicTopic.slug)}
-                    class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
-                  >
-                    Practise →
-                  </a>
-                ) : (
-                  <span class="text-xs text-[var(--text-3)]">{t.total > 0 ? 'Practice →' : 'No questions yet'}</span>
-                )}
-              </td>
-              </tr>;
-            })()
-          ))}
+          {topicStats.map((t) => {
+            const publicTopic = publicTopicBySource.get(t.topic);
+            const publicQs = publicTopic ? getTopicQuestions(publicTopic.sources) : [];
+            const ready = Boolean(publicTopic && topicNotes.has(publicTopic.slug) && publicQs.length >= THRESHOLDS.topicMinQuestions && publicQs.filter(isExplained).length >= THRESHOLDS.topicMinExplained);
+            const noteHref = safeNoteHrefForTopic(t.topic);
+            return (
+              <tr>
+                <td class="px-4 py-2.5 font-medium text-[var(--text)]">
+                  <span>{topicName(t.topic)}</span>
+                  {noteHref && (
+                    <a href={noteHref} class="ml-2 text-xs font-semibold text-[var(--brand)] underline underline-offset-2">
+                      Read note →
+                    </a>
+                  )}
+                </td>
+                <td class="px-4 py-2.5 text-[var(--text-2)]">{t.total}</td>
+                {pyqCount > 0 && <td class="px-4 py-2.5 text-[var(--text-2)]">{t.pyq}</td>}
+                <td class="px-4 py-2.5 text-right">
+                  {ready && publicTopic ? (
+                    <a
+                      href={routes.questionTopic(publicTopic.slug)}
+                      class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+                    >
+                      Practise →
+                    </a>
+                  ) : (
+                    <a
+                      href={routes.app.practice({ subjectId: subjectEntry.subjectId, topicId: t.topic, count: 10 })}
+                      class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--brand)] hover:border-[var(--brand)]"
+                    >
+                      Practise (10 Qs) →
+                    </a>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
         </tbody>
       </table>
     </div>
   </section>
 
-  {/* Sample questions */}
-  {sampleQs.length > 0 && (
-    <section class="mb-8">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <h2 class="text-lg font-bold text-[var(--text)]">10 Sample Questions</h2>
-        <a
-          href={routes.app.practice({ set: sampleSetId })}
-          class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
-        >
-          Practise these 10 →
-        </a>
+  {/* Sample questions grouped by topic (up to 30 explained) */}
+  {topicGroups.length > 0 && (
+    <section class="mb-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="text-lg font-bold text-[var(--text)]">
+          {totalSampled} Explained {shortName} Questions by Topic
+        </h2>
+        {topicStats[0] && (
+          <a
+            href={routes.app.practice({ subjectId: subjectEntry.subjectId, topicId: topicStats[0].topic, count: 10 })}
+            class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+          >
+            Practise 10 →
+          </a>
+        )}
       </div>
       <div class="mb-4">
-        <PrintButton client:idle label={`${exam.name} ${subjectEntry.label}`} />
+        <PrintButton client:idle label={`${exam.name} ${shortName}`} />
       </div>
-      <QuestionPreviewList questions={sampleQs} />
+      <div class="space-y-8">
+        {topicGroups.map((group) => (
+          <section class="space-y-3" id={`topic-${group.topicId}`}>
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2">
+              <h3 class="text-base font-bold text-[var(--text)]">{topicName(group.topicId)}</h3>
+              <a
+                href={routes.app.practice({ subjectId: subjectEntry.subjectId, topicId: group.topicId, count: Math.min(25, group.total) })}
+                class="text-xs font-semibold text-[var(--brand)] hover:underline"
+              >
+                Practise all {group.total} →
+              </a>
+            </div>
+            <QuestionPreviewList
+              questions={group.questions}
+              startIndex={group.startIndex}
+              showExplanation={true}
+            />
+          </section>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {/* Maths Practice Sets 1..N (placed after grouped questions per plan 20) */}
+  {showSetsAfterSamples && (
+    <section class="mb-8 space-y-3">
+      <h2 class="text-lg font-bold text-[var(--text)]">{shortName} Practice Sets 1–{practiceSetCount}</h2>
+      <p class="text-sm text-[var(--text-2)]">
+        Fixed 25-question sets — open as a printable PDF with answer key or attempt online in 15 minutes.
+      </p>
+      <div class="grid sm:grid-cols-2 gap-3">
+        {practiceSetNumbers.map((setNum) => (
+          <div class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-2.5">
+            <div>
+              <h3 class="text-sm font-bold text-[var(--text)]">{shortName} Practice Set {setNum}</h3>
+              <p class="text-xs text-[var(--text-3)] mt-0.5">25 questions · answers at the end</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug, section: subjectEntry.subjectId, set: setNum })}
+                class="px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+              >
+                Attempt online (15 min)
+              </a>
+              <a
+                href={routes.samplePaper(exam.slug, `${subjectEntry.urlSlug}-set-${setNum}`)}
+                class="px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--text)] hover:border-[var(--brand)]"
+              >
+                Print / Save as PDF
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {proseRendered && (
+    <section
+      class="my-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-3"
+      data-ai-source={proseAiKey}
+    >
+      <h2 class="text-lg font-bold text-[var(--text)]">How to practise {shortName} effectively</h2>
+      <div class="text-sm text-[var(--text-2)] leading-relaxed space-y-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1.5 [&_a]:text-[var(--brand)] [&_a]:underline [&_code]:text-xs [&_code]:bg-[var(--surface-2)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded">
+        <proseRendered.Content />
+      </div>
     </section>
   )}
 
   <CtaPanel
-    title={`Practise ${subjectEntry.label} in exam mode`}
-    subtitle="Take a timed CBT mock test or practise topic-by-topic."
+    title={`Practise ${shortName} in exam mode`}
+    subtitle="Take a timed CBT sectional mock test or practise topic-by-topic."
     buttons={[
-      { label: 'Start Free Mock Test', href: routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaperSlug }), primary: true },
+      { label: ctaButtonLabel, href: ctaMockHref, primary: true },
     ]}
   />
 

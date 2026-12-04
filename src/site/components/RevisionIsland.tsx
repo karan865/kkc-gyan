@@ -7,6 +7,7 @@ import { revisionApi } from '../../mobile/services/api/revisionApi';
 import { studyPlanApi } from '../../mobile/services/api/studyPlanApi';
 import { insightsApi } from '../../mobile/services/api/insightsApi';
 import { RichText } from './RichText';
+import { PassageBox } from './PassageBox';
 import { Breadcrumb } from './Breadcrumb';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -221,6 +222,7 @@ function RevisionInner() {
               </div>
 
               <div className="space-y-3">
+                <PassageBox passageText={currentQ.passageText} />
                 {(!isHindi || isBoth) && (
                   <div className="font-display text-base sm:text-lg font-semibold text-[var(--text)] leading-relaxed">
                     <RichText text={currentQ.questionText || (currentQ as any).textEn || ''} />

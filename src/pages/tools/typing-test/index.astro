@@ -1,15 +1,17 @@
 ---
-import { TYPING_PRESETS } from '../../../data/tools/typing';
+import { PRACTICE_PRESET, TYPING_PRESETS } from '../../../data/tools/typing';
+import { TYPING_PASSAGES } from '../../../data/tools/typingPassages';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
 import { decide } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
+import { TypingTest } from '../../../site/components/tools/TypingTest';
 
 const decision = decide([[true, '']]);
 const title = titleWithBrand('SSC Typing Test Online Free: CGL DEST & CHSL Practice');
-const h1 = 'SSC Typing Test Online — Free DEST & CHSL Practice';
-const description = 'Practise SSC CGL DEST and SSC CHSL typing tests online for free with 20 exam-style passages, live WPM, key depressions, and error % calculation.';
+const h1 = 'SSC Typing Test Online: Free CGL DEST & CHSL Typing Practice';
+const description = 'Free SSC typing test online: 20 original passages, 1–15 min timer, live WPM, key depressions and approx. error %. No login. Desktop keyboard recommended.';
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -26,9 +28,15 @@ const breadcrumbs = [
   decision={decision}
   breadcrumbs={breadcrumbs}
   h1={h1}
-  intro="Practise government-exam typing tests online with live key-depression tracking, gross/net WPM, and approximate word-level error calculation."
-  lastUpdated="2026-12-01"
+  intro="Type a practice passage (around 1,700 characters) against the clock and see gross/net WPM, key depressions and an approximate error % at the end. No sign-up; attempts stay on this device."
+  lastUpdated="2026-12-04"
 >
+  <section class="mb-8" aria-labelledby="practice-now">
+    <h2 id="practice-now" class="text-base font-bold mb-1">Start a free typing test</h2>
+    <p class="text-sm text-[var(--text-2)] mb-3">Free · No login · Use a laptop or desktop keyboard (on a phone the on-screen keyboard hides the passage). Choose a passage and 1–15 minutes; the timer starts on your first key.</p>
+    <TypingTest client:visible preset={PRACTICE_PRESET} passages={TYPING_PASSAGES} />
+  </section>
+
   <section class="grid sm:grid-cols-2 gap-4 mb-8">
     {TYPING_PRESETS.map((p) => (
       <div
@@ -36,7 +44,7 @@ const breadcrumbs = [
       >
         <h2 class="text-base font-bold text-[var(--text)]">{p.title}</h2>
         <p class="text-xs text-[var(--text-2)] mt-1">{p.exam} · {p.language.toUpperCase()} · 20 passages</p>
-        <p class="mt-3 text-xs text-[var(--text-3)]">Preset unavailable until its official test rules are verified.</p>
+        <p class="mt-3 text-xs text-[var(--text-3)]">Exam rules for {p.exam} are being checked against the official SSC notice. Until then, use the free practice test above.</p>
       </div>
     ))}
   </section>
@@ -44,20 +52,21 @@ const breadcrumbs = [
   <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2 text-sm text-[var(--text-2)]">
     <h2 class="text-base font-bold text-[var(--text)]">How Our Typing Test Works</h2>
     <p>
-      Pick an exam preset above, choose a passage and duration (1 to 15 minutes), and start typing. The countdown timer begins on your first keystroke, paste is disabled to mirror exam conditions, and your results are saved locally on your device.
+      Choose a passage and duration (1 to 15 minutes) above and start typing. The countdown timer begins on your first keystroke, paste is disabled, and your recent results are saved locally on your device so you can track WPM and accuracy offline with no sign-up.
     </p>
     <p>
-      After submitting, you see your gross WPM, net WPM, total key depressions, and an approximate error percentage based on word-level alignment (full errors for substitutions/omissions/additions, half errors for case or punctuation differences).
+      After submitting, you see your gross WPM, net WPM, total key depressions, and an approximate error percentage based on word-level alignment (full errors for substitutions, omissions, or additions; half errors for case or punctuation differences).
     </p>
     <p>
-      For best results, practise on a physical desktop or laptop keyboard and aim for steady accuracy before pushing your speed. Most SSC skill tests penalise careless omissions and extra words heavily, so keeping your error percentage low is just as important as hitting the target key depressions. Always verify the exact duration, WPM/key-depression target, and category-wise error limits against the latest official SSC notification. Your recent attempts are saved locally on your device so you can track your WPM and accuracy progress over time without creating an account or signing in, even offline.
+      For best results, practise on a physical desktop or laptop keyboard and aim for steady accuracy before pushing your speed, because careless omissions and extra words increase your error percentage. Always verify the exact duration, WPM or key-depression target, and category-wise error limits against the latest official SSC notification.
     </p>
   </section>
 
   <RelatedLinks
     items={[
       { title: 'SSC CGL Overview', description: 'Syllabus, pattern, and mock tests', href: '/ssc-cgl/' },
-      { title: 'All Tools', description: 'Back to KKC Gyan tools', href: '/tools/' },
+      { title: 'SSC CGL Mock Tests', description: 'Full-length and sectional CBT mocks', href: '/ssc-cgl/mock-test/' },
+      { title: 'SSC CGL Daily Quiz', description: "Today's 10-question practice quiz", href: '/ssc-cgl/daily-quiz/' },
     ]}
   />
 </ContentShell>

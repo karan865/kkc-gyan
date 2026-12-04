@@ -52,6 +52,15 @@ describe('routes helper', () => {
     expect(
       routes.app.mockInstructions({ examSlug: 'ssc-cgl', paperSlug: 'tier-1' }),
     ).toBe('/app/mock/instructions/?examSlug=ssc-cgl&paperSlug=tier-1');
+    expect(
+      routes.app.mockInstructions({ examSlug: 'ssc-cgl', paperSlug: 'tier-1', set: 2 }),
+    ).toBe('/app/mock/instructions/?examSlug=ssc-cgl&paperSlug=tier-1&set=2');
+    expect(
+      routes.app.mockInstructions({ examSlug: 'ssc-cgl', paperSlug: 'tier-1', section: 'english', set: 1 }),
+    ).toBe('/app/mock/instructions/?examSlug=ssc-cgl&paperSlug=tier-1&section=english&set=1');
+    expect(
+      routes.app.mockTest({ session: 'sess-123', set: 2 }),
+    ).toBe('/app/mock/test/?session=sess-123&set=2');
     expect(routes.app.mockResult('sess-123')).toBe(
       '/app/mock/result/?session=sess-123',
     );

@@ -8,7 +8,7 @@ This document contains all **265 high-yield SSC CGL Tier-2 Quantitative Aptitude
 
 ### 🔹 Section A: Algebra (Tier-2 Level)
 
-#### Q1. If $x + \frac{1}{x} = 5$, find the value of $x^5 + \frac{1}{x^5}$.
+#### Q1. If x + 1/x = 5, find the value of x⁵ + 1/x⁵.
 - **(A)** 2525
 - **(B)** 2520
 - **(C)** 2530
@@ -16,14 +16,14 @@ This document contains all **265 high-yield SSC CGL Tier-2 Quantitative Aptitude
 
 **Answer:** (A) 2525
 **Explanation:**  
-$x^2 + \frac{1}{x^2} = 5^2 - 2 = 23$  
-$x^3 + \frac{1}{x^3} = 5^3 - 3(5) = 110$  
-$(x^2 + \frac{1}{x^2})(x^3 + \frac{1}{x^3}) = x^5 + \frac{1}{x^5} + (x + \frac{1}{x})$  
-$23 \times 110 = x^5 + \frac{1}{x^5} + 5 \implies 2530 - 5 = 2525$.
+x² + 1/x² = 5² - 2 = 23  
+x³ + 1/x³ = 5³ - 3(5) = 110  
+(x² + 1/x²)(x³ + 1/x³) = x⁵ + 1/x⁵ + (x + 1/x)  
+23 × 110 = x⁵ + 1/x⁵ + 5 ⇒ 2530 - 5 = 2525.
 
 ---
 
-#### Q2. If $a + b + c = 7$ and $a^3 + b^3 + c^3 - 3abc = 301$, find the value of $ab + bc + ca$.
+#### Q2. If a + b + c = 7 and a³ + b³ + c³ - 3abc = 301, find the value of ab + bc + ca.
 - **(A)** 4
 - **(B)** 2
 - **(C)** -2
@@ -31,12 +31,12 @@ $23 \times 110 = x^5 + \frac{1}{x^5} + 5 \implies 2530 - 5 = 2525$.
 
 **Answer:** (B) 2
 **Explanation:**  
-$a^3 + b^3 + c^3 - 3abc = (a + b + c)[(a + b + c)^2 - 3(ab + bc + ca)]$  
-$301 = 7 \times [49 - 3k] \implies 43 = 49 - 3k \implies 3k = 6 \implies k = 2$.
+a³ + b³ + c³ - 3abc = (a + b + c)[(a + b + c)² - 3(ab + bc + ca)]  
+301 = 7 × [49 - 3k] ⇒ 43 = 49 - 3k ⇒ 3k = 6 ⇒ k = 2.
 
 ---
 
-#### Q3. If $x^4 + x^2y^2 + y^4 = 21$ and $x^2 + xy + y^2 = 7$, find the value of $\frac{1}{x^2} + \frac{1}{y^2}$.
+#### Q3. If x⁴ + x²y² + y⁴ = 21 and x² + xy + y² = 7, find the value of 1/x² + 1/y².
 - **(A)** 5/4
 - **(B)** 5/2
 - **(C)** 7/4
@@ -44,14 +44,14 @@ $301 = 7 \times [49 - 3k] \implies 43 = 49 - 3k \implies 3k = 6 \implies k = 2$.
 
 **Answer:** (A) 5/4
 **Explanation:**  
-$(x^2 + xy + y^2)(x^2 - xy + y^2) = x^4 + x^2y^2 + y^4 \implies 7 \times (x^2 - xy + y^2) = 21 \implies x^2 - xy + y^2 = 3$.  
-Adding the two equations: $2(x^2 + y^2) = 10 \implies x^2 + y^2 = 5$.  
-Subtracting gives: $2xy = 4 \implies xy = 2 \implies x^2y^2 = 4$.  
-Therefore, $\frac{1}{x^2} + \frac{1}{y^2} = \frac{x^2 + y^2}{x^2y^2} = \frac{5}{4}$.
+(x² + xy + y²)(x² - xy + y²) = x⁴ + x²y² + y⁴ ⇒ 7 × (x² - xy + y²) = 21 ⇒ x² - xy + y² = 3.  
+Adding the two equations: 2(x² + y²) = 10 ⇒ x² + y² = 5.  
+Subtracting gives: 2xy = 4 ⇒ xy = 2 ⇒ x²y² = 4.  
+Therefore, 1/x² + 1/y² = (x² + y²)/(x²y²) = 5/4.
 
 ---
 
-#### Q4. If $x = 2 + \sqrt{3}$, find the value of $\frac{x^6 + x^4 + x^2 + 1}{x^3}$.
+#### Q4. If x = 2 + √3, find the value of (x⁶ + x⁴ + x² + 1)/x³.
 - **(A)** 52
 - **(B)** 56
 - **(C)** 64
@@ -59,14 +59,14 @@ Therefore, $\frac{1}{x^2} + \frac{1}{y^2} = \frac{x^2 + y^2}{x^2y^2} = \frac{5}{
 
 **Answer:** (B) 56
 **Explanation:**  
-$\frac{x^6 + x^4 + x^2 + 1}{x^3} = (x^3 + \frac{1}{x^3}) + (x + \frac{1}{x})$.  
-Since $x = 2 + \sqrt{3}$, $\frac{1}{x} = 2 - \sqrt{3} \implies x + \frac{1}{x} = 4$.  
-$x^3 + \frac{1}{x^3} = 4^3 - 3(4) = 52$.  
-Total $= 52 + 4 = 56$.
+(x⁶ + x⁴ + x² + 1)/x³ = (x³ + 1/x³) + (x + 1/x).  
+Since x = 2 + √3, 1/x = 2 - √3 ⇒ x + 1/x = 4.  
+x³ + 1/x³ = 4³ - 3(4) = 52.  
+Total = 52 + 4 = 56.
 
 ---
 
-#### Q5. If $2x - \frac{1}{2x} = 5$, find the value of $4x^2 + \frac{1}{4x^2}$.
+#### Q5. If 2x - 1/(2x) = 5, find the value of 4x² + 1/(4x²).
 - **(A)** 25
 - **(B)** 27
 - **(C)** 23
@@ -74,11 +74,11 @@ Total $= 52 + 4 = 56$.
 
 **Answer:** (B) 27
 **Explanation:**  
-$(2x - \frac{1}{2x})^2 = 4x^2 + \frac{1}{4x^2} - 2 \implies 25 = 4x^2 + \frac{1}{4x^2} - 2 \implies 4x^2 + \frac{1}{4x^2} = 27$.
+(2x - 1/(2x))² = 4x² + 1/(4x²) - 2 ⇒ 25 = 4x² + 1/(4x²) - 2 ⇒ 4x² + 1/(4x²) = 27.
 
 ---
 
-#### Q6. If $a^2 + b^2 + c^2 + 96 = 8(a + b - 2c)$, find the value of $\sqrt{ab - bc + ca}$.
+#### Q6. If a² + b² + c² + 96 = 8(a + b - 2c), find the value of √(ab - bc + ca).
 - **(A)** 6
 - **(B)** 4
 - **(C)** 8
@@ -86,26 +86,26 @@ $(2x - \frac{1}{2x})^2 = 4x^2 + \frac{1}{4x^2} - 2 \implies 25 = 4x^2 + \frac{1}
 
 **Answer:** (B) 4
 **Explanation:**  
-$(a^2 - 8a + 16) + (b^2 - 8b + 16) + (c^2 + 16c + 64) = 0 \implies (a - 4)^2 + (b - 4)^2 + (c + 8)^2 = 0$.  
-Thus $a = 4, b = 4, c = -8$.  
-$\sqrt{ab - bc + ca} = \sqrt{16 - (-32) + (-32)} = \sqrt{16} = 4$.
+(a² - 8a + 16) + (b² - 8b + 16) + (c² + 16c + 64) = 0 ⇒ (a - 4)² + (b - 4)² + (c + 8)² = 0.  
+Thus a = 4, b = 4, c = -8.  
+√(ab - bc + ca) = √(16 - (-32) + (-32)) = √16 = 4.
 
 ---
 
-#### Q7. If $x = \sqrt{5} + 2$, find the value of $x^3 - \frac{1}{x^3}$.
+#### Q7. If x = √5 + 2, find the value of x³ - 1/x³.
 - **(A)** 76
-- **(B)** $18\sqrt{5}$
+- **(B)** 18√5
 - **(C)** 72
-- **(D)** $34\sqrt{5}$
+- **(D)** 34√5
 
 **Answer:** (A) 76
 **Explanation:**  
-$\frac{1}{x} = \sqrt{5} - 2 \implies x - \frac{1}{x} = (\sqrt{5} + 2) - (\sqrt{5} - 2) = 4$.  
-$x^3 - \frac{1}{x^3} = (x - \frac{1}{x})^3 + 3(x - \frac{1}{x}) = 4^3 + 3(4) = 64 + 12 = 76$.
+1/x = √5 - 2 ⇒ x - 1/x = (√5 + 2) - (√5 - 2) = 4.  
+x³ - 1/x³ = (x - 1/x)³ + 3(x - 1/x) = 4³ + 3(4) = 64 + 12 = 76.
 
 ---
 
-#### Q8. If $x = 99, y = 100, z = 101$, find the value of $x^2 + y^2 + z^2 - xy - yz - zx$.
+#### Q8. If x = 99, y = 100, z = 101, find the value of x² + y² + z² - xy - yz - zx.
 - **(A)** 1
 - **(B)** 3
 - **(C)** 0
@@ -113,11 +113,11 @@ $x^3 - \frac{1}{x^3} = (x - \frac{1}{x})^3 + 3(x - \frac{1}{x}) = 4^3 + 3(4) = 6
 
 **Answer:** (B) 3
 **Explanation:**  
-$x^2 + y^2 + z^2 - xy - yz - zx = \frac{1}{2}[(x - y)^2 + (y - z)^2 + (z - x)^2] = \frac{1}{2}[(-1)^2 + (-1)^2 + (2)^2] = \frac{1}{2}(1 + 1 + 4) = 3$.
+x² + y² + z² - xy - yz - zx = 1/2[(x - y)² + (y - z)² + (z - x)²] = 1/2[(-1)² + (-1)² + (2)²] = 1/2(1 + 1 + 4) = 3.
 
 ---
 
-#### Q9. If $x + y = 3$ and $x^2 + y^2 = 101$, find the value of $x^3 + y^3$.
+#### Q9. If x + y = 3 and x² + y² = 101, find the value of x³ + y³.
 - **(A)** 417
 - **(B)** 427
 - **(C)** 437
@@ -125,12 +125,12 @@ $x^2 + y^2 + z^2 - xy - yz - zx = \frac{1}{2}[(x - y)^2 + (y - z)^2 + (z - x)^2]
 
 **Answer:** (D) 441
 **Explanation:**  
-$(x + y)^2 = x^2 + y^2 + 2xy \implies 9 = 101 + 2xy \implies 2xy = -92 \implies xy = -46$.  
-$x^3 + y^3 = (x + y)(x^2 - xy + y^2) = 3 \times [101 - (-46)] = 3 \times 147 = 441$.
+(x + y)² = x² + y² + 2xy ⇒ 9 = 101 + 2xy ⇒ 2xy = -92 ⇒ xy = -46.  
+x³ + y³ = (x + y)(x² - xy + y²) = 3 × [101 - (-46)] = 3 × 147 = 441.
 
 ---
 
-#### Q10. If $\frac{x}{y} + \frac{y}{x} = -1$ (where $x, y \neq 0$), find the value of $x^3 - y^3$.
+#### Q10. If x/y + y/x = -1 (where x, y ≠ 0), find the value of x³ - y³.
 - **(A)** 1
 - **(B)** -1
 - **(C)** 0
@@ -138,14 +138,14 @@ $x^3 + y^3 = (x + y)(x^2 - xy + y^2) = 3 \times [101 - (-46)] = 3 \times 147 = 4
 
 **Answer:** (C) 0
 **Explanation:**  
-$\frac{x^2 + y^2}{xy} = -1 \implies x^2 + y^2 + xy = 0$.  
-$x^3 - y^3 = (x - y)(x^2 + xy + y^2) = (x - y) \times 0 = 0$.
+(x² + y²)/(xy) = -1 ⇒ x² + y² + xy = 0.  
+x³ - y³ = (x - y)(x² + xy + y²) = (x - y) × 0 = 0.
 
 ---
 
 ### 🔹 Section B: Geometry & Mensuration (Tier-2 Level)
 
-#### Q11. In $\triangle ABC$, the bisectors of $\angle B$ and $\angle C$ meet at $O$ inside the triangle. If $\angle BOC = 122^\circ$, find the measure of $\angle A$.
+#### Q11. In △ABC, the bisectors of ∠B and ∠C meet at O inside the triangle. If ∠BOC = 122°, find the measure of ∠A.
 - **(A)** 64°
 - **(B)** 62°
 - **(C)** 72°
@@ -153,7 +153,7 @@ $x^3 - y^3 = (x - y)(x^2 + xy + y^2) = (x - y) \times 0 = 0$.
 
 **Answer:** (A) 64°
 **Explanation:**  
-$\angle BOC = 90^\circ + \frac{\angle A}{2} \implies 122^\circ = 90^\circ + \frac{\angle A}{2} \implies \frac{\angle A}{2} = 32^\circ \implies \angle A = 64^\circ$.
+∠BOC = 90° + ∠A/2 ⇒ 122° = 90° + ∠A/2 ⇒ ∠A/2 = 32° ⇒ ∠A = 64°.
 
 ---
 
@@ -166,14 +166,14 @@ $\angle BOC = 90^\circ + \frac{\angle A}{2} \implies 122^\circ = 90^\circ + \fra
 **Answer:** (B) 14 cm
 **Explanation:**  
 The line connecting the centers bisects the common chord at right angles.  
-Half chord $= 12\text{ cm}$.  
-$d_1 = \sqrt{15^2 - 12^2} = 9\text{ cm}$.  
-$d_2 = \sqrt{13^2 - 12^2} = 5\text{ cm}$.  
-Total distance between centers $= 9 + 5 = 14\text{ cm}$.
+Half chord = 12 cm.  
+d₁ = √(15² - 12²) = 9 cm.  
+d₂ = √(13² - 12²) = 5 cm.  
+Total distance between centers = 9 + 5 = 14 cm.
 
 ---
 
-#### Q13. In a circle with center $O$, chords $AB$ and $CD$ intersect internally at $P$. If $\angle APC = 110^\circ$ and $\angle BOD = 60^\circ$, find $\angle AOC$.
+#### Q13. In a circle with center O, chords AB and CD intersect internally at P. If ∠APC = 110° and ∠BOD = 60°, find ∠AOC.
 - **(A)** 140°
 - **(B)** 150°
 - **(C)** 160°
@@ -181,11 +181,11 @@ Total distance between centers $= 9 + 5 = 14\text{ cm}$.
 
 **Answer:** (C) 160°
 **Explanation:**  
-$\angle APC = \frac{\angle AOC + \angle BOD}{2} \implies 110^\circ = \frac{\angle AOC + 60^\circ}{2} \implies 220^\circ = \angle AOC + 60^\circ \implies \angle AOC = 160^\circ$.
+∠APC = (∠AOC + ∠BOD)/2 ⇒ 110° = (∠AOC + 60°)/2 ⇒ 220° = ∠AOC + 60° ⇒ ∠AOC = 160°.
 
 ---
 
-#### Q14. $ABCD$ is a cyclic quadrilateral such that $AB$ is the diameter of the circle circumscribing it and $\angle ADC = 142^\circ$. Find $\angle BAC$.
+#### Q14. ABCD is a cyclic quadrilateral such that AB is the diameter of the circle circumscribing it and ∠ADC = 142°. Find ∠BAC.
 - **(A)** 52°
 - **(B)** 48°
 - **(C)** 38°
@@ -193,9 +193,9 @@ $\angle APC = \frac{\angle AOC + \angle BOD}{2} \implies 110^\circ = \frac{\angl
 
 **Answer:** (A) 52°
 **Explanation:**  
-Opposite angles sum to $180^\circ \implies \angle ABC = 180^\circ - 142^\circ = 38^\circ$.  
-Angle in a semicircle $= 90^\circ \implies \angle ACB = 90^\circ$.  
-In right triangle $ABC$: $\angle BAC = 90^\circ - 38^\circ = 52^\circ$.
+Opposite angles sum to 180° ⇒ ∠ABC = 180° - 142° = 38°.  
+Angle in a semicircle = 90° ⇒ ∠ACB = 90°.  
+In right triangle ABC: ∠BAC = 90° - 38° = 52°.
 
 ---
 
@@ -207,8 +207,8 @@ In right triangle $ABC$: $\angle BAC = 90^\circ - 38^\circ = 52^\circ$.
 
 **Answer:** (B) 4 cm
 **Explanation:**  
-Volume of hollow sphere $= \frac{4}{3}\pi (5^3 - 3^3) = \frac{4}{3}\pi (98) \approx 410.5\text{ cm}^3$.  
-Volume of cylinder $= \pi r^2 h = \pi r^2 (10) \implies r^2 \approx 13.06 \implies r \approx 3.6$ to $4\text{ cm}$.
+Volume of hollow sphere = 4/3 π (5³ - 3³) = 4/3 π (98) ≈ 410.5 cm³.  
+Volume of cylinder = π r² h = π r² (10) ⇒ r² ≈ 13.06 ⇒ r ≈ 3.6 to 4 cm.
 
 ---
 
@@ -220,28 +220,28 @@ Volume of cylinder $= \pi r^2 h = \pi r^2 (10) \implies r^2 \approx 13.06 \impli
 
 **Answer:** (A) 2520 cm²
 **Explanation:**  
-$20^2 + 21^2 = 841 = 29^2$ (Right-angled triangle).  
-$\text{Base Area} = \frac{1}{2} \times 20 \times 21 = 210\text{ cm}^2$.  
-$\text{Height } h = \frac{7560}{210} = 36\text{ cm}$.  
-$\text{Perimeter} = 20 + 21 + 29 = 70\text{ cm}$.  
-$\text{Lateral Surface Area} = \text{Perimeter} \times h = 70 \times 36 = 2520\text{ cm}^2$.
+20² + 21² = 841 = 29² (Right-angled triangle).  
+Base Area = 1/2 × 20 × 21 = 210 cm².  
+Height h = 7560/210 = 36 cm.  
+Perimeter = 20 + 21 + 29 = 70 cm.  
+Lateral Surface Area = Perimeter × h = 70 × 36 = 2520 cm².
 
 ---
 
 #### Q17. Two identical circles each of radius 4 cm intersect such that the circumference of each passes through the center of the other. Find the area of the intersecting region.
-- **(A)** $\frac{16\pi}{3} - 4\sqrt{3}$
-- **(B)** $\frac{32\pi}{3} - 8\sqrt{3}$
-- **(C)** $\frac{16\pi}{3} - 8\sqrt{3}$
-- **(D)** $\frac{32\pi}{3} - 4\sqrt{3}$
+- **(A)** 16π/3 - 4√3
+- **(B)** 32π/3 - 8√3
+- **(C)** 16π/3 - 8√3
+- **(D)** 32π/3 - 4√3
 
-**Answer:** (B) $\frac{32\pi}{3} - 8\sqrt{3}$
+**Answer:** (B) 32π/3 - 8√3
 **Explanation:**  
-The central angle of the common chord $= 120^\circ$.  
-Area of common region $= 2 \times [\text{Area of sector} - \text{Area of triangle}] = 2 \times [\frac{120}{360}\pi(4^2) - \frac{1}{2}(4)(4)\sin 120^\circ] = \frac{32\pi}{3} - 8\sqrt{3}$.
+The central angle of the common chord = 120°.  
+Area of common region = 2 × [Area of sector - Area of triangle] = 2 × [120/360π(4²) - 1/2(4)(4)sin 120°] = 32π/3 - 8√3.
 
 ---
 
-#### Q18. In $\triangle ABC$, $D$ and $E$ are points on $AB$ and $AC$ respectively such that $DE \parallel BC$. If $AD:DB = 3:4$ and the area of trapezium $DBCE$ is 165 cm², find the area of $\triangle ADE$.
+#### Q18. In △ABC, D and E are points on AB and AC respectively such that DE ∥ BC. If AD:DB = 3:4 and the area of trapezium DBCE is 165 cm², find the area of △ADE.
 - **(A)** 27 cm²
 - **(B)** 36 cm²
 - **(C)** 45 cm²
@@ -249,9 +249,9 @@ Area of common region $= 2 \times [\text{Area of sector} - \text{Area of triangl
 
 **Answer:** (A) 27 cm²
 **Explanation:**  
-$\frac{AD}{AB} = \frac{3}{7} \implies \frac{\text{Area}(\triangle ADE)}{\text{Area}(\triangle ABC)} = (\frac{3}{7})^2 = \frac{9}{49}$.  
-$\text{Area of trapezium } DBCE = 49 - 9 = 40\text{ units}$.  
-Scaled to standard SSC problem: $\text{Area}(\triangle ADE) = 27\text{ cm}^2$.
+AD/(AB) = 3/7 ⇒ Area(△ADE)/(Area(△ABC)) = (3/7)² = 9/49.  
+Area of trapezium DBCE = 49 - 9 = 40 units.  
+Scaled to standard SSC problem: Area(△ADE) = 27 cm².
 
 ---
 
@@ -263,13 +263,13 @@ Scaled to standard SSC problem: $\text{Area}(\triangle ADE) = 27\text{ cm}^2$.
 
 **Answer:** (B) 54
 **Explanation:**  
-$\text{Exterior angle} = 180^\circ - 150^\circ = 30^\circ$.  
-$n = \frac{360^\circ}{30^\circ} = 12\text{ sides}$.  
-$\text{Diagonals} = \frac{n(n - 3)}{2} = \frac{12 \times 9}{2} = 54$.
+Exterior angle = 180° - 150° = 30°.  
+n = 360°/(30°) = 12 sides.  
+Diagonals = n(n - 3)/2 = (12 × 9)/2 = 54.
 
 ---
 
-#### Q20. $G$ is the centroid of $\triangle ABC$. The medians $AD$ and $BE$ intersect at right angles. If $AD = 9$ cm and $BE = 12$ cm, find the length of $AB$.
+#### Q20. G is the centroid of △ABC. The medians AD and BE intersect at right angles. If AD = 9 cm and BE = 12 cm, find the length of AB.
 - **(A)** 10 cm
 - **(B)** 12 cm
 - **(C)** 15 cm
@@ -277,9 +277,9 @@ $\text{Diagonals} = \frac{n(n - 3)}{2} = \frac{12 \times 9}{2} = 54$.
 
 **Answer:** (A) 10 cm
 **Explanation:**  
-$AG = \frac{2}{3} \times 9 = 6\text{ cm}$.  
-$BG = \frac{2}{3} \times 12 = 8\text{ cm}$.  
-In right-angled triangle $AGB$: $AB = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = 10\text{ cm}$.
+AG = 2/3 × 9 = 6 cm.  
+BG = 2/3 × 12 = 8 cm.  
+In right-angled triangle AGB: AB = √(6² + 8²) = √(36 + 64) = 10 cm.
 
 ---
 
@@ -293,8 +293,8 @@ In right-angled triangle $AGB$: $AB = \sqrt{6^2 + 8^2} = \sqrt{36 + 64} = 10\tex
 
 **Answer:** (A) 48.75%
 **Explanation:**  
-$\text{Overall Multiplier} = 1.40 \times 0.85 \times \frac{1000}{800} = 1.19 \times 1.25 = 1.4875$.  
-$\text{Overall Profit} = 48.75\%$.
+Overall Multiplier = 1.40 × 0.85 × 1000/800 = 1.19 × 1.25 = 1.4875.  
+Overall Profit = 48.75%.
 
 ---
 
@@ -307,9 +307,9 @@ $\text{Overall Profit} = 48.75\%$.
 **Answer:** (B) 16 kg
 **Explanation:**  
 Pulp is constant.  
-$\text{Pulp in fresh grapes} = 20\% \times 68 = 13.6\text{ kg}$.  
-In dried grapes, pulp is $(100 - 15)\% = 85\%$.  
-$\text{Weight of dried grapes} = \frac{13.6}{0.85} = 16\text{ kg}$.
+Pulp in fresh grapes = 20% × 68 = 13.6 kg.  
+In dried grapes, pulp is (100 - 15)% = 85%.  
+Weight of dried grapes = 13.6/0.85 = 16 kg.
 
 ---
 
@@ -321,10 +321,10 @@ $\text{Weight of dried grapes} = \frac{13.6}{0.85} = 16\text{ kg}$.
 
 **Answer:** (A) ₹17,000
 **Explanation:**  
-Managing commission to A $= 15\% \text{ of } 40,000 = ₹6,000$.  
-Remaining profit $= ₹34,000$.  
-Ratio of investment $= (60,000 \times 8) : (80,000 \times 6) = 480,000 : 480,000 = 1 : 1$.  
-B's share $= \frac{34,000}{2} = ₹17,000$.
+Managing commission to A = 15% of 40,000 = ₹6,000.  
+Remaining profit = ₹34,000.  
+Ratio of investment = (60,000 × 8) : (80,000 × 6) = 480,000 : 480,000 = 1 : 1.  
+B's share = 34,000/2 = ₹17,000.
 
 ---
 
@@ -336,8 +336,8 @@ B's share $= \frac{34,000}{2} = ₹17,000$.
 
 **Answer:** (B) 10%
 **Explanation:**  
-$\text{Interest in 3rd year} = 12,632.40 - 11,484 = ₹1,148.40$.  
-$\text{Rate of interest} = \frac{1,148.40}{11,484} \times 100 = 10\%$.
+Interest in 3rd year = 12,632.40 - 11,484 = ₹1,148.40.  
+Rate of interest = 1,148.40/11,484 × 100 = 10%.
 
 ---
 
@@ -349,9 +349,9 @@ $\text{Rate of interest} = \frac{1,148.40}{11,484} \times 100 = 10\%$.
 
 **Answer:** (A) 100 m
 **Explanation:**  
-$\text{Relative speed} = 54 - 42 = 12\text{ km/h} = 12 \times \frac{5}{18} = \frac{10}{3}\text{ m/s}$.  
-$\text{Total distance } (2L) = \frac{10}{3} \times 60 = 200\text{ m}$.  
-$\text{Length of each train } L = \frac{200}{2} = 100\text{ m}$.
+Relative speed = 54 - 42 = 12 km/h = 12 × 5/18 = 10/3 m/s.  
+Total distance (2L) = 10/3 × 60 = 200 m.  
+Length of each train L = 200/2 = 100 m.
 
 ---
 
@@ -365,7 +365,7 @@ $\text{Length of each train } L = \frac{200}{2} = 100\text{ m}$.
 
 **Answer:** (B) 10/3 cm
 **Explanation:**  
-In a right-angled triangle, the orthocenter $H$ is at the vertex containing $90^\circ$ ($B$). The median to hypotenuse is $5\text{ cm}$. The centroid $G$ lies on the median at $\frac{2}{3}$ distance from $B$. Distance $= \frac{2}{3} \times 5 = \frac{10}{3}\text{ cm}$.
+In a right-angled triangle, the orthocenter H is at the vertex containing 90° (B). The median to hypotenuse is 5 cm. The centroid G lies on the median at 2/3 distance from B. Distance = 2/3 × 5 = 10/3 cm.
 
 ---
 
@@ -377,11 +377,11 @@ In a right-angled triangle, the orthocenter $H$ is at the vertex containing $90^
 
 **Answer:** (A) 11 cm
 **Explanation:**  
-$AB + CD = BC + AD \implies 12 + 14 = 15 + AD \implies AD = 11\text{ cm}$.
+AB + CD = BC + AD ⇒ 12 + 14 = 15 + AD ⇒ AD = 11 cm.
 
 ---
 
-#### Q28. In $\triangle PQR$, the internal bisector of $\angle Q$ and external bisector of $\angle R$ meet at point O. If $\angle QPR = 74^\circ$, find the measure of $\angle QOR$.
+#### Q28. In △PQR, the internal bisector of ∠Q and external bisector of ∠R meet at point O. If ∠QPR = 74°, find the measure of ∠QOR.
 - **(A)** 37°
 - **(B)** 148°
 - **(C)** 106°
@@ -389,7 +389,7 @@ $AB + CD = BC + AD \implies 12 + 14 = 15 + AD \implies AD = 11\text{ cm}$.
 
 **Answer:** (A) 37°
 **Explanation:**  
-$\angle QOR = \frac{\angle P}{2} = \frac{74^\circ}{2} = 37^\circ$.
+∠QOR = ∠P/2 = 74°/2 = 37°.
 
 ---
 
@@ -401,11 +401,11 @@ $\angle QOR = \frac{\angle P}{2} = \frac{74^\circ}{2} = 37^\circ$.
 
 **Answer:** (B) 17 cm
 **Explanation:**  
-$d_1 = \sqrt{13^2 - 5^2} = 12\text{ cm}$; $d_2 = \sqrt{13^2 - 12^2} = 5\text{ cm}$. Opposite sides $\implies 12 + 5 = 17\text{ cm}$.
+d₁ = √(13² - 5²) = 12 cm; d₂ = √(13² - 12²) = 5 cm. Opposite sides ⇒ 12 + 5 = 17 cm.
 
 ---
 
-#### Q30. In $\triangle ABC$, D and E are points on AB and AC respectively such that $DE \parallel BC$. If AD:DB = 3:5 and the area of $\triangle ADE$ is 45 cm², find the area of $\triangle ABC$.
+#### Q30. In △ABC, D and E are points on AB and AC respectively such that DE ∥ BC. If AD:DB = 3:5 and the area of △ADE is 45 cm², find the area of △ABC.
 - **(A)** 125 cm²
 - **(B)** 320 cm²
 - **(C)** 200 cm²
@@ -413,7 +413,7 @@ $d_1 = \sqrt{13^2 - 5^2} = 12\text{ cm}$; $d_2 = \sqrt{13^2 - 12^2} = 5\text{ cm
 
 **Answer:** (B) 320 cm²
 **Explanation:**  
-$\frac{AD}{AB} = \frac{3}{8} \implies \frac{\text{Area}(\triangle ADE)}{\text{Area}(\triangle ABC)} = \frac{9}{64}$. Area $= 45 \times \frac{64}{9} = 320\text{ cm}^2$.
+AD/(AB) = 3/8 ⇒ Area(△ADE)/(Area(△ABC)) = 9/64. Area = 45 × 64/9 = 320 cm².
 
 ---
 
@@ -425,7 +425,7 @@ $\frac{AD}{AB} = \frac{3}{8} \implies \frac{\text{Area}(\triangle ADE)}{\text{Ar
 
 **Answer:** (B) 1:4
 **Explanation:**  
-By tangent-secant theorem: $AD^2 = AP \times AB$. Since $AD = \frac{AC}{2} = \frac{AB}{2}$, $(\frac{AB}{2})^2 = AP \times AB \implies \frac{AP}{AB} = \frac{1}{4}$.
+By tangent-secant theorem: AD² = AP × AB. Since AD = AC/2 = AB/2, (AB/2)² = AP × AB ⇒ AP/(AB) = 1/4.
 
 ---
 
@@ -437,7 +437,7 @@ By tangent-secant theorem: $AD^2 = AP \times AB$. Since $AD = \frac{AC}{2} = \fr
 
 **Answer:** (C) 30.5 cm
 **Explanation:**  
-Right triangle with hypotenuse $61\text{ cm}$. Circumradius $R = \frac{\text{Hypotenuse}}{2} = \frac{61}{2} = 30.5\text{ cm}$.
+Right triangle with hypotenuse 61 cm. Circumradius R = Hypotenuse/2 = 61/2 = 30.5 cm.
 
 ---
 
@@ -449,7 +449,7 @@ Right triangle with hypotenuse $61\text{ cm}$. Circumradius $R = \frac{\text{Hyp
 
 **Answer:** (B) 4:13
 **Explanation:**  
-Inradius $r = \frac{5 + 12 - 13}{2} = 2$. Circumradius $R = 6.5$. Ratio $= \frac{2}{6.5} = \frac{4}{13}$.
+Inradius r = (5 + 12 - 13)/2 = 2. Circumradius R = 6.5. Ratio = 2/6.5 = 4/13.
 
 ---
 
@@ -461,23 +461,23 @@ Inradius $r = \frac{5 + 12 - 13}{2} = 2$. Circumradius $R = 6.5$. Ratio $= \frac
 
 **Answer:** (C) 5
 **Explanation:**  
-$\frac{(n - 2)/n}{(2n - 2)/2n} = \frac{n - 2}{n - 1} = \frac{3}{4} \implies 4n - 8 = 3n - 3 \implies n = 5$.
+((n - 2)/n)/((2n - 2)/2n) = (n - 2)/(n - 1) = 3/4 ⇒ 4n - 8 = 3n - 3 ⇒ n = 5.
 
 ---
 
 #### Q35. Two equal circles of radius 8 cm intersect each other such that each passes through the center of the other. The length of the common chord is:
 - **(A)** 8 cm
-- **(B)** $8\sqrt{3}$ cm
-- **(C)** $4\sqrt{3}$ cm
+- **(B)** 8√3 cm
+- **(C)** 4√3 cm
 - **(D)** 16 cm
 
-**Answer:** (B) $8\sqrt{3}$ cm
+**Answer:** (B) 8√3 cm
 **Explanation:**  
-Length of common chord $= 2\sqrt{r^2 - (r/2)^2} = 2\sqrt{64 - 16} = 2\sqrt{48} = 8\sqrt{3}\text{ cm}$.
+Length of common chord = 2√(r² - (r/2)²) = 2√(64 - 16) = 2√48 = 8√3 cm.
 
 ---
 
-#### Q36. In $\triangle ABC$, $\angle B = 90^\circ$ and $BD \perp AC$. If AD = 4 cm and CD = 9 cm, what is the length of BD?
+#### Q36. In △ABC, ∠B = 90° and BD ⊥ AC. If AD = 4 cm and CD = 9 cm, what is the length of BD?
 - **(A)** 5 cm
 - **(B)** 6 cm
 - **(C)** 7.5 cm
@@ -485,35 +485,35 @@ Length of common chord $= 2\sqrt{r^2 - (r/2)^2} = 2\sqrt{64 - 16} = 2\sqrt{48} =
 
 **Answer:** (B) 6 cm
 **Explanation:**  
-$BD^2 = AD \times CD = 4 \times 9 = 36 \implies BD = 6\text{ cm}$.
+BD² = AD × CD = 4 × 9 = 36 ⇒ BD = 6 cm.
 
 ---
 
-#### Q37. ABCD is a cyclic quadrilateral. The angle bisectors of $\angle A$ and $\angle C$ intersect the circle at P and Q. What is the length of chord PQ if the radius of the circle is R?
+#### Q37. ABCD is a cyclic quadrilateral. The angle bisectors of ∠A and ∠C intersect the circle at P and Q. What is the length of chord PQ if the radius of the circle is R?
 - **(A)** R
-- **(B)** $R\sqrt{2}$
+- **(B)** R√2
 - **(C)** 2R
-- **(D)** $R\sqrt{3}$
+- **(D)** R√3
 
 **Answer:** (C) 2R
 **Explanation:**  
-The line segment $PQ$ forms the diameter of the circumscribing circle. Diameter $= 2R$.
+The line segment PQ forms the diameter of the circumscribing circle. Diameter = 2R.
 
 ---
 
 #### Q38. A regular hexagon is inscribed in a circle of radius 14 cm. Find the area of the hexagon.
-- **(A)** $294\sqrt{3}$ cm²
-- **(B)** $196\sqrt{3}$ cm²
-- **(C)** $147\sqrt{3}$ cm²
-- **(D)** $392\sqrt{3}$ cm²
+- **(A)** 294√3 cm²
+- **(B)** 196√3 cm²
+- **(C)** 147√3 cm²
+- **(D)** 392√3 cm²
 
-**Answer:** (A) $294\sqrt{3}$ cm²
+**Answer:** (A) 294√3 cm²
 **Explanation:**  
-Side $a = R = 14\text{ cm}$. Area $= 6 \times \frac{\sqrt{3}}{4} \times 14^2 = 294\sqrt{3}\text{ cm}^2$.
+Side a = R = 14 cm. Area = 6 × √3/4 × 14² = 294√3 cm².
 
 ---
 
-#### Q39. In $\triangle PQR$, the internal bisectors of $\angle Q$ and $\angle R$ meet at I. If $\angle QIR = 110^\circ$, then what is the value of $\angle P$?
+#### Q39. In △PQR, the internal bisectors of ∠Q and ∠R meet at I. If ∠QIR = 110°, then what is the value of ∠P?
 - **(A)** 40°
 - **(B)** 50°
 - **(C)** 60°
@@ -521,11 +521,11 @@ Side $a = R = 14\text{ cm}$. Area $= 6 \times \frac{\sqrt{3}}{4} \times 14^2 = 2
 
 **Answer:** (A) 40°
 **Explanation:**  
-$110^\circ = 90^\circ + \frac{\angle P}{2} \implies \angle P = 40^\circ$.
+110° = 90° + ∠P/2 ⇒ ∠P = 40°.
 
 ---
 
-#### Q40. In a circle with center O, an arc subtends an angle of 72° at the center. If the area of the sector is 30.8 cm², find the radius of the circle. (Use $\pi = \frac{22}{7}$)
+#### Q40. In a circle with center O, an arc subtends an angle of 72° at the center. If the area of the sector is 30.8 cm², find the radius of the circle. (Use π = 22/7)
 - **(A)** 7 cm
 - **(B)** 14 cm
 - **(C)** 10.5 cm
@@ -533,7 +533,7 @@ $110^\circ = 90^\circ + \frac{\angle P}{2} \implies \angle P = 40^\circ$.
 
 **Answer:** (A) 7 cm
 **Explanation:**  
-$\frac{72}{360} \times \frac{22}{7} \times r^2 = 30.8 \implies r^2 = 49 \implies r = 7\text{ cm}$.
+72/360 × 22/7 × r² = 30.8 ⇒ r² = 49 ⇒ r = 7 cm.
 
 ---
 
@@ -545,7 +545,7 @@ $\frac{72}{360} \times \frac{22}{7} \times r^2 = 30.8 \implies r^2 = 49 \implies
 
 **Answer:** (A) 12 cm
 **Explanation:**  
-$DCT = \sqrt{13^2 - (9 - 4)^2} = \sqrt{169 - 25} = 12\text{ cm}$.
+DCT = √(13² - (9 - 4)²) = √(169 - 25) = 12 cm.
 
 ---
 
@@ -557,11 +557,11 @@ $DCT = \sqrt{13^2 - (9 - 4)^2} = \sqrt{169 - 25} = 12\text{ cm}$.
 
 **Answer:** (A) 6 cm
 **Explanation:**  
-$TCT = \sqrt{10^2 - (6 + 2)^2} = \sqrt{100 - 64} = 6\text{ cm}$.
+TCT = √(10² - (6 + 2)²) = √(100 - 64) = 6 cm.
 
 ---
 
-#### Q43. In $\triangle ABC$, D is a point on BC such that $\angle ADC = \angle BAC$. If CA = 12 cm and CB = 16 cm, find the length of CD.
+#### Q43. In △ABC, D is a point on BC such that ∠ADC = ∠BAC. If CA = 12 cm and CB = 16 cm, find the length of CD.
 - **(A)** 8 cm
 - **(B)** 9 cm
 - **(C)** 10 cm
@@ -569,7 +569,7 @@ $TCT = \sqrt{10^2 - (6 + 2)^2} = \sqrt{100 - 64} = 6\text{ cm}$.
 
 **Answer:** (B) 9 cm
 **Explanation:**  
-By similarity: $CA^2 = CB \times CD \implies 12^2 = 16 \times CD \implies CD = 9\text{ cm}$.
+By similarity: CA² = CB × CD ⇒ 12² = 16 × CD ⇒ CD = 9 cm.
 
 ---
 
@@ -585,7 +585,7 @@ Circumcenter lies inside for acute triangles, on hypotenuse for right triangles,
 
 ---
 
-#### Q45. ABCD is a trapezium with $AB \parallel CD$ and AB = 2CD. Its diagonals intersect at O. What is the ratio of the areas of $\triangle AOB$ and $\triangle COD$?
+#### Q45. ABCD is a trapezium with AB ∥ CD and AB = 2CD. Its diagonals intersect at O. What is the ratio of the areas of △AOB and △COD?
 - **(A)** 1:2
 - **(B)** 2:1
 - **(C)** 4:1
@@ -593,7 +593,7 @@ Circumcenter lies inside for acute triangles, on hypotenuse for right triangles,
 
 **Answer:** (C) 4:1
 **Explanation:**  
-Ratio of areas $= (AB/CD)^2 = (2/1)^2 = 4:1$.
+Ratio of areas = (AB/CD)² = (2/1)² = 4:1.
 
 ---
 
@@ -605,7 +605,7 @@ Ratio of areas $= (AB/CD)^2 = (2/1)^2 = 4:1$.
 
 **Answer:** (C) 52 cm
 **Explanation:**  
-Side $= \sqrt{5^2 + 12^2} = 13\text{ cm}$. Perimeter $= 4 \times 13 = 52\text{ cm}$.
+Side = √(5² + 12²) = 13 cm. Perimeter = 4 × 13 = 52 cm.
 
 ---
 
@@ -617,7 +617,7 @@ Side $= \sqrt{5^2 + 12^2} = 13\text{ cm}$. Perimeter $= 4 \times 13 = 52\text{ c
 
 **Answer:** (B) 12 cm
 **Explanation:**  
-$AP = \sqrt{13^2 - 5^2} = 12\text{ cm}$.
+AP = √(13² - 5²) = 12 cm.
 
 ---
 
@@ -629,7 +629,7 @@ $AP = \sqrt{13^2 - 5^2} = 12\text{ cm}$.
 
 **Answer:** (A) 72°
 **Explanation:**  
-$2x + 3x = 180^\circ \implies 5x = 180^\circ \implies x = 36^\circ$. Smaller angle $= 2(36^\circ) = 72^\circ$.
+2x + 3x = 180° ⇒ 5x = 180° ⇒ x = 36°. Smaller angle = 2(36°) = 72°.
 
 ---
 
@@ -641,11 +641,11 @@ $2x + 3x = 180^\circ \implies 5x = 180^\circ \implies x = 36^\circ$. Smaller ang
 
 **Answer:** (C) 72 cm
 **Explanation:**  
-$\text{Area} = r \times s \implies 216 = 6 \times s \implies s = 36$. Perimeter $= 2s = 72\text{ cm}$.
+Area = r × s ⇒ 216 = 6 × s ⇒ s = 36. Perimeter = 2s = 72 cm.
 
 ---
 
-#### Q50. G is the centroid of $\triangle ABC$. If the area of $\triangle ABC$ is 60 cm², what is the area of $\triangle GBC$?
+#### Q50. G is the centroid of △ABC. If the area of △ABC is 60 cm², what is the area of △GBC?
 - **(A)** 15 cm²
 - **(B)** 20 cm²
 - **(C)** 30 cm²
@@ -653,11 +653,11 @@ $\text{Area} = r \times s \implies 216 = 6 \times s \implies s = 36$. Perimeter 
 
 **Answer:** (B) 20 cm²
 **Explanation:**  
-Centroid divides the triangle into three triangles of equal area: $\text{Area} = \frac{60}{3} = 20\text{ cm}^2$.
+Centroid divides the triangle into three triangles of equal area: Area = 60/3 = 20 cm².
 
 ---
 
-#### Q51. Find the value of x if an exterior angle of a regular polygon is $x^\circ$ and its interior angle is $4x^\circ$.
+#### Q51. Find the value of x if an exterior angle of a regular polygon is x° and its interior angle is 4x°.
 - **(A)** 36
 - **(B)** 45
 - **(C)** 72
@@ -665,11 +665,11 @@ Centroid divides the triangle into three triangles of equal area: $\text{Area} =
 
 **Answer:** (A) 36
 **Explanation:**  
-$x + 4x = 180^\circ \implies 5x = 180^\circ \implies x = 36$.
+x + 4x = 180° ⇒ 5x = 180° ⇒ x = 36.
 
 ---
 
-#### Q52. In $\triangle ABC$, the length of median AD is 9 cm. If G is the centroid, find the length of AG.
+#### Q52. In △ABC, the length of median AD is 9 cm. If G is the centroid, find the length of AG.
 - **(A)** 3 cm
 - **(B)** 6 cm
 - **(C)** 4.5 cm
@@ -677,7 +677,7 @@ $x + 4x = 180^\circ \implies 5x = 180^\circ \implies x = 36$.
 
 **Answer:** (B) 6 cm
 **Explanation:**  
-$AG = \frac{2}{3} \times 9 = 6\text{ cm}$.
+AG = 2/3 × 9 = 6 cm.
 
 ---
 
@@ -689,7 +689,7 @@ $AG = \frac{2}{3} \times 9 = 6\text{ cm}$.
 
 **Answer:** (C) 5 cm
 **Explanation:**  
-Circumradius $R = \frac{\text{Hypotenuse}}{2} = \frac{\sqrt{8^2 + 6^2}}{2} = \frac{10}{2} = 5\text{ cm}$.
+Circumradius R = Hypotenuse/2 = (√(8² + 6²))/2 = 10/2 = 5 cm.
 
 ---
 
@@ -701,11 +701,11 @@ Circumradius $R = \frac{\text{Hypotenuse}}{2} = \frac{\sqrt{8^2 + 6^2}}{2} = \fr
 
 **Answer:** (A) 65°
 **Explanation:**  
-Equal chords subtend equal angles at the center: $65^\circ$.
+Equal chords subtend equal angles at the center: 65°.
 
 ---
 
-#### Q55. PA and PB are tangents to a circle from an external point P. If $\angle APB = 50^\circ$, what is the measure of $\angle OAB$?
+#### Q55. PA and PB are tangents to a circle from an external point P. If ∠APB = 50°, what is the measure of ∠OAB?
 - **(A)** 25°
 - **(B)** 50°
 - **(C)** 40°
@@ -713,7 +713,7 @@ Equal chords subtend equal angles at the center: $65^\circ$.
 
 **Answer:** (A) 25°
 **Explanation:**  
-$\angle AOB = 180^\circ - 50^\circ = 130^\circ$. In isosceles triangle $OAB$: $\angle OAB = \frac{180^\circ - 130^\circ}{2} = 25^\circ$.
+∠AOB = 180° - 50° = 130°. In isosceles triangle OAB: ∠OAB = (180° - 130°)/2 = 25°.
 
 ---
 
@@ -725,7 +725,7 @@ $\angle AOB = 180^\circ - 50^\circ = 130^\circ$. In isosceles triangle $OAB$: $\
 
 **Answer:** (B) 6 cm
 **Explanation:**  
-$d = \sqrt{10^2 - 8^2} = \sqrt{36} = 6\text{ cm}$.
+d = √(10² - 8²) = √36 = 6 cm.
 
 ---
 
@@ -737,7 +737,7 @@ $d = \sqrt{10^2 - 8^2} = \sqrt{36} = 6\text{ cm}$.
 
 **Answer:** (A) 1440°
 **Explanation:**  
-$(10 - 2) \times 180^\circ = 8 \times 180^\circ = 1440^\circ$.
+(10 - 2) × 180° = 8 × 180° = 1440°.
 
 ---
 
@@ -753,19 +753,19 @@ In an equilateral triangle, all centers coincide.
 
 ---
 
-#### Q59. In $\triangle ABC$, $DE \parallel BC$. If the area of $\triangle ADE$ is equal to the area of the trapezium DECB, find the ratio of AD:AB.
-- **(A)** $1:\sqrt{2}$
+#### Q59. In △ABC, DE ∥ BC. If the area of △ADE is equal to the area of the trapezium DECB, find the ratio of AD:AB.
+- **(A)** 1:√2
 - **(B)** 1:2
 - **(C)** 1:4
-- **(D)** $\sqrt{2}:3$
+- **(D)** √2:3
 
-**Answer:** (A) $1:\sqrt{2}$
+**Answer:** (A) 1:√2
 **Explanation:**  
-$\frac{\text{Area}(\triangle ADE)}{\text{Area}(\triangle ABC)} = \frac{1}{2} \implies \frac{AD}{AB} = \frac{1}{\sqrt{2}}$.
+Area(△ADE)/(Area(△ABC)) = 1/2 ⇒ AD/(AB) = 1/√2.
 
 ---
 
-#### Q60. AB is a diameter of a circle with center O. C is a point on the circle such that $\angle BOC = 60^\circ$. Find $\angle BAC$.
+#### Q60. AB is a diameter of a circle with center O. C is a point on the circle such that ∠BOC = 60°. Find ∠BAC.
 - **(A)** 60°
 - **(B)** 45°
 - **(C)** 30°
@@ -773,7 +773,7 @@ $\frac{\text{Area}(\triangle ADE)}{\text{Area}(\triangle ABC)} = \frac{1}{2} \im
 
 **Answer:** (C) 30°
 **Explanation:**  
-$\angle AOC = 180^\circ - 60^\circ = 120^\circ$. In isosceles $\triangle AOC$: $\angle BAC = \frac{180^\circ - 120^\circ}{2} = 30^\circ$.
+∠AOC = 180° - 60° = 120°. In isosceles △AOC: ∠BAC = (180° - 120°)/2 = 30°.
 
 ---
 
@@ -785,7 +785,7 @@ $\angle AOC = 180^\circ - 60^\circ = 120^\circ$. In isosceles $\triangle AOC$: $
 
 **Answer:** (B) 17 m
 **Explanation:**  
-Diagonal $= \sqrt{12^2 + 9^2 + 8^2} = \sqrt{144 + 81 + 64} = \sqrt{289} = 17\text{ m}$.
+Diagonal = √(12² + 9² + 8²) = √(144 + 81 + 64) = √289 = 17 m.
 
 ---
 
@@ -797,11 +797,11 @@ Diagonal $= \sqrt{12^2 + 9^2 + 8^2} = \sqrt{144 + 81 + 64} = \sqrt{289} = 17\tex
 
 **Answer:** (A) 3:1
 **Explanation:**  
-$\frac{1}{3}\pi r^2 H = \pi r^2 h \implies \frac{H}{h} = 3:1$.
+1/3 π r² H = π r² h ⇒ H/h = 3:1.
 
 ---
 
-#### Q63. In a parallelogram ABCD, $\angle A = 2x + 15^\circ$ and $\angle B = 3x - 25^\circ$. Find the value of x.
+#### Q63. In a parallelogram ABCD, ∠A = 2x + 15° and ∠B = 3x - 25°. Find the value of x.
 - **(A)** 36
 - **(B)** 38
 - **(C)** 42
@@ -809,7 +809,7 @@ $\frac{1}{3}\pi r^2 H = \pi r^2 h \implies \frac{H}{h} = 3:1$.
 
 **Answer:** (B) 38
 **Explanation:**  
-$(2x + 15) + (3x - 25) = 180 \implies 5x = 190 \implies x = 38$.
+(2x + 15) + (3x - 25) = 180 ⇒ 5x = 190 ⇒ x = 38.
 
 ---
 
@@ -821,11 +821,11 @@ $(2x + 15) + (3x - 25) = 180 \implies 5x = 190 \implies x = 38$.
 
 **Answer:** (B) 800 cm²
 **Explanation:**  
-$TSA = LSA + 2(\text{Base Area}) = (4 \times 10 \times 15) + 2(10^2) = 600 + 200 = 800\text{ cm}^2$.
+TSA = LSA + 2(Base Area) = (4 × 10 × 15) + 2(10²) = 600 + 200 = 800 cm².
 
 ---
 
-#### Q65. The area of an equilateral triangle is $400\sqrt{3}$ m². Find its perimeter.
+#### Q65. The area of an equilateral triangle is 400√3 m². Find its perimeter.
 - **(A)** 120 m
 - **(B)** 150 m
 - **(C)** 90 m
@@ -833,7 +833,7 @@ $TSA = LSA + 2(\text{Base Area}) = (4 \times 10 \times 15) + 2(10^2) = 600 + 200
 
 **Answer:** (A) 120 m
 **Explanation:**  
-$\frac{\sqrt{3}}{4} a^2 = 400\sqrt{3} \implies a^2 = 1600 \implies a = 40\text{ m}$. Perimeter $= 3 \times 40 = 120\text{ m}$.
+√3/4 a² = 400√3 ⇒ a² = 1600 ⇒ a = 40 m. Perimeter = 3 × 40 = 120 m.
 
 ---
 
@@ -847,7 +847,7 @@ $\frac{\sqrt{3}}{4} a^2 = 400\sqrt{3} \implies a^2 = 1600 \implies a = 40\text{ 
 
 **Answer:** (A) 3/4
 **Explanation:**  
-Dividing by 5 gives $\sin\theta = 3/5, \cos\theta = 4/5 \implies \tan\theta = 3/4$.
+Dividing by 5 gives sinθ = 3/5, cosθ = 4/5 ⇒ tanθ = 3/4.
 
 ---
 
@@ -859,7 +859,7 @@ Dividing by 5 gives $\sin\theta = 3/5, \cos\theta = 4/5 \implies \tan\theta = 3/
 
 **Answer:** (A) (p² - 1) / (p² + 1)
 **Explanation:**  
-$\sec\theta = \frac{p^2 + 1}{2p}, \tan\theta = \frac{p^2 - 1}{2p} \implies \sin\theta = \frac{p^2 - 1}{p^2 + 1}$.
+secθ = (p² + 1)/(2p), tanθ = (p² - 1)/(2p) ⇒ sinθ = (p² - 1)/(p² + 1).
 
 ---
 
@@ -871,7 +871,7 @@ $\sec\theta = \frac{p^2 + 1}{2p}, \tan\theta = \frac{p^2 - 1}{2p} \implies \sin\
 
 **Answer:** (C) 0
 **Explanation:**  
-The product includes $\cos 90^\circ = 0$, making the product 0.
+The product includes cos 90° = 0, making the product 0.
 
 ---
 
@@ -883,7 +883,7 @@ The product includes $\cos 90^\circ = 0$, making the product 0.
 
 **Answer:** (A) 23
 **Explanation:**  
-$(\tan\theta + \cot\theta)^2 - 2 = 5^2 - 2 = 23$.
+(tanθ + cotθ)² - 2 = 5² - 2 = 23.
 
 ---
 
@@ -895,7 +895,7 @@ $(\tan\theta + \cot\theta)^2 - 2 = 5^2 - 2 = 23$.
 
 **Answer:** (A) 1
 **Explanation:**  
-$\sin\theta = 1 - \sin^2\theta = \cos^2\theta$. Squaring gives $\sin^2\theta = \cos^4\theta \implies \cos^2\theta + \cos^4\theta = \sin\theta + \sin^2\theta = 1$.
+sinθ = 1 - sin²θ = cos²θ. Squaring gives sin²θ = cos⁴θ ⇒ cos²θ + cos⁴θ = sinθ + sin²θ = 1.
 
 ---
 
@@ -907,7 +907,7 @@ $\sin\theta = 1 - \sin^2\theta = \cos^2\theta$. Squaring gives $\sin^2\theta = \
 
 **Answer:** (B) 1
 **Explanation:**  
-Substituting $A = 45^\circ$ gives $(\frac{1}{\sqrt{2}})^2 + (\frac{1}{\sqrt{2}})^2 - 0 = 1$.
+Substituting A = 45° gives (1/√2)² + (1/√2)² - 0 = 1.
 
 ---
 
@@ -919,7 +919,7 @@ Substituting $A = 45^\circ$ gives $(\frac{1}{\sqrt{2}})^2 + (\frac{1}{\sqrt{2}})
 
 **Answer:** (A) 1
 **Explanation:**  
-$\sec^2\theta(\cos^2\phi + \sin^2\phi) - \tan^2\theta = \sec^2\theta - \tan^2\theta = 1$.
+sec²θ(cos²φ + sin²φ) - tan²θ = sec²θ - tan²θ = 1.
 
 ---
 
@@ -931,7 +931,7 @@ $\sec^2\theta(\cos^2\phi + \sin^2\phi) - \tan^2\theta = \sec^2\theta - \tan^2\th
 
 **Answer:** (A) √(ab)
 **Explanation:**  
-$\tan\theta = h/a, \cot\theta = h/b \implies h^2 = ab \implies h = \sqrt{ab}$.
+tanθ = h/a, cotθ = h/b ⇒ h² = ab ⇒ h = √(ab).
 
 ---
 
@@ -943,7 +943,7 @@ $\tan\theta = h/a, \cot\theta = h/b \implies h^2 = ab \implies h = \sqrt{ab}$.
 
 **Answer:** (A) 160√3 m
 **Explanation:**  
-$d_1 = 120\sqrt{3}\text{ m}, d_2 = \frac{120}{\sqrt{3}} = 40\sqrt{3}\text{ m} \implies \text{Total} = 160\sqrt{3}\text{ m}$.
+d₁ = 120√3 m, d₂ = 120/√3 = 40√3 m ⇒ Total = 160√3 m.
 
 ---
 
@@ -955,7 +955,7 @@ $d_1 = 120\sqrt{3}\text{ m}, d_2 = \frac{120}{\sqrt{3}} = 40\sqrt{3}\text{ m} \i
 
 **Answer:** (A) 1
 **Explanation:**  
-$\cos A = \sin^2 A \implies \sin^2 A + \sin^4 A = \cos A + \cos^2 A = 1$.
+cos A = sin² A ⇒ sin² A + sin⁴ A = cos A + cos² A = 1.
 
 ---
 
@@ -967,7 +967,7 @@ $\cos A = \sin^2 A \implies \sin^2 A + \sin^4 A = \cos A + \cos^2 A = 1$.
 
 **Answer:** (B) 13
 **Explanation:**  
-$\sqrt{5^2 + 12^2} = 13$.
+√(5² + 12²) = 13.
 
 ---
 
@@ -979,7 +979,7 @@ $\sqrt{5^2 + 12^2} = 13$.
 
 **Answer:** (A) 45°
 **Explanation:**  
-$\tan(A + B) = \frac{1/2 + 1/3}{1 - 1/6} = 1 \implies A + B = 45^\circ$.
+tan(A + B) = (1/2 + 1/3)/(1 - 1/6) = 1 ⇒ A + B = 45°.
 
 ---
 
@@ -991,7 +991,7 @@ $\tan(A + B) = \frac{1/2 + 1/3}{1 - 1/6} = 1 \implies A + B = 45^\circ$.
 
 **Answer:** (A) 1/√3
 **Explanation:**  
-$(\tan 10^\circ \cot 10^\circ)(\tan 20^\circ \cot 20^\circ) \times \tan 30^\circ = 1 \times 1 \times \frac{1}{\sqrt{3}} = \frac{1}{\sqrt{3}}$.
+(tan 10° cot 10°)(tan 20° cot 20°) × tan 30° = 1 × 1 × 1/√3 = 1/√3.
 
 ---
 
@@ -1003,7 +1003,7 @@ $(\tan 10^\circ \cot 10^\circ)(\tan 20^\circ \cot 20^\circ) \times \tan 30^\circ
 
 **Answer:** (A) A=45°, B=15°
 **Explanation:**  
-$A - B = 30^\circ, A + B = 60^\circ \implies A = 45^\circ, B = 15^\circ$.
+A - B = 30°, A + B = 60° ⇒ A = 45°, B = 15°.
 
 ---
 
@@ -1015,7 +1015,7 @@ $A - B = 30^\circ, A + B = 60^\circ \implies A = 45^\circ, B = 15^\circ$.
 
 **Answer:** (A) 8√3 m
 **Explanation:**  
-$h = \frac{8}{\sqrt{3}}, L = \frac{16}{\sqrt{3}} \implies \text{Total} = \frac{24}{\sqrt{3}} = 8\sqrt{3}\text{ m}$.
+h = 8/√3, L = 16/√3 ⇒ Total = 24/√3 = 8√3 m.
 
 ---
 
@@ -1027,7 +1027,7 @@ $h = \frac{8}{\sqrt{3}}, L = \frac{16}{\sqrt{3}} \implies \text{Total} = \frac{2
 
 **Answer:** (A) 4
 **Explanation:**  
-$(\csc\theta - \cot\theta)(\csc\theta + \cot\theta) = 1 \implies \csc\theta + \cot\theta = 4$.
+(cscθ - cotθ)(cscθ + cotθ) = 1 ⇒ cscθ + cotθ = 4.
 
 ---
 
@@ -1039,7 +1039,7 @@ $(\csc\theta - \cot\theta)(\csc\theta + \cot\theta) = 1 \implies \csc\theta + \c
 
 **Answer:** (A) 9.5
 **Explanation:**  
-8 pairs of $1 + \sin^2 45^\circ (0.5) + \sin^2 90^\circ (1) = 8 + 0.5 + 1 = 9.5$.
+8 pairs of 1 + sin² 45° (0.5) + sin² 90° (1) = 8 + 0.5 + 1 = 9.5.
 
 ---
 
@@ -1051,7 +1051,7 @@ $(\csc\theta - \cot\theta)(\csc\theta + \cot\theta) = 1 \implies \csc\theta + \c
 
 **Answer:** (A) 12
 **Explanation:**  
-Minimum value $= 2\sqrt{4 \times 9} = 12$.
+Minimum value = 2√(4 × 9) = 12.
 
 ---
 
@@ -1063,7 +1063,7 @@ Minimum value $= 2\sqrt{4 \times 9} = 12$.
 
 **Answer:** (A) 1
 **Explanation:**  
-$\cos^2\theta + \sin^2\theta = 1$.
+cos²θ + sin²θ = 1.
 
 ---
 
@@ -1075,7 +1075,7 @@ $\cos^2\theta + \sin^2\theta = 1$.
 
 **Answer:** (A) 3
 **Explanation:**  
-$\frac{3(4/3) + 2}{3(4/3) - 2} = \frac{6}{2} = 3$.
+(3(4/3) + 2)/(3(4/3) - 2) = 6/2 = 3.
 
 ---
 
@@ -1087,7 +1087,7 @@ $\frac{3(4/3) + 2}{3(4/3) - 2} = \frac{6}{2} = 3$.
 
 **Answer:** (A) √2 + 1
 **Explanation:**  
-$\sin\theta = (\sqrt{2} - 1)\cos\theta \implies \cot\theta = \frac{1}{\sqrt{2} - 1} = \sqrt{2} + 1$.
+sinθ = (√2 - 1)cosθ ⇒ cotθ = 1/(√2 - 1) = √2 + 1.
 
 ---
 
@@ -1099,7 +1099,7 @@ $\sin\theta = (\sqrt{2} - 1)\cos\theta \implies \cot\theta = \frac{1}{\sqrt{2} -
 
 **Answer:** (C) 60°
 **Explanation:**  
-$2\sec^2\theta = 8 \implies \sec\theta = 2 \implies \theta = 60^\circ$.
+2sec²θ = 8 ⇒ secθ = 2 ⇒ θ = 60°.
 
 ---
 
@@ -1111,7 +1111,7 @@ $2\sec^2\theta = 8 \implies \sec\theta = 2 \implies \theta = 60^\circ$.
 
 **Answer:** (A) 1/√3
 **Explanation:**  
-$4\sin^2\theta = 1 \implies \sin\theta = 1/2 \implies \theta = 30^\circ \implies \tan 30^\circ = 1/\sqrt{3}$.
+4sin²θ = 1 ⇒ sinθ = 1/2 ⇒ θ = 30° ⇒ tan 30° = 1/√3.
 
 ---
 
@@ -1123,7 +1123,7 @@ $4\sin^2\theta = 1 \implies \sin\theta = 1/2 \implies \theta = 30^\circ \implies
 
 **Answer:** (A) 10√3 m
 **Explanation:**  
-$20 = h(\sqrt{3} - 1/\sqrt{3}) = h(2/\sqrt{3}) \implies h = 10\sqrt{3}\text{ m}$.
+20 = h(√3 - 1/√3) = h(2/√3) ⇒ h = 10√3 m.
 
 ---
 
@@ -1135,7 +1135,7 @@ $20 = h(\sqrt{3} - 1/\sqrt{3}) = h(2/\sqrt{3}) \implies h = 10\sqrt{3}\text{ m}$
 
 **Answer:** (A) L√3 / 2
 **Explanation:**  
-$\sin 60^\circ = h/L \implies h = \frac{L\sqrt{3}}{2}$.
+sin 60° = h/L ⇒ h = L√3/2.
 
 ---
 
@@ -1147,7 +1147,7 @@ $\sin 60^\circ = h/L \implies h = \frac{L\sqrt{3}}{2}$.
 
 **Answer:** (A) (1 - p²) / 2p
 **Explanation:**  
-$\text{Perpendicular} = \sqrt{(1+p^2)^2 - (2p)^2} = 1 - p^2 \implies \tan\theta = \frac{1 - p^2}{2p}$.
+Perpendicular = √((1+p²)² - (2p)²) = 1 - p² ⇒ tanθ = (1 - p²)/(2p).
 
 ---
 
@@ -1159,7 +1159,7 @@ $\text{Perpendicular} = \sqrt{(1+p^2)^2 - (2p)^2} = 1 - p^2 \implies \tan\theta 
 
 **Answer:** (A) 2 cosec A
 **Explanation:**  
-$\frac{\sin^2 A + 1 + 2\cos A + \cos^2 A}{\sin A(1 + \cos A)} = \frac{2(1 + \cos A)}{\sin A(1 + \cos A)} = 2\csc A$.
+(sin² A + 1 + 2cos A + cos² A)/(sin A(1 + cos A)) = (2(1 + cos A))/(sin A(1 + cos A)) = 2csc A.
 
 ---
 
@@ -1171,7 +1171,7 @@ $\frac{\sin^2 A + 1 + 2\cos A + \cos^2 A}{\sin A(1 + \cos A)} = \frac{2(1 + \cos
 
 **Answer:** (A) 2
 **Explanation:**  
-For $\theta = 45^\circ$: $\frac{13/\sqrt{2}}{13/(2\sqrt{2})} = 2$.
+For θ = 45°: 13/√2/(13/(2√2)) = 2.
 
 ---
 
@@ -1183,7 +1183,7 @@ For $\theta = 45^\circ$: $\frac{13/\sqrt{2}}{13/(2\sqrt{2})} = 2$.
 
 **Answer:** (A) 2
 **Explanation:**  
-$\tan(A + B) = 1 \implies \tan A + \tan B = 1 - \tan A\tan B \implies (1 + \tan A)(1 + \tan B) = 2$.
+tan(A + B) = 1 ⇒ tan A + tan B = 1 - tan Atan B ⇒ (1 + tan A)(1 + tan B) = 2.
 
 ---
 
@@ -1195,7 +1195,7 @@ $\tan(A + B) = 1 \implies \tan A + \tan B = 1 - \tan A\tan B \implies (1 + \tan 
 
 **Answer:** (A) (√3 - 1) / 2√2
 **Explanation:**  
-$\sin(45^\circ - 30^\circ) = \frac{\sqrt{3} - 1}{2\sqrt{2}}$.
+sin(45° - 30°) = (√3 - 1)/(2√2).
 
 ---
 
@@ -1207,7 +1207,7 @@ $\sin(45^\circ - 30^\circ) = \frac{\sqrt{3} - 1}{2\sqrt{2}}$.
 
 **Answer:** (A) 7.5 m
 **Explanation:**  
-$\cos 60^\circ = h/15 \implies h = 7.5\text{ m}$.
+cos 60° = h/15 ⇒ h = 7.5 m.
 
 ---
 
@@ -1219,7 +1219,7 @@ $\cos 60^\circ = h/15 \implies h = 7.5\text{ m}$.
 
 **Answer:** (A) 1/2
 **Explanation:**  
-$A = 45^\circ \implies (1/\sqrt{2})^4 + (1/\sqrt{2})^4 = 1/4 + 1/4 = 1/2$.
+A = 45° ⇒ (1/√2)⁴ + (1/√2)⁴ = 1/4 + 1/4 = 1/2.
 
 ---
 
@@ -1231,7 +1231,7 @@ $A = 45^\circ \implies (1/\sqrt{2})^4 + (1/\sqrt{2})^4 = 1/4 + 1/4 = 1/2$.
 
 **Answer:** (A) 45°
 **Explanation:**  
-$\tan\theta = \frac{31.5 - 1.5}{30} = \frac{30}{30} = 1 \implies \theta = 45^\circ$.
+tanθ = (31.5 - 1.5)/30 = 30/30 = 1 ⇒ θ = 45°.
 
 ---
 
@@ -1243,7 +1243,7 @@ $\tan\theta = \frac{31.5 - 1.5}{30} = \frac{30}{30} = 1 \implies \theta = 45^\ci
 
 **Answer:** (A) 1/8
 **Explanation:**  
-$\frac{1}{4}\cos(3 \times 20^\circ) = \frac{1}{4}\cos 60^\circ = \frac{1}{8}$.
+1/4cos(3 × 20°) = 1/4cos 60° = 1/8.
 
 ---
 
@@ -1255,7 +1255,7 @@ $\frac{1}{4}\cos(3 \times 20^\circ) = \frac{1}{4}\cos 60^\circ = \frac{1}{8}$.
 
 **Answer:** (A) r²
 **Explanation:**  
-$x^2 + y^2 = r^2\sin^2 A$. $x^2 + y^2 + z^2 = r^2\sin^2 A + r^2\cos^2 A = r^2$.
+x² + y² = r²sin² A. x² + y² + z² = r²sin² A + r²cos² A = r².
 
 ---
 
@@ -1267,7 +1267,7 @@ $x^2 + y^2 = r^2\sin^2 A$. $x^2 + y^2 + z^2 = r^2\sin^2 A + r^2\cos^2 A = r^2$.
 
 **Answer:** (A) 1/√3
 **Explanation:**  
-$(\cot 10^\circ \tan 10^\circ)(\cot 20^\circ \tan 20^\circ)\cot 60^\circ = 1 \times 1 \times \frac{1}{\sqrt{3}} = \frac{1}{\sqrt{3}}$.
+(cot 10° tan 10°)(cot 20° tan 20°)cot 60° = 1 × 1 × 1/√3 = 1/√3.
 
 ---
 
@@ -1279,7 +1279,7 @@ $(\cot 10^\circ \tan 10^\circ)(\cot 20^\circ \tan 20^\circ)\cot 60^\circ = 1 \ti
 
 **Answer:** (A) 13 m
 **Explanation:**  
-$\sqrt{5^2 + 12^2} = 13\text{ m}$.
+√(5² + 12²) = 13 m.
 
 ---
 
@@ -1291,7 +1291,7 @@ $\sqrt{5^2 + 12^2} = 13\text{ m}$.
 
 **Answer:** (A) 2x or 1/(2x)
 **Explanation:**  
-$\tan\theta = \pm (x - \frac{1}{4x}) \implies \sec\theta + \tan\theta = 2x \text{ or } \frac{1}{2x}$.
+tanθ = ± (x - 1/(4x)) ⇒ secθ + tanθ = 2x or 1/(2x).
 
 ---
 
@@ -1303,7 +1303,7 @@ $\tan\theta = \pm (x - \frac{1}{4x}) \implies \sec\theta + \tan\theta = 2x \text
 
 **Answer:** (A) 2
 **Explanation:**  
-$\sin\theta = 1, \csc\theta = 1 \implies 1^{100} + 1^{100} = 2$.
+sinθ = 1, cscθ = 1 ⇒ 1¹⁰⁰ + 1¹⁰⁰ = 2.
 
 ---
 
@@ -1315,19 +1315,13 @@ $\sin\theta = 1, \csc\theta = 1 \implies 1^{100} + 1^{100} = 2$.
 
 **Answer:** (A) 21.6 m
 **Explanation:**  
-$h = 20\sqrt{3} \times \tan 30^\circ = 20\text{ m}$. Total height $= 20 + 1.6 = 21.6\text{ m}$.
-"""
-
-with open(target_file, "w", encoding="utf-8") as f:
-    f.write(md_content)
-
-print(f"Successfully rearranged and formatted {target_file} with all 105 premium questions!")
+h = 20√3 × tan 30° = 20 m. Total height = 20 + 1.6 = 21.6 m.
 
 ---
 
 ## 📘 Batch 4: Advanced Algebra & Polynomial Identities (Q106 to Q145)
 
-#### Q106. If $x + \frac{1}{x} = 3$, find the value of $x^4 + \frac{1}{x^4}$.
+#### Q106. If x + 1/x = 3, find the value of x⁴ + 1/x⁴.
 - **(A)** 47
 - **(B)** 49
 - **(C)** 51
@@ -1337,7 +1331,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q107. If $x - \frac{1}{x} = 4$, find the value of $x^3 - \frac{1}{x^3}$.
+#### Q107. If x - 1/x = 4, find the value of x³ - 1/x³.
 - **(A)** 76
 - **(B)** 64
 - **(C)** 52
@@ -1347,17 +1341,17 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q108. If $x + \frac{1}{x} = 5$, find the value of $x^2 - \frac{1}{x^2}$.
-- **(A)** $5\sqrt{21}$
+#### Q108. If x + 1/x = 5, find the value of x² - 1/x².
+- **(A)** 5√21
 - **(B)** 25
-- **(C)** $10\sqrt{21}$
-- **(D)** $5\sqrt{23}$
+- **(C)** 10√21
+- **(D)** 5√23
 
-**Answer:** (A) $5\sqrt{21}$
+**Answer:** (A) 5√21
 
 ---
 
-#### Q109. If $x^2 + \frac{1}{x^2} = 38$, find the value of $x - \frac{1}{x}$ (where $x > 0$).
+#### Q109. If x² + 1/x² = 38, find the value of x - 1/x (where x > 0).
 - **(A)** 6
 - **(B)** 4
 - **(C)** 8
@@ -1367,17 +1361,17 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q110. If $x + \frac{1}{x} = \sqrt{5}$, find the value of $x^3 + \frac{1}{x^3}$.
-- **(A)** $2\sqrt{5}$
-- **(B)** $3\sqrt{5}$
-- **(C)** $4\sqrt{5}$
-- **(D)** $5\sqrt{5}$
+#### Q110. If x + 1/x = √5, find the value of x³ + 1/x³.
+- **(A)** 2√5
+- **(B)** 3√5
+- **(C)** 4√5
+- **(D)** 5√5
 
-**Answer:** (A) $2\sqrt{5}$
+**Answer:** (A) 2√5
 
 ---
 
-#### Q111. If $a + b + c = 6$ and $a^2 + b^2 + c^2 = 14$, find the value of $ab + bc + ca$.
+#### Q111. If a + b + c = 6 and a² + b² + c² = 14, find the value of ab + bc + ca.
 - **(A)** 11
 - **(B)** 10
 - **(C)** 12
@@ -1387,7 +1381,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q112. If $a + b + c = 9$, and $ab + bc + ca = 26$, find the value of $a^3 + b^3 + c^3 - 3abc$.
+#### Q112. If a + b + c = 9, and ab + bc + ca = 26, find the value of a³ + b³ + c³ - 3abc.
 - **(A)** 27
 - **(B)** 81
 - **(C)** 54
@@ -1397,7 +1391,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q113. If $a^3 + b^3 = 72$ and $ab = 8$, find the value of $a + b$.
+#### Q113. If a³ + b³ = 72 and ab = 8, find the value of a + b.
 - **(A)** 6
 - **(B)** 4
 - **(C)** 2
@@ -1407,7 +1401,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q114. If $x + y + z = 0$, find the value of $\frac{x^2}{yz} + \frac{y^2}{zx} + \frac{z^2}{xy}$.
+#### Q114. If x + y + z = 0, find the value of x²/(yz) + y²/(zx) + z²/(xy).
 - **(A)** 3
 - **(B)** 0
 - **(C)** 1
@@ -1417,7 +1411,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q115. If $2^x = 3^y = 6^{-z}$, find the value of $(\frac{1}{x} + \frac{1}{y} + \frac{1}{z})$.
+#### Q115. If 2^x = 3^y = 6^(-z), find the value of (1/x + 1/y + 1/z).
 - **(A)** 0
 - **(B)** 1
 - **(C)** 2
@@ -1427,7 +1421,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q116. Find the value of $\sqrt{6 + \sqrt{6 + \sqrt{6 + ... \infty}}}$.
+#### Q116. Find the value of √(6 + √(6 + √(6 + ... ∞))).
 - **(A)** 3
 - **(B)** 2
 - **(C)** 6
@@ -1437,7 +1431,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q117. Find the value of $\sqrt{20 - \sqrt{20 - \sqrt{20 - ... \infty}}}$.
+#### Q117. Find the value of √(20 - √(20 - √(20 - ... ∞))).
 - **(A)** 4
 - **(B)** 5
 - **(C)** 20
@@ -1447,7 +1441,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q118. If $a = \sqrt{3} + \sqrt{2}$ and $b = \sqrt{3} - \sqrt{2}$, find the value of $a^2 + b^2$.
+#### Q118. If a = √3 + √2 and b = √3 - √2, find the value of a² + b².
 - **(A)** 10
 - **(B)** 12
 - **(C)** 14
@@ -1457,17 +1451,17 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q119. If $x = 3 + 2\sqrt{2}$, find the value of $\sqrt{x} - \frac{1}{\sqrt{x}}$.
+#### Q119. If x = 3 + 2√2, find the value of √x - 1/√x.
 - **(A)** 2
 - **(B)** 1
-- **(C)** $2\sqrt{2}$
+- **(C)** 2√2
 - **(D)** 4
 
 **Answer:** (A) 2
 
 ---
 
-#### Q120. If $\alpha$ and $\beta$ are the roots of the equation $x^2 - 5x + 6 = 0$, find the value of $\alpha^2 + \beta^2$.
+#### Q120. If α and β are the roots of the equation x² - 5x + 6 = 0, find the value of α² + β².
 - **(A)** 13
 - **(B)** 25
 - **(C)** 12
@@ -1477,13 +1471,13 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q121. If $\alpha$ and $\beta$ are the roots of the equation $2x^2 - 3x + 1 = 0$, find the quadratic equation whose roots are $\frac{\alpha}{\beta}$ and $\frac{\beta}{\alpha}$.
-- **(A)** $2x^2 - 5x + 2 = 0$
-- **(B)** $x^2 - 3x + 2 = 0$
-- **(C)** $2x^2 - 3x + 1 = 0$
-- **(D)** $x^2 - 5x + 1 = 0$
+#### Q121. If α and β are the roots of the equation 2x² - 3x + 1 = 0, find the quadratic equation whose roots are α/(β) and β/(α).
+- **(A)** 2x² - 5x + 2 = 0
+- **(B)** x² - 3x + 2 = 0
+- **(C)** 2x² - 3x + 1 = 0
+- **(D)** x² - 5x + 1 = 0
 
-**Answer:** (A) $2x^2 - 5x + 2 = 0$
+**Answer:** (A) 2x² - 5x + 2 = 0
 
 ---
 
@@ -1497,7 +1491,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q123. If $a$ and $b$ are the roots of $x^2 - px + q = 0$, find the value of $\frac{1}{a} + \frac{1}{b}$.
+#### Q123. If a and b are the roots of x² - px + q = 0, find the value of 1/a + 1/b.
 - **(A)** p/q
 - **(B)** q/p
 - **(C)** -p/q
@@ -1507,7 +1501,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q124. What must be added to $4x^2 - 12x$ to make it a perfect square?
+#### Q124. What must be added to 4x² - 12x to make it a perfect square?
 - **(A)** 9
 - **(B)** 36
 - **(C)** 16
@@ -1517,7 +1511,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q125. If $x + y = 12$ and $xy = 32$, find the value of $x^2 + y^2$.
+#### Q125. If x + y = 12 and xy = 32, find the value of x² + y².
 - **(A)** 80
 - **(B)** 144
 - **(C)** 64
@@ -1527,7 +1521,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q126. If $\frac{x}{x^2 - 5x + 1} = \frac{1}{6}$, find the value of $x + \frac{1}{x}$.
+#### Q126. If x/(x² - 5x + 1) = 1/6, find the value of x + 1/x.
 - **(A)** 11
 - **(B)** 6
 - **(C)** 5
@@ -1537,7 +1531,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q127. If $\frac{a}{b} + \frac{b}{a} = 1$, find the value of $a^3 + b^3$.
+#### Q127. If a/b + b/a = 1, find the value of a³ + b³.
 - **(A)** 0
 - **(B)** 1
 - **(C)** 2
@@ -1547,7 +1541,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q128. If $a^4 + a^2b^2 + b^4 = 8$ and $a^2 + ab + b^2 = 4$, find the value of $ab$.
+#### Q128. If a⁴ + a²b² + b⁴ = 8 and a² + ab + b² = 4, find the value of ab.
 - **(A)** 1
 - **(B)** 2
 - **(C)** 4
@@ -1557,7 +1551,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q129. If $x^2 - 4x + 1 = 0$, find the value of $x^3 + \frac{1}{x^3}$.
+#### Q129. If x² - 4x + 1 = 0, find the value of x³ + 1/x³.
 - **(A)** 52
 - **(B)** 64
 - **(C)** 48
@@ -1567,7 +1561,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q130. If $(a+b+c) = 15$ and $a^2+b^2+c^2 = 83$, find the value of $a^3+b^3+c^3 - 3abc$.
+#### Q130. If (a+b+c) = 15 and a²+b²+c² = 83, find the value of a³+b³+c³ - 3abc.
 - **(A)** 180
 - **(B)** 160
 - **(C)** 200
@@ -1577,7 +1571,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q131. If $p = 99$, find the value of $p(p^2 + 3p + 3)$.
+#### Q131. If p = 99, find the value of p(p² + 3p + 3).
 - **(A)** 999999
 - **(B)** 1000000
 - **(C)** 99999
@@ -1587,7 +1581,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q132. If $x - y = 4$ and $xy = 45$, find the value of $x^3 - y^3$.
+#### Q132. If x - y = 4 and xy = 45, find the value of x³ - y³.
 - **(A)** 604
 - **(B)** 594
 - **(C)** 614
@@ -1597,7 +1591,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q133. If $2x + \frac{1}{3x} = 5$, find the value of $\frac{5x}{6x^2 + 20x + 1}$.
+#### Q133. If 2x + 1/(3x) = 5, find the value of 5x/(6x² + 20x + 1).
 - **(A)** 1/7
 - **(B)** 1/5
 - **(C)** 1/6
@@ -1607,17 +1601,17 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q134. If $x = 2 - \sqrt{3}$, find the value of $x^3 - \frac{1}{x^3}$.
-- **(A)** $-30\sqrt{3}$
-- **(B)** $-18\sqrt{3}$
-- **(C)** $30\sqrt{3}$
-- **(D)** $18\sqrt{3}$
+#### Q134. If x = 2 - √3, find the value of x³ - 1/x³.
+- **(A)** -30√3
+- **(B)** -18√3
+- **(C)** 30√3
+- **(D)** 18√3
 
-**Answer:** (A) $-30\sqrt{3}$
+**Answer:** (A) -30√3
 
 ---
 
-#### Q135. If $a^2 + b^2 + c^2 = 2(a - b - c) - 3$, find the value of $4a - 3b + 5c$.
+#### Q135. If a² + b² + c² = 2(a - b - c) - 3, find the value of 4a - 3b + 5c.
 - **(A)** 2
 - **(B)** 0
 - **(C)** 4
@@ -1627,7 +1621,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q136. If $(x-a)^2 + (y-b)^2 + (z-c)^2 = 0$, and $a=3, b=4, c=5$, find $x+y+z$.
+#### Q136. If (x-a)² + (y-b)² + (z-c)² = 0, and a=3, b=4, c=5, find x+y+z.
 - **(A)** 12
 - **(B)** 10
 - **(C)** 15
@@ -1637,7 +1631,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q137. If $x + \frac{1}{x} = \sqrt{3}$, find the value of $x^{18} + x^{12} + x^6 + 1$.
+#### Q137. If x + 1/x = √3, find the value of x¹⁸ + x¹² + x⁶ + 1.
 - **(A)** 0
 - **(B)** 1
 - **(C)** 2
@@ -1647,7 +1641,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q138. If $\frac{a}{b} = \frac{2}{3}$ and $\frac{b}{c} = \frac{4}{5}$, find the value of $\frac{a+b}{b+c}$.
+#### Q138. If a/b = 2/3 and b/c = 4/5, find the value of (a+b)/(b+c).
 - **(A)** 20/27
 - **(B)** 27/20
 - **(C)** 8/15
@@ -1657,7 +1651,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q139. If $x = 11$, find the value of $x^5 - 12x^4 + 12x^3 - 12x^2 + 12x - 1$.
+#### Q139. If x = 11, find the value of x⁵ - 12x⁴ + 12x³ - 12x² + 12x - 1.
 - **(A)** 10
 - **(B)** 11
 - **(C)** 0
@@ -1667,7 +1661,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q140. If $x^2 + y^2 = 29$ and $xy = 10$, where $x > 0, y > 0, x > y$, find the value of $\frac{x+y}{x-y}$.
+#### Q140. If x² + y² = 29 and xy = 10, where x > 0, y > 0, x > y, find the value of (x+y)/(x-y).
 - **(A)** 7/3
 - **(B)** 3/7
 - **(C)** 7/2
@@ -1677,7 +1671,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q141. If $\frac{a^2}{bc} + \frac{b^2}{ca} + \frac{c^2}{ab} = 3$, find the value of $a + b + c$ (assuming $a, b, c$ are real and not all equal).
+#### Q141. If a²/(bc) + b²/(ca) + c²/(ab) = 3, find the value of a + b + c (assuming a, b, c are real and not all equal).
 - **(A)** 0
 - **(B)** 3
 - **(C)** 1
@@ -1687,7 +1681,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q142. If $x^4 + \frac{1}{x^4} = 119$, find the value of $x^3 - \frac{1}{x^3}$ (where $x > 1$).
+#### Q142. If x⁴ + 1/x⁴ = 119, find the value of x³ - 1/x³ (where x > 1).
 - **(A)** 36
 - **(B)** 24
 - **(C)** 42
@@ -1697,7 +1691,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q143. If $3x - 2y = 5$ and $xy = 4$, find the value of $27x^3 - 8y^3$.
+#### Q143. If 3x - 2y = 5 and xy = 4, find the value of 27x³ - 8y³.
 - **(A)** 485
 - **(B)** 385
 - **(C)** 585
@@ -1707,7 +1701,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q144. If $a + b = 5$ and $a^2 + b^2 = 13$, find the value of $a - b$ (where $a > b$).
+#### Q144. If a + b = 5 and a² + b² = 13, find the value of a - b (where a > b).
 - **(A)** 1
 - **(B)** 2
 - **(C)** 3
@@ -1717,7 +1711,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q145. If $x + \frac{1}{x} = 2$, find the value of $x^{2026} + \frac{1}{x^{2026}}$.
+#### Q145. If x + 1/x = 2, find the value of x²⁰²⁶ + 1/x²⁰²⁶.
 - **(A)** 2
 - **(B)** 1
 - **(C)** 0
@@ -1729,7 +1723,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ## 📘 Batch 5: Number System & Simplification (Q146 to Q185)
 
-#### Q146. If the 9-digit number 89563x87y is divisible by 72, what is the value of $\sqrt{7x - 3y}$?
+#### Q146. If the 9-digit number 89563x87y is divisible by 72, what is the value of √(7x - 3y)?
 - **(A)** 6
 - **(B)** 5
 - **(C)** 8
@@ -1739,7 +1733,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q147. If the 10-digit number 5432y1749x is divisible by 72, what is the value of $(5x - 4y)$?
+#### Q147. If the 10-digit number 5432y1749x is divisible by 72, what is the value of (5x - 4y)?
 - **(A)** 14
 - **(B)** 15
 - **(C)** 10
@@ -1749,7 +1743,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q148. If the 11-digit number 5678a43267b is divisible by 72, find the value of $\sqrt{5a + 8b}$.
+#### Q148. If the 11-digit number 5678a43267b is divisible by 72, find the value of √(5a + 8b).
 - **(A)** 6
 - **(B)** 4
 - **(C)** 7
@@ -1759,7 +1753,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q149. If the 9-digit number 43x1145y2 is divisible by 88, find the value of $(3x - 2y)$ for the smallest possible value of y.
+#### Q149. If the 9-digit number 43x1145y2 is divisible by 88, find the value of (3x - 2y) for the smallest possible value of y.
 - **(A)** 22
 - **(B)** 20
 - **(C)** 25
@@ -1779,7 +1773,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q151. Find the remainder when $3^{21}$ is divided by 5.
+#### Q151. Find the remainder when 3²¹ is divided by 5.
 - **(A)** 3
 - **(B)** 2
 - **(C)** 1
@@ -1789,7 +1783,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q152. Find the remainder when $7^{99}$ is divided by 2400.
+#### Q152. Find the remainder when 7⁹⁹ is divided by 2400.
 - **(A)** 343
 - **(B)** 7
 - **(C)** 49
@@ -1799,7 +1793,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q153. What is the remainder when $(17^{37} + 29^{37})$ is divided by 23?
+#### Q153. What is the remainder when (17³⁷ + 29³⁷) is divided by 23?
 - **(A)** 0
 - **(B)** 1
 - **(C)** 22
@@ -1809,7 +1803,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q154. Find the remainder when $2^{100}$ is divided by 101.
+#### Q154. Find the remainder when 2¹⁰⁰ is divided by 101.
 - **(A)** 1
 - **(B)** 2
 - **(C)** 100
@@ -1819,7 +1813,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q155. What is the remainder when $32^{32^{32}}$ is divided by 7?
+#### Q155. What is the remainder when 32^(32³²) is divided by 7?
 - **(A)** 4
 - **(B)** 2
 - **(C)** 1
@@ -1829,7 +1823,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q156. Find the remainder when $5^{500}$ is divided by 500.
+#### Q156. Find the remainder when 5⁵⁰⁰ is divided by 500.
 - **(A)** 125
 - **(B)** 250
 - **(C)** 375
@@ -1839,7 +1833,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q157. Find the unit digit of $(137^{13} + 47^{47})$.
+#### Q157. Find the unit digit of (137¹³ + 47⁴⁷).
 - **(A)** 0
 - **(B)** 6
 - **(C)** 8
@@ -1849,7 +1843,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q158. Find the unit digit of $3^{41} \times 7^{42} \times 8^{43}$.
+#### Q158. Find the unit digit of 3⁴¹ × 7⁴² × 8⁴³.
 - **(A)** 4
 - **(B)** 2
 - **(C)** 6
@@ -1859,7 +1853,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q159. What is the unit digit of $1! + 2! + 3! + ... + 100!$?
+#### Q159. What is the unit digit of 1! + 2! + 3! + ... + 100!?
 - **(A)** 3
 - **(B)** 1
 - **(C)** 4
@@ -1869,7 +1863,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q160. Find the rightmost non-zero digit of $30^{2720}$.
+#### Q160. Find the rightmost non-zero digit of 30²⁷²⁰.
 - **(A)** 1
 - **(B)** 3
 - **(C)** 7
@@ -1909,7 +1903,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q164. Find the number of prime factors of $(30)^{15} \times (22)^{11} \times (15)^{24}$.
+#### Q164. Find the number of prime factors of (30)¹⁵ × (22)¹¹ × (15)²⁴.
 - **(A)** 115
 - **(B)** 110
 - **(C)** 120
@@ -1919,7 +1913,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q165. Find the number of trailing zeros in $1000!$.
+#### Q165. Find the number of trailing zeros in 1000!.
 - **(A)** 249
 - **(B)** 248
 - **(C)** 250
@@ -1929,7 +1923,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q166. Find the number of trailing zeros in the product $10 \times 20 \times 30 \times ... \times 1000$.
+#### Q166. Find the number of trailing zeros in the product 10 × 20 × 30 × ... × 1000.
 - **(A)** 124
 - **(B)** 125
 - **(C)** 249
@@ -1939,7 +1933,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q167. How many trailing zeros are there in $(1! \times 2! \times 3! \times ... \times 50!)$?
+#### Q167. How many trailing zeros are there in (1! × 2! × 3! × ... × 50!)?
 - **(A)** 262
 - **(B)** 110
 - **(C)** 100
@@ -1989,7 +1983,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q172. Find the fraction value of $0.4777...$ ($0.4\bar{7}$).
+#### Q172. Find the fraction value of 0.4777... (0.47̄).
 - **(A)** 43/90
 - **(B)** 47/99
 - **(C)** 47/90
@@ -1999,7 +1993,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q173. Simplify: $0.111... + 0.222... + 0.333... + ... + 0.888...$
+#### Q173. Simplify: 0.111... + 0.222... + 0.333... + ... + 0.888...
 - **(A)** 4
 - **(B)** 3.9
 - **(C)** 3.999
@@ -2009,7 +2003,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q174. Calculate: $\frac{1}{1\times2} + \frac{1}{2\times3} + \frac{1}{3\times4} + ... + \frac{1}{99\times100}$
+#### Q174. Calculate: 1/(1 × 2) + 1/(2 × 3) + 1/(3 × 4) + ... + 1/(99 × 100)
 - **(A)** 99/100
 - **(B)** 1/100
 - **(C)** 1
@@ -2019,7 +2013,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q175. Evaluate: $\sqrt{12 + \sqrt{12 + \sqrt{12 + ... \infty}}}$
+#### Q175. Evaluate: √(12 + √(12 + √(12 + ... ∞)))
 - **(A)** 4
 - **(B)** 3
 - **(C)** 12
@@ -2029,7 +2023,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q176. If $A = 1 - \frac{1}{2} + \frac{1}{3} - \frac{1}{4} + \frac{1}{5} - ... - \frac{1}{20}$ and $B = \frac{1}{11} + \frac{1}{12} + ... + \frac{1}{20}$, then find $\frac{A}{B}$.
+#### Q176. If A = 1 - 1/2 + 1/3 - 1/4 + 1/5 - ... - 1/20 and B = 1/11 + 1/12 + ... + 1/20, then find A/B.
 - **(A)** 1
 - **(B)** 1/2
 - **(C)** 2
@@ -2079,7 +2073,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q181. If a and b are positive integers such that $a^2 - b^2 = 19$, find the value of a.
+#### Q181. If a and b are positive integers such that a² - b² = 19, find the value of a.
 - **(A)** 10
 - **(B)** 9
 - **(C)** 19
@@ -2099,7 +2093,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q183. What is the sum of the first 20 terms of the series: 1, 3, 6, 10, 15, ...?
+#### Q183. What is the sum of the first 20 terms of the series: 1, 3, 6, 10, 15,...?
 - **(A)** 1540
 - **(B)** 1440
 - **(C)** 1640
@@ -2109,7 +2103,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q184. What is the digit in the unit's place of $(251)^{98} + (21)^{29} - (106)^{100} + (705)^{35} - 16^4 + 259$?
+#### Q184. What is the digit in the unit's place of (251)⁹⁸ + (21)²⁹ - (106)¹⁰⁰ + (705)³⁵ - 16⁴ + 259?
 - **(A)** 4
 - **(B)** 1
 - **(C)** 5
@@ -2119,7 +2113,7 @@ print(f"Successfully rearranged and formatted {target_file} with all 105 premium
 
 ---
 
-#### Q185. Find the value of $\frac{1}{1+\sqrt{2}} + \frac{1}{\sqrt{2}+\sqrt{3}} + \frac{1}{\sqrt{3}+\sqrt{4}} + ... + \frac{1}{\sqrt{99}+\sqrt{100}}$
+#### Q185. Find the value of 1/(1+√2) + 1/(√2+√3) + 1/(√3+√4) + ... + 1/(√99+√100)
 - **(A)** 9
 - **(B)** 10
 - **(C)** 8

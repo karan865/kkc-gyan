@@ -28,6 +28,8 @@ export const mockTestApi = {
           section?: string;
           /** Short CBT interface demo. */
           demo?: boolean;
+          /** Optional 1-based fixed, non-overlapping mock set number. */
+          set?: number;
         }
       | string
   ): Promise<MockStartResponse> => {

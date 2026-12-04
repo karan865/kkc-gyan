@@ -5,12 +5,12 @@ import type { ExamConfig } from '../../../data/exams/types';
 import { SUBJECT_SLUGS_BY_EXAM } from '../../../data/exams/subjectSlugs';
 import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
-import { getQuestions, getTopicStats, hasVerifiedPyq } from '../../../site/lib/bank';
+import { computeMockSetCount } from '../../../engine/mockSets';
+import { getQuestions, getTopicStats, hasVerifiedPyq, topicName } from '../../../site/lib/bank';
 import { getExamProse } from '../../../site/lib/examProse';
 import { examPageDecision } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
-import FaqList from '../../../site/content/FaqList.astro';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
 
 export const getStaticPaths: GetStaticPaths = () => {
@@ -25,12 +25,13 @@ interface Props {
 }
 
 const { exam } = Astro.props;
+const isSscCgl = exam.slug === 'ssc-cgl';
 const decision = examPageDecision(exam, 'mock-test');
 const prose = await getExamProse(exam.slug, 'mock-test');
 const subjectEntries = (SUBJECT_SLUGS_BY_EXAM[exam.slug] ?? []).filter(
   (s) => s.urlSlug !== 'tier-2-maths',
 );
-const sectionMinutes = exam.slug === 'ssc-cgl' ? 15 : 30;
+const sectionMinutes = isSscCgl ? 15 : 30;
 const topicStats = getTopicStats(exam.slug);
 const sectionInfo = Object.fromEntries(subjectEntries.map((entry) => [entry.urlSlug, {
   bank: getQuestions({ exam: exam.slug, subject: entry.subjectId }).length,
@@ -39,15 +40,33 @@ const sectionInfo = Object.fromEntries(subjectEntries.map((entry) => [entry.urlS
 const mockPapers = exam.pattern.stages.flatMap((s) =>
   s.papers.filter((p) => Boolean(p.mockBlueprint)),
 );
+const primaryPaper = mockPapers[0];
+const tier1SectionBanks = primaryPaper?.sections?.length
+  ? primaryPaper.sections.map((s) =>
+      s.subjectSlug ? getQuestions({ exam: exam.slug, subject: s.subjectSlug }).length : 0,
+    )
+  : subjectEntries.map((entry) => sectionInfo[entry.urlSlug].bank);
+const fixedSetCount = isSscCgl ? computeMockSetCount(tier1SectionBanks, 25) : 0;
+const fixedSetNumbers = Array.from({ length: fixedSetCount }, (_, idx) => idx + 1);
+const topTopics = isSscCgl ? [...topicStats].sort((a, b) => b.total - a.total).slice(0, 12) : [];
 
 // Papers with a known question count and marks, for the scoring table.
 const scoredPapers = mockPapers.flatMap((paper) =>
   paper.questions && paper.marks ? [{ ...paper, questions: paper.questions, marks: paper.marks }] : [],
 );
 
-const title = titleWithBrand(`${exam.name} Mock Test ${exam.cycleYear} Free Online (CBT)`);
-const h1 = `${exam.name} Mock Test ${exam.cycleYear} — Free Full-Length & Sectional Mocks`;
-const description = `Free ${exam.name} ${exam.cycleYear} mock tests: ${mockPapers.length} full-length ${mockPapers.length === 1 ? 'paper' : 'papers'} and ${subjectEntries.length} sectional tests in a CBT-style interface, with score breakdown and answer review.`;
+const title = isSscCgl
+  ? titleWithBrand(`${exam.name} Mock Test ${exam.cycleYear}: Free Online Tier 1 Test Series`)
+  : titleWithBrand(`${exam.name} Mock Test ${exam.cycleYear} Free Online (CBT)`);
+const h1 = isSscCgl
+  ? `${exam.name} Mock Test ${exam.cycleYear}: Free Full-Length, Sectional & Topic Tests`
+  : `${exam.name} Mock Test ${exam.cycleYear} — Free Full-Length & Sectional Mocks`;
+const description = isSscCgl
+  ? `Free SSC CGL mock tests online: ${fixedSetCount} full-length Tier 1 mocks, ${subjectEntries.length} sectional & topic tests in a CBT screen. No registration. Model paper PDF with answers.`
+  : `Free ${exam.name} ${exam.cycleYear} mock tests: ${mockPapers.length} full-length ${mockPapers.length === 1 ? 'paper' : 'papers'} and ${subjectEntries.length} sectional tests in a CBT-style interface, with score breakdown and answer review.`;
+const defaultIntro = isSscCgl
+  ? 'Attempt free SSC CGL Tier 1 mocks in a CBT-style screen: 100 questions, 60 minutes, +2/−0.5, with a topic-wise score and answer review at the end. No sign-up is needed; your attempts stay on this device.'
+  : `Free ${exam.name} ${exam.cycleYear} mock tests in a CBT-style interface: ${mockPapers.length} full-length ${mockPapers.length === 1 ? 'paper' : 'papers'} and ${subjectEntries.length} sectional tests of 25 questions each. No registration is needed, and results stay on this device.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -56,10 +75,18 @@ const breadcrumbs = [
   { label: 'Mock Tests' },
 ];
 
-const relatedLinks = [
-  { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
-  ...(hasVerifiedPyq(exam.slug) ? [{ title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') }] : []),
-];
+const relatedLinks = isSscCgl
+  ? [
+      { title: 'SSC CGL Exam Hub', description: 'Overview, subject banks, and preparation tools', href: routes.examHub('ssc-cgl') },
+      { title: 'SSC CGL Practice Questions', description: 'Topic-wise questions with answers and solutions', href: routes.examPage('ssc-cgl', 'practice') },
+      { title: 'SSC CGL Daily Quiz', description: '10 mixed Tier 1 questions updated every day', href: routes.examPage('ssc-cgl', 'daily-quiz') },
+      { title: 'Typing Test Practice', description: 'Live WPM, accuracy, and key depression practice', href: '/tools/typing-test/' },
+      { title: 'All Mock Tests', description: 'Full-length CBT mocks across exams', href: '/mock-test/' },
+    ]
+  : [
+      { title: `${exam.name} Practice Hub`, description: 'Topic-wise practice by subject', href: routes.examPage(exam.slug, 'practice') },
+      ...(hasVerifiedPyq(exam.slug) ? [{ title: `${exam.name} Previous Year Papers`, description: 'PYQs grouped by year and subject', href: routes.examPage(exam.slug, 'previous-year-papers') }] : []),
+    ];
 ---
 
 <ContentShell
@@ -71,7 +98,7 @@ const relatedLinks = [
   breadcrumbs={breadcrumbs}
   h1={h1}
   introSource={prose ? 'examPageIntros' : undefined}
-  intro={prose?.body ?? `Free ${exam.name} ${exam.cycleYear} mock tests in a CBT-style interface: ${mockPapers.length} full-length ${mockPapers.length === 1 ? 'paper' : 'papers'} and ${subjectEntries.length} sectional tests of 25 questions each. No registration is needed, and results stay on this device.`}
+  intro={prose?.body ?? defaultIntro}
   lastUpdated={exam.pageDates?.['mock-test'] ?? ''}
 >
   <ExamSubnav slot="subnav" exam={exam} current="mock-test" />
@@ -79,25 +106,68 @@ const relatedLinks = [
   {/* Full-length mocks */}
   <section class="mb-8">
     <h2 class="text-lg font-bold text-[var(--text)] mb-3">Full-Length Mock Tests</h2>
-    <div class="grid sm:grid-cols-2 gap-4">
-      {mockPapers.map((paper) => (
-        <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-3">
+    {isSscCgl && primaryPaper ? (
+      <div class="grid sm:grid-cols-2 gap-4">
+        {fixedSetNumbers.map((setNum) => (
+          <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="text-base font-bold text-[var(--text)]">SSC CGL Tier 1 Mock {setNum}</h3>
+                <span
+                  data-mock-set-badge={setNum}
+                  class="hidden px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                ></span>
+              </div>
+              <p class="text-xs text-[var(--text-3)] mt-1">
+                {primaryPaper.questions} Qs · {primaryPaper.durationMinutes} min · {primaryPaper.marks} marks · −{primaryPaper.negativeMarks} per wrong
+              </p>
+              <p class="text-xs text-[var(--text-2)] mt-1">Free · No login</p>
+            </div>
+            <a
+              href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaper.slug, set: setNum })}
+              class="inline-flex items-center self-start px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+            >
+              Start Mock {setNum} →
+            </a>
+          </div>
+        ))}
+        <div class="p-4 rounded-[var(--r-lg)] border border-dashed border-[var(--border)] bg-[var(--surface-2)] flex flex-col justify-between gap-3">
           <div>
-            <h3 class="text-base font-bold text-[var(--text)]">{paper.name}</h3>
+            <h3 class="text-base font-bold text-[var(--text)]">Random Tier 1 mock (new questions each time)</h3>
             <p class="text-xs text-[var(--text-3)] mt-1">
-              {paper.questions} questions · {paper.marks} marks · {paper.durationMinutes} min ·{' '}
-              {paper.negativeMarks && paper.negativeMarks > 0 ? `-${paper.negativeMarks} negative` : 'No negative marking'}
+              {primaryPaper.questions} Qs · {primaryPaper.durationMinutes} min · {primaryPaper.marks} marks · −{primaryPaper.negativeMarks} per wrong
             </p>
+            <p class="text-xs text-[var(--text-2)] mt-1">Free · No login</p>
           </div>
           <a
-            href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: paper.slug })}
-            class="inline-flex items-center self-start px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+            href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: primaryPaper.slug })}
+            class="inline-flex items-center self-start px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--brand)] text-[var(--brand)] hover:bg-[var(--brand)] hover:text-white transition"
           >
-            Start Free Mock →
+            Start Random Mock →
           </a>
         </div>
-      ))}
-    </div>
+      </div>
+    ) : (
+      <div class="grid sm:grid-cols-2 gap-4">
+        {mockPapers.map((paper) => (
+          <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-[var(--text)]">{paper.name}</h3>
+              <p class="text-xs text-[var(--text-3)] mt-1">
+                {paper.questions} questions · {paper.marks} marks · {paper.durationMinutes} min ·{' '}
+                {paper.negativeMarks && paper.negativeMarks > 0 ? `-${paper.negativeMarks} negative` : 'No negative marking'}
+              </p>
+            </div>
+            <a
+              href={routes.app.mockInstructions({ examSlug: exam.slug, paperSlug: paper.slug })}
+              class="inline-flex items-center self-start px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+            >
+              Start Free Mock →
+            </a>
+          </div>
+        ))}
+      </div>
+    )}
   </section>
 
   {/* Sectional tests */}
@@ -108,11 +178,15 @@ const relatedLinks = [
         {subjectEntries.map((entry) => (
           <a
             href={`/${exam.slug}/mock-test/${entry.urlSlug}/`}
-            class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between text-sm transition"
+            class="p-3.5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between gap-3 text-sm transition"
           >
             <span>
-              <span class="block font-semibold text-[var(--text)]">{entry.label}</span>
-              <span class="block text-xs text-[var(--text-3)] mt-0.5">25 questions in {sectionMinutes} min · drawn from {sectionInfo[entry.urlSlug].bank} questions across {sectionInfo[entry.urlSlug].topics} topics</span>
+              <span class="block font-semibold text-[var(--text)]">
+                {isSscCgl ? (entry.shortLabel ?? entry.titleLabel) : entry.label}
+              </span>
+              <span class="block text-xs text-[var(--text-3)] mt-0.5">
+                25 Qs · {sectionMinutes} min · from {sectionInfo[entry.urlSlug].bank} questions in {sectionInfo[entry.urlSlug].topics} topics
+              </span>
             </span>
             <span class="text-xs font-semibold text-[var(--brand)] shrink-0">Open →</span>
           </a>
@@ -121,19 +195,46 @@ const relatedLinks = [
     </section>
   )}
 
-  {/* Sample paper (print / PDF) */}
+  {/* Topic-wise tests (SSC CGL) */}
+  {isSscCgl && topTopics.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">SSC CGL Topic-wise Tests</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        {topTopics.map((t) => (
+          <a
+            href={routes.app.practice({ subjectId: t.subject, topicId: t.topic, count: 10 })}
+            class="p-3 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] hover:border-[var(--brand)] flex items-center justify-between gap-2 text-sm transition"
+          >
+            <span>
+              <span class="block font-semibold text-[var(--text)]">{topicName(t.topic)}</span>
+              <span class="block text-xs text-[var(--text-3)] mt-0.5">{t.total} questions · 10-Q test</span>
+            </span>
+            <span class="text-xs font-semibold text-[var(--brand)] shrink-0">Practise →</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  )}
+
+  {/* Model / Sample paper (print / PDF) */}
   <section class="mb-8">
     <a
       href={routes.samplePaper(exam.slug)}
       class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] hover:border-[var(--brand)] flex flex-wrap items-center justify-between gap-3 transition"
     >
       <div>
-        <h2 class="text-base font-bold text-[var(--text)]">{exam.name} Sample Paper (with Answer Key)</h2>
+        <h2 class="text-base font-bold text-[var(--text)]">
+          {isSscCgl ? 'SSC CGL Model Question Paper (PDF with Answer Key)' : `${exam.name} Sample Paper (with Answer Key)`}
+        </h2>
         <p class="text-xs text-[var(--text-2)] mt-0.5">
-          Print a clean PDF or save as PDF, then attempt it as a timed mock.
+          {isSscCgl
+            ? 'Print or save a 100-question model paper as PDF (questions only, or with the answer key at the end), then attempt it on paper in 60 minutes.'
+            : 'Print a clean PDF or save as PDF, then attempt it as a timed mock.'}
         </p>
       </div>
-      <span class="text-xs font-semibold text-[var(--brand)]">Open Sample Paper →</span>
+      <span class="text-xs font-semibold text-[var(--brand)]">
+        {isSscCgl ? 'Open Model Paper →' : 'Open Sample Paper →'}
+      </span>
     </a>
   </section>
 
@@ -158,6 +259,11 @@ const relatedLinks = [
           </tbody>
         </table>
       </div>
+      {isSscCgl && (
+        <p class="text-xs text-[var(--text-2)]">
+          Section timing: each Tier 1 section is 15 minutes in our mock.
+        </p>
+      )}
       {scoredPapers.map((paper) => {
         const perQ = paper.marks / paper.questions;
         const neg = paper.negativeMarks ?? 0;
@@ -181,6 +287,58 @@ const relatedLinks = [
     </section>
   )}
 
-  {exam.faqs && exam.faqs.length > 0 && <FaqList items={exam.faqs.slice(0, 4)} />}
+  {isSscCgl && (
+    <section class="mb-8 p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-2">
+      <h2 class="text-lg font-bold text-[var(--text)]">After the mock</h2>
+      <ul class="list-disc list-inside space-y-1.5 text-sm text-[var(--text-2)]">
+        <li>Review a topic-wise score breakdown across all four sections.</li>
+        <li>Check every answer with worked explanations where available in the bank.</li>
+        <li>
+          <a href={routes.app.revision()} class="font-semibold text-[var(--brand)] underline underline-offset-2">
+            Practise my mistakes
+          </a>{' '}
+          by revisiting wrong responses queued automatically on this device.
+        </li>
+      </ul>
+    </section>
+  )}
+
   <RelatedLinks items={relatedLinks} />
 </ContentShell>
+
+{isSscCgl && (
+  <script>
+    import { getMockSessions } from '../../../engine/storage';
+    import { isDemoSession, isSectionalSession } from '../../../engine/blueprintVariants';
+
+    getMockSessions()
+      .then((sessions) => {
+        const bestBySet = new Map<number, number>();
+        for (const s of Object.values(sessions)) {
+          if (
+            s.status === 'COMPLETED' &&
+            s.examSlug === 'ssc-cgl' &&
+            s.paperSlug === 'tier-1' &&
+            !isDemoSession(s) &&
+            !isSectionalSession(s) &&
+            typeof s.setNumber === 'number' &&
+            s.scoreSummary
+          ) {
+            const prev = bestBySet.get(s.setNumber);
+            if (prev === undefined || s.scoreSummary.totalScore > prev) {
+              bestBySet.set(s.setNumber, s.scoreSummary.totalScore);
+            }
+          }
+        }
+        document.querySelectorAll<HTMLElement>('[data-mock-set-badge]').forEach((el) => {
+          const setNum = Number(el.dataset.mockSetBadge);
+          const best = bestBySet.get(setNum);
+          if (best !== undefined) {
+            el.textContent = `Attempted · ${best}/200`;
+            el.classList.remove('hidden');
+          }
+        });
+      })
+      .catch(() => {});
+  </script>
+)}

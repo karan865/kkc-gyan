@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   buildSamplePaper,
   examMockPapers,
@@ -8,6 +10,10 @@ import {
 import { isExplained } from '../src/site/lib/bank';
 import { sscCglConfig } from '../src/data/exams/ssc-cgl';
 import { jpscConfig } from '../src/data/exams/jpsc';
+import { startMockTest } from '../src/engine/mock';
+import { setTestData } from '../src/engine/data';
+import { createInMemoryStorageBackend, initStorage, resetStorageForTests } from '../src/engine/storage';
+import type { HierarchyData, WebQuestion } from '../src/engine/types';
 
 describe('sample paper generator', () => {
   it('builds SSC CGL Tier 1 from the blueprint quotas with explained questions only', () => {
@@ -58,5 +64,49 @@ describe('sample paper generator', () => {
     expect(examMockPapers(jpscConfig).map((p) => p.slug)).toEqual(['paper-1', 'paper-2']);
     expect(primaryMockPaperSlug(jpscConfig)).toBe('paper-1');
     expect(samplePaperSetId('ssc-cgl', 'tier-1')).toBe('paper-ssc-cgl-tier-1-sample');
+  });
+
+  it('produces the exact same question ids for PDF practice sets and online mock sets', async () => {
+    const hierarchy = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'public/data/hierarchy.json'), 'utf8'),
+    ) as HierarchyData;
+    const subjects = ['reasoning', 'general-awareness', 'quantitative-aptitude', 'english'];
+    const questionsBySubject: Record<string, WebQuestion[]> = {};
+    for (const s of subjects) {
+      questionsBySubject[s] = JSON.parse(
+        fs.readFileSync(path.resolve(process.cwd(), `public/data/questions/${s}.json`), 'utf8'),
+      ) as WebQuestion[];
+    }
+    resetStorageForTests(createInMemoryStorageBackend());
+    await initStorage();
+    setTestData(hierarchy, questionsBySubject);
+
+    // Full 100-question Practice Set 1: PDF == online mock set 1
+    const onlineFull = await startMockTest({ examId: 'ssc-cgl', paperId: 'tier-1', set: 1 });
+    const pdfFull = buildSamplePaper('ssc-cgl', 'tier-1', 'v1', { set: 1 });
+    expect(pdfFull.totalQuestions).toBe(100);
+    expect(pdfFull.sections.flatMap((s) => s.questions.map((q) => q._id))).toEqual(
+      onlineFull.questions.map((q) => q._id),
+    );
+
+    // Maths 25-question Practice Set 1 & 2: PDF n == online sectional n and sets don't overlap
+    const onlineMaths1 = await startMockTest({
+      examId: 'ssc-cgl',
+      paperId: 'tier-1',
+      section: 'quantitative-aptitude',
+      set: 1,
+    });
+    const pdfMaths1 = buildSamplePaper('ssc-cgl', 'tier-1', 'v1', {
+      set: 1,
+      section: 'quantitative-aptitude',
+    });
+    const pdfMaths2 = buildSamplePaper('ssc-cgl', 'tier-1', 'v1', {
+      set: 2,
+      section: 'quantitative-aptitude',
+    });
+    const m1Ids = pdfMaths1.sections.flatMap((s) => s.questions.map((q) => q._id));
+    const m2Ids = pdfMaths2.sections.flatMap((s) => s.questions.map((q) => q._id));
+    expect(m1Ids).toEqual(onlineMaths1.questions.map((q) => q._id));
+    expect(m2Ids.filter((id) => m1Ids.includes(id))).toEqual([]);
   });
 });

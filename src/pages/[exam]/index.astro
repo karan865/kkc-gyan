@@ -14,7 +14,6 @@ import ContentShell from '../../site/content/ContentShell.astro';
 import ExamSubnav from '../../site/content/ExamSubnav.astro';
 import FactTable, { type FactRow } from '../../site/content/FactTable.astro';
 import CtaPanel from '../../site/content/CtaPanel.astro';
-import FaqList from '../../site/content/FaqList.astro';
 import RelatedLinks from '../../site/content/RelatedLinks.astro';
 import StatPills from '../../site/content/StatPills.astro';
 import { ExamProgressIsland } from '../../site/components/ExamProgressIsland';
@@ -40,10 +39,20 @@ const topicStats = exam.hierarchyExamId ? getTopicStats(exam.hierarchyExamId) : 
 const topicCount = topicStats.length;
 
 
+const isSscCgl = exam.slug === 'ssc-cgl';
+const isJpsc = exam.slug === 'jpsc';
+
+const fullNameRowValue = isSscCgl
+  ? 'Staff Selection Commission – Combined Graduate Level Examination (SSC CGL)'
+  : isJpsc
+    ? 'Jharkhand Public Service Commission (JPSC)'
+    : exam.fullName;
+
 const atAGlanceRows: FactRow[] = [
   { label: 'Conducting Body', value: exam.body.name },
   { label: 'Exam Level', value: exam.level },
-  { label: 'Full Name', value: exam.fullName },
+  { label: 'Full Name', value: fullNameRowValue },
+  { label: 'Official website', value: exam.body.officialUrl.replace(/^https?:\/\//, '') },
 ];
 if (exam.pattern.verified) {
   atAGlanceRows.push({
@@ -112,10 +121,20 @@ const missingFactPages = [
   ['syllabus', 'syllabus'], ['exam-pattern', 'exam pattern'], ['eligibility', 'eligibility'], ['cut-off', 'cut-off'],
 ].filter(([key]) => !existingPages.has(key)).map(([, label]) => label);
 
-// The title and H1 name only what this page actually offers today.
-const pageTitle = titleWithBrand(`${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions`);
-const pageDesc = `${exam.fullName} (${exam.cycleYear}) preparation: ${allQuestions.length.toLocaleString('en-IN')} practice questions across ${subjectRows.length} subjects, ${hindiCount.toLocaleString('en-IN')} with Hindi text, plus timed CBT mocks.`;
-const h1 = `${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions`;
+const pageTitle = titleWithBrand(exam.hubMeta?.title ?? `${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions`);
+const rawHubDesc = exam.hubMeta?.description;
+const pageDesc = rawHubDesc
+  ? rawHubDesc
+      .replace('{total}', allQuestions.length.toLocaleString('en-IN'))
+      .replace('{hindi}', hindiCount.toLocaleString('en-IN'))
+  : `${exam.fullName} (${exam.cycleYear}) preparation: ${allQuestions.length.toLocaleString('en-IN')} practice questions across ${subjectRows.length} subjects${hindiCount > 0 ? `, ${hindiCount.toLocaleString('en-IN')} with Hindi text` : ''}, plus timed CBT mocks.`;
+const h1 = exam.hubMeta?.h1 ?? `${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions`;
+const officialHost = exam.body.officialUrl.replace(/^https?:\/\//, '');
+const hubIntro = isSscCgl
+  ? '<p><strong>SSC CGL full form:</strong> Staff Selection Commission – Combined Graduate Level (Examination). Free Tier 1 CBT mock tests, subject practice sets, and daily quizzes on this device.</p>'
+  : isJpsc
+    ? '<p><strong>JPSC full form:</strong> Jharkhand Public Service Commission.</p><p lang="hi">JPSC का फुल फॉर्म: झारखंड लोक सेवा आयोग।</p>'
+    : `<p>${exam.summary}</p>`;
 ---
 
 <ContentShell
@@ -126,7 +145,7 @@ const h1 = `${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions
   jsonLd={[itemListJsonLd]}
   ogImage={`/og/${exam.slug}.png`}
   h1={h1}
-  intro={`<p>${exam.summary}</p>`}
+  intro={hubIntro}
   breadcrumbs={[
     { label: 'Home', href: routes.home() },
     { label: 'All Exams', href: routes.exams() },
@@ -137,6 +156,16 @@ const h1 = `${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions
 >
   <ExamSubnav exam={exam} current="hub" />
   <CommunityCta />
+
+  <section class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-2">
+    <h2 class="font-display text-lg font-bold text-[var(--text)]">What is {exam.name}?</h2>
+    <p class="text-sm leading-relaxed text-[var(--text-2)]">{exam.summary}</p>
+    <p class="text-sm leading-relaxed text-[var(--text-2)]">
+      {isSscCgl
+        ? `Check official notifications on ${officialHost} for current exam stages, vacancy notices, and eligibility rules before applying.`
+        : `Check official notifications on ${officialHost} for current Prelims/Mains dates, vacancies, and eligibility criteria.`}
+    </p>
+  </section>
 
   {visibleUpdates.length > 0 && (
     <section class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface-2)] my-4">
@@ -156,7 +185,7 @@ const h1 = `${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions
   />
 
   <FactTable
-    caption={`${exam.name} ${exam.cycleYear} — At a Glance`}
+    caption={isJpsc ? 'JPSC — At a Glance' : `${exam.name} ${exam.cycleYear} — At a Glance`}
     rows={atAGlanceRows}
     verified={exam.pattern.verified}
     source={exam.pattern.source}
@@ -200,6 +229,11 @@ const h1 = `${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions
           </tbody>
         </table>
       </div>
+      {isJpsc && (
+        <p class="text-xs text-[var(--text-3)]">
+          History and Jharkhand GK have the most questions on this site today; Geography, Polity, and Economy are smaller (60 each) and are being expanded.
+        </p>
+      )}
     </section>
   )}
 
@@ -260,11 +294,29 @@ const h1 = `${exam.name} ${exam.cycleYear}: Free Mock Tests & Practice Questions
     <ExamProgressIsland client:visible examSlug={exam.slug} />
   </section>
 
-  {exam.faqs && exam.faqs.length > 0 && <FaqList items={exam.faqs} />}
+  {/* FAQs remain unrendered while examFaqs is pending review in REVIEW_LOG.md */}
 
   <RelatedLinks
     title={`${exam.name} Resources & Guides`}
-    items={[
+    items={isSscCgl ? [
+      { title: 'SSC CGL Mock Tests', description: 'Fixed Tier 1 mocks and 25-Q sectional tests', href: routes.examPage('ssc-cgl', 'mock-test') },
+      { title: 'Maths Mock Test', description: '25 quantitative aptitude questions in 15 min', href: '/ssc-cgl/mock-test/maths/' },
+      { title: 'Reasoning Mock Test', description: '25 reasoning questions in 15 min', href: '/ssc-cgl/mock-test/reasoning/' },
+      { title: 'English Mock Test', description: '25 English questions in 15 min', href: '/ssc-cgl/mock-test/english/' },
+      { title: 'GK Quiz', description: '25 General Awareness questions in 15 min', href: '/ssc-cgl/mock-test/general-awareness/' },
+      { title: 'SSC CGL Practice Questions', description: 'Subject banks and 100-question sets', href: routes.examPage('ssc-cgl', 'practice') },
+      { title: 'Maths Questions', description: 'Quantitative Aptitude with worked solutions', href: '/ssc-cgl/practice/maths/' },
+      { title: 'Reasoning Practice Set', description: 'Reasoning questions with answers', href: '/ssc-cgl/practice/reasoning/' },
+      { title: 'GK Questions', description: 'General Awareness with answers', href: '/ssc-cgl/practice/general-awareness/' },
+      { title: 'Daily Quiz', description: "Today's 10 mixed Tier 1 questions", href: routes.examPage('ssc-cgl', 'daily-quiz') },
+      { title: 'Typing test (DEST) practice', description: 'Live WPM, accuracy and keystrokes practice', href: '/tools/typing-test/' },
+    ] : isJpsc ? [
+      { title: 'JPSC Practice Questions', description: 'Prelims practice across 8 subjects in Hindi + English', href: routes.examPage('jpsc', 'practice') },
+      { title: 'All Daily Quizzes', description: 'Today’s 10-question practice quizzes', href: '/daily-quiz/' },
+      { title: 'Free Online Mock Tests', description: 'CBT mock screens for SSC CGL and JPSC', href: '/mock-test/' },
+      { title: 'All Exams', description: 'Compare SSC CGL and JPSC on KKC Gyan', href: routes.exams() },
+      { title: 'JPSC Sample Paper', description: 'Printable Prelims Paper I with answer key', href: routes.samplePaper('jpsc') },
+    ] : [
       ...(['syllabus', 'exam-pattern', 'eligibility', 'cut-off'] as const)
         .filter((key) => existingPages.has(key))
         .map((key) => ({ title: `${exam.name} ${key.replace('-', ' ')}`, href: routes.examPage(exam.slug, key) })),

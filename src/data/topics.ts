@@ -8,6 +8,13 @@ export interface PublicTopic {
   name: string;
   subject: TopicSubject;
   sources: string[];
+  tier?: 'tier-1' | 'tier-2';
+}
+
+export interface TopicDirectoryGroup {
+  slug: string;
+  name: string;
+  topics: PublicTopic[];
 }
 
 const subjectByHierarchy: Record<string, TopicSubject> = {
@@ -51,14 +58,40 @@ export function buildPublicTopics(sourceTopics: { slug: string; name: string; su
     if (!subject || /jharkhand/i.test(`${topic.slug} ${topic.name} ${topic.subjectId}`)) continue;
     const slug = mergedSourceAliases[topic.slug] ?? cleanSlug(topic.slug);
     if (!slug || slug.includes('--')) continue;
+    const tier: 'tier-1' | 'tier-2' | undefined =
+      topic.subjectId === 'ssc-t2-maths'
+        ? 'tier-2'
+        : topic.subjectId === 'quantitative-aptitude'
+          ? 'tier-1'
+          : undefined;
     const existing = merged.get(slug);
     if (existing) {
       if (!existing.sources.includes(topic.slug)) existing.sources.push(topic.slug);
+      if (tier && !existing.tier) existing.tier = tier;
     } else {
-      merged.set(slug, { slug, name: topic.name, subject, sources: [topic.slug] });
+      merged.set(slug, { slug, name: topic.name, subject, sources: [topic.slug], ...(tier ? { tier } : {}) });
     }
   }
   return [...merged.values()].sort((a, b) => a.subject.localeCompare(b.subject) || a.name.localeCompare(b.name));
+}
+
+/** Groups topics for /questions/, splitting Tier 1 and Tier 2 Maths so no group repeats a label. */
+export function buildTopicDirectoryGroups(topics: PublicTopic[]): TopicDirectoryGroup[] {
+  const groups: TopicDirectoryGroup[] = [];
+  for (const hub of SUBJECT_HUBS) {
+    const hubTopics = topics.filter((topic) => topic.subject === hub.slug);
+    if (hubTopics.length === 0) continue;
+    if (hub.slug === 'maths') {
+      const isTier2 = (topic: PublicTopic) => topic.tier === 'tier-2' || topic.sources.every((s) => s.startsWith('t2-'));
+      const tier1 = hubTopics.filter((topic) => !isTier2(topic));
+      const tier2 = hubTopics.filter((topic) => isTier2(topic));
+      if (tier1.length > 0) groups.push({ slug: 'maths-tier-1', name: 'Maths (Tier 1)', topics: tier1 });
+      if (tier2.length > 0) groups.push({ slug: 'maths-tier-2', name: 'Maths (Tier 2)', topics: tier2 });
+    } else {
+      groups.push({ slug: hub.slug, name: hub.name, topics: hubTopics });
+    }
+  }
+  return groups;
 }
 
 export const SUBJECT_HUBS: { slug: TopicSubject; name: string }[] = [

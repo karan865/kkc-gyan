@@ -12,10 +12,34 @@ interface Row {
   optionB: string;
   optionC: string;
   optionD: string;
+  explanation?: string;
+  questionText_hi?: string;
+  optionA_hi?: string;
+  optionB_hi?: string;
+  optionC_hi?: string;
+  optionD_hi?: string;
+  explanation_hi?: string;
   correctAnswer: 'A' | 'B' | 'C' | 'D';
+  passageId?: string;
+  passageText?: string;
   questionType?: string;
   cloneOf?: string;
 }
+
+const TEXT_FIELDS: (keyof Row)[] = [
+  'questionText',
+  'optionA',
+  'optionB',
+  'optionC',
+  'optionD',
+  'explanation',
+  'questionText_hi',
+  'optionA_hi',
+  'optionB_hi',
+  'optionC_hi',
+  'optionD_hi',
+  'explanation_hi',
+];
 
 const dir = path.resolve('public/data/questions');
 const rows: Row[] = fs.existsSync(dir)
@@ -71,6 +95,56 @@ describe('question bank quality pass (scripts/build-data.mjs)', () => {
         || /\b(?:\d*[02-9])?(?:1th|2th|3th)\b/.test(q.questionText.replace(/\b1[123]th\b/g, ''));
     }).map((q) => `${q._id}: ${q.questionText.slice(0, 60)}`);
     expect(bad).toEqual([]);
+  });
+
+  it('has no backslash-before-quote escapes in question, option, or explanation text (G2)', () => {
+    const offenders: string[] = [];
+    for (const q of rows) {
+      for (const field of TEXT_FIELDS) {
+        const val = q[field];
+        if (typeof val === 'string' && /\\['"]/.test(val)) {
+          offenders.push(`${q._id}.${String(field)}: ${val.slice(0, 60)}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('has no raw LaTeX commands, $ math delimiters, or plain-ASCII sqrt(...) in SSC maths/reasoning (G2)', () => {
+    const mathSubjects = new Set(['ssc-t2-maths', 'quantitative-aptitude', 'reasoning']);
+    const offenders: string[] = [];
+    for (const q of rows) {
+      if (!mathSubjects.has(q.subjectId)) continue;
+      for (const field of ['questionText', 'optionA', 'optionB', 'optionC', 'optionD', 'explanation'] as const) {
+        const val = q[field];
+        if (typeof val !== 'string') continue;
+        if (/\\[a-zA-Z]+|\bsqrt\s*\(|\^°/.test(val)) {
+          offenders.push(`${q._id}.${field}: ${val.slice(0, 60)}`);
+        }
+        if (q.subjectId !== 'reasoning' && /\$/.test(val)) {
+          offenders.push(`${q._id}.${field} ($): ${val.slice(0, 60)}`);
+        }
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+
+  it('gives every English record 4 distinct options, a valid correctAnswer, and paired passage fields (G3)', () => {
+    const english = originals.filter((q) => q.subjectId === 'english');
+    expect(english.filter((q) => q.topicId === 'cloze_test').length).toBeGreaterThanOrEqual(25);
+    expect(english.filter((q) => q.topicId === 'reading_comprehension').length).toBeGreaterThanOrEqual(25);
+
+    for (const q of english) {
+      const opts = [q.optionA, q.optionB, q.optionC, q.optionD].map((o) => String(o ?? '').trim());
+      expect(opts.every((o) => o.length > 0), q._id).toBe(true);
+      expect(new Set(opts.map((o) => o.toLowerCase())).size, q._id).toBe(4);
+      expect(['A', 'B', 'C', 'D']).toContain(q.correctAnswer);
+      expect(Boolean(q.passageId)).toBe(Boolean(q.passageText));
+      if (q.topicId === 'cloze_test' || q.topicId === 'reading_comprehension') {
+        expect((q.passageId ?? '').trim().length, q._id).toBeGreaterThan(0);
+        expect((q.passageText ?? '').trim().length, q._id).toBeGreaterThan(40);
+      }
+    }
   });
 });
 

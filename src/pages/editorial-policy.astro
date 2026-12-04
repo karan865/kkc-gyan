@@ -4,7 +4,7 @@ import LastUpdated from '../site/components/LastUpdated.astro';
 import { BRAND, titleWithBrand } from '../site/lib/brand';
 import { routes } from '../site/lib/routes';
 
-const lastUpdated = '2026-12-02';
+const lastUpdated = '2026-12-04';
 const description = `How ${BRAND.name} prepares and checks practice questions, uses AI, labels previous-year questions, handles exam facts and records corrections.`;
 ---
 
@@ -36,8 +36,18 @@ const description = `How ${BRAND.name} prepares and checks practice questions, u
     <section class="space-y-3">
       <h2 class="font-display text-xl font-bold text-[var(--text-1)]">How AI is used</h2>
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
-        AI tools helped draft many practice questions and explanations, the topic notes, Hindi translations, typing passages and page text. AI output is not published as-is. It goes through the checks below, and the formulas and worked examples in topic notes are checked line by line. Hindi pages are kept out of search results until a Hindi reader has reviewed them.
+        AI tools helped draft many practice questions and explanations, the topic notes, Hindi translations, typing passages and page text. AI output is not published as-is. It goes through the checks below. Topic notes stay out of search results until their formulas and worked examples have been checked by hand. Hindi pages are kept out of search results until a Hindi reader has reviewed them.
       </p>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="font-display text-xl font-bold text-[var(--text-1)]">Sources we use</h2>
+      <ul class="list-disc pl-5 space-y-1.5 text-sm leading-relaxed text-[var(--text-2)]">
+        <li><a href="https://ssc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">ssc.gov.in</a> official notices for SSC exam facts and schedules.</li>
+        <li><a href="https://jpsc.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--brand)] underline">jpsc.gov.in</a> official notices and published papers for JPSC facts.</li>
+        {/* TODO (owner): mention NCERT textbooks here only if actually used to verify GK explanations. */}
+      </ul>
+      <p class="text-xs text-[var(--text-3)]">Each verified fact page displays its own source and checked-on date.</p>
     </section>
 
     <section class="space-y-3">
@@ -47,8 +57,9 @@ const description = `How ${BRAND.name} prepares and checks practice questions, u
         <li>Correct answers are spread across options A–D, so a pattern can't give the answer away.</li>
         <li>We remove questions with filler options, broken wording, or Hindi and English mixed in one sentence.</li>
         <li>The PYQ label is removed from any question we cannot match to an official paper.</li>
-        <li>Random samples of questions are solved by hand to check the key and the explanation.</li>
+        <li>Random samples of questions are solved by hand by the site owner ({BRAND.owner.name}) to check the key and explanation.</li>
       </ul>
+      {/* TODO (owner): add real reviewer names and roles here if other reviewers check questions, matching REVIEW_LOG.md. */}
     </section>
 
     <section class="space-y-3">
@@ -63,8 +74,18 @@ const description = `How ${BRAND.name} prepares and checks practice questions, u
       <p class="text-sm leading-relaxed text-[var(--text-2)]">
         Use the "Report an error" link under any question, or email <a class="text-[var(--brand)] underline" href={`mailto:${BRAND.contactEmail}`}>{BRAND.contactEmail}</a> with the page URL and what is wrong. A confirmed mistake is fixed in the question bank and listed below. We do not promise a response time.
       </p>
-      <h3 class="font-semibold text-[var(--text-1)]">Correction record</h3>
+      <h3 id="correction-record" class="font-semibold text-[var(--text-1)]">Correction record</h3>
       <ul class="list-disc pl-5 space-y-2 text-sm leading-relaxed text-[var(--text-2)]">
+        <li>
+          <strong>4 December 2026</strong>, Phase 1–3 content and question-bank clean-up:
+          <ul class="list-[circle] pl-5 mt-1 space-y-1">
+            <li>removed unverified Hindi claims for SSC and "PYQ sets" claims on the home and exams pages;</li>
+            <li>fixed 119 escaped apostrophes in reasoning questions (<code>blood_relations.json</code>);</li>
+            <li>converted raw LaTeX and <code>sqrt(...)</code> expressions into plain Unicode maths symbols across SSC Tier 1 and Tier 2 Maths and direction-sense explanations;</li>
+            <li>fixed duplicate Tier 1 and Tier 2 Maths topic labels on the question bank directory;</li>
+            {/* TODO (owner): add counts of deleted/rewritten templated GA and reasoning questions once Docs/Competitor-Analysis/G2_templated_review.md is approved. */}
+          </ul>
+        </li>
         <li>
           <strong>2 December 2026</strong>, review of the whole bank:
           <ul class="list-[circle] pl-5 mt-1 space-y-1">

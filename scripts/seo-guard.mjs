@@ -1,4 +1,4 @@
-﻿import fs from 'node:fs';
+import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -96,6 +96,7 @@ const claims = [
   /official question paper/i, /100%\s+accurate/i, /guaranteed selection/i,
 ];
 const explanations = new Map();
+const explainedQuestionIds = new Map();
 for (const p of indexable) {
   const threshold = shortTypes.has(p.type) ? 120 : interactiveTypes.has(p.type) ? 150 : 250;
   const unique = new Set(p.ws).size;
@@ -111,8 +112,16 @@ for (const p of indexable) {
     const key = content.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     if (key.length >= 120) { const refs = explanations.get(key) || []; refs.push(p.url); explanations.set(key, refs); }
   }
+  for (const m of p.main.matchAll(/\bdata-explained-id=["']([^"']+)["']/gi)) {
+    const qId = m[1].trim();
+    if (!qId) continue;
+    const refs = explainedQuestionIds.get(qId) || [];
+    refs.push(p.url);
+    explainedQuestionIds.set(qId, refs);
+  }
 }
 for (const [content, refs] of explanations) if (new Set(refs).size > 1) issue('G4', 'ERROR', 'Repeated explanation (' + content.length + ' chars) on ' + [...new Set(refs)].join(', '));
+for (const [qId, refs] of explainedQuestionIds) if (new Set(refs).size > 1) issue('G4', 'ERROR', 'Question ' + qId + ' appears with an explanation on multiple indexable pages: ' + [...new Set(refs)].join(', '));
 
 // G7: placeholders anywhere in distributable text assets.
 // example.com only counts in a link or an email address: a DNS explanation may mention it as an example.

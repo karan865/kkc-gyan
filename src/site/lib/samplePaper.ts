@@ -7,9 +7,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { resolveMockBlueprint } from '../../engine/mockBlueprints';
+import { sliceFixedSetQuestions } from '../../engine/mockSets';
 import type { HierarchyData } from '../../engine/types';
 import type { ExamConfig, ExamPaper } from '../../data/exams/types';
-import { getSample, type BankQuestion } from './bank';
+import { getQuestions, getSample, type BankQuestion } from './bank';
 
 /** Bump this (e.g. 'v2') to refresh the sample paper content; the URL stays the same. */
 export const SAMPLE_PAPER_SEED_VERSION = 'v1';
@@ -27,6 +28,8 @@ export interface SamplePaper {
   seed: string;
   sections: SamplePaperSection[];
   totalQuestions: number;
+  setNumber?: number;
+  sectionSlug?: string;
 }
 
 let cache: HierarchyData | null = null;
@@ -58,15 +61,32 @@ export function buildSamplePaper(
   examSlug: string,
   paperSlug: string,
   seedVersion: string = SAMPLE_PAPER_SEED_VERSION,
+  options?: { set?: number; section?: string },
 ): SamplePaper {
   const hierarchy = loadHierarchyData();
   const blueprint = resolveMockBlueprint(hierarchy, {
     examId: examSlug,
     paperId: paperSlug,
+    ...(options?.section ? { section: options.section } : {}),
   });
-  const seed = `paper-${examSlug}-${paperSlug}-${seedVersion}`;
+  const setNumber = options?.set;
+  const seed = setNumber !== undefined
+    ? `set-${examSlug}-${paperSlug}${options?.section ? `-${options.section}` : ''}-${setNumber}`
+    : `paper-${examSlug}-${paperSlug}-${seedVersion}`;
 
   const sections: SamplePaperSection[] = blueprint.sections.map((sec) => {
+    if (setNumber !== undefined) {
+      const pool = getQuestions({ exam: examSlug, subject: sec.subjectSlug, dedupeClones: false });
+      const { picked } = sliceFixedSetQuestions(
+        pool,
+        blueprint.examSlug,
+        blueprint.paperSlug,
+        sec.subjectSlug,
+        setNumber,
+        sec.quota,
+      );
+      return { name: sec.name, subjectSlug: sec.subjectSlug, questions: picked };
+    }
     const questions = getSample(
       { exam: examSlug, subject: sec.subjectSlug, explainedOnly: true },
       sec.quota,
@@ -84,5 +104,7 @@ export function buildSamplePaper(
     seed,
     sections,
     totalQuestions,
+    ...(setNumber !== undefined ? { setNumber } : {}),
+    ...(options?.section ? { sectionSlug: options.section } : {}),
   };
 }

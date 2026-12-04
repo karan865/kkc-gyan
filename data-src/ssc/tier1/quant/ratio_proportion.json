@@ -34,7 +34,7 @@
       "0.24"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Mean proportional = sqrt(a * b) = sqrt(0.08 * 0.18) = sqrt(0.0144) = 0.12.",
+    "explanation": "Mean proportional = √(a * b) = √(0.08 * 0.18) = √0.0144 = 0.12.",
     "difficulty": "Easy",
     "year": 2022
   },
@@ -86,7 +86,7 @@
       "₹18,000"
     ],
     "correctAnswerIndex": 0,
-    "explanation": "Managing commission to A = 15\\% of } 40,000 = ₹6,000. Remaining profit = ₹34,000. Ratio of investment = (60,000 × 8) : (80,000 × 6) = 480,000 : 480,000 = 1 : 1. B's share = 34,000/2 = ₹17,000.",
+    "explanation": "Managing commission to A = 15% of 40,000 = ₹6,000. Remaining profit = ₹34,000. Ratio of investment = (60,000 × 8) : (80,000 × 6) = 480,000 : 480,000 = 1 : 1. B's share = 34,000/2 = ₹17,000.",
     "difficulty": "Hard",
     "questionType": "PYQ",
     "year": 2023,
