@@ -42,10 +42,12 @@ export async function selectPracticeQuestions(
 
   await loadHierarchy();
 
-  const isMiniMock = subjectId === 'mini-mock' || topicId === 'mixed';
+  const isWholeExamMiniMock = subjectId === 'mini-mock' || (topicId === 'mixed' && !subjectId);
+  const isSubjectMix = topicId === 'mixed' && Boolean(subjectId) && subjectId !== 'mini-mock';
+  const isMiniMock = isWholeExamMiniMock || isSubjectMix;
   let resolvedExamId = examId?.trim().toLowerCase();
 
-  if (isMiniMock && !resolvedExamId) {
+  if (isWholeExamMiniMock && !resolvedExamId) {
     const plans = await getPlans();
     const today = todayKey();
     const todayPlans = Object.values(plans)
@@ -59,7 +61,16 @@ export async function selectPracticeQuestions(
   }
 
   let pool: WebQuestion[] = [];
-  if (isMiniMock) {
+  if (isSubjectMix) {
+    const subject = getSubjectBySlug(subjectId);
+    if (!subject || !subject.isActive) {
+      throw new ApiError('Subject not found or is inactive', 404);
+    }
+    const subjectPool = await loadSubjectQuestions(subject.slug);
+    pool = resolvedExamId
+      ? subjectPool.filter((q) => q.examId === resolvedExamId)
+      : subjectPool;
+  } else if (isWholeExamMiniMock) {
     pool = await loadQuestionsForExam(resolvedExamId || 'ssc-cgl');
   } else {
     const subject = getSubjectBySlug(subjectId);
@@ -94,7 +105,9 @@ export async function selectPracticeQuestions(
   const attempts = await getAttempts();
   const attemptedSet = new Set<string>();
   for (const a of attempts) {
-    if (!isMiniMock) {
+    if (isSubjectMix) {
+      if (a.subjectId === subjectId) attemptedSet.add(a.questionId);
+    } else if (!isMiniMock) {
       if (a.topicId === topicId) attemptedSet.add(a.questionId);
     } else if (!resolvedExamId || a.examId === resolvedExamId) {
       attemptedSet.add(a.questionId);

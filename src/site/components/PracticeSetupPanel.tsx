@@ -9,6 +9,11 @@ import { Flame, Play, Sparkles, Sprout, Zap, SlidersHorizontal } from 'lucide-re
 interface PracticeSetupPanelProps {
   topic: Topic | null;
   subjectName?: string;
+  officialTitle?: string;
+  officialQuestions?: number | null;
+  officialMarks?: number | null;
+  poolType?: 'Fixed' | 'Shared Pool';
+  selectedChapter?: string | null;
   metric?: TopicPerformanceMetric | null;
   initialCount?: number;
   initialDifficulty?: 'Easy' | 'Medium' | 'Hard';
@@ -19,6 +24,11 @@ interface PracticeSetupPanelProps {
 export function PracticeSetupPanel({
   topic,
   subjectName,
+  officialTitle,
+  officialQuestions,
+  officialMarks,
+  poolType,
+  selectedChapter,
   metric,
   initialCount = 5,
   initialDifficulty,
@@ -46,6 +56,9 @@ export function PracticeSetupPanel({
     params.set('topicId', tId);
     params.set('difficulty', difficulty);
     params.set('count', testSize.toString());
+    if (selectedChapter) {
+      params.set('chapter', selectedChapter);
+    }
     if (studyPlanItemId) {
       params.set('studyPlanItemId', studyPlanItemId);
     }
@@ -97,10 +110,21 @@ export function PracticeSetupPanel({
           Selected topic
         </span>
         <h4 className="mt-1 font-display text-base font-bold text-[var(--text)]">
-          {topic.name}
+          {officialTitle || topic.name}
         </h4>
+        {selectedChapter && (
+          <span className="mt-1.5 inline-flex items-center rounded-full border border-[var(--brand-200)] bg-[var(--brand-50)] px-2.5 py-0.5 text-xs font-semibold text-[var(--brand)]">
+            Chapter: {selectedChapter}
+          </span>
+        )}
+        {officialQuestions != null && officialMarks != null && (
+          <p className="mt-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+            Official Exam: {officialQuestions} {officialQuestions === 1 ? 'Q' : 'Qs'} · {officialMarks} Marks
+            {poolType ? ` (${poolType})` : ''}
+          </p>
+        )}
         <p className="mt-0.5 text-sm text-[var(--text-3)] font-medium">
-          {totalQuestions} questions • {attempted > 0 ? `${attempted} attempted (${accuracy}% acc.)` : 'Not started yet'}
+          {totalQuestions} bank questions • {attempted > 0 ? `${attempted} attempted (${accuracy}% acc.)` : 'Not started yet'}
         </p>
       </div>
 

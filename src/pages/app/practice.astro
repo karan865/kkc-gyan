@@ -1,19 +1,13 @@
 ---
-import SiteLayout from '../../layouts/SiteLayout.astro';
+import ExamLayout from '../../layouts/ExamLayout.astro';
 import { titleWithBrand } from '../../site/lib/brand';
 import { PracticeIsland } from '../../site/components/PracticeIsland';
 ---
 
-<SiteLayout
-  title={titleWithBrand('Practice Test — Topic Questions')}
-  description="Interactive bilingual practice test with instant explanations, revision queue integration, and bookmarking."
-  activePage="exams"
+<ExamLayout
+  title={titleWithBrand('CBT Practice Arena — Topic Questions')}
+  description="Single-screen computer-based practice test with question palette, instant explanation popup, revision queue integration, and bookmarking."
   noindex={true}
-  preloadHierarchy={true}
 >
-  <main id="main-content" class="min-h-screen py-10">
-    <div class="container">
-      <PracticeIsland client:only="react" />
-    </div>
-  </main>
-</SiteLayout>
+  <PracticeIsland client:only="react" />
+</ExamLayout>

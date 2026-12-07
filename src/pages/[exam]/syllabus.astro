@@ -14,6 +14,7 @@ import CtaPanel from '../../site/content/CtaPanel.astro';
 import FaqList from '../../site/content/FaqList.astro';
 import RelatedLinks from '../../site/content/RelatedLinks.astro';
 import { PrintButton } from '../../site/components/PrintButton';
+import { JpscSyllabusExplorer } from '../../site/components/JpscSyllabusExplorer';
 import { publicTopics } from '../../data/topics';
 import { getTopicQuestions, isExplained } from '../../site/lib/bank';
 import { getCollection } from 'astro:content';
@@ -50,14 +51,29 @@ const pyqYears = getPyqYears(exam.slug).map((y) => y.year).sort((a, b) => a - b)
 const yearRange = pyqYears.length > 0 ? `${pyqYears[0]}–${pyqYears[pyqYears.length - 1]}` : 'available years';
 const totalPyqs = pyqRows.reduce((acc, r) => acc + r.count, 0);
 
-const topAskedTopics = [...pyqRows]
-  .sort((a, b) => b.count - a.count)
-  .slice(0, 8);
+const topAskedTopics = totalPyqs > 0
+  ? [...pyqRows].sort((a, b) => b.count - a.count).slice(0, 8)
+  : [];
 
+const topicCountObj: Record<string, number> = Object.fromEntries(
+  topicStats.map((t) => [t.topic, t.total]),
+);
+const subjectCountObj: Record<string, number> = {};
+for (const t of topicStats) {
+  subjectCountObj[t.subject] = (subjectCountObj[t.subject] ?? 0) + t.total;
+}
+
+const isJpsc = exam.slug === 'jpsc';
 const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
-const title = titleWithBrand(`${exam.name} Syllabus ${exam.cycleYear}: Topic-wise (Free Practice)`);
-const h1 = `${exam.name} Syllabus ${exam.cycleYear} — Topic-wise Breakdown with Free Practice`;
-const description = `Complete ${exam.name} ${exam.cycleYear} syllabus with topic-wise question counts, PYQ weightage from our bank, PDF print option, and direct free practice links.`;
+const title = isJpsc
+  ? titleWithBrand('JPSC Prelims & Mains Syllabus: Complete GS-I & GS-II Weightage')
+  : titleWithBrand(`${exam.name} Syllabus ${exam.cycleYear}: Topic-wise (Free Practice)`);
+const h1 = isJpsc
+  ? 'JPSC Combined Civil Services Syllabus — Prelims GS-I, GS-II & Mains'
+  : `${exam.name} Syllabus ${exam.cycleYear} — Topic-wise Breakdown with Free Practice`;
+const description = isJpsc
+  ? 'Complete JPSC Prelims GS Paper I (100 Qs, 200 marks) and GS Paper II Jharkhand Specific (100 Qs, 200 marks) syllabus with unit weightage, chapters, and Mains stages.'
+  : `Complete ${exam.name} ${exam.cycleYear} syllabus with topic-wise question counts${totalPyqs > 0 ? ', PYQ weightage from our bank,' : ','} PDF print option, and direct free practice links.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -82,136 +98,248 @@ const relatedLinks = [
   breadcrumbs={breadcrumbs}
   h1={h1}
   introSource={prose ? 'examPageIntros' : undefined}
-  intro={prose?.body ?? `Topic-wise ${exam.name} syllabus mapped directly to our free practice bank and previous-year question weightage.`}
-  lastUpdated={exam.pageDates?.syllabus ?? ''}
+  intro={prose?.body ?? (isJpsc ? 'Stage-wise overview of JPSC Combined Civil Services (Prelims GS-I & GS-II, 6 Mains papers, and Interview), with interactive marks and topic breakdown.' : `Topic-wise ${exam.name} syllabus mapped to our free practice bank.`)}
+  lastUpdated={isJpsc ? '2026-12-06' : (exam.pageDates?.syllabus ?? '')}
   sourceLabel={exam.syllabus.source?.label ?? exam.body.name}
   sourceUrl={exam.syllabus.source?.url ?? exam.body.officialUrl}
 >
   <ExamSubnav slot="subnav" exam={exam} current="syllabus" />
 
-  {/* Quick overview table */}
-  <section class="mb-8">
-    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Exam Stages &amp; Papers Overview</h2>
-    <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
-      <table class="w-full text-sm text-left">
-        <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
-          <tr>
-            <th class="px-4 py-2.5">Stage</th>
-            <th class="px-4 py-2.5">Paper</th>
-            <th class="px-4 py-2.5">Questions</th>
-            <th class="px-4 py-2.5">Max Marks</th>
-            <th class="px-4 py-2.5">Time</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-[var(--border)]">
-          {exam.pattern.stages.flatMap((stage) =>
-            stage.papers.map((paper) => (
-              <tr>
-                <td class="px-4 py-2.5 font-medium text-[var(--text)]">{stage.name}</td>
-                <td class="px-4 py-2.5 text-[var(--text-2)]">{paper.name}</td>
-                <td class="px-4 py-2.5 text-[var(--text-2)]">{paper.questions ?? 'Descriptive'}</td>
-                <td class="px-4 py-2.5 text-[var(--text-2)]">{paper.marks ?? '—'}</td>
-                <td class="px-4 py-2.5 text-[var(--text-2)]">{paper.durationMinutes ? `${paper.durationMinutes} min` : '—'}</td>
-              </tr>
-            ))
-          )}
-        </tbody>
-      </table>
-    </div>
-  </section>
-
-  {/* Most asked topics */}
-  {topAskedTopics.length > 0 && (
-    <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
-      <h2 class="text-lg font-bold text-[var(--text)] mb-1">Most Asked Topics in Our PYQ Bank</h2>
-      <p class="text-xs text-[var(--text-3)] mb-3">
-        Top 8 topics by previous-year question count ({totalPyqs} PYQs, years {yearRange}).
-      </p>
-      <div class="grid sm:grid-cols-2 gap-2">
-        {topAskedTopics.map((t, i) => (
-          <a
-            href={routes.app.practice({ topicId: t.topic })}
-            class="flex items-center justify-between px-3 py-2 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--brand)] text-sm transition"
-          >
-            <span class="font-medium text-[var(--text)]">
-              <span class="text-[var(--text-3)] mr-1.5">#{i + 1}</span>
-              {topicName(t.topic)}
+  {/* Complete 3-stage exam overview (when configured, e.g. JPSC Prelims + Mains + Interview) */}
+  {exam.examStagesOverview ? (
+    <section class="mb-10 space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-[20px] border border-blue-200/80 dark:border-blue-900/50 bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="rounded-full bg-blue-50 dark:bg-blue-950/40 px-2.5 py-0.5 text-xs font-bold text-blue-700 dark:text-blue-300">
+              Stage 1
             </span>
-            <span class="text-xs font-semibold text-[var(--brand)]">{t.count} PYQs →</span>
-          </a>
-        ))}
+            <span class="text-xs font-semibold text-[var(--text-3)]">Qualifying</span>
+          </div>
+          <h2 class="font-display text-base font-bold text-[var(--text)]">Prelims (2 Papers)</h2>
+          <p class="mt-1 text-sm text-[var(--text-2)]">200 MCQs · 400 Marks · 2 hrs per paper</p>
+          <p class="mt-1 text-xs text-[var(--text-3)]">+2 per correct · No negative marking</p>
+        </div>
+
+        <div class="rounded-[20px] border border-[var(--brand-200)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="rounded-full bg-[var(--brand-50)] px-2.5 py-0.5 text-xs font-bold text-[var(--brand)]">
+              Stage 2
+            </span>
+            <span class="text-xs font-semibold text-[var(--text-3)]">950 Merit Marks</span>
+          </div>
+          <h2 class="font-display text-base font-bold text-[var(--text)]">Mains (6 Descriptive Papers)</h2>
+          <p class="mt-1 text-sm text-[var(--text-2)]">Paper 1 qualifying (100M) · Papers 2–6 merit</p>
+          <p class="mt-1 text-xs text-[var(--text-3)]">3 hours per descriptive paper</p>
+        </div>
+
+        <div class="rounded-[20px] border border-emerald-200/80 dark:border-emerald-900/50 bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+              Stage 3
+            </span>
+            <span class="text-xs font-semibold text-[var(--text-3)]">Final Selection</span>
+          </div>
+          <h2 class="font-display text-base font-bold text-[var(--text)]">Interview (100 Marks)</h2>
+          <p class="mt-1 text-sm text-[var(--text-2)]">Final Merit: 950 + 100 = 1,050 Marks</p>
+          <p class="mt-1 text-xs text-[var(--text-3)]">Mains Papers 2–6 + Personality Test</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--sh-xs)]">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-4 py-3">Stage</th>
+              <th class="px-4 py-3">Paper</th>
+              <th class="px-4 py-3">Subjects</th>
+              <th class="px-4 py-3">Mode</th>
+              <th class="px-4 py-3 text-right">Marks</th>
+              <th class="px-4 py-3">Duration</th>
+              <th class="px-4 py-3">Role in Selection</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            {exam.examStagesOverview.rows.map((row) => (
+              <tr>
+                <td class="px-4 py-2.5 font-semibold text-[var(--text)] whitespace-nowrap">{row.stage}</td>
+                <td class="px-4 py-2.5 font-medium text-[var(--text)]">{row.paper}</td>
+                <td class="px-4 py-2.5 text-[var(--text-2)]">{row.subjects}</td>
+                <td class="px-4 py-2.5 text-[var(--text-2)] whitespace-nowrap">{row.mode}</td>
+                <td class="px-4 py-2.5 text-right font-semibold tabular-nums text-[var(--text)]">{row.marks}</td>
+                <td class="px-4 py-2.5 text-[var(--text-2)] whitespace-nowrap">{row.duration}</td>
+                <td class="px-4 py-2.5">
+                  <span
+                    class={`inline-flex rounded-full px-2 py-0.5 text-xs font-semibold ${
+                      row.isMerit
+                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300'
+                        : 'bg-[var(--surface-2)] text-[var(--text-3)]'
+                    }`}
+                  >
+                    {row.role}
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-3 text-xs text-[var(--text-2)]">
+        <p class="rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/70 px-3.5 py-2.5">
+          <strong class="text-[var(--text)]">Prelims Rules:</strong> {exam.examStagesOverview.prelimsSummary}
+        </p>
+        <p class="rounded-xl border border-[var(--border)] bg-[var(--surface-2)]/70 px-3.5 py-2.5">
+          <strong class="text-[var(--text)]">Final Merit:</strong> {exam.examStagesOverview.meritSummary}
+        </p>
+      </div>
+    </section>
+  ) : (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Exam Stages &amp; Papers Overview</h2>
+      <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+            <tr>
+              <th class="px-4 py-2.5">Stage</th>
+              <th class="px-4 py-2.5">Paper</th>
+              <th class="px-4 py-2.5">Questions</th>
+              <th class="px-4 py-2.5">Max Marks</th>
+              <th class="px-4 py-2.5">Time</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            {exam.pattern.stages.flatMap((stage) =>
+              stage.papers.map((paper) => (
+                <tr>
+                  <td class="px-4 py-2.5 font-medium text-[var(--text)]">{stage.name}</td>
+                  <td class="px-4 py-2.5 text-[var(--text-2)]">{paper.name}</td>
+                  <td class="px-4 py-2.5 text-[var(--text-2)]">{paper.questions ?? 'Descriptive'}</td>
+                  <td class="px-4 py-2.5 text-[var(--text-2)]">{paper.marks ?? '—'}</td>
+                  <td class="px-4 py-2.5 text-[var(--text-2)]">{paper.durationMinutes ? `${paper.durationMinutes} min` : '—'}</td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
       </div>
     </section>
   )}
 
-  {/* Topic-wise syllabus tables */}
-  <section class="space-y-8 mb-8">
-    {exam.syllabus.items.map((group) => {
-      const subjectPyqTotal = group.subjectSlug ? (pyqTotalBySubject.get(group.subjectSlug) ?? 0) : 0;
-      const showPyqShare = subjectPyqTotal >= 20;
-      return (
-        <div id={`${group.stageSlug}-${group.paperSlug}`} class="scroll-mt-20">
-          <h2 class="text-lg font-bold text-[var(--text)] mb-1">{group.subject}</h2>
-          <p class="text-xs text-[var(--text-3)] mb-3">{group.stageSlug} · {group.paperSlug}</p>
-          <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
-                <tr>
-                  <th class="px-4 py-2.5">Topic (Official)</th>
-                  <th class="px-4 py-2.5">Our Questions</th>
-                  <th class="px-4 py-2.5">PYQ Share</th>
-                  <th class="px-4 py-2.5 text-right">Practise</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-[var(--border)]">
-                {group.topics.map((topic) => {
-                  const count = topic.topicSlug ? (topicCountMap.get(topic.topicSlug) ?? 0) : 0;
-                  const pyq = topic.topicSlug ? pyqByTopic.get(topic.topicSlug) : undefined;
-                  const pct = showPyqShare && pyq ? Math.round(pyq.percentOfSubject) : null;
-                  const publicTopic = topic.topicSlug ? publicTopicBySource.get(topic.topicSlug) : undefined;
-                  const publicTopicQs = publicTopic ? getTopicQuestions(publicTopic.sources) : [];
-                  const topicReady = Boolean(publicTopic && topicNotes.has(publicTopic.slug) && publicTopicQs.length >= THRESHOLDS.topicMinQuestions && publicTopicQs.filter(isExplained).length >= THRESHOLDS.topicMinExplained);
-                  return (
-                    <tr>
-                      <td class="px-4 py-2.5 font-medium text-[var(--text)]">{topic.name}</td>
-                      <td class="px-4 py-2.5 text-[var(--text-2)]">{count > 0 ? count : '—'}</td>
-                      <td class="px-4 py-2.5 text-[var(--text-2)]">
-                        {pct !== null ? (
-                          <div class="flex items-center gap-2">
-                            <span class="w-8 text-xs font-medium">{pct}%</span>
-                            <div class="w-16 h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
-                              <div class="h-full bg-[var(--brand)]" style={`width: ${Math.min(100, pct)}%`} />
-                            </div>
-                          </div>
-                        ) : (
-                          '—'
-                        )}
-                      </td>
-                      <td class="px-4 py-2.5 text-right">
-                        {topicReady && publicTopic ? (
-                          <a
-                            href={routes.questionTopic(publicTopic.slug)}
-                            class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
-                          >
-                            Practise →
-                          </a>
-                        ) : (
-                          <span class="text-xs text-[var(--text-3)]">Coming soon</span>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-          <p class="text-[11px] text-[var(--text-3)] mt-1.5">
-            PYQ share = share of previous-year questions in our bank for this subject ({subjectPyqTotal} questions, years {yearRange}). Not an official weightage.
+  {/* Interactive Weightage & Syllabus Explorer for JPSC */}
+  {isJpsc ? (
+    <JpscSyllabusExplorer
+      client:load
+      topicQuestionCounts={topicCountObj}
+      subjectQuestionCounts={subjectCountObj}
+      className="mb-10"
+    />
+  ) : (
+    <>
+      {topAskedTopics.length > 0 && (
+        <section class="mb-8 p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)]">
+          <h2 class="text-lg font-bold text-[var(--text)] mb-1">Most Asked Topics in Our PYQ Bank</h2>
+          <p class="text-xs text-[var(--text-3)] mb-3">
+            Top 8 topics by previous-year question count ({totalPyqs} PYQs, years {yearRange}).
           </p>
-        </div>
-      );
-    })}
-  </section>
+          <div class="grid sm:grid-cols-2 gap-2">
+            {topAskedTopics.map((t, i) => (
+              <a
+                href={routes.app.practice({ topicId: t.topic })}
+                class="flex items-center justify-between px-3 py-2 rounded-[var(--r-md)] border border-[var(--border)] hover:border-[var(--brand)] text-sm transition"
+              >
+                <span class="font-medium text-[var(--text)]">
+                  <span class="text-[var(--text-3)] mr-1.5">#{i + 1}</span>
+                  {topicName(t.topic)}
+                </span>
+                <span class="text-xs font-semibold text-[var(--brand)]">{t.count} PYQs →</span>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* Topic-wise syllabus tables */}
+      <section class="space-y-8 mb-8">
+        {exam.syllabus.items.map((group) => {
+          const subjectPyqTotal = group.subjectSlug ? (pyqTotalBySubject.get(group.subjectSlug) ?? 0) : 0;
+          const showPyqShare = subjectPyqTotal >= 20;
+          return (
+            <div id={`${group.stageSlug}-${group.paperSlug}`} class="scroll-mt-20">
+              <h2 class="text-lg font-bold text-[var(--text)] mb-1">{group.subject}</h2>
+              <p class="text-xs text-[var(--text-3)] mb-3">{group.stageSlug} · {group.paperSlug}</p>
+              <div class="overflow-x-auto border border-[var(--border)] rounded-[var(--r-lg)] bg-[var(--surface)]">
+                <table class="w-full text-sm text-left">
+                  <thead class="bg-[var(--surface-2)] text-[var(--text-3)] text-xs uppercase tracking-wider">
+                    <tr>
+                      <th class="px-4 py-2.5">Topic (Official)</th>
+                      <th class="px-4 py-2.5">Our Questions</th>
+                      {showPyqShare && <th class="px-4 py-2.5">PYQ Share</th>}
+                      <th class="px-4 py-2.5 text-right">Practise</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-[var(--border)]">
+                    {group.topics.map((topic) => {
+                      const count = topic.topicSlug ? (topicCountMap.get(topic.topicSlug) ?? 0) : 0;
+                      const pyq = topic.topicSlug ? pyqByTopic.get(topic.topicSlug) : undefined;
+                      const pct = showPyqShare && pyq ? Math.round(pyq.percentOfSubject) : null;
+                      const publicTopic = topic.topicSlug ? publicTopicBySource.get(topic.topicSlug) : undefined;
+                      const publicTopicQs = publicTopic ? getTopicQuestions(publicTopic.sources) : [];
+                      const topicReady = Boolean(publicTopic && topicNotes.has(publicTopic.slug) && publicTopicQs.length >= THRESHOLDS.topicMinQuestions && publicTopicQs.filter(isExplained).length >= THRESHOLDS.topicMinExplained);
+                      return (
+                        <tr>
+                          <td class="px-4 py-2.5 font-medium text-[var(--text)]">{topic.name}</td>
+                          <td class="px-4 py-2.5 text-[var(--text-2)]">{count > 0 ? count : '—'}</td>
+                          {showPyqShare && (
+                            <td class="px-4 py-2.5 text-[var(--text-2)]">
+                              {pct !== null ? (
+                                <div class="flex items-center gap-2">
+                                  <span class="w-8 text-xs font-medium">{pct}%</span>
+                                  <div class="w-16 h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
+                                    <div class="h-full bg-[var(--brand)]" style={`width: ${Math.min(100, pct)}%`} />
+                                  </div>
+                                </div>
+                              ) : (
+                                '—'
+                              )}
+                            </td>
+                          )}
+                          <td class="px-4 py-2.5 text-right">
+                            {topicReady && publicTopic ? (
+                              <a
+                                href={routes.questionTopic(publicTopic.slug)}
+                                class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+                              >
+                                Practise →
+                              </a>
+                            ) : topic.topicSlug && count > 0 ? (
+                              <a
+                                href={routes.app.practice({ topicId: topic.topicSlug, count: 10 })}
+                                class="inline-flex items-center px-2.5 py-1 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--brand)] hover:border-[var(--brand)]"
+                              >
+                                Practise (10 Qs) →
+                              </a>
+                            ) : (
+                              <span class="text-xs text-[var(--text-3)]">No bank Qs yet</span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              {showPyqShare && (
+                <p class="text-[11px] text-[var(--text-3)] mt-1.5">
+                  PYQ share = share of previous-year questions in our bank for this subject ({subjectPyqTotal} questions, years {yearRange}). Not an official weightage.
+                </p>
+              )}
+            </div>
+          );
+        })}
+      </section>
+    </>
+  )}
 
   {/* Download / Print block */}
   <section class="mb-8 space-y-3 print-hide">

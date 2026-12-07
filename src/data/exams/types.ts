@@ -58,6 +58,44 @@ export interface ExamStage {
   papers: ExamPaper[];
 }
 
+export interface SyllabusTopicItem {
+  name: string;
+  nameHi?: string;
+  topicSlug?: string;
+  officialQuestions?: number;
+  officialMarks?: number;
+  isSharedPool?: boolean;
+  chapters?: string[];
+}
+
+export interface SyllabusSubjectGroup {
+  stageSlug: string;
+  paperSlug: string;
+  sectionCode?: string;
+  subject: string;
+  subjectHi?: string;
+  subjectSlug?: string;
+  officialQuestions?: number;
+  officialMarks?: number;
+  isSharedPool?: boolean;
+  highPriority?: boolean;
+  note?: string;
+  noteHi?: string;
+  topics: SyllabusTopicItem[];
+}
+
+export interface ExamStageOverviewRow {
+  stage: string;
+  paper: string;
+  subjects: string;
+  mode: string;
+  questions?: number;
+  marks: number;
+  duration: string;
+  role: string;
+  isMerit?: boolean;
+}
+
 export interface ExamConfig {
   slug: string;
   hierarchyExamId: string;
@@ -83,14 +121,13 @@ export interface ExamConfig {
     notes?: string[];
   };
   syllabus: FactGroup & {
-    items: {
-      stageSlug: string;
-      paperSlug: string;
-      subject: string;
-      subjectHi?: string;
-      subjectSlug?: string;
-      topics: { name: string; nameHi?: string; topicSlug?: string }[];
-    }[];
+    items: SyllabusSubjectGroup[];
+  };
+  examStagesOverview?: {
+    rows: ExamStageOverviewRow[];
+    prelimsSummary: string;
+    meritSummary: string;
+    highPriorityNotes?: string[];
   };
   eligibility?: FactGroup & {
     ageCutoffDate?: string;

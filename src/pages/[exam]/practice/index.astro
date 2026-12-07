@@ -8,13 +8,14 @@ import { titleWithBrand } from '../../../site/lib/brand';
 import { routes } from '../../../site/lib/routes';
 import { computeMockSetCount } from '../../../engine/mockSets';
 import { getQuestions, getSample, getTopicStats, hasVerifiedPyq, isPyq } from '../../../site/lib/bank';
-import { getJpscHubSamples, getPracticeSampleIds } from '../../../site/lib/practiceSamples';
+import { getPracticeSampleIds } from '../../../site/lib/practiceSamples';
 import { getExamProse } from '../../../site/lib/examProse';
 import { examPageDecision } from '../../../site/seo/indexing';
 import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
 import QuestionPreview from '../../../site/content/QuestionPreview.astro';
 import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
+import { JpscSyllabusExplorer } from '../../../site/components/JpscSyllabusExplorer';
 import CtaPanel from '../../../site/content/CtaPanel.astro';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
 
@@ -89,7 +90,16 @@ const sscHubSamples = isSscCgl
       .filter((item) => Boolean(item.question))
   : [];
 
-const jpscHubSamples = isJpsc ? getJpscHubSamples(3) : [];
+const jpscTopicCounts: Record<string, number> = isJpsc
+  ? Object.fromEntries(topicStats.map((t) => [t.topic, t.total]))
+  : {};
+const jpscSubjectCounts: Record<string, number> = {};
+if (isJpsc) {
+  for (const t of topicStats) {
+    jpscSubjectCounts[t.subject] = (jpscSubjectCounts[t.subject] ?? 0) + t.total;
+  }
+}
+
 const pyqSamples = !isSscCgl && !isJpsc ? getSample({ exam: exam.slug, pyqOnly: true, explainedOnly: true }, 6, '42') : [];
 
 const hindiCount = allQs.filter((q) => Boolean(q.questionText_hi?.trim())).length;
@@ -147,7 +157,12 @@ const relatedLinks = isSscCgl
   intro={prose?.body ?? defaultIntro}
   lastUpdated={exam.pageDates?.practice ?? ''}
 >
-  <ExamSubnav slot="subnav" exam={exam} current="practice" />
+  {!isJpsc && <ExamSubnav slot="subnav" exam={exam} current="practice" />}
+  {isJpsc && (
+    <div class="mb-6">
+      <ExamSubnav exam={exam} current="practice" />
+    </div>
+  )}
 
   {/* Official JPSC previous papers pointer (Plan 08) */}
   {isJpsc && (
@@ -167,38 +182,40 @@ const relatedLinks = isSscCgl
     </section>
   )}
 
-  {/* Subject cards */}
-  <section class="mb-8">
-    <h2 class="text-lg font-bold text-[var(--text)] mb-3">Subjects</h2>
-    <div class="grid sm:grid-cols-2 gap-4">
-      {subjectCards.map((card) => (
-        <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-3">
-          <div>
-            <h3 class="text-base font-bold text-[var(--text)]">{card.displayLabel}</h3>
-            <p class="text-xs text-[var(--text-3)] mt-0.5">
-              {card.total} questions
-              {isJpsc && card.hindiCount > 0 ? ` · ${card.hindiCount} with Hindi` : ''}
-              {card.pyqCount > 0 ? ` · ${card.pyqCount} PYQs` : ''} · {card.topics} topics
-            </p>
+  {/* Subject cards (hidden on JPSC because JpscSyllabusExplorer covers all GS-I & GS-II sections) */}
+  {!isJpsc && subjectCards.length > 0 && (
+    <section class="mb-8">
+      <h2 class="text-lg font-bold text-[var(--text)] mb-3">Subjects</h2>
+      <div class="grid sm:grid-cols-2 gap-4">
+        {subjectCards.map((card) => (
+          <div class="p-4 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] flex flex-col justify-between gap-3">
+            <div>
+              <h3 class="text-base font-bold text-[var(--text)]">{card.displayLabel}</h3>
+              <p class="text-xs text-[var(--text-3)] mt-0.5">
+                {card.total} questions
+                {isJpsc && card.hindiCount > 0 ? ` · ${card.hindiCount} with Hindi` : ''}
+                {card.pyqCount > 0 ? ` · ${card.pyqCount} PYQs` : ''} · {card.topics} topics
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a
+                href={card.subjectUrl}
+                class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
+              >
+                Open Subject →
+              </a>
+              <a
+                href={card.quickHref}
+                class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--text)] hover:border-[var(--brand)]"
+              >
+                Quick 10
+              </a>
+            </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
-            <a
-              href={card.subjectUrl}
-              class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold bg-[var(--brand)] text-white hover:opacity-90"
-            >
-              Open Subject →
-            </a>
-            <a
-              href={card.quickHref}
-              class="px-3 py-1.5 rounded-[var(--r-sm)] text-xs font-semibold border border-[var(--border)] text-[var(--text)] hover:border-[var(--brand)]"
-            >
-              Quick 10
-            </a>
-          </div>
-        </div>
-      ))}
-    </div>
-  </section>
+        ))}
+      </div>
+    </section>
+  )}
 
   {/* SSC CGL Practice Sets 1..N (PDF + online) */}
   {isSscCgl && sscSetNumbers.length > 0 && (
@@ -261,22 +278,14 @@ const relatedLinks = isSscCgl
     </section>
   )}
 
-  {/* JPSC hub samples: 24 explained questions (3 per subject), Hindi under English where present (G6) */}
-  {isJpsc && jpscHubSamples.length > 0 && (
-    <section class="mb-8 space-y-3">
-      <div>
-        <h2 class="text-lg font-bold text-[var(--text)]">{jpscHubSamples.length} Explained Practice Questions</h2>
-        <p class="text-sm text-[var(--text-2)] mt-1">
-          Three questions from each of the 8 JPSC Prelims subjects, showing Hindi text alongside English where available.
-        </p>
-      </div>
-      <QuestionPreviewList
-        questions={jpscHubSamples}
-        showAnswer={true}
-        showExplanation={true}
-        showBilingualHindi={true}
-      />
-    </section>
+  {/* JPSC Interactive Weightage & Syllabus Explorer (GS Paper I & II) */}
+  {isJpsc && (
+    <JpscSyllabusExplorer
+      client:idle
+      topicQuestionCounts={jpscTopicCounts}
+      subjectQuestionCounts={jpscSubjectCounts}
+      className="mb-10"
+    />
   )}
 
   {/* How to practise (SSC CGL) */}

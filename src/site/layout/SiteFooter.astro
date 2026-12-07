@@ -34,7 +34,7 @@ const totalQuestions = getTotalQuestions();
         <ul class="space-y-2 text-xs text-slate-400">
           <li><a href={routes.questions()} class="hover:text-white transition-colors">Topic questions</a></li>
           <li data-exam-scope="ssc-cgl"><a href={routes.examHub('ssc-cgl')} class="hover:text-white transition-colors">SSC CGL Tier I & II</a></li>
-          <li data-exam-scope="jpsc"><a href={routes.examHub('jpsc')} class="hover:text-white transition-colors">JPSC Combined Civil Services</a></li>
+          <li data-exam-scope="jpsc"><a href={routes.examPage('jpsc', 'practice')} class="hover:text-white transition-colors">JPSC Combined Civil Services</a></li>
           <li><a href={routes.exams()} class="hover:text-white transition-colors">All exams &amp; Syllabus</a></li>
         </ul>
       </div>

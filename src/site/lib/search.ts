@@ -29,7 +29,7 @@ const STATIC_ACTIONS: SearchResultItem[] = [
   { id: 'a-rev', type: 'action', title: 'Start revision session', subtitle: 'Review due mistakes', url: routes.app.revision(), icon: 'rotate-ccw' },
   { id: 'a-mock', type: 'action', title: 'Take a mock test', subtitle: 'Launch real CBT test interface', url: routes.app.mocks(), icon: 'timer' },
   { id: 'a-sw-ssc', type: 'action', title: 'Switch to SSC CGL', subtitle: 'Set active exam', url: routes.examHub('ssc-cgl'), icon: 'award' },
-  { id: 'a-sw-jpsc', type: 'action', title: 'Switch to JPSC CCE', subtitle: 'Set active exam', url: routes.examHub('jpsc'), icon: 'landmark' },
+  { id: 'a-sw-jpsc', type: 'action', title: 'Switch to JPSC CCE', subtitle: 'Set active exam', url: routes.examPage('jpsc', 'practice'), icon: 'landmark' },
 ];
 
 /** `exam` = Exam Focus slug: exam-specific results are limited to it. null/undefined = all exams. */
@@ -59,7 +59,7 @@ export async function searchContent(query: string, exam?: string | null): Promis
           type: 'exam',
           title: exam.name,
           subtitle: 'Exam syllabus & mock tests',
-          url: routes.examHub(exam.slug),
+          url: exam.slug === 'jpsc' ? routes.examPage('jpsc', 'practice') : routes.examHub(exam.slug),
           icon: exam.icon || 'award',
           exam: exam.slug,
         });

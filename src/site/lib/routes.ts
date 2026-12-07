@@ -39,6 +39,7 @@ export const routes = {
       difficulty?: string;
       count?: number;
       mode?: 'mini-mock';
+      chapter?: string;
       studyPlanItemId?: string;
       set?: string;
     }) => `/app/practice/${qs(q)}`,

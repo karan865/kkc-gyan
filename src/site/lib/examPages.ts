@@ -14,13 +14,22 @@ export interface ExamSubnavItem {
  * Later stages (S06–S10) add entries here as pages are built.
  */
 export function examPagesFor(exam: ExamConfig): ExamSubnavItem[] {
-  const items: ExamSubnavItem[] = [
-    {
-      key: 'hub',
-      label: 'Overview',
-      href: routes.examHub(exam.slug),
-    },
-  ];
+  const overviewItem: ExamSubnavItem = {
+    key: 'hub',
+    label: 'Overview',
+    href: routes.examHub(exam.slug),
+  };
+  const practiceItem: ExamSubnavItem | null = examPageDecision(exam, 'practice').index
+    ? {
+        key: 'practice',
+        label: 'Practice',
+        href: routes.examPage(exam.slug, 'practice'),
+      }
+    : null;
+
+  const items: ExamSubnavItem[] =
+    exam.slug === 'jpsc' && practiceItem ? [practiceItem, overviewItem] : [overviewItem];
+
   if (examPageDecision(exam, 'syllabus').index) {
     items.push({
       key: 'syllabus',
@@ -49,12 +58,8 @@ export function examPagesFor(exam: ExamConfig): ExamSubnavItem[] {
       href: routes.examPage(exam.slug, 'cut-off'),
     });
   }
-  if (examPageDecision(exam, 'practice').index) {
-    items.push({
-      key: 'practice',
-      label: 'Practice',
-      href: routes.examPage(exam.slug, 'practice'),
-    });
+  if (practiceItem && exam.slug !== 'jpsc') {
+    items.push(practiceItem);
   }
   if (examPageDecision(exam, 'previous-year-papers').index && hasVerifiedPyq(exam.slug)) {
     items.push({

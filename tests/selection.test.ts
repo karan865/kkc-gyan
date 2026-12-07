@@ -80,4 +80,16 @@ describe('selection engine', () => {
     });
     expect(res.totalQuestions).toBe(15);
   });
+
+  it('supports full-subject mixed practice scoped to a single subjectId', async () => {
+    const res = await selectPracticeQuestions({
+      subjectId: 'quantitative-aptitude',
+      topicId: 'mixed',
+      difficulty: 'Easy',
+      count: 10,
+      examId: 'ssc-cgl',
+    });
+    expect(res.totalQuestions).toBe(10);
+    expect(res.questions.every((q) => q.subjectId === 'quantitative-aptitude')).toBe(true);
+  });
 });

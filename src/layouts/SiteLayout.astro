@@ -174,7 +174,44 @@ const focusCss = generateFocusCss(examOptions.map((e) => e.slug));
     <script type="application/ld+json" set:html={JSON.stringify(fullJsonLd)} />
 
     <link rel="manifest" href="/manifest.webmanifest" />
+    {import.meta.env.DEV && (
+      <script is:inline>
+        (function () {
+          if ('serviceWorker' in navigator) {
+            var hadController = !!navigator.serviceWorker.controller;
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              if (!regs || regs.length === 0) return;
+              Promise.all(regs.map(function (r) { return r.unregister(); })).then(function () {
+                if (typeof caches !== 'undefined') {
+                  caches.keys().then(function (keys) {
+                    return Promise.all(keys.map(function (k) { return caches.delete(k); }));
+                  }).finally(function () {
+                    if (hadController) window.location.reload();
+                  });
+                } else if (hadController) {
+                  window.location.reload();
+                }
+              });
+            });
+          }
+        })();
+      </script>
+    )}
     {import.meta.env.PROD && <script is:inline src="/registerSW.js" />}
+    {import.meta.env.PROD && (
+      <script is:inline>
+        (function () {
+          if ('serviceWorker' in navigator) {
+            var refreshing = false;
+            navigator.serviceWorker.addEventListener('controllerchange', function () {
+              if (refreshing) return;
+              refreshing = true;
+              window.location.reload();
+            });
+          }
+        })();
+      </script>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
