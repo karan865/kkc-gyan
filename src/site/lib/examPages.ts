@@ -28,7 +28,7 @@ export function examPagesFor(exam: ExamConfig): ExamSubnavItem[] {
     : null;
 
   const items: ExamSubnavItem[] =
-    exam.slug === 'jpsc' && practiceItem ? [practiceItem, overviewItem] : [overviewItem];
+    practiceItem ? [practiceItem, overviewItem] : [overviewItem];
 
   if (examPageDecision(exam, 'syllabus').index) {
     items.push({
@@ -57,9 +57,6 @@ export function examPagesFor(exam: ExamConfig): ExamSubnavItem[] {
       label: 'Cut-off',
       href: routes.examPage(exam.slug, 'cut-off'),
     });
-  }
-  if (practiceItem && exam.slug !== 'jpsc') {
-    items.push(practiceItem);
   }
   if (examPageDecision(exam, 'previous-year-papers').index && hasVerifiedPyq(exam.slug)) {
     items.push({

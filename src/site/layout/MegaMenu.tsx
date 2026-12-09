@@ -50,8 +50,7 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
               onMouseEnter={() => setHoveredExamSlug(e.slug)}
               onClick={() => {
                 void setActiveExam(e.slug);
-                window.location.href =
-                  e.slug === 'jpsc' ? routes.examPage('jpsc', 'practice') : routes.examHub(e.slug);
+                window.location.href = routes.examPage(e.slug, 'practice');
               }}
               className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-semibold transition-colors duration-150 ${
                 isSelected
@@ -106,15 +105,13 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
         <p className="px-2 py-1 text-sm font-bold tracking-wider text-[var(--text-3)] uppercase">
           {currentExam.name}
         </p>
-        {currentExam.slug === 'jpsc' && (
-          <a
-            href={`/${currentExam.slug}/practice/`}
-            onClick={onClose}
-            className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--text-2)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]"
-          >
-            Practice &amp; Syllabus
-          </a>
-        )}
+        <a
+          href={`/${currentExam.slug}/practice/`}
+          onClick={onClose}
+          className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--text-2)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]"
+        >
+          Practice &amp; Syllabus
+        </a>
         <a
           href={`/${currentExam.slug}/`}
           onClick={onClose}
@@ -122,15 +119,6 @@ export function MegaMenu({ onClose }: MegaMenuProps) {
         >
           Exam overview
         </a>
-        {currentExam.slug !== 'jpsc' && (
-          <a
-            href={`/${currentExam.slug}/practice/`}
-            onClick={onClose}
-            className="rounded-lg px-2.5 py-1.5 text-[13.5px] font-medium text-[var(--text-2)] hover:bg-[var(--brand-50)] hover:text-[var(--brand)]"
-          >
-            Syllabus &amp; modules
-          </a>
-        )}
         <a
           href={routes.app.mocks()}
           onClick={onClose}

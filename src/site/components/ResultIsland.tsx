@@ -36,6 +36,9 @@ interface LastPracticeData {
   difficulty: 'Easy' | 'Medium' | 'Hard';
   subjectId: string;
   topicId: string;
+  examSlug?: string;
+  setNumber?: number | null;
+  totalSets?: number | null;
   studyPlanItemId?: string | null;
   breakdown?: any[];
   secondsElapsed?: number;
@@ -160,15 +163,25 @@ function ResultInner() {
           </div>
 
           <div>
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md px-3 py-1 text-xs font-semibold text-blue-200 border border-white/15 mb-2">
-              <Trophy className="size-3.5 text-yellow-300" />
-              {isGood ? 'Great work!' : isModerate ? 'Good effort!' : 'Keep practicing!'}
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 backdrop-blur-md px-3 py-1 text-xs font-semibold text-blue-200 border border-white/15">
+                <Trophy className="size-3.5 text-yellow-300" />
+                {isGood ? 'Great work!' : isModerate ? 'Good effort!' : 'Keep practicing!'}
+              </div>
+              {data.setNumber && (
+                <span className="inline-flex items-center rounded-full bg-violet-500/30 border border-violet-300/40 px-3 py-1 text-xs font-bold text-white tabular-nums">
+                  Set {data.setNumber}
+                  {data.totalSets ? ` of ${data.totalSets}` : ''}
+                </span>
+              )}
             </div>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-white">
               You scored {data.marks} / {data.totalQuestions * 2} marks
             </h1>
             <p className="mt-1 text-sm text-blue-200/80 font-medium">
-              {data.topicName} • {data.difficulty} • {data.totalQuestions} questions • {timeFormatted}
+              {data.topicName}
+              {data.setNumber ? ` • Set ${data.setNumber}` : ` • ${data.difficulty}`} •{' '}
+              {data.totalQuestions} questions • {timeFormatted}
             </p>
             <div className="mt-3 flex flex-wrap items-center gap-2">
               <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
@@ -185,18 +198,63 @@ function ResultInner() {
         </div>
 
         <div className="flex flex-col gap-2.5 min-w-[200px]">
-          <a href="/plan">
-            <Button variant="white" size="lg" className="w-full gap-2 text-slate-900 font-bold">
-              <CalendarCheck2 className="size-4" />
-              Back to today's plan
-            </Button>
-          </a>
-          <a href={routes.app.practice({ topicId: data.topicId, difficulty: data.difficulty, count: data.totalQuestions })}>
-            <Button variant="glass" size="default" className="w-full gap-2">
+          {data.setNumber && (!data.totalSets || data.setNumber < data.totalSets) && (
+            <a
+              href={routes.app.practice({
+                examSlug: data.examSlug,
+                subjectId: data.subjectId,
+                topicId: data.topicId,
+                setNum: data.setNumber + 1,
+                count: 25,
+                difficulty: data.difficulty,
+              })}
+            >
+              <Button variant="white" size="lg" className="w-full gap-2 text-slate-900 font-bold">
+                <ArrowRight className="size-4" />
+                Next Set (Set {data.setNumber + 1})
+              </Button>
+            </a>
+          )}
+          <a
+            href={routes.app.practice({
+              examSlug: data.examSlug,
+              subjectId: data.subjectId,
+              topicId: data.topicId,
+              setNum: data.setNumber ?? undefined,
+              count: data.totalQuestions,
+              difficulty: data.difficulty,
+            })}
+          >
+            <Button
+              variant={data.setNumber ? 'glass' : 'white'}
+              size={data.setNumber ? 'default' : 'lg'}
+              className={`w-full gap-2 ${data.setNumber ? '' : 'text-slate-900 font-bold'}`}
+            >
               <Repeat className="size-4" />
-              Retry this topic
+              {data.setNumber ? `Re-attempt Set ${data.setNumber}` : 'Retry this topic'}
             </Button>
           </a>
+          {data.subjectId && data.subjectId !== 'mixed' && data.subjectId !== 'mini-mock' ? (
+            <a
+              href={routes.app.topics({
+                examSlug: data.examSlug,
+                subjectId: data.subjectId,
+                topicId: data.topicId,
+              })}
+            >
+              <Button variant="glass" size="default" className="w-full gap-2">
+                <CalendarCheck2 className="size-4" />
+                All Sets &amp; Scores
+              </Button>
+            </a>
+          ) : (
+            <a href="/plan">
+              <Button variant="glass" size="default" className="w-full gap-2">
+                <CalendarCheck2 className="size-4" />
+                Back to today's plan
+              </Button>
+            </a>
+          )}
           <a href={routes.app.dashboard()}>
             <Button variant="glass" size="default" className="w-full gap-2">
               <LayoutDashboard className="size-4" />

@@ -1,48 +1,21 @@
+import type {
+  ExamSyllabusBundle,
+  SyllabusPaper,
+  SyllabusPoolType,
+  SyllabusPriority,
+  SyllabusSection,
+  SyllabusUnit,
+} from './syllabusTypes';
+
 export type JpscPaperId = 'gs1' | 'gs2';
-export type JpscPriority = 'High' | 'Medium' | 'Low';
-export type JpscPoolType = 'Fixed' | 'Shared Pool';
-
-export interface JpscSyllabusUnit {
-  id: string;
-  unitSlug: string;
-  topicSlug: string;
-  title: string;
-  titleHi?: string;
-  questions: number;
-  marks: number;
-  poolType: JpscPoolType;
-  chapters: string[];
-}
-
-export interface JpscSyllabusSection {
-  sectionCode: string;
-  title: string;
-  titleHi?: string;
-  subjectSlug: string;
-  questions: number;
-  marks: number;
-  percentShare: number;
-  priority: JpscPriority;
-  icon: string;
-  accent: 'violet' | 'blue' | 'emerald' | 'amber' | 'rose' | 'teal';
-  sharedPoolNote?: string;
-  units: JpscSyllabusUnit[];
-}
-
-export interface JpscSyllabusPaper {
+export type JpscPriority = SyllabusPriority;
+export type JpscPoolType = SyllabusPoolType;
+export type JpscSyllabusUnit = SyllabusUnit;
+export type JpscSyllabusSection = SyllabusSection;
+export type JpscSyllabusPaper = SyllabusPaper & {
   id: JpscPaperId;
   paperSlug: 'paper-1' | 'paper-2';
-  tabLabel: string;
-  shortName: string;
-  title: string;
-  totalSections: number;
-  totalQuestions: number;
-  totalMarks: number;
-  durationMinutes: number;
-  highestWeightageLabel: string;
-  defaultSectionCode: string;
-  sections: JpscSyllabusSection[];
-}
+};
 
 export const JPSC_SYLLABUS_PAPERS: Record<JpscPaperId, JpscSyllabusPaper> = {
   gs1: {
@@ -950,6 +923,26 @@ const JPSC_MISC_TOPIC_DETAILS: Array<{
     chapters: ['UN organs', 'UNESCO, WHO, ILO', 'IMF, World Bank, ADB & BRICS'],
   },
 ];
+
+export const JPSC_SYLLABUS_BUNDLE: ExamSyllabusBundle = {
+  examSlug: 'jpsc',
+  heading: 'Interactive',
+  headingHighlight: 'Weightage & Syllabus',
+  headingSuffix: 'Explorer',
+  subtitle:
+    'GS Paper I aur GS Paper II ke beech switch karke section-wise marks weightage compare karein, aur kisi bhi section par click karke official sub-topics, questions aur marks dekhein.',
+  headerBadgeText: '+2 Marks / Q • No Negative Marking • 2 Hrs / Paper',
+  searchPlaceholder: 'Topic search karein... jaise CNT, Polity, Munda, Science',
+  defaultPaperId: 'gs1',
+  papersOrder: ['gs1', 'gs2'],
+  papers: JPSC_SYLLABUS_PAPERS,
+  insightBanner: {
+    title: `Jharkhand-Specific Weightage Insight (${JPSC_JHARKHAND_WEIGHTAGE_SUMMARY.combinedQuestions} Qs · ${JPSC_JHARKHAND_WEIGHTAGE_SUMMARY.combinedMarks} Marks — ${JPSC_JHARKHAND_WEIGHTAGE_SUMMARY.combinedPercent}%)`,
+    body: `Across both Prelims papers (${JPSC_JHARKHAND_WEIGHTAGE_SUMMARY.totalPrelimsQuestions} Qs / ${JPSC_JHARKHAND_WEIGHTAGE_SUMMARY.totalPrelimsMarks} Marks), ${JPSC_JHARKHAND_WEIGHTAGE_SUMMARY.combinedQuestions} questions (${JPSC_JHARKHAND_WEIGHTAGE_SUMMARY.combinedMarks} marks) cover Jharkhand-specific topics (${JPSC_JHARKHAND_WEIGHTAGE_SUMMARY.gs1JharkhandQuestions} Qs in GS-I Section F + ${JPSC_JHARKHAND_WEIGHTAGE_SUMMARY.gs2JharkhandQuestions} Qs in GS-II).`,
+    ctaLabel: 'Inspect GS-II',
+    targetPaperId: 'gs2',
+  },
+};
 
 export function getJpscSubjectSyllabus(subjectSlug: string): {
   paper: JpscSyllabusPaper;

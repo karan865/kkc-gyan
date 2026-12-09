@@ -8,6 +8,7 @@ import { todayKey } from './dates';
 import { ApiError } from './errors';
 import { sample, shuffle } from './random';
 import { getAttempts, getPlans, getSelectedExamPref } from './storage';
+import { buildPracticeSetsFromPool } from './practiceSets';
 import type { WebQuestion } from './types';
 
 function sanitizeQuestion(q: WebQuestion): Question {
@@ -28,13 +29,17 @@ function sanitizeQuestion(q: WebQuestion): Question {
     ...(q.optionC_hi ? { optionC_hi: q.optionC_hi } : {}),
     ...(q.optionD_hi ? { optionD_hi: q.optionD_hi } : {}),
     difficulty: q.difficulty,
+    ...(q.setNumber ? { setNumber: q.setNumber } : {}),
+    ...(q.setTitle ? { setTitle: q.setTitle } : {}),
+    ...(q.chapter ? { chapter: q.chapter } : {}),
+    ...(q.subtopic ? { subtopic: q.subtopic } : {}),
   };
 }
 
 export async function selectPracticeQuestions(
   params: StartPracticeParams
 ): Promise<PracticeStartResponse> {
-  const { subjectId, topicId, difficulty, count = 25, examId } = params;
+  const { subjectId, topicId, difficulty = 'Medium', count = 25, setNumber, examId } = params;
 
   if (!['Easy', 'Medium', 'Hard'].includes(difficulty)) {
     throw new ApiError('Difficulty must be Easy, Medium, or Hard', 400);
@@ -93,15 +98,6 @@ export async function selectPracticeQuestions(
     throw new ApiError('Not enough questions available for this test.', 400);
   }
 
-  const rawTargetCount = Math.max(1, Number(count) || 25);
-  const eligibleInDifficulty = pool.filter((q) => q.difficulty === difficulty);
-
-  if (rawTargetCount > 100 && eligibleInDifficulty.length < rawTargetCount) {
-    throw new ApiError('Not enough questions available for this test.', 400);
-  }
-
-  const targetCount = Math.min(rawTargetCount, totalInTopic);
-
   const attempts = await getAttempts();
   const attemptedSet = new Set<string>();
   for (const a of attempts) {
@@ -113,6 +109,42 @@ export async function selectPracticeQuestions(
       attemptedSet.add(a.questionId);
     }
   }
+
+  // Deterministic 25-question set slicing (Set 1, Set 2, ...) for topic & subject set practice
+  if (setNumber !== undefined && Number.isFinite(Number(setNumber))) {
+    const cleanSetNum = Math.max(1, Math.floor(Number(setNumber)));
+    const builtSets = buildPracticeSetsFromPool(pool);
+    const chosenSet = builtSets.find((s) => s.setNumber === cleanSetNum);
+    if (!chosenSet) {
+      throw new ApiError('Selected practice set is out of range.', 400);
+    }
+    let unseenCount = 0;
+    let reviewCount = 0;
+    for (const q of chosenSet.questions) {
+      if (attemptedSet.has(q._id)) reviewCount += 1;
+      else unseenCount += 1;
+    }
+    return {
+      totalQuestions: chosenSet.questions.length,
+      questions: chosenSet.questions.map(sanitizeQuestion),
+      selectionInfo: {
+        unseenCount,
+        reviewCount,
+        totalEligible: pool.length,
+        setNumber: cleanSetNum,
+        totalSets: builtSets.length,
+      },
+    };
+  }
+
+  const rawTargetCount = Math.max(1, Number(count) || 25);
+  const eligibleInDifficulty = pool.filter((q) => q.difficulty === difficulty);
+
+  if (rawTargetCount > 100 && eligibleInDifficulty.length < rawTargetCount) {
+    throw new ApiError('Not enough questions available for this test.', 400);
+  }
+
+  const targetCount = Math.min(rawTargetCount, totalInTopic);
 
   const selected: WebQuestion[] = [];
   const selectedIds = new Set<string>();

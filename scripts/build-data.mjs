@@ -921,11 +921,93 @@ function parseS8() {
   return records;
 }
 
+const DOCS_SET_FILES = [
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/History of India/Ancient India.md',
+    subjectSlug: 'prelims-gs1-history',
+    topicSlug: 'prelims-gs1-hist-ancient',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/History of India/Medieval India.md',
+    subjectSlug: 'prelims-gs1-history',
+    topicSlug: 'prelims-gs1-hist-medieval',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/History of India/Modern India.md',
+    subjectSlug: 'prelims-gs1-history',
+    topicSlug: 'prelims-gs1-hist-modern',
+    mode: 'md',
+  },
+];
+
+function parseS9() {
+  const records = [];
+  const blockRe =
+    /^## Set (\d+)(?:\s*[—–-]\s*([^\n]+))?\s*\r?\n[\s\S]*?```json\s*\r?\n([\s\S]*?)\r?\n```/gm;
+
+  for (const spec of DOCS_SET_FILES) {
+    const abs = path.join(ROOT, spec.relPath);
+    if (!fs.existsSync(abs)) continue;
+    const rawText = fs.readFileSync(abs, 'utf8');
+
+    const pushItems = (arr, fallbackSetNo, fallbackSetTitle) => {
+      for (const q of arr) {
+        const setNumber = Number.isFinite(Number(q.set)) ? Number(q.set) : fallbackSetNo;
+        records.push({
+          source: 'S9',
+          subjectSlug: spec.subjectSlug,
+          topicSlug: spec.topicSlug,
+          setNumber: setNumber > 0 ? setNumber : undefined,
+          setTitle: cleanOptionalString(q.setTitle || fallbackSetTitle),
+          chapter: cleanOptionalString(q.chapter),
+          subtopic: cleanOptionalString(q.subtopic),
+          questionText: q.questionText,
+          questionText_hi: q.questionText_hi,
+          optionA: q.optionA,
+          optionB: q.optionB,
+          optionC: q.optionC,
+          optionD: q.optionD,
+          optionA_hi: q.optionA_hi,
+          optionB_hi: q.optionB_hi,
+          optionC_hi: q.optionC_hi,
+          optionD_hi: q.optionD_hi,
+          correctAnswer: q.correctAnswer,
+          explanation: q.explanation,
+          explanation_hi: q.explanation_hi,
+          difficulty: q.difficulty,
+          questionType: q.questionType || 'PRACTICE',
+          year: typeof q.year === 'number' ? q.year : undefined,
+        });
+      }
+    };
+
+    if (spec.mode === 'json') {
+      const arr = JSON.parse(rawText);
+      if (Array.isArray(arr)) pushItems(arr, undefined);
+      continue;
+    }
+
+    blockRe.lastIndex = 0;
+    let match;
+    while ((match = blockRe.exec(rawText)) !== null) {
+      const setNo = Number(match[1]);
+      const setTitle = cleanOptionalString(match[2]);
+      const arr = JSON.parse(match[3]);
+      if (Array.isArray(arr)) pushItems(arr, setNo, setTitle);
+    }
+  }
+  return records;
+}
+
 // ============================================================================
 // 3. NORMALISE, VALIDATE, DEDUP
 // ============================================================================
 function richnessScore(q) {
   let score = 0;
+  if (q.setNumber) score += 10;
+  if (q.chapter) score += 2;
   if (q.questionText_hi) score += 3;
   if (q.optionA_hi && q.optionB_hi && q.optionC_hi && q.optionD_hi) score += 2;
   if (q.explanation_hi) score += 2;
@@ -952,10 +1034,11 @@ function main() {
     ...parseS6(),
     ...parseS7(),
     ...parseS8(),
+    ...parseS9(),
   ];
 
   const sourceStats = {};
-  for (const id of ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8']) {
+  for (const id of ['S1', 'S2', 'S3', 'S4', 'S5', 'S6', 'S7', 'S8', 'S9']) {
     sourceStats[id] = { parsed: 0, valid: 0, invalid: 0, duplicates: 0 };
   }
 
@@ -1032,6 +1115,10 @@ function main() {
       difficulty,
       questionType: cleanOptionalString(raw.questionType),
       year: typeof raw.year === 'number' && !Number.isNaN(raw.year) ? raw.year : undefined,
+      setNumber: typeof raw.setNumber === 'number' && raw.setNumber > 0 ? raw.setNumber : undefined,
+      setTitle: cleanOptionalString(raw.setTitle),
+      chapter: cleanOptionalString(raw.chapter),
+      subtopic: cleanOptionalString(raw.subtopic),
       hasMath: raw.hasMath || undefined,
     };
     // Strip undefined keys

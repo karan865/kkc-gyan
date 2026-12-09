@@ -4,6 +4,7 @@ import type {
   DailyPlan,
   MarkedQuestion,
   MockSession,
+  PracticeSetRecord,
   QuestionAttempt,
   QuestionRevision,
   StorageMeta,
@@ -15,6 +16,7 @@ export const STORAGE_KEYS = {
   REVISIONS: 'v1:revisions',
   MARKED: 'v1:marked',
   MOCK_SESSIONS: 'v1:mockSessions',
+  PRACTICE_SETS: 'v1:practiceSets',
   PLANS: 'v1:plans',
   STREAK: 'v1:streak',
   META: 'v1:meta',
@@ -44,6 +46,7 @@ interface StorageState {
   [STORAGE_KEYS.REVISIONS]: Record<string, QuestionRevision>;
   [STORAGE_KEYS.MARKED]: Record<string, MarkedQuestion>;
   [STORAGE_KEYS.MOCK_SESSIONS]: Record<string, MockSession>;
+  [STORAGE_KEYS.PRACTICE_SETS]: Record<string, PracticeSetRecord>;
   [STORAGE_KEYS.PLANS]: Record<string, DailyPlan>;
   [STORAGE_KEYS.STREAK]: StudyStreak;
   [STORAGE_KEYS.META]: StorageMeta;
@@ -56,6 +59,7 @@ function createEmptyState(): StorageState {
     [STORAGE_KEYS.REVISIONS]: {},
     [STORAGE_KEYS.MARKED]: {},
     [STORAGE_KEYS.MOCK_SESSIONS]: {},
+    [STORAGE_KEYS.PRACTICE_SETS]: {},
     [STORAGE_KEYS.PLANS]: {},
     [STORAGE_KEYS.STREAK]: { ...DEFAULT_STREAK },
     [STORAGE_KEYS.META]: {
@@ -271,6 +275,7 @@ export async function initStorage(): Promise<void> {
       [STORAGE_KEYS.REVISIONS]: (await backend.get(STORAGE_KEYS.REVISIONS)) ?? empty[STORAGE_KEYS.REVISIONS],
       [STORAGE_KEYS.MARKED]: (await backend.get(STORAGE_KEYS.MARKED)) ?? empty[STORAGE_KEYS.MARKED],
       [STORAGE_KEYS.MOCK_SESSIONS]: (await backend.get(STORAGE_KEYS.MOCK_SESSIONS)) ?? empty[STORAGE_KEYS.MOCK_SESSIONS],
+      [STORAGE_KEYS.PRACTICE_SETS]: (await backend.get(STORAGE_KEYS.PRACTICE_SETS)) ?? empty[STORAGE_KEYS.PRACTICE_SETS],
       [STORAGE_KEYS.PLANS]: (await backend.get(STORAGE_KEYS.PLANS)) ?? empty[STORAGE_KEYS.PLANS],
       [STORAGE_KEYS.STREAK]: (await backend.get(STORAGE_KEYS.STREAK)) ?? empty[STORAGE_KEYS.STREAK],
       [STORAGE_KEYS.META]: (await backend.get(STORAGE_KEYS.META)) ?? empty[STORAGE_KEYS.META],
@@ -337,6 +342,17 @@ export async function setMockSessions(sessions: Record<string, MockSession>): Pr
   await writeKey(STORAGE_KEYS.MOCK_SESSIONS, cache[STORAGE_KEYS.MOCK_SESSIONS]);
 }
 
+export async function getPracticeSetMap(): Promise<Record<string, PracticeSetRecord>> {
+  await ensureInit();
+  return cache[STORAGE_KEYS.PRACTICE_SETS];
+}
+
+export async function setPracticeSetMap(
+  records: Record<string, PracticeSetRecord>,
+): Promise<void> {
+  await writeKey(STORAGE_KEYS.PRACTICE_SETS, records);
+}
+
 export async function getPlans(): Promise<Record<string, DailyPlan>> {
   await ensureInit();
   return cache[STORAGE_KEYS.PLANS];
@@ -393,6 +409,7 @@ export async function exportProgress(): Promise<string> {
       revisions: cache[STORAGE_KEYS.REVISIONS],
       marked: cache[STORAGE_KEYS.MARKED],
       mockSessions: cache[STORAGE_KEYS.MOCK_SESSIONS],
+      practiceSets: cache[STORAGE_KEYS.PRACTICE_SETS],
       plans: cache[STORAGE_KEYS.PLANS],
       streak: cache[STORAGE_KEYS.STREAK],
       meta: cache[STORAGE_KEYS.META],
@@ -412,6 +429,7 @@ export async function importProgress(jsonStr: string): Promise<void> {
   await setRevisions(d.revisions && typeof d.revisions === 'object' ? d.revisions : {});
   await setMarkedMap(d.marked && typeof d.marked === 'object' ? d.marked : {});
   await setMockSessions(d.mockSessions && typeof d.mockSessions === 'object' ? d.mockSessions : {});
+  await setPracticeSetMap(d.practiceSets && typeof d.practiceSets === 'object' ? d.practiceSets : {});
   await setPlans(d.plans && typeof d.plans === 'object' ? d.plans : {});
   await setStreakRecord(d.streak && typeof d.streak === 'object' ? d.streak : { ...DEFAULT_STREAK });
   if (parsed.prefs && typeof localStorage !== 'undefined') {

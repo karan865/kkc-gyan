@@ -11,6 +11,7 @@ import {
   getQuestionsByIds,
 } from '../../engine/data';
 import { orderQuestionsByIds } from '../lib/setLoader';
+import { recordPracticeSetResult } from '../../engine/practiceSets';
 import { routes } from '../lib/routes';
 import { PaletteButton } from './PaletteButton';
 import { LogoMark } from './LogoMark';
@@ -92,6 +93,7 @@ function PracticeInner() {
   const [topicName, setTopicName] = React.useState<string>('Topic Practice');
   const [subjectId, setSubjectId] = React.useState<string>('');
   const [resolvedExamSlug, setResolvedExamSlug] = React.useState<string>('');
+  const [setNumber, setSetNumber] = React.useState<number | null>(null);
   const [difficulty, setDifficulty] = React.useState<'Easy' | 'Medium' | 'Hard'>('Medium');
   const [studyPlanItemId, setStudyPlanItemId] = React.useState<string | null>(null);
 
@@ -118,9 +120,13 @@ function PracticeInner() {
       rawDiff === 'Easy' || rawDiff === 'Hard' ? rawDiff : 'Medium';
     const parsedCount = parseInt(params.get('count') || '', 10);
     const count = Number.isFinite(parsedCount) && parsedCount > 0 ? parsedCount : 5;
+    const parsedSetNum = parseInt(params.get('setNum') || '', 10);
+    const activeSetNum = Number.isFinite(parsedSetNum) && parsedSetNum > 0 ? parsedSetNum : null;
+    const examSlugParam = params.get('examSlug')?.trim() || '';
     const planItem = params.get('studyPlanItemId');
 
     setTopicId(topId);
+    setSetNumber(activeSetNum);
     setDifficulty(diff);
     setStudyPlanItemId(planItem);
     if (isMiniMock) setTopicName('Mini Mock Sprint');
@@ -167,13 +173,15 @@ function PracticeInner() {
         const rawSub = (isMiniMock ? null : getSubjectBySlug(subId)) as any;
         const subjectExam: string | undefined =
           typeof rawSub?.examId === 'string' ? rawSub.examId : rawSub?.examId?._id;
-        setResolvedExamSlug(subjectExam || activeExam.slug);
+        const effectiveExam = subjectExam || examSlugParam || activeExam.slug;
+        setResolvedExamSlug(effectiveExam);
         return practiceApi.startPractice({
           topicId: topId || 'mixed',
           subjectId: subId || 'mini-mock',
           difficulty: diff,
           count,
-          examId: subjectExam || activeExam.slug,
+          setNumber: activeSetNum ?? undefined,
+          examId: effectiveExam,
         });
       })
       .then((res) => {
@@ -396,6 +404,33 @@ function PracticeInner() {
     const total = questions.length;
     const finalMarks = finalCorrect * 2;
     const acc = total > 0 ? Math.round((finalCorrect / total) * 100) : 0;
+    const effectiveSetNumber = setNumber ?? selectionInfo?.setNumber ?? null;
+    const effectiveExamSlug = resolvedExamSlug || activeExam.slug;
+
+    if (
+      effectiveSetNumber &&
+      subjectId &&
+      subjectId !== 'mixed' &&
+      subjectId !== 'mini-mock'
+    ) {
+      try {
+        await recordPracticeSetResult({
+          examSlug: effectiveExamSlug,
+          subjectId,
+          topicId: topicId || 'mixed',
+          setNumber: effectiveSetNumber,
+          totalQuestions: total,
+          correctCount: finalCorrect,
+          wrongCount: finalWrong,
+          marks: finalMarks,
+          maxMarks: total * 2,
+          accuracy: acc,
+          secondsElapsed,
+        });
+      } catch {
+        // Non-fatal
+      }
+    }
 
     const payload = {
       totalQuestions: total,
@@ -407,6 +442,9 @@ function PracticeInner() {
       difficulty,
       subjectId,
       topicId,
+      examSlug: effectiveExamSlug,
+      setNumber: effectiveSetNumber,
+      totalSets: selectionInfo?.totalSets ?? null,
       studyPlanItemId,
       breakdown,
       secondsElapsed,
@@ -703,6 +741,12 @@ function PracticeInner() {
           <span className="px-2.5 py-1 rounded-lg bg-[var(--brand)] text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap">
             <span>Q{currentIndex + 1} of {questions.length}</span>
           </span>
+          {(setNumber ?? selectionInfo?.setNumber) && (
+            <span className="px-2.5 py-1 rounded-lg bg-violet-100 dark:bg-violet-950/60 text-[var(--brand)] border border-violet-200 dark:border-violet-800 text-xs font-bold whitespace-nowrap tabular-nums">
+              Set {setNumber ?? selectionInfo?.setNumber}
+              {selectionInfo?.totalSets ? ` / ${selectionInfo.totalSets}` : ''}
+            </span>
+          )}
           <span className="text-xs font-semibold text-[var(--text-2)] truncate max-w-[260px] sm:max-w-md">
             {topicName}
           </span>
@@ -767,6 +811,11 @@ function PracticeInner() {
               <Badge variant="success" className="text-[11px] font-mono">
                 +2.00
               </Badge>
+              {currentQ.chapter && (
+                <span className="hidden sm:inline-flex items-center rounded-full border border-[var(--border)] bg-[var(--surface)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-2)] truncate max-w-[220px]">
+                  {currentQ.chapter}
+                </span>
+              )}
               {currentChecked && (
                 <button
                   type="button"

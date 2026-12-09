@@ -68,12 +68,38 @@ export function selectQuestionPages(limit = 300): Array<{ question: BankQuestion
     || a._id.localeCompare(b._id),
   );
   const unique: BankQuestion[] = [];
-  const factTexts: string[] = [];
+  const shingleSizes: number[] = [];
+  const shingleIndex = new Map<string, number[]>();
   for (const q of candidates) {
-    const facts = questionFacts(q);
-    if (factTexts.some((previous) => shingleJaccard(facts, previous) >= 0.45)) continue;
+    const qShingles = shingles(questionFacts(q));
+    const qSize = qShingles.size;
+    // Only candidates sharing at least one shingle can have Jaccard > 0; check exact overlap >= 0.45.
+    const overlapCounts = new Map<number, number>();
+    let isDuplicate = false;
+    for (const gram of qShingles) {
+      const owners = shingleIndex.get(gram);
+      if (!owners) continue;
+      for (const prevIdx of owners) {
+        const nextCount = (overlapCounts.get(prevIdx) ?? 0) + 1;
+        overlapCounts.set(prevIdx, nextCount);
+        const prevSize = shingleSizes[prevIdx];
+        if (nextCount / (qSize + prevSize - nextCount) >= 0.45) {
+          isDuplicate = true;
+          break;
+        }
+      }
+      if (isDuplicate) break;
+    }
+    if (isDuplicate) continue;
+
+    const acceptedIdx = unique.length;
     unique.push(q);
-    factTexts.push(facts);
+    shingleSizes.push(qSize);
+    for (const gram of qShingles) {
+      const owners = shingleIndex.get(gram);
+      if (owners) owners.push(acceptedIdx);
+      else shingleIndex.set(gram, [acceptedIdx]);
+    }
   }
 
   for (const q of unique) {

@@ -1,18 +1,18 @@
 # Data Build Report
 
-- **Built at:** 2026-12-07T09:01:39.363Z
-- **Content version hash:** `dc69f92b2da4`
-- **Total valid unique questions:** **4185**
-- **Bilingual (Hindi) coverage:** 1784 / 4185 (42.6%)
-- **Difficulty distribution:** Easy 1513 · Medium 1480 · Hard 765
+- **Built at:** 2026-12-09T10:46:55.922Z
+- **Content version hash:** `192166c4dcf3`
+- **Total valid unique questions:** **5584**
+- **Bilingual (Hindi) coverage:** 3183 / 5584 (57.0%)
+- **Difficulty distribution:** Easy 1793 · Medium 2207 · Hard 1157
 - **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 1455 stems not in S1 (ignored as they lack answers).
 - **Re-tag clones:** 427
 - **Repeated copies removed (same displayed question and options, behind different source tags):** 652
-- **Unique questions shown on the site (clones excluded):** 3758
-- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 1325
+- **Unique questions shown on the site (clones excluded):** 5157
+- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 1630
 - **PYQ labels removed (templated filler options, see list below):** 0
 - **Low-quality items removed (see list below):** 205; generated fill-in stems rewritten: 261; ordinal fixes: 19; checked corrections applied (data-src/corrections.json): 2
-- **Displayed option order:** 3302 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 438 kept as stored (explanation or options name a letter)
+- **Displayed option order:** 4623 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 516 kept as stored (explanation or options name a letter)
 
 ## Per-Source Summary
 
@@ -26,12 +26,13 @@
 | S6 | 100 | 100 | 0 | 0 |
 | S7 | 800 | 796 | 0 | 4 |
 | S8 | 1000 | 888 | 110 | 2 |
+| S9 | 1400 | 1399 | 0 | 1 |
 
 ## Per-Subject Counts
 
 | Exam | Paper | Subject Slug | Subject Name | Questions |
 |---|---|---|---|---:|
-| jpsc | gs-1 | `prelims-gs1-history` | History of India | 986 |
+| jpsc | gs-1 | `prelims-gs1-history` | History of India | 2385 |
 | jpsc | gs-1 | `prelims-gs1-geography` | Geography of India | 60 |
 | jpsc | gs-1 | `prelims-gs1-polity` | Indian Polity & Governance | 60 |
 | jpsc | gs-1 | `prelims-gs1-economy` | Economy & Sustainable Development | 60 |
@@ -133,9 +134,9 @@
 | `ssc-t2-maths` | `t2-number-system` | Number System & Simplification | 40 | 0 | 40 | 0 |
 | `ssc-t2-maths` | `t2-profit-loss` | Profit, Loss & Discount | 40 | 0 | 40 | 0 |
 | `ssc-t2-maths` | `t2-time-speed-distance` | Time, Speed & Distance | 40 | 0 | 40 | 0 |
-| `prelims-gs1-history` | `prelims-gs1-hist-ancient` | Ancient India | 329 | 60 | 132 | 137 |
-| `prelims-gs1-history` | `prelims-gs1-hist-medieval` | Medieval India | 329 | 147 | 124 | 58 |
-| `prelims-gs1-history` | `prelims-gs1-hist-modern` | Modern India | 328 | 130 | 157 | 41 |
+| `prelims-gs1-history` | `prelims-gs1-hist-ancient` | Ancient India | 829 | 160 | 392 | 277 |
+| `prelims-gs1-history` | `prelims-gs1-hist-medieval` | Medieval India | 728 | 227 | 331 | 170 |
+| `prelims-gs1-history` | `prelims-gs1-hist-modern` | Modern India | 828 | 230 | 417 | 181 |
 | `prelims-gs1-geography` | `prelims-gs1-geo-physical` | Physical Geography | 35 | 25 | 9 | 1 |
 | `prelims-gs1-geography` | `prelims-gs1-geo-economic` | Economic Geography | 25 | 19 | 6 | 0 |
 | `prelims-gs1-polity` | `prelims-gs1-pol-const` | Constitution of India | 25 | 17 | 8 | 0 |
@@ -177,7 +178,7 @@
 | SSC Tier-1: general-awareness | 170 | 25 | ✅ OK |
 | SSC Tier-1: quantitative-aptitude | 421 | 25 | ✅ OK |
 | SSC Tier-1: english | 125 | 25 | ✅ OK |
-| JPSC P1: prelims-gs1-history | 986 | 15 | ✅ OK |
+| JPSC P1: prelims-gs1-history | 2385 | 15 | ✅ OK |
 | JPSC P1: prelims-gs1-geography | 60 | 10 | ✅ OK |
 | JPSC P1: prelims-gs1-polity | 60 | 10 | ✅ OK |
 | JPSC P1: prelims-gs1-economy | 60 | 10 | ✅ OK |

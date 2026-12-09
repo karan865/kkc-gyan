@@ -29,6 +29,10 @@ export interface WebQuestion {
   difficulty: Difficulty;
   questionType?: string;
   year?: number;
+  setNumber?: number;
+  setTitle?: string;
+  chapter?: string;
+  subtopic?: string;
   hasMath?: boolean;
 }
 
@@ -208,4 +212,22 @@ export interface StorageMeta {
   schemaVersion: number;
   createdAt: string;
   lastOpenedAt: string;
+}
+
+export interface PracticeSetRecord {
+  key: string;
+  examSlug: string;
+  subjectId: string;
+  topicId: string;
+  setNumber: number;
+  totalQuestions: number;
+  correctCount: number;
+  wrongCount: number;
+  marks: number;
+  maxMarks: number;
+  accuracy: number;
+  attemptsCount: number;
+  bestMarks: number;
+  lastAttemptedAt: string;
+  secondsElapsed: number;
 }

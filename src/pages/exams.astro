@@ -24,7 +24,7 @@ const exams = [
       `Staff Selection Commission Combined Graduate Level exam. Explore Tier I and Tier II subjects, ${sscQuestions.toLocaleString('en-IN')} question records${sscHindi > 0 ? ` (${sscHindi.toLocaleString('en-IN')} with Hindi text)` : ' (English only for now)'}, and timed CBT mock interfaces.`,
     questions: sscQuestions,
     papers: 'Tier I + Tier II',
-    href: routes.examHub('ssc-cgl'),
+    href: routes.examPage('ssc-cgl', 'practice'),
   },
   {
     slug: 'jpsc',

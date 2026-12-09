@@ -28,7 +28,7 @@ const STATIC_ACTIONS: SearchResultItem[] = [
   { id: 'a-plan', type: 'action', title: "Start today's plan", subtitle: 'Resume or generate daily goal', url: routes.app.plan(), icon: 'play' },
   { id: 'a-rev', type: 'action', title: 'Start revision session', subtitle: 'Review due mistakes', url: routes.app.revision(), icon: 'rotate-ccw' },
   { id: 'a-mock', type: 'action', title: 'Take a mock test', subtitle: 'Launch real CBT test interface', url: routes.app.mocks(), icon: 'timer' },
-  { id: 'a-sw-ssc', type: 'action', title: 'Switch to SSC CGL', subtitle: 'Set active exam', url: routes.examHub('ssc-cgl'), icon: 'award' },
+  { id: 'a-sw-ssc', type: 'action', title: 'Switch to SSC CGL', subtitle: 'Set active exam', url: routes.examPage('ssc-cgl', 'practice'), icon: 'award' },
   { id: 'a-sw-jpsc', type: 'action', title: 'Switch to JPSC CCE', subtitle: 'Set active exam', url: routes.examPage('jpsc', 'practice'), icon: 'landmark' },
 ];
 
@@ -59,7 +59,7 @@ export async function searchContent(query: string, exam?: string | null): Promis
           type: 'exam',
           title: exam.name,
           subtitle: 'Exam syllabus & mock tests',
-          url: exam.slug === 'jpsc' ? routes.examPage('jpsc', 'practice') : routes.examHub(exam.slug),
+          url: routes.examPage(exam.slug, 'practice'),
           icon: exam.icon || 'award',
           exam: exam.slug,
         });

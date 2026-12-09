@@ -34,10 +34,12 @@ export const routes = {
   app: {
     dashboard: () => '/app/',
     practice: (q?: {
+      examSlug?: string;
       subjectId?: string;
       topicId?: string;
       difficulty?: string;
       count?: number;
+      setNum?: number;
       mode?: 'mini-mock';
       chapter?: string;
       studyPlanItemId?: string;

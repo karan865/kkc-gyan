@@ -114,7 +114,12 @@ const stripTags = (html: string) =>
 
 describe('JpscSyllabusExplorer SSR rendering', () => {
   it('renders GS Paper I explorer structure, KPI cards, and default Section A inspector', () => {
-    const rawHtml = renderToStaticMarkup(createElement(JpscSyllabusExplorer, { initialPaper: 'gs1' }));
+    const rawHtml = renderToStaticMarkup(
+      createElement(JpscSyllabusExplorer, {
+        initialPaper: 'gs1',
+        subjectQuestionCounts: { 'prelims-gs1-history': 500 },
+      }),
+    );
     expect(rawHtml).not.toMatch(/\bplaceholder\b/i);
     const text = stripTags(rawHtml);
     expect(text).toContain('Interactive Weightage & Syllabus Explorer');
@@ -127,9 +132,9 @@ describe('JpscSyllabusExplorer SSR rendering', () => {
     expect(text).toContain('Subject Practice · Section A');
     expect(text).toContain('Full Subject (All 3 Topics)');
     expect(text).toContain('Practice Setup');
-    expect(text).toContain('5 Qs');
-    expect(text).toContain('10 Qs');
-    expect(text).toContain('Topic & Accuracy Setup');
+    expect(text).toContain('Set 1');
+    expect(text).toContain('Start Set 1');
+    expect(text).toContain('All Sets & Scores');
     expect(text).toContain('View Details');
     expect(rawHtml).toContain('href="/app/topics/?examSlug=jpsc&amp;subjectId=prelims-gs1-history');
     expect(rawHtml).toContain('href="/app/topics/?examSlug=jpsc&amp;subjectId=prelims-gs1-polity');
@@ -167,14 +172,16 @@ describe('JpscSyllabusExplorer SSR rendering', () => {
     expect(meritMainsMarks + interviewMarks).toBe(1050);
   });
 
-  it('orders JPSC Practice (/jpsc/practice/) before Overview (/jpsc/) in subnav while preserving SSC CGL order', () => {
+  it('orders Practice before Overview (hub) in subnav for both JPSC and SSC CGL', () => {
     const jpscItems = examPagesFor(jpscConfig);
     expect(jpscItems.map((i) => i.key)).toEqual(['practice', 'hub', 'mock-test', 'daily-quiz']);
     expect(jpscItems[0].href).toBe('/jpsc/practice/');
     expect(jpscItems[1].href).toBe('/jpsc/');
 
     const sscItems = examPagesFor(sscCglConfig);
-    expect(sscItems[0].key).toBe('hub');
+    expect(sscItems.map((i) => i.key)).toEqual(['practice', 'hub', 'mock-test', 'daily-quiz']);
+    expect(sscItems[0].href).toBe('/ssc-cgl/practice/');
+    expect(sscItems[1].href).toBe('/ssc-cgl/');
   });
 
   it('resolves unified JPSC subject & topic syllabus lookups including Jharkhand GS-I and all 8 Misc topics', () => {

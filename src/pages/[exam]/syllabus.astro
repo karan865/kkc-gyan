@@ -14,7 +14,8 @@ import CtaPanel from '../../site/content/CtaPanel.astro';
 import FaqList from '../../site/content/FaqList.astro';
 import RelatedLinks from '../../site/content/RelatedLinks.astro';
 import { PrintButton } from '../../site/components/PrintButton';
-import { JpscSyllabusExplorer } from '../../site/components/JpscSyllabusExplorer';
+import { SyllabusExplorer } from '../../site/components/SyllabusExplorer';
+import { getExamSyllabusBundle } from '../../data/examSyllabus';
 import { publicTopics } from '../../data/topics';
 import { getTopicQuestions, isExplained } from '../../site/lib/bank';
 import { getCollection } from 'astro:content';
@@ -64,16 +65,24 @@ for (const t of topicStats) {
 }
 
 const isJpsc = exam.slug === 'jpsc';
+const isSscCgl = exam.slug === 'ssc-cgl';
+const explorerBundle = getExamSyllabusBundle(exam.slug);
 const primaryPaperSlug = exam.pattern.stages[0]?.papers[0]?.slug ?? 'tier-1';
 const title = isJpsc
   ? titleWithBrand('JPSC Prelims & Mains Syllabus: Complete GS-I & GS-II Weightage')
-  : titleWithBrand(`${exam.name} Syllabus ${exam.cycleYear}: Topic-wise (Free Practice)`);
+  : isSscCgl
+    ? titleWithBrand('SSC CGL 2026 Syllabus: Tier 1, Tier 2 Paper I, CKT, Statistics & AAO')
+    : titleWithBrand(`${exam.name} Syllabus ${exam.cycleYear}: Topic-wise (Free Practice)`);
 const h1 = isJpsc
   ? 'JPSC Combined Civil Services Syllabus — Prelims GS-I, GS-II & Mains'
-  : `${exam.name} Syllabus ${exam.cycleYear} — Topic-wise Breakdown with Free Practice`;
+  : isSscCgl
+    ? 'SSC CGL 2026 Complete Syllabus — Tier 1, Tier 2 Paper I & Optional Papers'
+    : `${exam.name} Syllabus ${exam.cycleYear} — Topic-wise Breakdown with Free Practice`;
 const description = isJpsc
   ? 'Complete JPSC Prelims GS Paper I (100 Qs, 200 marks) and GS Paper II Jharkhand Specific (100 Qs, 200 marks) syllabus with unit weightage, chapters, and Mains stages.'
-  : `Complete ${exam.name} ${exam.cycleYear} syllabus with topic-wise question counts${totalPyqs > 0 ? ', PYQ weightage from our bank,' : ','} PDF print option, and direct free practice links.`;
+  : isSscCgl
+    ? 'Complete SSC CGL 2026 syllabus: Tier 1 (100 Qs, 200 marks, 15m locked sections), Tier 2 Paper I (390 merit marks + Computer qualifying + DEST), Paper II Statistics, and Paper III Finance & Economics.'
+    : `Complete ${exam.name} ${exam.cycleYear} syllabus with topic-wise question counts${totalPyqs > 0 ? ', PYQ weightage from our bank,' : ','} PDF print option, and direct free practice links.`;
 
 const breadcrumbs = [
   { label: 'Home', href: routes.home() },
@@ -109,41 +118,83 @@ const relatedLinks = [
   {exam.examStagesOverview ? (
     <section class="mb-10 space-y-5">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div class="rounded-[20px] border border-blue-200/80 dark:border-blue-900/50 bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="rounded-full bg-blue-50 dark:bg-blue-950/40 px-2.5 py-0.5 text-xs font-bold text-blue-700 dark:text-blue-300">
-              Stage 1
-            </span>
-            <span class="text-xs font-semibold text-[var(--text-3)]">Qualifying</span>
-          </div>
-          <h2 class="font-display text-base font-bold text-[var(--text)]">Prelims (2 Papers)</h2>
-          <p class="mt-1 text-sm text-[var(--text-2)]">200 MCQs · 400 Marks · 2 hrs per paper</p>
-          <p class="mt-1 text-xs text-[var(--text-3)]">+2 per correct · No negative marking</p>
-        </div>
+        {isSscCgl ? (
+          <>
+            <div class="rounded-[20px] border border-blue-200/80 dark:border-blue-900/50 bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="rounded-full bg-blue-50 dark:bg-blue-950/40 px-2.5 py-0.5 text-xs font-bold text-blue-700 dark:text-blue-300">
+                  Stage 1
+                </span>
+                <span class="text-xs font-semibold text-[var(--text-3)]">Qualifying</span>
+              </div>
+              <h2 class="font-display text-base font-bold text-[var(--text)]">Tier 1 CBT (4 Locked Slots)</h2>
+              <p class="mt-1 text-sm text-[var(--text-2)]">100 MCQs · 200 Marks · 4 x 15 min</p>
+              <p class="mt-1 text-xs text-[var(--text-3)]">+2 / -0.50 marking · Sectional timing locked</p>
+            </div>
 
-        <div class="rounded-[20px] border border-[var(--brand-200)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="rounded-full bg-[var(--brand-50)] px-2.5 py-0.5 text-xs font-bold text-[var(--brand)]">
-              Stage 2
-            </span>
-            <span class="text-xs font-semibold text-[var(--text-3)]">950 Merit Marks</span>
-          </div>
-          <h2 class="font-display text-base font-bold text-[var(--text)]">Mains (6 Descriptive Papers)</h2>
-          <p class="mt-1 text-sm text-[var(--text-2)]">Paper 1 qualifying (100M) · Papers 2–6 merit</p>
-          <p class="mt-1 text-xs text-[var(--text-3)]">3 hours per descriptive paper</p>
-        </div>
+            <div class="rounded-[20px] border border-[var(--brand-200)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="rounded-full bg-[var(--brand-50)] px-2.5 py-0.5 text-xs font-bold text-[var(--brand)]">
+                  Stage 2
+                </span>
+                <span class="text-xs font-semibold text-[var(--text-3)]">390 / 590 Merit</span>
+              </div>
+              <h2 class="font-display text-base font-bold text-[var(--text)]">Tier 2 Paper I (+ Paper II/III)</h2>
+              <p class="mt-1 text-sm text-[var(--text-2)]">130 Merit Qs (390M) + 20 CKT Qualifying (60M)</p>
+              <p class="mt-1 text-xs text-[var(--text-3)]">Subject-wise locked timers + Optional JSO / AAO</p>
+            </div>
 
-        <div class="rounded-[20px] border border-emerald-200/80 dark:border-emerald-900/50 bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
-              Stage 3
-            </span>
-            <span class="text-xs font-semibold text-[var(--text-3)]">Final Selection</span>
-          </div>
-          <h2 class="font-display text-base font-bold text-[var(--text)]">Interview (100 Marks)</h2>
-          <p class="mt-1 text-sm text-[var(--text-2)]">Final Merit: 950 + 100 = 1,050 Marks</p>
-          <p class="mt-1 text-xs text-[var(--text-3)]">Mains Papers 2–6 + Personality Test</p>
-        </div>
+            <div class="rounded-[20px] border border-emerald-200/80 dark:border-emerald-900/50 bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                  Skill &amp; DV
+                </span>
+                <span class="text-xs font-semibold text-[var(--text-3)]">No Interview</span>
+              </div>
+              <h2 class="font-display text-base font-bold text-[var(--text)]">DEST Typing + Document Verification</h2>
+              <p class="mt-1 text-sm text-[var(--text-2)]">15 min (~2,000 key depressions)</p>
+              <p class="mt-1 text-xs text-[var(--text-3)]">Final rank from CBT merit + qualifying CKT &amp; DEST</p>
+            </div>
+          </>
+        ) : (
+          <>
+            <div class="rounded-[20px] border border-blue-200/80 dark:border-blue-900/50 bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="rounded-full bg-blue-50 dark:bg-blue-950/40 px-2.5 py-0.5 text-xs font-bold text-blue-700 dark:text-blue-300">
+                  Stage 1
+                </span>
+                <span class="text-xs font-semibold text-[var(--text-3)]">Qualifying</span>
+              </div>
+              <h2 class="font-display text-base font-bold text-[var(--text)]">Prelims (2 Papers)</h2>
+              <p class="mt-1 text-sm text-[var(--text-2)]">200 MCQs · 400 Marks · 2 hrs per paper</p>
+              <p class="mt-1 text-xs text-[var(--text-3)]">+2 per correct · No negative marking</p>
+            </div>
+
+            <div class="rounded-[20px] border border-[var(--brand-200)] bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="rounded-full bg-[var(--brand-50)] px-2.5 py-0.5 text-xs font-bold text-[var(--brand)]">
+                  Stage 2
+                </span>
+                <span class="text-xs font-semibold text-[var(--text-3)]">950 Merit Marks</span>
+              </div>
+              <h2 class="font-display text-base font-bold text-[var(--text)]">Mains (6 Descriptive Papers)</h2>
+              <p class="mt-1 text-sm text-[var(--text-2)]">Paper 1 qualifying (100M) · Papers 2–6 merit</p>
+              <p class="mt-1 text-xs text-[var(--text-3)]">3 hours per descriptive paper</p>
+            </div>
+
+            <div class="rounded-[20px] border border-emerald-200/80 dark:border-emerald-900/50 bg-[var(--surface)] p-5 shadow-[var(--sh-card)]">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 text-xs font-bold text-emerald-700 dark:text-emerald-300">
+                  Stage 3
+                </span>
+                <span class="text-xs font-semibold text-[var(--text-3)]">Final Selection</span>
+              </div>
+              <h2 class="font-display text-base font-bold text-[var(--text)]">Interview (100 Marks)</h2>
+              <p class="mt-1 text-sm text-[var(--text-2)]">Final Merit: 950 + 100 = 1,050 Marks</p>
+              <p class="mt-1 text-xs text-[var(--text-3)]">Mains Papers 2–6 + Personality Test</p>
+            </div>
+          </>
+        )}
       </div>
 
       <div class="overflow-x-auto rounded-[20px] border border-[var(--border)] bg-[var(--surface)] shadow-[var(--sh-xs)]">
@@ -226,10 +277,11 @@ const relatedLinks = [
     </section>
   )}
 
-  {/* Interactive Weightage & Syllabus Explorer for JPSC */}
-  {isJpsc ? (
-    <JpscSyllabusExplorer
+  {/* Interactive Weightage & Syllabus Explorer (reused across JPSC & SSC CGL) */}
+  {explorerBundle ? (
+    <SyllabusExplorer
       client:load
+      bundle={explorerBundle}
       topicQuestionCounts={topicCountObj}
       subjectQuestionCounts={subjectCountObj}
       className="mb-10"

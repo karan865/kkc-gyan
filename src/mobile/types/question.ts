@@ -23,12 +23,18 @@ export interface Question {
   optionC_hi?: string;
   optionD_hi?: string;
   difficulty: Difficulty;
+  setNumber?: number;
+  setTitle?: string;
+  chapter?: string;
+  subtopic?: string;
 }
 
 export interface SelectionInfo {
   unseenCount: number;
   reviewCount: number;
   totalEligible: number;
+  setNumber?: number;
+  totalSets?: number;
 }
 
 export interface PracticeStartResponse {
@@ -40,8 +46,9 @@ export interface PracticeStartResponse {
 export interface StartPracticeParams {
   subjectId: string;
   topicId: string;
-  difficulty: Difficulty;
+  difficulty?: Difficulty;
   count?: number;
+  setNumber?: number;
   examId?: string;
 }
 

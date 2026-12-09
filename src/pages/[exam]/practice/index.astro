@@ -15,7 +15,8 @@ import ContentShell from '../../../site/content/ContentShell.astro';
 import ExamSubnav from '../../../site/content/ExamSubnav.astro';
 import QuestionPreview from '../../../site/content/QuestionPreview.astro';
 import QuestionPreviewList from '../../../site/content/QuestionPreviewList.astro';
-import { JpscSyllabusExplorer } from '../../../site/components/JpscSyllabusExplorer';
+import { SyllabusExplorer } from '../../../site/components/SyllabusExplorer';
+import { getExamSyllabusBundle } from '../../../data/examSyllabus';
 import CtaPanel from '../../../site/content/CtaPanel.astro';
 import RelatedLinks from '../../../site/content/RelatedLinks.astro';
 
@@ -90,13 +91,14 @@ const sscHubSamples = isSscCgl
       .filter((item) => Boolean(item.question))
   : [];
 
-const jpscTopicCounts: Record<string, number> = isJpsc
+const explorerBundle = getExamSyllabusBundle(exam.slug);
+const explorerTopicCounts: Record<string, number> = explorerBundle
   ? Object.fromEntries(topicStats.map((t) => [t.topic, t.total]))
   : {};
-const jpscSubjectCounts: Record<string, number> = {};
-if (isJpsc) {
+const explorerSubjectCounts: Record<string, number> = {};
+if (explorerBundle) {
   for (const t of topicStats) {
-    jpscSubjectCounts[t.subject] = (jpscSubjectCounts[t.subject] ?? 0) + t.total;
+    explorerSubjectCounts[t.subject] = (explorerSubjectCounts[t.subject] ?? 0) + t.total;
   }
 }
 
@@ -182,8 +184,8 @@ const relatedLinks = isSscCgl
     </section>
   )}
 
-  {/* Subject cards (hidden on JPSC because JpscSyllabusExplorer covers all GS-I & GS-II sections) */}
-  {!isJpsc && subjectCards.length > 0 && (
+  {/* Subject cards fallback (hidden when interactive SyllabusExplorer covers all subjects & tiers) */}
+  {!explorerBundle && subjectCards.length > 0 && (
     <section class="mb-8">
       <h2 class="text-lg font-bold text-[var(--text)] mb-3">Subjects</h2>
       <div class="grid sm:grid-cols-2 gap-4">
@@ -215,6 +217,17 @@ const relatedLinks = isSscCgl
         ))}
       </div>
     </section>
+  )}
+
+  {/* Interactive Weightage & Syllabus Explorer (shared across JPSC, SSC CGL, and future exams) */}
+  {explorerBundle && (
+    <SyllabusExplorer
+      client:idle
+      bundle={explorerBundle}
+      topicQuestionCounts={explorerTopicCounts}
+      subjectQuestionCounts={explorerSubjectCounts}
+      className="mb-10"
+    />
   )}
 
   {/* SSC CGL Practice Sets 1..N (PDF + online) */}
@@ -276,16 +289,6 @@ const relatedLinks = isSscCgl
         ))}
       </div>
     </section>
-  )}
-
-  {/* JPSC Interactive Weightage & Syllabus Explorer (GS Paper I & II) */}
-  {isJpsc && (
-    <JpscSyllabusExplorer
-      client:idle
-      topicQuestionCounts={jpscTopicCounts}
-      subjectQuestionCounts={jpscSubjectCounts}
-      className="mb-10"
-    />
   )}
 
   {/* How to practise (SSC CGL) */}

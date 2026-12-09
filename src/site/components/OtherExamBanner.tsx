@@ -45,7 +45,7 @@ export const OtherExamBanner: React.FC<OtherExamBannerProps> = ({
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <a
-          href={focus === 'jpsc' ? routes.examPage('jpsc', 'practice') : routes.examHub(focus)}
+          href={routes.examPage(focus, 'practice')}
           className="px-2.5 py-1 rounded-[var(--r-sm)] font-semibold bg-[var(--brand)] text-white hover:opacity-90"
         >
           Go to {focusName}

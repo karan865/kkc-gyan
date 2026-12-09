@@ -2,16 +2,26 @@ import * as React from 'react';
 import { SiteProviders } from '../providers/SiteProviders';
 import { useExam } from '../../mobile/context/ExamContext';
 import { AVAILABLE_EXAMS } from '../../mobile/types/exam';
-import { loadHierarchy, getSubjectBySlug } from '../../engine/data';
+import { loadHierarchy, getSubjectBySlug, loadSubjectQuestions } from '../../engine/data';
+import {
+  buildPracticeSetsFromPool,
+  getPracticeSetRecordsForScope,
+} from '../../engine/practiceSets';
+import type { PracticeSetRecord, WebQuestion } from '../../engine/types';
 import { toast } from 'sonner';
 import { subjectApi } from '../../mobile/services/api/subjectApi';
 import { performanceApi } from '../../mobile/services/api/performanceApi';
 import { SUBJECT_METAS } from '../lib/subjectMeta';
 import { routes } from '../lib/routes';
 import {
-  getJpscSubjectSyllabus,
-  getJpscTopicSyllabus,
-} from '../../data/jpscSyllabus';
+  getExamSubjectSyllabus,
+  getExamSyllabusBundle,
+  getExamTopicSyllabus,
+} from '../../data/examSyllabus';
+import {
+  formatSyllabusMarksLabel,
+  formatSyllabusQuestionsLabel,
+} from '../../data/syllabusTypes';
 import { PracticeSetupPanel } from './PracticeSetupPanel';
 import { Breadcrumb } from './Breadcrumb';
 import { Button } from '@/components/ui/button';
@@ -99,6 +109,9 @@ function SubjectInner() {
   const [subject, setSubject] = React.useState<Subject | null>(null);
   const [topics, setTopics] = React.useState<Topic[]>([]);
   const [selectedTopic, setSelectedTopic] = React.useState<Topic | null>(null);
+  const [isSubjectMixed, setIsSubjectMixed] = React.useState(false);
+  const [subjectQuestions, setSubjectQuestions] = React.useState<WebQuestion[]>([]);
+  const [subjectMixedRecords, setSubjectMixedRecords] = React.useState<Record<number, PracticeSetRecord>>({});
   const [perf, setPerf] = React.useState<UserPerformanceSummary | null>(null);
   const [filter, setFilter] = React.useState<'all' | 'weak' | 'not-started'>('all');
   const [sortMode, setSortMode] = React.useState<'official' | 'accuracy-desc' | 'accuracy-asc' | 'status'>('official');
@@ -140,18 +153,30 @@ function SubjectInner() {
       subjectApi.getSubjects(examParam).catch(() => []),
       subjectApi.getTopics(subId, examParam).catch(() => []),
       performanceApi.getPerformanceSummary(examParam).catch(() => null),
-    ]).then(([subs, topList, perfSummary]) => {
+      loadSubjectQuestions(subId).catch(() => []),
+      getPracticeSetRecordsForScope(examParam, subId, 'mixed').catch(() => ({})),
+    ]).then(([subs, topList, perfSummary, rawQuestions, mixedRecs]) => {
       const foundSub = subs.find((s) => s.slug === subId) || subs[0] || null;
       const sortedTopics = [...topList].sort((a, b) => {
-        const orderA = getJpscTopicSyllabus(a.slug)?.order ?? 999;
-        const orderB = getJpscTopicSyllabus(b.slug)?.order ?? 999;
+        const orderA = getExamTopicSyllabus(examParam, a.slug)?.order ?? 999;
+        const orderB = getExamTopicSyllabus(examParam, b.slug)?.order ?? 999;
         return orderA - orderB;
       });
       setSubject(foundSub);
       setTopics(sortedTopics);
       setPerf(perfSummary);
+      setSubjectQuestions(rawQuestions);
+      setSubjectMixedRecords(mixedRecs);
 
-      if (targetTopicId) {
+      if (targetTopicId === 'mixed') {
+        setIsSubjectMixed(true);
+        if (sortedTopics.length > 0) {
+          setSelectedTopic(
+            sortedTopics.find((t) => (t.totalQuestions || 0) > 0) ?? sortedTopics[0],
+          );
+        }
+      } else if (targetTopicId) {
+        setIsSubjectMixed(false);
         const foundTopic = sortedTopics.find((t) => (t._id || t.slug) === targetTopicId);
         if (foundTopic) {
           setSelectedTopic(foundTopic);
@@ -161,6 +186,7 @@ function SubjectInner() {
           );
         }
       } else if (sortedTopics.length > 0) {
+        setIsSubjectMixed(false);
         setSelectedTopic(
           sortedTopics.find((t) => (t.totalQuestions || 0) > 0) ?? sortedTopics[0],
         );
@@ -198,8 +224,10 @@ function SubjectInner() {
     return true;
   });
 
-  const jpscSubjectMeta = subject ? getJpscSubjectSyllabus(subject.slug) : null;
-  const selectedTopicMeta = selectedTopic ? getJpscTopicSyllabus(selectedTopic.slug) : null;
+  const examSubjectMeta = subject ? getExamSubjectSyllabus(activeExam.slug, subject.slug) : null;
+  const selectedTopicMeta = selectedTopic
+    ? getExamTopicSyllabus(activeExam.slug, selectedTopic.slug)
+    : null;
   const selectedMetric = selectedTopic
     ? perf?.topics?.find((m) => m.topicId === (selectedTopic._id || selectedTopic.slug)) || null
     : null;
@@ -227,19 +255,48 @@ function SubjectInner() {
   const startedTopicsCount = Math.max(0, topics.length - notStartedCount);
   const progressPct = topics.length > 0 ? Math.round((startedTopicsCount / topics.length) * 100) : 0;
 
-  const backHref =
-    activeExam.slug === 'jpsc'
-      ? routes.examPage('jpsc', 'practice')
-      : `/${activeExam.slug}/`;
-  const displaySubjectTitle = jpscSubjectMeta?.section.title || subject?.name || 'Subject Topics';
-  const mixedSizes = React.useMemo(() => {
-    if (subjectTotalQuestions <= 0) return [];
-    return Array.from(new Set([5, 10, 25].map((c) => Math.min(c, subjectTotalQuestions)))).sort(
-      (a, b) => a - b,
-    );
-  }, [subjectTotalQuestions]);
+  const hasExamBundle = Boolean(getExamSyllabusBundle(activeExam.slug));
+  const backHref = hasExamBundle
+    ? routes.examPage(activeExam.slug, 'practice')
+    : `/${activeExam.slug}/`;
+  const displaySubjectTitle = examSubjectMeta?.section.title || subject?.name || 'Subject Topics';
+  const subjectFallbackChapters = React.useMemo(() => {
+    const unitChapters = topics.flatMap((t) => {
+      const metaForTopic = getExamTopicSyllabus(activeExam.slug, t.slug);
+      if (metaForTopic?.chapters?.length) return metaForTopic.chapters;
+      return t.name ? [t.name] : [];
+    });
+    return Array.from(new Set(unitChapters));
+  }, [topics, activeExam.slug]);
+  const subjectSets = React.useMemo(
+    () =>
+      buildPracticeSetsFromPool(subjectQuestions, {
+        topicTitle: displaySubjectTitle,
+        fallbackChapters: subjectFallbackChapters,
+      }),
+    [subjectQuestions, displaySubjectTitle, subjectFallbackChapters],
+  );
+  const nextSubjectSet = React.useMemo(
+    () =>
+      subjectSets.find((s) => !subjectMixedRecords[s.setNumber]) ??
+      subjectSets[0] ??
+      null,
+    [subjectSets, subjectMixedRecords],
+  );
+  const activeScopeSets = React.useMemo(() => {
+    if (isSubjectMixed) return subjectSets;
+    if (!selectedTopic) return [];
+    const targetSlug = selectedTopic.slug || selectedTopic._id;
+    const pool = subjectQuestions.filter((q) => q.topicId === targetSlug);
+    const topicMeta = getExamTopicSyllabus(activeExam.slug, selectedTopic.slug);
+    return buildPracticeSetsFromPool(pool, {
+      topicTitle: topicMeta?.title || selectedTopic.name,
+      fallbackChapters: topicMeta?.chapters ?? [],
+    });
+  }, [isSubjectMixed, subjectSets, selectedTopic, subjectQuestions, activeExam.slug]);
 
   const handleToggleChapter = (t: Topic, ch: string) => {
+    setIsSubjectMixed(false);
     setSelectedTopic(t);
     setSelectedChapterByTopic((prev) => ({
       ...prev,
@@ -275,7 +332,7 @@ function SubjectInner() {
               items={[
                 { label: 'Exams', href: '/exams' },
                 {
-                  label: activeExam.slug === 'jpsc' ? `${activeExam.name} Practice` : activeExam.name,
+                  label: hasExamBundle ? `${activeExam.name} Practice` : activeExam.name,
                   href: backHref,
                 },
                 { label: displaySubjectTitle },
@@ -288,21 +345,24 @@ function SubjectInner() {
               </h1>
               <span className="text-[var(--text-3)] hidden sm:inline">—</span>
               <span className="inline-flex items-center rounded-full border border-[var(--brand-200)] bg-[var(--brand-50)] px-3 py-0.5 text-xs font-bold text-[var(--brand)]">
-                {jpscSubjectMeta
-                  ? `${jpscSubjectMeta.paper.shortName} · Section ${jpscSubjectMeta.section.sectionCode}`
+                {examSubjectMeta
+                  ? `${examSubjectMeta.paper.shortName} · Section ${examSubjectMeta.section.sectionCode}`
                   : meta?.badge || 'Practice Module'}
               </span>
             </div>
-            {jpscSubjectMeta && (
+            {examSubjectMeta && (
               <p className="text-xs text-[var(--text-3)] mt-0.5">
-                {jpscSubjectMeta.section.titleHi && (
+                {examSubjectMeta.section.titleHi && (
                   <span lang="hi" className="mr-2">
-                    {jpscSubjectMeta.section.titleHi} ·
+                    {examSubjectMeta.section.titleHi} ·
                   </span>
                 )}
                 <span>
-                  {jpscSubjectMeta.section.questions} Exam Qs · {jpscSubjectMeta.section.marks} Marks (
-                  {jpscSubjectMeta.section.percentShare}% of {jpscSubjectMeta.paper.shortName})
+                  {examSubjectMeta.section.questions} Exam Qs · {examSubjectMeta.section.marks} Marks (
+                  {examSubjectMeta.section.percentShare}% of {examSubjectMeta.paper.shortName})
+                  {examSubjectMeta.section.lockedMinutes
+                    ? ` · ${examSubjectMeta.section.lockedMinutes} min locked`
+                    : ''}
                 </span>
                 {subjectAccuracy !== null && <span> · {subjectAccuracy}% accuracy</span>}
               </p>
@@ -338,7 +398,7 @@ function SubjectInner() {
               className="grid size-14 sm:size-16 shrink-0 place-items-center rounded-2xl border border-amber-200/80 dark:border-amber-900/40 text-3xl shadow-xs"
               style={{ background: meta?.bgLight || '#fef3c7' }}
             >
-              {jpscSubjectMeta?.section.icon || meta?.icon || '📚'}
+              {examSubjectMeta?.section.icon || meta?.icon || '📚'}
             </span>
             <div className="min-w-0">
               <h2 className="font-display text-base sm:text-lg font-extrabold text-[var(--text)] leading-snug">
@@ -353,47 +413,56 @@ function SubjectInner() {
                 )}
               </p>
               <p className="text-xs text-[var(--text-3)] mt-0.5">
-                Practice questions from all topics in this subject at once.
+                Practice 25-question sets spanning all topics in this subject with score tracking.
               </p>
             </div>
           </div>
 
-          {mixedSizes.length > 0 ? (
+          {subjectSets.length > 0 && nextSubjectSet ? (
             <div className="flex flex-wrap items-center gap-2 shrink-0">
-              {mixedSizes.map((cnt, i) => {
-                const isPrimary = i === mixedSizes.length - 1;
-                return (
-                  <a
-                    key={cnt}
-                    href={routes.app.practice({
-                      subjectId: subject.slug,
-                      topicId: 'mixed',
-                      count: cnt,
-                      difficulty: 'Medium',
-                    })}
-                    className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold transition-all tabular-nums ${
-                      isPrimary
-                        ? 'bg-[image:var(--grad-brand)] text-white shadow-[0_8px_18px_-8px_rgba(109,40,217,0.55)] hover:opacity-95'
-                        : 'border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand)] hover:text-[var(--brand)] shadow-2xs'
-                    }`}
-                  >
-                    <FileText className="size-3.5 shrink-0" />
-                    <span>{cnt} Qs</span>
-                  </a>
-                );
-              })}
+              <button
+                type="button"
+                onClick={() => setIsSubjectMixed(true)}
+                className={`inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer tabular-nums ${
+                  isSubjectMixed
+                    ? 'border-[var(--brand)] bg-[var(--brand-50)] text-[var(--brand)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--text)] hover:border-[var(--brand)] hover:text-[var(--brand)] shadow-2xs'
+                }`}
+              >
+                <FileText className="size-3.5 shrink-0" />
+                <span>All {subjectSets.length} Sets</span>
+              </button>
+              <a
+                href={routes.app.practice({
+                  examSlug: activeExam.slug,
+                  subjectId: subject.slug,
+                  topicId: 'mixed',
+                  setNum: nextSubjectSet.setNumber,
+                  count: nextSubjectSet.questionCount,
+                  difficulty: 'Medium',
+                })}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-[image:var(--grad-brand)] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-[0_8px_18px_-8px_rgba(109,40,217,0.55)] hover:opacity-95 tabular-nums"
+              >
+                <FileText className="size-3.5 shrink-0" />
+                <span>
+                  {subjectMixedRecords[nextSubjectSet.setNumber]
+                    ? `Re-attempt Set ${nextSubjectSet.setNumber}`
+                    : `Start Set ${nextSubjectSet.setNumber}`}{' '}
+                  ({nextSubjectSet.questionCount} Qs)
+                </span>
+              </a>
             </div>
           ) : (
-            jpscSubjectMeta && (
+            examSubjectMeta && (
               <a
                 href={routes.app.mockInstructions({
-                  examSlug: 'jpsc',
-                  paperSlug: jpscSubjectMeta.paper.paperSlug,
+                  examSlug: activeExam.slug,
+                  paperSlug: examSubjectMeta.paper.paperSlug,
                 })}
                 className="shrink-0 inline-flex items-center gap-1.5 rounded-xl bg-[image:var(--grad-brand)] px-4 py-2.5 text-xs sm:text-sm font-bold text-white shadow-xs hover:opacity-95"
               >
                 <FileText className="size-3.5" />
-                <span>Practise {jpscSubjectMeta.paper.shortName} Mock</span>
+                <span>Practise {examSubjectMeta.paper.shortName} Mock</span>
               </a>
             )
           )}
@@ -458,10 +527,10 @@ function SubjectInner() {
             </div>
           </div>
 
-          {jpscSubjectMeta?.section.sharedPoolNote && (
+          {examSubjectMeta?.section.sharedPoolNote && (
             <div className="rounded-2xl border border-amber-200 bg-amber-50/70 dark:border-amber-900/50 dark:bg-amber-950/30 px-4 py-2.5 text-xs text-[var(--text-2)] leading-relaxed">
-              <strong className="text-[var(--text)]">Shared Pool:</strong>{' '}
-              {jpscSubjectMeta.section.sharedPoolNote}
+              <strong className="text-[var(--text)]">Pattern Note:</strong>{' '}
+              {examSubjectMeta.section.sharedPoolNote}
             </div>
           )}
 
@@ -469,7 +538,7 @@ function SubjectInner() {
           <div className="hidden md:grid md:grid-cols-[48px_minmax(0,1fr)_72px_92px_112px_104px] md:items-center md:gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)]/85 backdrop-blur-sm px-4 py-2 text-xs font-bold text-[var(--text-2)] shadow-2xs">
             <span className="text-center">#</span>
             <span>Topic &amp; Chapters</span>
-            <span className="text-center">{jpscSubjectMeta ? 'Bank Qs' : 'Questions'}</span>
+            <span className="text-center">{examSubjectMeta ? 'Bank Qs' : 'Questions'}</span>
             <button
               type="button"
               onClick={() =>
@@ -536,8 +605,8 @@ function SubjectInner() {
                 })
                 .map((t, idx) => {
                 const topicId = t._id || t.slug;
-                const isSelected = (selectedTopic?._id || selectedTopic?.slug) === topicId;
-                const uMeta = getJpscTopicSyllabus(t.slug);
+                const isSelected = !isSubjectMixed && (selectedTopic?._id || selectedTopic?.slug) === topicId;
+                const uMeta = getExamTopicSyllabus(activeExam.slug, t.slug);
                 const chosenChapter = isSelected ? (selectedChapterByTopic[t.slug] ?? null) : null;
                 const tMetric = perf?.topics?.find((m) => m.topicId === topicId);
                 const accuracy = tMetric?.attempted ? Math.round(tMetric.accuracy) : null;
@@ -589,7 +658,10 @@ function SubjectInner() {
                 return (
                   <div
                     key={topicId}
-                    onClick={() => setSelectedTopic(t)}
+                    onClick={() => {
+                      setIsSubjectMixed(false);
+                      setSelectedTopic(t);
+                    }}
                     className={`group rounded-[20px] border px-3.5 py-3 sm:px-4 sm:py-3 transition-all duration-200 ease-out cursor-pointer grid grid-cols-1 md:grid-cols-[48px_minmax(0,1fr)_72px_92px_112px_104px] md:items-center gap-2.5 sm:gap-3 hover:-translate-y-1 hover:shadow-[0_20px_40px_-12px_rgba(79,70,229,0.28),0_8px_18px_-6px_rgba(15,23,42,0.12)] ${theme.card} ${
                       isSelected ? theme.selected : ''
                     }`}
@@ -632,7 +704,7 @@ function SubjectInner() {
                                   : 'border-emerald-300 bg-emerald-100 text-emerald-950 dark:border-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-100'
                               }`}
                             >
-                              {uMeta.poolType === 'Shared Pool' ? 'Shared Pool' : 'Fixed'} · {uMeta.questions} {uMeta.questions === 1 ? 'Q' : 'Qs'} · {uMeta.marks} Marks
+                              {uMeta.poolType === 'Shared Pool' ? 'Shared Pool' : 'Fixed'} · {formatSyllabusQuestionsLabel(uMeta)} · {formatSyllabusMarksLabel(uMeta)}
                             </span>
                           ) : (
                             <span className="text-xs sm:text-[13px] text-[var(--text-3)]">
@@ -742,6 +814,7 @@ function SubjectInner() {
                           variant="outline"
                           onClick={(e) => {
                             e.stopPropagation();
+                            setIsSubjectMixed(false);
                             setSelectedTopic(t);
                           }}
                           className="rounded-full border-[var(--border)] bg-[var(--surface)]/90 text-[var(--text)] hover:border-[var(--brand)] hover:text-[var(--brand)] text-xs sm:text-[13px] font-semibold px-5 shadow-2xs"
@@ -760,13 +833,28 @@ function SubjectInner() {
         {/* Right (4 cols on xl): Practice Setup Panel */}
         <div className="xl:col-span-4">
           <PracticeSetupPanel
+            examSlug={activeExam.slug}
+            subjectId={subject?.slug || ''}
             topic={selectedTopic}
+            isSubjectMixed={isSubjectMixed}
+            subjectTotalQuestions={subjectTotalQuestions}
             subjectName={displaySubjectTitle}
             officialTitle={selectedTopicMeta?.title}
             officialQuestions={selectedTopicMeta?.questions ?? null}
             officialMarks={selectedTopicMeta?.marks ?? null}
+            officialQuestionsRange={selectedTopicMeta?.questionsRange ?? null}
+            officialMarksRange={selectedTopicMeta?.marksRange ?? null}
             poolType={selectedTopicMeta?.poolType}
             selectedChapter={selectedTopic ? (selectedChapterByTopic[selectedTopic.slug] ?? null) : null}
+            onClearChapterFilter={() => {
+              if (!selectedTopic) return;
+              setSelectedChapterByTopic((prev) => ({
+                ...prev,
+                [selectedTopic.slug]: null,
+              }));
+            }}
+            onSwitchToSubjectSets={() => setIsSubjectMixed(true)}
+            sets={activeScopeSets}
             metric={selectedMetric}
             studyPlanItemId={studyPlanItemId}
           />
