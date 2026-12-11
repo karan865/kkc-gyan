@@ -29,6 +29,15 @@ import type {
 
 const VALID_OPTIONS = new Set<string>(['A', 'B', 'C', 'D']);
 
+function pyqMetaFields(q: WebQuestion) {
+  return {
+    ...(q.pyqExam ? { pyqExam: q.pyqExam } : {}),
+    ...(q.pyqPaper ? { pyqPaper: q.pyqPaper } : {}),
+    ...(q.pyqYear ? { pyqYear: q.pyqYear } : {}),
+    ...(q.pyqVerified ? { pyqVerified: true } : {}),
+  };
+}
+
 function sanitizeMockQuestion(
   q: WebQuestion,
   sectionIndex: number,
@@ -52,6 +61,7 @@ function sanitizeMockQuestion(
     ...(q.optionC_hi ? { optionC_hi: q.optionC_hi } : {}),
     ...(q.optionD_hi ? { optionD_hi: q.optionD_hi } : {}),
     difficulty: q.difficulty || 'Medium',
+    ...pyqMetaFields(q),
   };
 }
 
@@ -614,6 +624,7 @@ export async function getMockReview(sessionId: string): Promise<MockReviewRespon
         optionC_hi: q.optionC_hi,
         optionD_hi: q.optionD_hi,
         difficulty: q.difficulty || 'Medium',
+        ...pyqMetaFields(q),
         userSelectedAnswer,
         correctAnswer: q.correctAnswer,
         isCorrect,
@@ -711,6 +722,7 @@ export async function getMarkedQuestions(
       optionC_hi: q.optionC_hi,
       optionD_hi: q.optionD_hi,
       difficulty: q.difficulty || 'Medium',
+      ...pyqMetaFields(q),
       userSelectedAnswer,
       correctAnswer: q.correctAnswer,
       isCorrect,
@@ -751,6 +763,7 @@ export async function getMarkedQuestions(
       optionC_hi: q.optionC_hi,
       optionD_hi: q.optionD_hi,
       difficulty: q.difficulty || 'Medium',
+      ...pyqMetaFields(q),
       userSelectedAnswer,
       correctAnswer: q.correctAnswer,
       isCorrect,

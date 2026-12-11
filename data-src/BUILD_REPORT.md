@@ -1,18 +1,18 @@
 # Data Build Report
 
-- **Built at:** 2026-12-09T10:46:55.922Z
-- **Content version hash:** `192166c4dcf3`
-- **Total valid unique questions:** **5584**
-- **Bilingual (Hindi) coverage:** 3183 / 5584 (57.0%)
-- **Difficulty distribution:** Easy 1793 · Medium 2207 · Hard 1157
+- **Built at:** 2026-12-11T06:34:46.019Z
+- **Content version hash:** `7719c1f83986`
+- **Total valid unique questions:** **8257**
+- **Bilingual (Hindi) coverage:** 5856 / 8257 (70.9%)
+- **Difficulty distribution:** Easy 2326 · Medium 3598 · Hard 1906
 - **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 1455 stems not in S1 (ignored as they lack answers).
 - **Re-tag clones:** 427
 - **Repeated copies removed (same displayed question and options, behind different source tags):** 652
-- **Unique questions shown on the site (clones excluded):** 5157
-- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 1630
+- **Unique questions shown on the site (clones excluded):** 7830
+- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 2196
 - **PYQ labels removed (templated filler options, see list below):** 0
 - **Low-quality items removed (see list below):** 205; generated fill-in stems rewritten: 261; ordinal fixes: 19; checked corrections applied (data-src/corrections.json): 2
-- **Displayed option order:** 4623 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 516 kept as stored (explanation or options name a letter)
+- **Displayed option order:** 7059 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 753 kept as stored (explanation or options name a letter)
 
 ## Per-Source Summary
 
@@ -26,16 +26,16 @@
 | S6 | 100 | 100 | 0 | 0 |
 | S7 | 800 | 796 | 0 | 4 |
 | S8 | 1000 | 888 | 110 | 2 |
-| S9 | 1400 | 1399 | 0 | 1 |
+| S9 | 4075 | 4072 | 0 | 3 |
 
 ## Per-Subject Counts
 
 | Exam | Paper | Subject Slug | Subject Name | Questions |
 |---|---|---|---|---:|
 | jpsc | gs-1 | `prelims-gs1-history` | History of India | 2385 |
-| jpsc | gs-1 | `prelims-gs1-geography` | Geography of India | 60 |
-| jpsc | gs-1 | `prelims-gs1-polity` | Indian Polity & Governance | 60 |
-| jpsc | gs-1 | `prelims-gs1-economy` | Economy & Sustainable Development | 60 |
+| jpsc | gs-1 | `prelims-gs1-geography` | Geography of India | 1160 |
+| jpsc | gs-1 | `prelims-gs1-polity` | Indian Polity & Governance | 1158 |
+| jpsc | gs-1 | `prelims-gs1-economy` | Economy & Sustainable Development | 535 |
 | jpsc | gs-1 | `prelims-gs1-science` | Science & Technology | 90 |
 | jpsc | gs-1 | `prelims-gs1-jharkhand` | Jharkhand-Specific Awareness | 948 |
 | jpsc | gs-1 | `prelims-gs1-current` | National & International Current Events | 90 |
@@ -137,13 +137,15 @@
 | `prelims-gs1-history` | `prelims-gs1-hist-ancient` | Ancient India | 829 | 160 | 392 | 277 |
 | `prelims-gs1-history` | `prelims-gs1-hist-medieval` | Medieval India | 728 | 227 | 331 | 170 |
 | `prelims-gs1-history` | `prelims-gs1-hist-modern` | Modern India | 828 | 230 | 417 | 181 |
-| `prelims-gs1-geography` | `prelims-gs1-geo-physical` | Physical Geography | 35 | 25 | 9 | 1 |
-| `prelims-gs1-geography` | `prelims-gs1-geo-economic` | Economic Geography | 25 | 19 | 6 | 0 |
-| `prelims-gs1-polity` | `prelims-gs1-pol-const` | Constitution of India | 25 | 17 | 8 | 0 |
-| `prelims-gs1-polity` | `prelims-gs1-pol-pubad` | Public Administration & Good Governance | 20 | 10 | 8 | 2 |
-| `prelims-gs1-polity` | `prelims-gs1-pol-decentralization` | Decentralization: Panchayats & Municipalities | 15 | 11 | 4 | 0 |
-| `prelims-gs1-economy` | `prelims-gs1-eco-basics` | Indian Economy Basics | 25 | 20 | 5 | 0 |
-| `prelims-gs1-economy` | `prelims-gs1-eco-sustainable` | Sustainable Development & Economic Issues | 20 | 13 | 5 | 2 |
+| `prelims-gs1-geography` | `prelims-gs1-geo-general` | General Geography | 200 | 40 | 104 | 56 |
+| `prelims-gs1-geography` | `prelims-gs1-geo-physical` | Physical Geography | 435 | 105 | 217 | 113 |
+| `prelims-gs1-geography` | `prelims-gs1-geo-economic` | Economic Geography | 325 | 79 | 162 | 84 |
+| `prelims-gs1-geography` | `prelims-gs1-geo-social` | Social & Demographic Geography | 200 | 40 | 104 | 56 |
+| `prelims-gs1-polity` | `prelims-gs1-pol-const` | Constitution of India | 625 | 137 | 320 | 168 |
+| `prelims-gs1-polity` | `prelims-gs1-pol-pubad` | Public Administration & Good Governance | 320 | 70 | 164 | 86 |
+| `prelims-gs1-polity` | `prelims-gs1-pol-decentralization` | Decentralization: Panchayats & Municipalities | 213 | 49 | 108 | 56 |
+| `prelims-gs1-economy` | `prelims-gs1-eco-basics` | Indian Economy Basics | 425 | 100 | 213 | 112 |
+| `prelims-gs1-economy` | `prelims-gs1-eco-sustainable` | Sustainable Development & Economic Issues | 95 | 28 | 44 | 23 |
 | `prelims-gs1-economy` | `prelims-gs1-eco-reforms` | Economic Reforms & Globalization | 15 | 8 | 4 | 3 |
 | `prelims-gs1-science` | `prelims-gs1-sci-general` | General Science | 35 | 31 | 4 | 0 |
 | `prelims-gs1-science` | `prelims-gs1-sci-agri` | Agriculture & Technology Development | 30 | 19 | 11 | 0 |
@@ -179,9 +181,9 @@
 | SSC Tier-1: quantitative-aptitude | 421 | 25 | ✅ OK |
 | SSC Tier-1: english | 125 | 25 | ✅ OK |
 | JPSC P1: prelims-gs1-history | 2385 | 15 | ✅ OK |
-| JPSC P1: prelims-gs1-geography | 60 | 10 | ✅ OK |
-| JPSC P1: prelims-gs1-polity | 60 | 10 | ✅ OK |
-| JPSC P1: prelims-gs1-economy | 60 | 10 | ✅ OK |
+| JPSC P1: prelims-gs1-geography | 1160 | 10 | ✅ OK |
+| JPSC P1: prelims-gs1-polity | 1158 | 10 | ✅ OK |
+| JPSC P1: prelims-gs1-economy | 535 | 10 | ✅ OK |
 | JPSC P1: prelims-gs1-science | 90 | 15 | ✅ OK |
 | JPSC P1: prelims-gs1-jharkhand | 948 | 10 | ✅ OK |
 | JPSC P1: prelims-gs1-current | 90 | 15 | ✅ OK |

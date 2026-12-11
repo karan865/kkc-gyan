@@ -940,6 +940,66 @@ const DOCS_SET_FILES = [
     topicSlug: 'prelims-gs1-hist-modern',
     mode: 'md',
   },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Geography of India/General Geography.md',
+    subjectSlug: 'prelims-gs1-geography',
+    topicSlug: 'prelims-gs1-geo-general',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Geography of India/Physical Geography.md',
+    subjectSlug: 'prelims-gs1-geography',
+    topicSlug: 'prelims-gs1-geo-physical',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Geography of India/Economic Geography.md',
+    subjectSlug: 'prelims-gs1-geography',
+    topicSlug: 'prelims-gs1-geo-economic',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Geography of India/Social & Demographic Geography.md',
+    subjectSlug: 'prelims-gs1-geography',
+    topicSlug: 'prelims-gs1-geo-social',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Indian Polity & Governance/Constitution of India.md',
+    subjectSlug: 'prelims-gs1-polity',
+    topicSlug: 'prelims-gs1-pol-const',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Indian Polity & Governance/Public Administration & Good Governance.md',
+    subjectSlug: 'prelims-gs1-polity',
+    topicSlug: 'prelims-gs1-pol-pubad',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Indian Polity & Governance/Decentralization.md',
+    subjectSlug: 'prelims-gs1-polity',
+    topicSlug: 'prelims-gs1-pol-decentralization',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Indian Economy & Sustainable Development/Indian Economy Basics.md',
+    subjectSlug: 'prelims-gs1-economy',
+    topicSlug: 'prelims-gs1-eco-basics',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Indian Economy & Sustainable Development/Sustainable Development & Economic Issues.md',
+    subjectSlug: 'prelims-gs1-economy',
+    topicSlug: 'prelims-gs1-eco-sustainable',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Indian Economy & Sustainable Development/Economic Reforms & Globalization.md',
+    subjectSlug: 'prelims-gs1-economy',
+    topicSlug: 'prelims-gs1-eco-reforms',
+    mode: 'md',
+  },
 ];
 
 function parseS9() {
@@ -979,6 +1039,8 @@ function parseS9() {
           difficulty: q.difficulty,
           questionType: q.questionType || 'PRACTICE',
           year: typeof q.year === 'number' ? q.year : undefined,
+          pyqExam: cleanOptionalString(q.pyqExam || q.exam),
+          pyqPaper: cleanOptionalString(q.pyqPaper || q.paper),
         });
       }
     };
@@ -1004,6 +1066,30 @@ function parseS9() {
 // ============================================================================
 // 3. NORMALISE, VALIDATE, DEDUP
 // ============================================================================
+// Collapses the many spellings of one exam ("UPSC CSE Prelims", "UPSC Civil Services (Prelims)") into one label.
+function normaliseExamName(name) {
+  const s = String(name).replace(/\s+/g, ' ').trim();
+  const rules = [
+    [/^UPSC (CSE|Civil Services)\b/i, 'UPSC CSE'],
+    [/^UPSC NDA/i, 'UPSC NDA'],
+    [/^UPSC CDS/i, 'UPSC CDS'],
+    [/^UPSC CAPF/i, 'UPSC CAPF'],
+    [/^UPPSC RO\/ARO/i, 'UPPSC RO/ARO'],
+    [/^UPPSC BEO/i, 'UPPSC BEO'],
+    [/^UPPSC\b/i, 'UPPSC'],
+    [/^BPSC\b/i, 'BPSC'],
+    [/^MPPSC\b/i, 'MPPSC'],
+    [/^CGPSC\b/i, 'CGPSC'],
+    [/^JPSC\b/i, 'JPSC'],
+    [/^GPSC\b/i, 'GPSC'],
+    [/^APPSC\b/i, 'APPSC'],
+    [/^(KAS|KPSC KAS)$/i, 'KPSC KAS'],
+    [/^SSC CGL\b/i, 'SSC CGL'],
+  ];
+  for (const [re, label] of rules) if (re.test(s)) return label || s;
+  return s;
+}
+
 function richnessScore(q) {
   let score = 0;
   if (q.setNumber) score += 10;
@@ -1012,7 +1098,8 @@ function richnessScore(q) {
   if (q.optionA_hi && q.optionB_hi && q.optionC_hi && q.optionD_hi) score += 2;
   if (q.explanation_hi) score += 2;
   if (q.explanation && !q.explanation.startsWith('Correct answer:')) score += 2;
-  if (q.year) score += 1;
+  if (q.year || q.pyqYear) score += 1;
+  if (q.pyqExam) score += 1;
   if (q.questionType) score += 1;
   return score;
 }
@@ -1090,6 +1177,14 @@ function main() {
     // AFTER computing _id/dedupKey, so question IDs (and users' saved progress) stay unchanged.
     const displayText = stripSourceTag(questionText);
 
+    const rawQt = cleanOptionalString(raw.questionType);
+    const rawPyqExam = cleanOptionalString(raw.pyqExam);
+    const rawPyqPaper = cleanOptionalString(raw.pyqPaper);
+    const parsedYear =
+      typeof raw.year === 'number' && !Number.isNaN(raw.year) ? raw.year : undefined;
+    // Source badge only where the source itself names the exam and year; never guess an exam from the data source.
+    const isSourcePyq = Boolean(rawPyqExam) && parsedYear !== undefined;
+
     const record = {
       _id,
       examId: sub.examId.slug,
@@ -1113,8 +1208,11 @@ function main() {
       explanation,
       explanation_hi: cleanOptionalString(raw.explanation_hi),
       difficulty,
-      questionType: cleanOptionalString(raw.questionType),
-      year: typeof raw.year === 'number' && !Number.isNaN(raw.year) ? raw.year : undefined,
+      questionType: rawQt,
+      year: parsedYear,
+      pyqExam: isSourcePyq ? normaliseExamName(rawPyqExam) : undefined,
+      pyqPaper: isSourcePyq ? rawPyqPaper : undefined,
+      pyqYear: isSourcePyq ? parsedYear : undefined,
       setNumber: typeof raw.setNumber === 'number' && raw.setNumber > 0 ? raw.setNumber : undefined,
       setTitle: cleanOptionalString(raw.setTitle),
       chapter: cleanOptionalString(raw.chapter),
@@ -1188,7 +1286,10 @@ function main() {
   const unverifiedPyq = [];
   for (const { record } of dedupMap.values()) {
     if (record.questionType !== 'PYQ') continue;
-    if (VERIFIED_PYQ_SETS[`${record.examId}|${record.year}`]) continue;
+    if (VERIFIED_PYQ_SETS[`${record.examId}|${record.year}`]) {
+      record.pyqVerified = true;
+      continue;
+    }
     unverifiedPyq.push(record._id);
     record.questionType = 'PRACTICE';
     delete record.year;
@@ -1206,10 +1307,16 @@ function main() {
   }
   const demotedPyq = [];
   for (const { record } of dedupMap.values()) {
-    if (record.questionType !== 'PYQ' || (wrongOptionUse.get(wrongOptionsKey(record)) || 0) < 3) continue;
-    demotedPyq.push(`${record._id} ${record.subjectId}/${record.topicId} (${record.year ?? 'no year'}): ${record.questionText.slice(0, 90).replace(/\s+/g, ' ')}`);
-    record.questionType = 'PRACTICE';
-    delete record.year;
+    const isTemplated = (wrongOptionUse.get(wrongOptionsKey(record)) || 0) >= 3;
+    if (!isTemplated) continue;
+    if (record.questionType === 'PYQ') {
+      demotedPyq.push(`${record._id} ${record.subjectId}/${record.topicId} (${record.year ?? 'no year'}): ${record.questionText.slice(0, 90).replace(/\s+/g, ' ')}`);
+      record.questionType = 'PRACTICE';
+      delete record.year;
+    }
+    delete record.pyqExam;
+    delete record.pyqPaper;
+    delete record.pyqYear;
   }
 
   // --- Quality pass (review of 2026-12-02) ---------------------------------------------------------------------

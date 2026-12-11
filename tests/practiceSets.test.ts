@@ -223,5 +223,36 @@ describe('practiceSets engine & curated S9 banks', () => {
       expect(s.subtopics.length, `Set ${s.setNumber} should have visible subtopics`).toBeGreaterThan(0);
     }
     expect(modernSets.filter((s) => s.isCurated).length).toBeGreaterThanOrEqual(8);
+
+    // Built History PYQ items preserve pyqExam + pyqYear for UI display when present
+    const pyqDisplayItems = allHistory.filter((q) => q.pyqExam && q.pyqYear);
+    expect(pyqDisplayItems.length).toBeGreaterThan(250);
+  });
+
+  it('forwards pyqExam, pyqPaper, and pyqYear cleanly from selectPracticeQuestions without exposing answers', async () => {
+    const bigPool = Array.from({ length: 10 }, (_, i) =>
+      makeDummyQuestion(`pyq-meta-${i + 1}`, {
+        subjectId: 'quantitative-aptitude',
+        topicId: 'percentage',
+        examId: 'ssc-cgl',
+        stageId: 'tier-1',
+        paperId: 'tier-1',
+        pyqExam: i === 0 ? 'UPSC CSE' : 'JPSC Prelims',
+        pyqPaper: i === 0 ? 'Prelims GS Paper I' : 'GS Paper I',
+        pyqYear: 2021 + i,
+      }),
+    );
+    const hierarchy = await loadHierarchy();
+    setTestData(hierarchy, { 'quantitative-aptitude': bigPool });
+
+    const res = await selectPracticeQuestions({
+      subjectId: 'quantitative-aptitude',
+      topicId: 'percentage',
+      setNumber: 1,
+    });
+    expect(res.questions[0].pyqExam).toBe('UPSC CSE');
+    expect(res.questions[0].pyqPaper).toBe('Prelims GS Paper I');
+    expect(res.questions[0].pyqYear).toBe(2021);
+    expect((res.questions[0] as any).correctAnswer).toBeUndefined();
   });
 });

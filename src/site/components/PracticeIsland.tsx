@@ -14,6 +14,7 @@ import { orderQuestionsByIds } from '../lib/setLoader';
 import { recordPracticeSetResult } from '../../engine/practiceSets';
 import { routes } from '../lib/routes';
 import { PaletteButton } from './PaletteButton';
+import { PyqSourceBadge } from './PyqSourceBadge';
 import { LogoMark } from './LogoMark';
 import { getQuestionStatus } from './examStatus';
 import { RichText } from './RichText';
@@ -828,26 +829,34 @@ function PracticeInner() {
               )}
             </div>
 
-            <button
-              type="button"
-              onClick={handleToggleBookmark}
-              className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                isCurrentRevisionMarked
-                  ? 'bg-[var(--brand-50)] text-[var(--brand)]'
-                  : 'text-[var(--text-2)] hover:bg-[var(--surface-2)]'
-              }`}
-              title="Bookmark for spaced revision (B)"
-            >
-              <Bookmark
-                className={`size-3.5 ${isCurrentRevisionMarked ? 'fill-[var(--brand)] text-[var(--brand)]' : ''}`}
+            <div className="flex items-center gap-2 shrink-0">
+              <PyqSourceBadge
+                pyqExam={currentQ.pyqExam}
+                pyqPaper={currentQ.pyqPaper}
+                pyqYear={currentQ.pyqYear}
+                pyqVerified={currentQ.pyqVerified}
               />
-              <span className="hidden sm:inline">
-                {isCurrentRevisionMarked ? 'Bookmarked' : 'Bookmark'}
-              </span>
-              <span className="px-1 py-0.2 rounded text-[10px] bg-[var(--surface-3)] text-[var(--text-3)] font-mono">
-                B
-              </span>
-            </button>
+              <button
+                type="button"
+                onClick={handleToggleBookmark}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-semibold transition-colors cursor-pointer ${
+                  isCurrentRevisionMarked
+                    ? 'bg-[var(--brand-50)] text-[var(--brand)]'
+                    : 'text-[var(--text-2)] hover:bg-[var(--surface-2)]'
+                }`}
+                title="Bookmark for spaced revision (B)"
+              >
+                <Bookmark
+                  className={`size-3.5 ${isCurrentRevisionMarked ? 'fill-[var(--brand)] text-[var(--brand)]' : ''}`}
+                />
+                <span className="hidden sm:inline">
+                  {isCurrentRevisionMarked ? 'Bookmarked' : 'Bookmark'}
+                </span>
+                <span className="px-1 py-0.2 rounded text-[10px] bg-[var(--surface-3)] text-[var(--text-3)] font-mono">
+                  B
+                </span>
+              </button>
+            </div>
           </div>
 
           {/* Question Prompt & Options (compact vertical rhythm so all fit on 1 screen) */}

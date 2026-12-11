@@ -7,6 +7,7 @@ import { practiceApi } from '../../mobile/services/api/practiceApi';
 import { Breadcrumb } from './Breadcrumb';
 import { RichText } from './RichText';
 import { PassageBox } from './PassageBox';
+import { PyqSourceBadge } from './PyqSourceBadge';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type {
@@ -380,6 +381,12 @@ function MockReviewInner() {
                   </div>
 
                   <div className="flex items-center gap-2">
+                    <PyqSourceBadge
+                      pyqExam={currentQ.pyqExam}
+                      pyqPaper={currentQ.pyqPaper}
+                      pyqYear={currentQ.pyqYear}
+                      pyqVerified={currentQ.pyqVerified}
+                    />
                     <Badge
                       variant={currentQ.isCorrect ? 'success' : currentQ.userSelectedAnswer ? 'danger' : 'neutral'}
                       className="text-xs font-mono"

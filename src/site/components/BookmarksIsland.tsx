@@ -8,6 +8,7 @@ import { practiceApi } from '../../mobile/services/api/practiceApi';
 import { Breadcrumb } from './Breadcrumb';
 import { RichText } from './RichText';
 import { PassageBox } from './PassageBox';
+import { PyqSourceBadge } from './PyqSourceBadge';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { MockReviewQuestion } from '../../mobile/types/mockTest';
@@ -245,17 +246,20 @@ function BookmarksInner() {
                     </span>
 
                     <div className="grow min-w-0 space-y-1">
-                      <div className="flex items-center justify-between text-xs">
-                        <span className="font-semibold text-[var(--text-3)]">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-semibold text-[var(--text-3)] truncate">
                           #{idx + 1} · {q.subjectSlug?.toUpperCase() || 'TOPIC'} · {isFromMock ? 'Mock' : 'Practice'}
                         </span>
-                        {q.isCorrect ? (
-                          <Badge variant="success" className="text-xs">Correct</Badge>
-                        ) : q.userSelectedAnswer ? (
-                          <Badge variant="danger" className="text-xs">Wrong</Badge>
-                        ) : (
-                          <Badge variant="neutral" className="text-xs">Marked</Badge>
-                        )}
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          <PyqSourceBadge compact pyqExam={q.pyqExam} pyqPaper={q.pyqPaper} pyqYear={q.pyqYear} pyqVerified={q.pyqVerified} />
+                          {q.isCorrect ? (
+                            <Badge variant="success" className="text-xs">Correct</Badge>
+                          ) : q.userSelectedAnswer ? (
+                            <Badge variant="danger" className="text-xs">Wrong</Badge>
+                          ) : (
+                            <Badge variant="neutral" className="text-xs">Marked</Badge>
+                          )}
+                        </div>
                       </div>
 
                       <p className="text-sm font-medium text-[var(--text)] line-clamp-2 leading-relaxed">
@@ -277,15 +281,23 @@ function BookmarksInner() {
                   <Badge variant="neutral" className="text-xs">{selectedQ.difficulty}</Badge>
                 </div>
 
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => handleUnmark(selectedQ)}
-                  className="gap-1.5 text-xs text-rose-600 hover:text-rose-700 hover:bg-rose-50"
-                >
-                  <BookmarkMinus className="size-3.5" />
-                  Unmark
-                </Button>
+                <div className="flex items-center gap-2">
+                  <PyqSourceBadge
+                    pyqExam={selectedQ.pyqExam}
+                    pyqPaper={selectedQ.pyqPaper}
+                    pyqYear={selectedQ.pyqYear}
+                    pyqVerified={selectedQ.pyqVerified}
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => handleUnmark(selectedQ)}
+                    className="gap-1.5 text-xs text-rose-600 hover:text-rose-700 hover:bg-rose-50"
+                  >
+                    <BookmarkMinus className="size-3.5" />
+                    Unmark
+                  </Button>
+                </div>
               </div>
 
               {/* Question Text */}

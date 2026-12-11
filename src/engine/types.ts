@@ -29,6 +29,11 @@ export interface WebQuestion {
   difficulty: Difficulty;
   questionType?: string;
   year?: number;
+  pyqExam?: string;
+  pyqPaper?: string;
+  pyqYear?: number;
+  /** True only when the exam|year pair is in VERIFIED_PYQ_SETS (checked against the official paper). */
+  pyqVerified?: boolean;
   setNumber?: number;
   setTitle?: string;
   chapter?: string;

@@ -18,6 +18,13 @@ export interface MockQuestion {
   optionC_hi?: string;
   optionD_hi?: string;
   difficulty: 'Easy' | 'Medium' | 'Hard';
+  pyqExam?: string;
+  pyqPaper?: string;
+  pyqYear?: number;
+
+  /** True only when the exam|year pair is in VERIFIED_PYQ_SETS (checked against the official paper). */
+
+  pyqVerified?: boolean;
 }
 
 export interface MockSectionConfig {
@@ -118,6 +125,13 @@ export interface MockReviewQuestion {
   optionC_hi?: string;
   optionD_hi?: string;
   difficulty: string;
+  pyqExam?: string;
+  pyqPaper?: string;
+  pyqYear?: number;
+
+  /** True only when the exam|year pair is in VERIFIED_PYQ_SETS (checked against the official paper). */
+
+  pyqVerified?: boolean;
   userSelectedAnswer: MockOptionChoice | null;
   correctAnswer: MockOptionChoice;
   isCorrect: boolean;

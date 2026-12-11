@@ -27,6 +27,7 @@ function fmtMarks(n: number): string {
   return Number(n || 0).toFixed(2);
 }
 import { PaletteButton } from './PaletteButton';
+import { PyqSourceBadge } from './PyqSourceBadge';
 import { LogoMark } from './LogoMark';
 import { getQuestionStatus } from './examStatus';
 import { RichText } from './RichText';
@@ -1000,6 +1001,12 @@ function CbtExamInner() {
             </div>
 
             <div className="flex items-center gap-2">
+              <PyqSourceBadge
+                pyqExam={currentQ.pyqExam}
+                pyqPaper={currentQ.pyqPaper}
+                pyqYear={currentQ.pyqYear}
+                pyqVerified={currentQ.pyqVerified}
+              />
               <Badge variant="success" className="text-xs font-mono">
                 +{fmtMarks(scoringConfig.correctMarks)}
               </Badge>

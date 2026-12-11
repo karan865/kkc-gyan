@@ -9,6 +9,7 @@ import { performanceApi } from '../../mobile/services/api/performanceApi';
 import { streakApi } from '../../mobile/services/api/streakApi';
 import { RichText } from './RichText';
 import { Breadcrumb } from './Breadcrumb';
+import { PyqSourceBadge } from './PyqSourceBadge';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import type { TopicPerformanceMetric } from '../../mobile/types/performance';
@@ -400,7 +401,19 @@ function ResultInner() {
                       {idx + 1}
                     </td>
                     <td className="py-3.5 px-4 max-w-md font-medium text-[var(--text)]">
-                      <div className="truncate">{row.question.textEn || row.question.textHi}</div>
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="truncate">
+                          {row.question.questionText || row.question.textEn || row.question.textHi}
+                        </div>
+                        <PyqSourceBadge
+                          compact
+                          pyqExam={row.question.pyqExam}
+                          pyqPaper={row.question.pyqPaper}
+                          pyqYear={row.question.pyqYear}
+                          pyqVerified={row.question.pyqVerified}
+                          className="shrink-0"
+                        />
+                      </div>
                     </td>
                     <td className="py-3.5 px-4 text-center font-mono font-bold">
                       <span className={row.isCorrect ? 'text-emerald-600' : 'text-rose-600'}>
