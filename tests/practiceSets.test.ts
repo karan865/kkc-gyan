@@ -226,7 +226,8 @@ describe('practiceSets engine & curated S9 banks', () => {
 
     // Built History PYQ items preserve pyqExam + pyqYear for UI display when present
     const pyqDisplayItems = allHistory.filter((q) => q.pyqExam && q.pyqYear);
-    expect(pyqDisplayItems.length).toBeGreaterThan(250);
+    // Questions longer than the real JPSC paper are replaced by short ones, so a few of these are gone.
+    expect(pyqDisplayItems.length).toBeGreaterThan(200);
   });
 
   it('forwards pyqExam, pyqPaper, and pyqYear cleanly from selectPracticeQuestions without exposing answers', async () => {

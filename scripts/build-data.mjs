@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { simplifyRecordHindi } from './jpsc-simple-hindi.mjs';
 import { examFitProblem } from '../Docs/EXAMS - SUBJECTS/tools/exam-fit.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -1118,6 +1119,11 @@ const DOCS_SET_FILES = [
     'JPSC SUBJECTS/QUESTIONS/GS Paper II (Jharkhand)/Industry, Schemes, Forest & Environment.md',
     'JPSC SUBJECTS/QUESTIONS/Current Events & Miscellaneous/Current Affairs & Miscellaneous.md',
   ].map((p) => ({ relPath: `Docs/EXAMS - SUBJECTS/${p}`, mode: 'md' })),
+  // Short, direct versions of JPSC questions that were longer than the real paper (exam-fit guard below).
+  // Each one names the long question it replaces (derivedFrom) and stays in that question's set.
+  ...['economy', 'geography', 'history', 'jharkhand', 'misc', 'polity', 'science', 'current'].map((s) => ({
+    relPath: `Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Exam-Fit Short Questions/${s}.md`, mode: 'md',
+  })),
   // Questions transcribed from real papers. pyqVerified is honoured only here, and only where the answer
   // was matched against the official JPSC key.
   { relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Previous Year Papers/JPSC Prelims.md', mode: 'md', realPapers: true },
@@ -1142,6 +1148,7 @@ function parseS9(hierarchy) {
           topicSlug: q.topicSlug || spec.topicSlug,
           passageId: q.passageId,
           passageText: q.passageText,
+          derivedFrom: cleanOptionalString(q.derivedFrom),
           realPaper: spec.realPapers === true,
           pyqVerified: spec.realPapers === true && q.pyqVerified === true,
           setNumber: setNumber > 0 ? setNumber : undefined,
@@ -1296,8 +1303,9 @@ function main() {
 
     const normStem = normaliseText(questionText);
     const dedupSeed = passageId ? `${sub.slug}|${passageId}|${normStem}` : `${sub.slug}|${normStem}`;
-    const dedupKey = dedupSeed;
-    const _id = 'q_' + sha1Hex(dedupSeed).slice(0, 12);
+    // Short versions may share a stem ("Which of the following came first?"), so their options are part of the key.
+    const dedupKey = raw.derivedFrom ? `${dedupSeed}|${raw.derivedFrom}|${normaliseText(optionA)}` : dedupSeed;
+    const _id = 'q_' + sha1Hex(dedupKey).slice(0, 12);
     // Source files prefix some stems with internal tags like "[Q12]" or "[OWS-3]". Strip them for display
     // AFTER computing _id/dedupKey, so question IDs (and users' saved progress) stay unchanged.
     const displayText = stripSourceTag(questionText);
@@ -1538,6 +1546,9 @@ function main() {
     const result = reorderOptions(record);
     optionOrderStats[result]++;
   }
+
+  // Everyday Hindi for JPSC questions only (scripts/jpsc-simple-hindi.mjs).
+  for (const { record } of dedupMap.values()) if (record.examId === 'jpsc') simplifyRecordHindi(record);
 
   // GS1 Jharkhand legacy banks (S8 templated Jharkhand GK and the English-only S4 jharkhand-specific.json)
   // failed the 2026-12 audit (QUESTION_BANK_RULES.md §8) and are no longer shown in GS1; the usable facts were

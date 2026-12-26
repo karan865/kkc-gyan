@@ -1,18 +1,19 @@
 # Data Build Report
 
-- **Built at:** 2026-12-12T23:23:37.914Z
-- **Content version hash:** `6426f52fe7ad`
-- **Total valid unique questions:** **8716**
-- **Bilingual (Hindi) coverage:** 6543 / 8716 (75.1%)
-- **Difficulty distribution:** Easy 2216 · Medium 3939 · Hard 2134
+- **Built at:** 2026-12-26T20:14:34.720Z
+- **Content version hash:** `6cada2130915`
+- **Total valid unique questions:** **8883**
+- **Bilingual (Hindi) coverage:** 6751 / 8883 (76.0%)
+- **Difficulty distribution:** Easy 3175 · Medium 4457 · Hard 826
 - **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 1600 stems not in S1 (ignored as they lack answers).
-- **Re-tag clones:** 427
+- **Re-tag clones:** 425
 - **Repeated copies removed (same displayed question and options, behind different source tags):** 652
-- **Unique questions shown on the site (clones excluded):** 8289
+- **Unique questions shown on the site (clones excluded):** 8458
 - **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 2251
 - **PYQ labels removed (templated filler options, see list below):** 0
 - **Low-quality items removed (see list below):** 205; generated fill-in stems rewritten: 261; ordinal fixes: 19; checked corrections applied (data-src/corrections.json): 2
-- **Displayed option order:** 8617 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 769 kept as stored (explanation or options name a letter)
+- **Longer than the real paper, kept out (see list below):** 3458
+- **Displayed option order:** 9030 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 523 kept as stored (explanation or options name a letter)
 
 ## Per-Source Summary
 
@@ -21,27 +22,27 @@
 | S1 | 1693 | 924 | 97 | 672 |
 | S2 | 85 | 83 | 0 | 2 |
 | S3 | 265 | 265 | 0 | 0 |
-| S4 | 600 | 599 | 0 | 1 |
+| S4 | 600 | 558 | 41 | 1 |
 | S5 | 102 | 102 | 0 | 0 |
-| S6 | 100 | 100 | 0 | 0 |
-| S7 | 800 | 796 | 0 | 4 |
+| S6 | 100 | 75 | 25 | 0 |
+| S7 | 800 | 718 | 78 | 4 |
 | S8 | 1000 | 888 | 110 | 2 |
-| S9 | 5650 | 5647 | 0 | 3 |
+| S9 | 9275 | 5958 | 3314 | 3 |
 
 ## Per-Subject Counts
 
 | Exam | Paper | Subject Slug | Subject Name | Questions |
 |---|---|---|---|---:|
-| jpsc | gs-1 | `prelims-gs1-history` | History of India | 2385 |
-| jpsc | gs-1 | `prelims-gs1-geography` | Geography of India | 1160 |
-| jpsc | gs-1 | `prelims-gs1-polity` | Indian Polity & Governance | 1158 |
-| jpsc | gs-1 | `prelims-gs1-economy` | Economy & Sustainable Development | 960 |
-| jpsc | gs-1 | `prelims-gs1-science` | Science & Technology | 465 |
+| jpsc | gs-1 | `prelims-gs1-history` | History of India | 2450 |
+| jpsc | gs-1 | `prelims-gs1-geography` | Geography of India | 1175 |
+| jpsc | gs-1 | `prelims-gs1-polity` | Indian Polity & Governance | 1175 |
+| jpsc | gs-1 | `prelims-gs1-economy` | Economy & Sustainable Development | 975 |
+| jpsc | gs-1 | `prelims-gs1-science` | Science & Technology | 500 |
 | jpsc | gs-1 | `prelims-gs1-jharkhand` | Jharkhand-Specific Awareness | 400 |
-| jpsc | gs-1 | `prelims-gs1-current` | National & International Current Events | 90 |
-| jpsc | gs-1 | `prelims-gs1-misc` | General Awareness (Miscellaneous) | 215 |
+| jpsc | gs-1 | `prelims-gs1-current` | National & International Current Events | 100 |
+| jpsc | gs-1 | `prelims-gs1-misc` | General Awareness (Miscellaneous) | 225 |
 | jpsc | gs-2 | `prelims-gs2-history` | A. History of Jharkhand | 14 |
-| jpsc | gs-2 | `prelims-gs2-movement` | B. Jharkhand Movement | 13 |
+| jpsc | gs-2 | `prelims-gs2-movement` | B. Jharkhand Movement | 15 |
 | jpsc | gs-2 | `prelims-gs2-identity` | C. Unique Identity of Jharkhand | 0 |
 | jpsc | gs-2 | `prelims-gs2-folk` | D. Folk Literature, Dance, Music, Instruments, Tourist Places and Tribal Culture | 6 |
 | jpsc | gs-2 | `prelims-gs2-literature` | E. Literature and Authors of Jharkhand | 0 |
@@ -144,33 +145,34 @@
 | `ssc-t2-maths` | `t2-number-system` | Number System & Simplification | 40 | 0 | 40 | 0 |
 | `ssc-t2-maths` | `t2-profit-loss` | Profit, Loss & Discount | 40 | 0 | 40 | 0 |
 | `ssc-t2-maths` | `t2-time-speed-distance` | Time, Speed & Distance | 40 | 0 | 40 | 0 |
-| `prelims-gs1-history` | `prelims-gs1-hist-ancient` | Ancient India | 829 | 160 | 392 | 277 |
-| `prelims-gs1-history` | `prelims-gs1-hist-medieval` | Medieval India | 728 | 227 | 331 | 170 |
-| `prelims-gs1-history` | `prelims-gs1-hist-modern` | Modern India | 828 | 230 | 417 | 181 |
-| `prelims-gs1-geography` | `prelims-gs1-geo-general` | General Geography | 200 | 40 | 104 | 56 |
-| `prelims-gs1-geography` | `prelims-gs1-geo-physical` | Physical Geography | 435 | 105 | 217 | 113 |
-| `prelims-gs1-geography` | `prelims-gs1-geo-economic` | Economic Geography | 325 | 79 | 162 | 84 |
-| `prelims-gs1-geography` | `prelims-gs1-geo-social` | Social & Demographic Geography | 200 | 40 | 104 | 56 |
-| `prelims-gs1-polity` | `prelims-gs1-pol-const` | Constitution of India | 625 | 137 | 320 | 168 |
-| `prelims-gs1-polity` | `prelims-gs1-pol-pubad` | Public Administration & Good Governance | 320 | 70 | 164 | 86 |
-| `prelims-gs1-polity` | `prelims-gs1-pol-decentralization` | Decentralization: Panchayats & Municipalities | 213 | 49 | 108 | 56 |
-| `prelims-gs1-economy` | `prelims-gs1-eco-basics` | Indian Economy Basics | 425 | 100 | 213 | 112 |
-| `prelims-gs1-economy` | `prelims-gs1-eco-sustainable` | Sustainable Development & Economic Issues | 320 | 73 | 161 | 86 |
-| `prelims-gs1-economy` | `prelims-gs1-eco-reforms` | Economic Reforms & Globalization | 215 | 48 | 108 | 59 |
-| `prelims-gs1-science` | `prelims-gs1-sci-general` | General Science | 160 | 56 | 69 | 35 |
-| `prelims-gs1-science` | `prelims-gs1-sci-agri` | Agriculture & Technology Development | 155 | 44 | 76 | 35 |
-| `prelims-gs1-science` | `prelims-gs1-sci-ict` | Information & Communication Technology | 150 | 45 | 70 | 35 |
-| `prelims-gs1-jharkhand` | `prelims-gs1-jh-gk` | General knowledge of Jharkhand history, society, culture and heritage | 400 | 80 | 208 | 112 |
-| `prelims-gs1-current` | `prelims-gs1-cur-latest` | Latest developments on national & global fronts | 90 | 60 | 29 | 1 |
-| `prelims-gs1-misc` | `prelims-gs1-misc-hr` | Human Rights | 50 | 21 | 21 | 8 |
-| `prelims-gs1-misc` | `prelims-gs1-misc-env` | Environment & Climate Change | 50 | 25 | 18 | 7 |
-| `prelims-gs1-misc` | `prelims-gs1-misc-sports` | Sports | 45 | 21 | 16 | 8 |
-| `prelims-gs1-misc` | `prelims-gs1-misc-disaster` | Disaster Management | 45 | 20 | 18 | 7 |
-| `prelims-gs1-misc` | `prelims-gs1-misc-un` | UN & International Agencies | 25 | 5 | 13 | 7 |
+| `prelims-gs1-history` | `prelims-gs1-hist-ancient` | Ancient India | 850 | 313 | 444 | 93 |
+| `prelims-gs1-history` | `prelims-gs1-hist-medieval` | Medieval India | 750 | 305 | 387 | 58 |
+| `prelims-gs1-history` | `prelims-gs1-hist-modern` | Modern India | 850 | 309 | 488 | 53 |
+| `prelims-gs1-geography` | `prelims-gs1-geo-general` | General Geography | 200 | 74 | 121 | 5 |
+| `prelims-gs1-geography` | `prelims-gs1-geo-physical` | Physical Geography | 450 | 164 | 257 | 29 |
+| `prelims-gs1-geography` | `prelims-gs1-geo-economic` | Economic Geography | 325 | 136 | 167 | 22 |
+| `prelims-gs1-geography` | `prelims-gs1-geo-social` | Social & Demographic Geography | 200 | 83 | 117 | 0 |
+| `prelims-gs1-polity` | `prelims-gs1-pol-const` | Constitution of India | 625 | 266 | 352 | 7 |
+| `prelims-gs1-polity` | `prelims-gs1-pol-pubad` | Public Administration & Good Governance | 325 | 123 | 195 | 7 |
+| `prelims-gs1-polity` | `prelims-gs1-pol-decentralization` | Decentralization: Panchayats & Municipalities | 225 | 106 | 118 | 1 |
+| `prelims-gs1-economy` | `prelims-gs1-eco-basics` | Indian Economy Basics | 425 | 168 | 257 | 0 |
+| `prelims-gs1-economy` | `prelims-gs1-eco-sustainable` | Sustainable Development & Economic Issues | 325 | 124 | 191 | 10 |
+| `prelims-gs1-economy` | `prelims-gs1-eco-reforms` | Economic Reforms & Globalization | 225 | 68 | 146 | 11 |
+| `prelims-gs1-science` | `prelims-gs1-sci-general` | General Science | 175 | 70 | 82 | 23 |
+| `prelims-gs1-science` | `prelims-gs1-sci-agri` | Agriculture & Technology Development | 175 | 60 | 93 | 22 |
+| `prelims-gs1-science` | `prelims-gs1-sci-ict` | Information & Communication Technology | 150 | 54 | 74 | 22 |
+| `prelims-gs1-jharkhand` | `prelims-gs1-jh-gk` | General knowledge of Jharkhand history, society, culture and heritage | 400 | 99 | 237 | 64 |
+| `prelims-gs1-current` | `prelims-gs1-cur-latest` | Latest developments on national & global fronts | 100 | 63 | 36 | 1 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-hr` | Human Rights | 50 | 25 | 21 | 4 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-env` | Environment & Climate Change | 50 | 27 | 19 | 4 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-sports` | Sports | 50 | 25 | 19 | 6 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-disaster` | Disaster Management | 50 | 24 | 22 | 4 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-un` | UN & International Agencies | 25 | 6 | 14 | 5 |
 | `prelims-gs2-history` | `prelims-gs2-hist-munda` | Munda Governance System | 5 | 3 | 2 | 0 |
 | `prelims-gs2-history` | `prelims-gs2-hist-parha` | Parha Panchayat Governance System | 5 | 2 | 2 | 1 |
 | `prelims-gs2-history` | `prelims-gs2-hist-manki` | Munda Manki Governance System | 4 | 2 | 1 | 1 |
-| `prelims-gs2-movement` | `prelims-gs2-mov-freedom` | Freedom Fighters of Jharkhand | 8 | 4 | 4 | 0 |
+| `prelims-gs2-movement` | `prelims-gs2-mov-freedom` | Freedom Fighters of Jharkhand | 9 | 5 | 4 | 0 |
+| `prelims-gs2-movement` | `prelims-gs2-mov-vibhuti` | Vibhuti of Jharkhand | 1 | 1 | 0 | 0 |
 | `prelims-gs2-movement` | `prelims-gs2-mov-state` | Jharkhand Movement and State Formation | 5 | 2 | 2 | 1 |
 | `prelims-gs2-folk` | `prelims-gs2-folk-arts` | Traditional Arts and Folk Dances | 6 | 4 | 2 | 0 |
 | `prelims-gs2-sports` | `prelims-gs2-sports-jh` | Sports of Jharkhand | 4 | 2 | 2 | 0 |
@@ -191,16 +193,16 @@
 | SSC Tier-1: general-awareness | 295 | 25 | ✅ OK |
 | SSC Tier-1: quantitative-aptitude | 422 | 25 | ✅ OK |
 | SSC Tier-1: english | 141 | 25 | ✅ OK |
-| JPSC P1: prelims-gs1-history | 2385 | 15 | ✅ OK |
-| JPSC P1: prelims-gs1-geography | 1160 | 10 | ✅ OK |
-| JPSC P1: prelims-gs1-polity | 1158 | 10 | ✅ OK |
-| JPSC P1: prelims-gs1-economy | 960 | 10 | ✅ OK |
-| JPSC P1: prelims-gs1-science | 465 | 15 | ✅ OK |
+| JPSC P1: prelims-gs1-history | 2450 | 15 | ✅ OK |
+| JPSC P1: prelims-gs1-geography | 1175 | 10 | ✅ OK |
+| JPSC P1: prelims-gs1-polity | 1175 | 10 | ✅ OK |
+| JPSC P1: prelims-gs1-economy | 975 | 10 | ✅ OK |
+| JPSC P1: prelims-gs1-science | 500 | 15 | ✅ OK |
 | JPSC P1: prelims-gs1-jharkhand | 400 | 10 | ✅ OK |
-| JPSC P1: prelims-gs1-current | 90 | 15 | ✅ OK |
-| JPSC P1: prelims-gs1-misc | 215 | 15 | ✅ OK |
+| JPSC P1: prelims-gs1-current | 100 | 15 | ✅ OK |
+| JPSC P1: prelims-gs1-misc | 225 | 15 | ✅ OK |
 | JPSC P2: prelims-gs2-history | 14 | 8 | ✅ OK |
-| JPSC P2: prelims-gs2-movement | 13 | 7 | ✅ OK |
+| JPSC P2: prelims-gs2-movement | 15 | 7 | ✅ OK |
 | JPSC P2: prelims-gs2-identity | 0 | 5 | ⚠️ Shortfall (0/5) |
 | JPSC P2: prelims-gs2-folk | 6 | 5 | ✅ OK |
 | JPSC P2: prelims-gs2-literature | 0 | 5 | ⚠️ Shortfall (0/5) |
