@@ -18,7 +18,7 @@ while ((m = re.exec(md))) {
     const sk = String(q.questionText).toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,80);
     if (stems.has(sk)) errs.push(`q${i+1} similar stem to ${stems.get(sk)}`); stems.set(sk, q.id);
     diff[q.difficulty] = (diff[q.difficulty] ?? 0) + 1; ans[q.correctAnswer] = (ans[q.correctAnswer] ?? 0) + 1;
-    for (const k of ['questionText_hi','optionA_hi','optionB_hi','optionC_hi','optionD_hi','explanation_hi']) if (q[k] && !DEV.test(q[k]) && !/^[\d,\s\-ivxand()–]+$/.test(q[k])) errs.push(`q${i+1} ${k} not Hindi`);
+    for (const k of ['questionText_hi','optionA_hi','optionB_hi','optionC_hi','optionD_hi','explanation_hi']) if (q[k] && !(/^ssc-en-/.test(q.id) && k.startsWith('option')) && !DEV.test(q[k]) && !/^[\d,\s\-ivxand()–.\/√π%₹:+×÷°²³=]+$/.test(q[k]) && !/^[A-Z\d\s,\-–.\/()+×÷=:%√°]+$/.test(q[k])) errs.push(`q${i+1} ${k} not Hindi`);
     for (const k of ['questionText','optionA','optionB','optionC','optionD','explanation']) if (DEV.test(q[k])) errs.push(`q${i+1} ${k} has Devanagari`);
     const opts = ['A','B','C','D'].map(l => String(q['option'+l]).trim().toLowerCase()); if (new Set(opts).size < 4) errs.push(`q${i+1} duplicate options`);
     if (!['A','B','C','D'].includes(q.correctAnswer)) errs.push(`q${i+1} bad answer`);

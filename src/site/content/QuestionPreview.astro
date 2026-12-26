@@ -76,9 +76,9 @@ const reportHref = BRAND.contactEmail
     ) : passageNote ? (
       <p class="text-xs italic text-[var(--text-3)] mb-1">{passageNote}</p>
     ) : null}
-    <div class="text-sm sm:text-base font-medium text-[var(--text)] leading-relaxed" set:html={renderMath(text)} />
+    <div class="text-sm sm:text-base font-medium text-[var(--text)] leading-relaxed whitespace-pre-line" set:html={renderMath(text)} />
     {showHindiUnderEnglish && q.questionText_hi && (
-      <div lang="hi" class="text-sm text-[var(--text-2)] leading-relaxed" set:html={renderMath(q.questionText_hi)} />
+      <div lang="hi" class="text-sm text-[var(--text-2)] leading-relaxed whitespace-pre-line" set:html={renderMath(q.questionText_hi)} />
     )}
   </div>
 

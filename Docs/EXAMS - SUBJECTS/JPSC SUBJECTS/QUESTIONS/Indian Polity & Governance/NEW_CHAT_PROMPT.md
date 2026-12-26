@@ -11,6 +11,12 @@ Full plan: SET_PLAN.md (44 sets).
 Current batch: **Decentralization: Panchayats & Municipalities — Set 04 only (resend of the cut-off set)**
 
 ````text
+!!! READ FIRST (changed 2026-12-26): the format mix further down is OLD. Follow this instead:
+- At least 21 of 25 questions are DIRECT: 8-20 words, never over 32, four short options (1-6 words), like the real JPSC paper.
+- At most 4 short match / sequence / statement questions, each under 50 words. NO Assertion-Reason.
+- Difficulty: 9 Easy, 12 Medium, 4 Hard. Explanations: 1-3 short sentences.
+Ignore every rule or answer-key table below that contradicts this.
+
 You are a senior JPSC/UPSC Prelims question-paper setter (GS Paper I · Section C, Indian Polity & Governance), unit DECENTRALIZATION: PANCHAYATS & MUNICIPALITIES. Build a bilingual
 (English + Hindi) MCQ bank. I give you a SET LIST below. This batch has ONLY ONE set. Send it in one reply. If the reply would be too long,
 send q01–q13 first, stop, and when I type "next" send q14–q25 in a second ```json block. Never stop in the middle of a set.

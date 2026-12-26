@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { examFitProblem } from '../Docs/EXAMS - SUBJECTS/tools/exam-fit.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -1000,9 +1001,129 @@ const DOCS_SET_FILES = [
     topicSlug: 'prelims-gs1-eco-reforms',
     mode: 'md',
   },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md',
+    subjectSlug: 'prelims-gs1-jharkhand',
+    topicSlug: 'prelims-gs1-jh-gk',
+    mode: 'md',
+  },  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Science & Technology/General Science.md',
+    subjectSlug: 'prelims-gs1-science',
+    topicSlug: 'prelims-gs1-sci-general',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Science & Technology/Agriculture & Tech Development.md',
+    subjectSlug: 'prelims-gs1-science',
+    topicSlug: 'prelims-gs1-sci-agri',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Science & Technology/ICT.md',
+    subjectSlug: 'prelims-gs1-science',
+    topicSlug: 'prelims-gs1-sci-ict',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/General Awareness (Miscellaneous)/Environment & Climate Change.md',
+    subjectSlug: 'prelims-gs1-misc',
+    topicSlug: 'prelims-gs1-misc-env',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/General Awareness (Miscellaneous)/Human Rights.md',
+    subjectSlug: 'prelims-gs1-misc',
+    topicSlug: 'prelims-gs1-misc-hr',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/General Awareness (Miscellaneous)/Disaster Management.md',
+    subjectSlug: 'prelims-gs1-misc',
+    topicSlug: 'prelims-gs1-misc-disaster',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/General Awareness (Miscellaneous)/Sports.md',
+    subjectSlug: 'prelims-gs1-misc',
+    topicSlug: 'prelims-gs1-misc-sports',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/General Awareness (Miscellaneous)/UN & International Agencies.md',
+    subjectSlug: 'prelims-gs1-misc',
+    topicSlug: 'prelims-gs1-misc-un',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/Indian Polity.md',
+    subjectSlug: 'general-awareness',
+    topicSlug: 'polity',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/History.md',
+    subjectSlug: 'general-awareness',
+    topicSlug: 'history',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/Geography.md',
+    subjectSlug: 'general-awareness',
+    topicSlug: 'geography',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/Economics.md',
+    subjectSlug: 'general-awareness',
+    topicSlug: 'economics',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/General Science.md',
+    subjectSlug: 'general-awareness',
+    topicSlug: 'general_science',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/Static GK.md',
+    subjectSlug: 'general-awareness',
+    topicSlug: 'static_gk',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/Quantitative Aptitude/Sectional Sets.md',
+    subjectSlug: 'quantitative-aptitude',
+    topicSlug: 'number_system',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Intelligence & Reasoning/Sectional Sets.md',
+    subjectSlug: 'reasoning',
+    topicSlug: 'analogy',
+    mode: 'md',
+  },
+  {
+    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/English Comprehension/Sectional Sets.md',
+    subjectSlug: 'english',
+    topicSlug: 'fill_blanks',
+    mode: 'md',
+  },
+  // Files that cover several topics: every question names its own topicSlug and the subject follows from it.
+  ...[
+    'JPSC SUBJECTS/QUESTIONS/GS Paper II (Jharkhand)/Land Laws.md',
+    'JPSC SUBJECTS/QUESTIONS/GS Paper II (Jharkhand)/History & Governance Systems.md',
+    'JPSC SUBJECTS/QUESTIONS/GS Paper II (Jharkhand)/Movement & Personalities.md',
+    'JPSC SUBJECTS/QUESTIONS/GS Paper II (Jharkhand)/Identity & Folk Culture.md',
+    'JPSC SUBJECTS/QUESTIONS/GS Paper II (Jharkhand)/Literature, Education, Sports & Geography.md',
+    'JPSC SUBJECTS/QUESTIONS/GS Paper II (Jharkhand)/Industry, Schemes, Forest & Environment.md',
+    'JPSC SUBJECTS/QUESTIONS/Current Events & Miscellaneous/Current Affairs & Miscellaneous.md',
+  ].map((p) => ({ relPath: `Docs/EXAMS - SUBJECTS/${p}`, mode: 'md' })),
+  // Questions transcribed from real papers. pyqVerified is honoured only here, and only where the answer
+  // was matched against the official JPSC key.
+  { relPath: 'Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Previous Year Papers/JPSC Prelims.md', mode: 'md', realPapers: true },
 ];
 
-function parseS9() {
+function parseS9(hierarchy) {
   const records = [];
   const blockRe =
     /^## Set (\d+)(?:\s*[—–-]\s*([^\n]+))?\s*\r?\n[\s\S]*?```json\s*\r?\n([\s\S]*?)\r?\n```/gm;
@@ -1017,8 +1138,12 @@ function parseS9() {
         const setNumber = Number.isFinite(Number(q.set)) ? Number(q.set) : fallbackSetNo;
         records.push({
           source: 'S9',
-          subjectSlug: spec.subjectSlug,
-          topicSlug: spec.topicSlug,
+          subjectSlug: spec.subjectSlug || hierarchy.topicBySlug.get(q.topicSlug)?.subjectId,
+          topicSlug: q.topicSlug || spec.topicSlug,
+          passageId: q.passageId,
+          passageText: q.passageText,
+          realPaper: spec.realPapers === true,
+          pyqVerified: spec.realPapers === true && q.pyqVerified === true,
           setNumber: setNumber > 0 ? setNumber : undefined,
           setTitle: cleanOptionalString(q.setTitle || fallbackSetTitle),
           chapter: cleanOptionalString(q.chapter),
@@ -1121,7 +1246,7 @@ function main() {
     ...parseS6(),
     ...parseS7(),
     ...parseS8(),
-    ...parseS9(),
+    ...parseS9(hierarchy),
   ];
 
   const sourceStats = {};
@@ -1213,6 +1338,7 @@ function main() {
       pyqExam: isSourcePyq ? normaliseExamName(rawPyqExam) : undefined,
       pyqPaper: isSourcePyq ? rawPyqPaper : undefined,
       pyqYear: isSourcePyq ? parsedYear : undefined,
+      pyqVerified: isSourcePyq && raw.pyqVerified ? true : undefined,
       setNumber: typeof raw.setNumber === 'number' && raw.setNumber > 0 ? raw.setNumber : undefined,
       setTitle: cleanOptionalString(raw.setTitle),
       chapter: cleanOptionalString(raw.chapter),
@@ -1229,13 +1355,13 @@ function main() {
       if (richnessScore(record) > richnessScore(existing.record)) {
         sourceStats[existing.source].duplicates++;
         sourceStats[existing.source].valid--;
-        dedupMap.set(dedupKey, { source: raw.source, record });
+        dedupMap.set(dedupKey, { source: raw.source, record, realPaper: raw.realPaper });
         st.valid++;
       } else {
         st.duplicates++;
       }
     } else {
-      dedupMap.set(dedupKey, { source: raw.source, record });
+      dedupMap.set(dedupKey, { source: raw.source, record, realPaper: raw.realPaper });
       st.valid++;
     }
   }
@@ -1372,6 +1498,20 @@ function main() {
     }
   }
 
+  // Exam-fit guard: JPSC papers ask short, mostly direct questions. Anything longer than the
+  // limits in exam-fit.mjs (measured on real papers) is kept out of the app, whatever its source.
+  const notExamFit = [];
+  for (const [key, entry] of [...dedupMap]) {
+    const r = entry.record;
+    if (entry.realPaper || r.examId !== 'jpsc') continue;
+    const problem = examFitProblem(r);
+    if (!problem) continue;
+    notExamFit.push(`${r._id} ${r.subjectId}/${r.topicId}: ${problem} — ${r.questionText.slice(0, 90).replace(/\s+/g, ' ')}`);
+    dedupMap.delete(key);
+    sourceStats[entry.source].valid--;
+    sourceStats[entry.source].invalid++;
+  }
+
   // Checked corrections (data-src/corrections.json): wrong keys or explanations found in review.
   const corrections = JSON.parse(readText('corrections.json'));
   const recordsById = new Map([...dedupMap.values()].map(({ record }) => [record._id, record]));
@@ -1398,6 +1538,38 @@ function main() {
     const result = reorderOptions(record);
     optionOrderStats[result]++;
   }
+
+  // GS1 Jharkhand legacy banks (S8 templated Jharkhand GK and the English-only S4 jharkhand-specific.json)
+  // failed the 2026-12 audit (QUESTION_BANK_RULES.md §8) and are no longer shown in GS1; the usable facts were
+  // rewritten into the Docs set file. They stay only as the source of the GS2 clones until GS2 is rebuilt.
+  const gs2CloneOnly = [];
+  for (const [key, entry] of [...dedupMap]) {
+    const r = entry.record;
+    if (r.subjectId === 'prelims-gs1-jharkhand' && (entry.source === 'S8' || entry.source === 'S4')) {
+      gs2CloneOnly.push(r);
+      dedupMap.delete(key);
+    }
+  }
+
+  // Items that failed an audit (QUESTION_BANK_RULES.md §8) are listed by _id in data-src/_removed/*.json
+  // files that carry a `removedIds` map; they are hidden here while their source files stay unchanged.
+  const removedDir = path.join(DATA_SRC, '_removed');
+  const auditRemoved = new Set();
+  if (fs.existsSync(removedDir)) {
+    for (const f of fs.readdirSync(removedDir)) {
+      if (!f.endsWith('.json')) continue;
+      const data = JSON.parse(fs.readFileSync(path.join(removedDir, f), 'utf8'));
+      if (data && data.removedIds) for (const id of Object.keys(data.removedIds)) auditRemoved.add(id);
+    }
+  }
+  let auditRemovedCount = 0;
+  for (const [key, entry] of [...dedupMap]) {
+    if (auditRemoved.has(entry.record._id)) {
+      dedupMap.delete(key);
+      auditRemovedCount++;
+    }
+  }
+  if (auditRemovedCount) console.log(`[build-data] Hidden ${auditRemovedCount} audit-removed questions.`);
 
   // Group by subject
   const questionsBySubject = new Map();
@@ -1443,7 +1615,7 @@ function main() {
   const retagPath = path.join(DATA_SRC, 'jpsc', 'retag', 'jharkhand-gk-to-gs2.json');
   if (fs.existsSync(retagPath)) {
     const retagMap = JSON.parse(fs.readFileSync(retagPath, 'utf8'));
-    const gs1List = questionsBySubject.get('prelims-gs1-jharkhand') || [];
+    const gs1List = [...(questionsBySubject.get('prelims-gs1-jharkhand') || []), ...gs2CloneOnly];
     const gs1ById = new Map(gs1List.map((q) => [q._id, q]));
     const topicBySlug = new Map(hierarchy.topics.map((t) => [t.slug, t]));
     const subjectById = new Map(hierarchy.subjects.map((s) => [s._id, s]));
@@ -1583,6 +1755,7 @@ function main() {
     `- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** ${unverifiedPyq.length}`,
     `- **PYQ labels removed (templated filler options, see list below):** ${demotedPyq.length}`,
     `- **Low-quality items removed (see list below):** ${lowQualityRemoved.length}; generated fill-in stems rewritten: ${qualityStats.templatesRewritten}; ordinal fixes: ${qualityStats.ordinalsFixed}; checked corrections applied (data-src/corrections.json): ${correctionsApplied}`,
+    `- **Longer than the real paper, kept out (see list below):** ${notExamFit.length}`,
     `- **Displayed option order:** ${optionOrderStats.shuffled} shuffled (seeded by ID), ${optionOrderStats.aligned} aligned to the stem's (A)/(B) labels, ${optionOrderStats.kept} kept as stored (explanation or options name a letter)`,
     '',
     '## Per-Source Summary',

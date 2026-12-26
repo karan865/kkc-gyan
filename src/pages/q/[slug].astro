@@ -80,7 +80,7 @@ const correctOption = String((question as unknown as Record<string, unknown>)[`o
   decision={decision}
 >
   <section class="p-5 rounded-[var(--r-lg)] border border-[var(--border)] bg-[var(--surface)] space-y-4">
-    <p class="text-base font-semibold text-[var(--text)]">{question.questionText}</p>
+    <p class="text-base font-semibold text-[var(--text)] whitespace-pre-line">{question.questionText}</p>
     <ul class="space-y-1.5 text-sm text-[var(--text-2)]">
       <li><strong>A.</strong> {question.optionA}</li>
       <li><strong>B.</strong> {question.optionB}</li>

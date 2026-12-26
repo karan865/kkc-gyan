@@ -1,18 +1,18 @@
 # Data Build Report
 
-- **Built at:** 2026-12-11T06:34:46.019Z
-- **Content version hash:** `7719c1f83986`
-- **Total valid unique questions:** **8257**
-- **Bilingual (Hindi) coverage:** 5856 / 8257 (70.9%)
-- **Difficulty distribution:** Easy 2326 · Medium 3598 · Hard 1906
-- **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 1455 stems not in S1 (ignored as they lack answers).
+- **Built at:** 2026-12-12T23:23:37.914Z
+- **Content version hash:** `6426f52fe7ad`
+- **Total valid unique questions:** **8716**
+- **Bilingual (Hindi) coverage:** 6543 / 8716 (75.1%)
+- **Difficulty distribution:** Easy 2216 · Medium 3939 · Hard 2134
+- **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 1600 stems not in S1 (ignored as they lack answers).
 - **Re-tag clones:** 427
 - **Repeated copies removed (same displayed question and options, behind different source tags):** 652
-- **Unique questions shown on the site (clones excluded):** 7830
-- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 2196
+- **Unique questions shown on the site (clones excluded):** 8289
+- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 2251
 - **PYQ labels removed (templated filler options, see list below):** 0
 - **Low-quality items removed (see list below):** 205; generated fill-in stems rewritten: 261; ordinal fixes: 19; checked corrections applied (data-src/corrections.json): 2
-- **Displayed option order:** 7059 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 753 kept as stored (explanation or options name a letter)
+- **Displayed option order:** 8617 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 769 kept as stored (explanation or options name a letter)
 
 ## Per-Source Summary
 
@@ -21,12 +21,12 @@
 | S1 | 1693 | 924 | 97 | 672 |
 | S2 | 85 | 83 | 0 | 2 |
 | S3 | 265 | 265 | 0 | 0 |
-| S4 | 600 | 600 | 0 | 0 |
+| S4 | 600 | 599 | 0 | 1 |
 | S5 | 102 | 102 | 0 | 0 |
 | S6 | 100 | 100 | 0 | 0 |
 | S7 | 800 | 796 | 0 | 4 |
 | S8 | 1000 | 888 | 110 | 2 |
-| S9 | 4075 | 4072 | 0 | 3 |
+| S9 | 5650 | 5647 | 0 | 3 |
 
 ## Per-Subject Counts
 
@@ -35,11 +35,11 @@
 | jpsc | gs-1 | `prelims-gs1-history` | History of India | 2385 |
 | jpsc | gs-1 | `prelims-gs1-geography` | Geography of India | 1160 |
 | jpsc | gs-1 | `prelims-gs1-polity` | Indian Polity & Governance | 1158 |
-| jpsc | gs-1 | `prelims-gs1-economy` | Economy & Sustainable Development | 535 |
-| jpsc | gs-1 | `prelims-gs1-science` | Science & Technology | 90 |
-| jpsc | gs-1 | `prelims-gs1-jharkhand` | Jharkhand-Specific Awareness | 948 |
+| jpsc | gs-1 | `prelims-gs1-economy` | Economy & Sustainable Development | 960 |
+| jpsc | gs-1 | `prelims-gs1-science` | Science & Technology | 465 |
+| jpsc | gs-1 | `prelims-gs1-jharkhand` | Jharkhand-Specific Awareness | 400 |
 | jpsc | gs-1 | `prelims-gs1-current` | National & International Current Events | 90 |
-| jpsc | gs-1 | `prelims-gs1-misc` | General Awareness (Miscellaneous) | 90 |
+| jpsc | gs-1 | `prelims-gs1-misc` | General Awareness (Miscellaneous) | 215 |
 | jpsc | gs-2 | `prelims-gs2-history` | A. History of Jharkhand | 14 |
 | jpsc | gs-2 | `prelims-gs2-movement` | B. Jharkhand Movement | 13 |
 | jpsc | gs-2 | `prelims-gs2-identity` | C. Unique Identity of Jharkhand | 0 |
@@ -82,10 +82,10 @@
 | jpsc | mains-paper-6 | `mains-p6-sci-group-c` | GROUP C — AGRICULTURE SCIENCE | 0 |
 | jpsc | mains-paper-6 | `mains-p6-sci-group-d` | GROUP D — ENVIRONMENTAL SCIENCE | 0 |
 | jpsc | mains-paper-6 | `mains-p6-sci-group-e` | GROUP E — SCIENCE & TECHNOLOGY DEVELOPMENT | 0 |
-| ssc-cgl | tier-1 | `quantitative-aptitude` | Quantitative Aptitude | 421 |
-| ssc-cgl | tier-1 | `reasoning` | General Intelligence & Reasoning | 291 |
-| ssc-cgl | tier-1 | `english` | English Comprehension | 125 |
-| ssc-cgl | tier-1 | `general-awareness` | General Awareness | 170 |
+| ssc-cgl | tier-1 | `quantitative-aptitude` | Quantitative Aptitude | 422 |
+| ssc-cgl | tier-1 | `reasoning` | General Intelligence & Reasoning | 231 |
+| ssc-cgl | tier-1 | `english` | English Comprehension | 141 |
+| ssc-cgl | tier-1 | `general-awareness` | General Awareness | 295 |
 | ssc-cgl | tier-2-paper-1 | `ssc-t2-maths` | Mathematical Abilities (Tier 2) | 265 |
 | ssc-cgl | tier-2-paper-1 | `ssc-t2-reasoning` | Reasoning & Intelligence (Tier 2) | 0 |
 | ssc-cgl | tier-2-paper-1 | `ssc-t2-english` | English Language & Comprehension (Tier 2) | 0 |
@@ -96,37 +96,47 @@
 
 | Subject | Topic Slug | Topic Name | Total | Easy | Medium | Hard |
 |---|---|---|---:|---:|---:|---:|
-| `quantitative-aptitude` | `percentage` | Percentage | 12 | 3 | 4 | 5 |
-| `quantitative-aptitude` | `profit_loss` | Profit & Loss | 73 | 12 | 12 | 49 |
-| `quantitative-aptitude` | `ratio_proportion` | Ratio & Proportion | 6 | 3 | 2 | 1 |
-| `quantitative-aptitude` | `number_system` | Number System | 40 | 0 | 0 | 40 |
-| `quantitative-aptitude` | `time_speed_distance` | Time, Speed & Distance | 40 | 0 | 0 | 40 |
-| `quantitative-aptitude` | `compound_interest` | Compound Interest | 1 | 0 | 0 | 1 |
-| `quantitative-aptitude` | `algebra` | Algebra | 62 | 14 | 3 | 45 |
-| `quantitative-aptitude` | `geometry` | Geometry | 92 | 20 | 9 | 63 |
-| `quantitative-aptitude` | `mensuration` | Mensuration (2D & 3D) | 32 | 15 | 9 | 8 |
-| `quantitative-aptitude` | `trigonometry` | Trigonometry | 63 | 17 | 7 | 39 |
-| `reasoning` | `analogy` | Analogy | 70 | 46 | 17 | 7 |
-| `reasoning` | `classification` | Classification (Odd One Out) | 1 | 1 | 0 | 0 |
-| `reasoning` | `coding_decoding` | Coding-Decoding | 50 | 34 | 13 | 3 |
-| `reasoning` | `series` | Number & Letter Series | 50 | 25 | 22 | 3 |
-| `reasoning` | `blood_relations` | Blood Relations | 45 | 35 | 9 | 1 |
-| `reasoning` | `direction_sense` | Direction Sense | 30 | 23 | 6 | 1 |
-| `reasoning` | `ranking` | Ranking & Order | 45 | 45 | 0 | 0 |
-| `english` | `error_spotting` | Spotting Errors | 18 | 10 | 6 | 2 |
-| `english` | `idioms_phrases` | Idioms & Phrases | 18 | 15 | 3 | 0 |
-| `english` | `one_word_substitution` | One Word Substitution | 13 | 11 | 1 | 1 |
-| `english` | `synonyms_antonyms` | Synonyms & Antonyms | 13 | 9 | 2 | 2 |
-| `english` | `sentence_improvement` | Sentence Improvement | 8 | 2 | 5 | 1 |
-| `english` | `active_passive` | Active & Passive Voice | 5 | 5 | 0 | 0 |
+| `quantitative-aptitude` | `percentage` | Percentage | 14 | 4 | 5 | 5 |
+| `quantitative-aptitude` | `profit_loss` | Profit & Loss | 75 | 12 | 14 | 49 |
+| `quantitative-aptitude` | `ratio_proportion` | Ratio & Proportion | 7 | 3 | 3 | 1 |
+| `quantitative-aptitude` | `average` | Average | 1 | 1 | 0 | 0 |
+| `quantitative-aptitude` | `number_system` | Number System | 42 | 1 | 1 | 40 |
+| `quantitative-aptitude` | `time_work` | Time & Work | 1 | 0 | 1 | 0 |
+| `quantitative-aptitude` | `time_speed_distance` | Time, Speed & Distance | 42 | 1 | 1 | 40 |
+| `quantitative-aptitude` | `simple_interest` | Simple Interest | 1 | 0 | 1 | 0 |
+| `quantitative-aptitude` | `compound_interest` | Compound Interest | 2 | 0 | 0 | 2 |
+| `quantitative-aptitude` | `algebra` | Algebra | 63 | 14 | 3 | 46 |
+| `quantitative-aptitude` | `geometry` | Geometry | 76 | 21 | 9 | 46 |
+| `quantitative-aptitude` | `mensuration` | Mensuration (2D & 3D) | 33 | 15 | 9 | 9 |
+| `quantitative-aptitude` | `trigonometry` | Trigonometry | 63 | 17 | 9 | 37 |
+| `quantitative-aptitude` | `data_interpretation` | Data Interpretation | 2 | 0 | 2 | 0 |
+| `reasoning` | `analogy` | Analogy | 72 | 48 | 17 | 7 |
+| `reasoning` | `classification` | Classification (Odd One Out) | 4 | 3 | 1 | 0 |
+| `reasoning` | `coding_decoding` | Coding-Decoding | 54 | 34 | 16 | 4 |
+| `reasoning` | `series` | Number & Letter Series | 54 | 25 | 24 | 5 |
+| `reasoning` | `blood_relations` | Blood Relations | 29 | 17 | 10 | 2 |
+| `reasoning` | `direction_sense` | Direction Sense | 12 | 3 | 8 | 1 |
+| `reasoning` | `syllogism` | Syllogism | 2 | 0 | 1 | 1 |
+| `reasoning` | `venn_diagram` | Venn Diagram | 2 | 0 | 1 | 1 |
+| `reasoning` | `ranking` | Ranking & Order | 2 | 0 | 1 | 1 |
+| `english` | `error_spotting` | Spotting Errors | 21 | 10 | 8 | 3 |
+| `english` | `idioms_phrases` | Idioms & Phrases | 14 | 9 | 3 | 2 |
+| `english` | `one_word_substitution` | One Word Substitution | 14 | 10 | 3 | 1 |
+| `english` | `synonyms_antonyms` | Synonyms & Antonyms | 15 | 9 | 4 | 2 |
+| `english` | `sentence_improvement` | Sentence Improvement | 10 | 2 | 6 | 2 |
+| `english` | `active_passive` | Active & Passive Voice | 7 | 5 | 2 | 0 |
+| `english` | `direct_indirect` | Direct & Indirect Speech | 2 | 0 | 1 | 1 |
+| `english` | `fill_blanks` | Fill in the Blanks | 4 | 3 | 0 | 1 |
 | `english` | `cloze_test` | Cloze Test | 25 | 10 | 12 | 3 |
 | `english` | `reading_comprehension` | Reading Comprehension | 25 | 14 | 10 | 1 |
-| `general-awareness` | `polity` | Indian Polity & Constitution | 87 | 79 | 6 | 2 |
-| `general-awareness` | `history` | Indian History & Culture | 28 | 24 | 3 | 1 |
-| `general-awareness` | `geography` | Geography (India & World) | 18 | 16 | 1 | 1 |
-| `general-awareness` | `economics` | Indian Economy & Budget | 15 | 12 | 3 | 0 |
-| `general-awareness` | `general_science` | General Science (Phy, Chem, Bio) | 20 | 19 | 1 | 0 |
-| `general-awareness` | `static_gk` | Static GK & Culture | 2 | 1 | 0 | 1 |
+| `english` | `spelling` | Spelling Correction | 2 | 0 | 2 | 0 |
+| `english` | `sentence_rearrangement` | Sentence Rearrangement | 2 | 0 | 1 | 1 |
+| `general-awareness` | `polity` | Indian Polity & Constitution | 66 | 39 | 18 | 9 |
+| `general-awareness` | `history` | Indian History & Culture | 75 | 31 | 29 | 15 |
+| `general-awareness` | `geography` | Geography (India & World) | 42 | 20 | 14 | 8 |
+| `general-awareness` | `economics` | Indian Economy & Budget | 40 | 17 | 16 | 7 |
+| `general-awareness` | `general_science` | General Science (Phy, Chem, Bio) | 45 | 24 | 14 | 7 |
+| `general-awareness` | `static_gk` | Static GK & Culture | 27 | 6 | 13 | 8 |
 | `ssc-t2-maths` | `t2-algebra` | Algebra | 50 | 0 | 50 | 0 |
 | `ssc-t2-maths` | `t2-geometry-mensuration` | Geometry & Mensuration | 50 | 0 | 50 | 0 |
 | `ssc-t2-maths` | `t2-arithmetic` | Arithmetic | 5 | 0 | 5 | 0 |
@@ -145,17 +155,18 @@
 | `prelims-gs1-polity` | `prelims-gs1-pol-pubad` | Public Administration & Good Governance | 320 | 70 | 164 | 86 |
 | `prelims-gs1-polity` | `prelims-gs1-pol-decentralization` | Decentralization: Panchayats & Municipalities | 213 | 49 | 108 | 56 |
 | `prelims-gs1-economy` | `prelims-gs1-eco-basics` | Indian Economy Basics | 425 | 100 | 213 | 112 |
-| `prelims-gs1-economy` | `prelims-gs1-eco-sustainable` | Sustainable Development & Economic Issues | 95 | 28 | 44 | 23 |
-| `prelims-gs1-economy` | `prelims-gs1-eco-reforms` | Economic Reforms & Globalization | 15 | 8 | 4 | 3 |
-| `prelims-gs1-science` | `prelims-gs1-sci-general` | General Science | 35 | 31 | 4 | 0 |
-| `prelims-gs1-science` | `prelims-gs1-sci-agri` | Agriculture & Technology Development | 30 | 19 | 11 | 0 |
-| `prelims-gs1-science` | `prelims-gs1-sci-ict` | Information & Communication Technology | 25 | 20 | 5 | 0 |
-| `prelims-gs1-jharkhand` | `prelims-gs1-jh-gk` | General knowledge of Jharkhand history, society, culture and heritage | 948 | 283 | 475 | 190 |
+| `prelims-gs1-economy` | `prelims-gs1-eco-sustainable` | Sustainable Development & Economic Issues | 320 | 73 | 161 | 86 |
+| `prelims-gs1-economy` | `prelims-gs1-eco-reforms` | Economic Reforms & Globalization | 215 | 48 | 108 | 59 |
+| `prelims-gs1-science` | `prelims-gs1-sci-general` | General Science | 160 | 56 | 69 | 35 |
+| `prelims-gs1-science` | `prelims-gs1-sci-agri` | Agriculture & Technology Development | 155 | 44 | 76 | 35 |
+| `prelims-gs1-science` | `prelims-gs1-sci-ict` | Information & Communication Technology | 150 | 45 | 70 | 35 |
+| `prelims-gs1-jharkhand` | `prelims-gs1-jh-gk` | General knowledge of Jharkhand history, society, culture and heritage | 400 | 80 | 208 | 112 |
 | `prelims-gs1-current` | `prelims-gs1-cur-latest` | Latest developments on national & global fronts | 90 | 60 | 29 | 1 |
-| `prelims-gs1-misc` | `prelims-gs1-misc-hr` | Human Rights | 25 | 16 | 8 | 1 |
-| `prelims-gs1-misc` | `prelims-gs1-misc-env` | Environment & Climate Change | 25 | 20 | 5 | 0 |
-| `prelims-gs1-misc` | `prelims-gs1-misc-sports` | Sports | 20 | 16 | 3 | 1 |
-| `prelims-gs1-misc` | `prelims-gs1-misc-disaster` | Disaster Management | 20 | 15 | 5 | 0 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-hr` | Human Rights | 50 | 21 | 21 | 8 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-env` | Environment & Climate Change | 50 | 25 | 18 | 7 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-sports` | Sports | 45 | 21 | 16 | 8 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-disaster` | Disaster Management | 45 | 20 | 18 | 7 |
+| `prelims-gs1-misc` | `prelims-gs1-misc-un` | UN & International Agencies | 25 | 5 | 13 | 7 |
 | `prelims-gs2-history` | `prelims-gs2-hist-munda` | Munda Governance System | 5 | 3 | 2 | 0 |
 | `prelims-gs2-history` | `prelims-gs2-hist-parha` | Parha Panchayat Governance System | 5 | 2 | 2 | 1 |
 | `prelims-gs2-history` | `prelims-gs2-hist-manki` | Munda Manki Governance System | 4 | 2 | 1 | 1 |
@@ -176,18 +187,18 @@
 
 | Blueprint Slot | Available | Quota | Status |
 |---|---:|---:|---|
-| SSC Tier-1: reasoning | 291 | 25 | ✅ OK |
-| SSC Tier-1: general-awareness | 170 | 25 | ✅ OK |
-| SSC Tier-1: quantitative-aptitude | 421 | 25 | ✅ OK |
-| SSC Tier-1: english | 125 | 25 | ✅ OK |
+| SSC Tier-1: reasoning | 231 | 25 | ✅ OK |
+| SSC Tier-1: general-awareness | 295 | 25 | ✅ OK |
+| SSC Tier-1: quantitative-aptitude | 422 | 25 | ✅ OK |
+| SSC Tier-1: english | 141 | 25 | ✅ OK |
 | JPSC P1: prelims-gs1-history | 2385 | 15 | ✅ OK |
 | JPSC P1: prelims-gs1-geography | 1160 | 10 | ✅ OK |
 | JPSC P1: prelims-gs1-polity | 1158 | 10 | ✅ OK |
-| JPSC P1: prelims-gs1-economy | 535 | 10 | ✅ OK |
-| JPSC P1: prelims-gs1-science | 90 | 15 | ✅ OK |
-| JPSC P1: prelims-gs1-jharkhand | 948 | 10 | ✅ OK |
+| JPSC P1: prelims-gs1-economy | 960 | 10 | ✅ OK |
+| JPSC P1: prelims-gs1-science | 465 | 15 | ✅ OK |
+| JPSC P1: prelims-gs1-jharkhand | 400 | 10 | ✅ OK |
 | JPSC P1: prelims-gs1-current | 90 | 15 | ✅ OK |
-| JPSC P1: prelims-gs1-misc | 90 | 15 | ✅ OK |
+| JPSC P1: prelims-gs1-misc | 215 | 15 | ✅ OK |
 | JPSC P2: prelims-gs2-history | 14 | 8 | ✅ OK |
 | JPSC P2: prelims-gs2-movement | 13 | 7 | ✅ OK |
 | JPSC P2: prelims-gs2-identity | 0 | 5 | ⚠️ Shortfall (0/5) |

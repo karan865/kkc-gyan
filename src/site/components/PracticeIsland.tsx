@@ -737,7 +737,7 @@ function PracticeInner() {
       </header>
 
       {/* 2. Sub-Bar: Active Topic Pill + Language Selector (42px) */}
-      <nav className="h-[42px] px-4 sm:px-6 bg-white dark:bg-slate-900 border-b border-[var(--border)] flex items-center justify-between shrink-0 gap-3 overflow-x-auto">
+      <nav className="h-[42px] px-3 sm:px-6 bg-white dark:bg-slate-900 border-b border-[var(--border)] flex items-center justify-between shrink-0 gap-3 overflow-x-auto">
         <div className="flex items-center gap-2 shrink-0">
           <span className="px-2.5 py-1 rounded-lg bg-[var(--brand)] text-white text-xs font-bold flex items-center gap-1.5 whitespace-nowrap">
             <span>Q{currentIndex + 1} of {questions.length}</span>
@@ -748,7 +748,7 @@ function PracticeInner() {
               {selectionInfo?.totalSets ? ` / ${selectionInfo.totalSets}` : ''}
             </span>
           )}
-          <span className="text-xs font-semibold text-[var(--text-2)] truncate max-w-[260px] sm:max-w-md">
+          <span className="hidden sm:inline text-xs font-semibold text-[var(--text-2)] truncate max-w-[260px] sm:max-w-md">
             {topicName}
           </span>
         </div>
@@ -768,7 +768,8 @@ function PracticeInner() {
                   : 'text-[var(--text-3)]'
               }`}
             >
-              English
+              <span className="sm:hidden" aria-hidden="true">EN</span>
+              <span className="sr-only sm:not-sr-only">English</span>
             </button>
             <button
               type="button"
@@ -978,7 +979,7 @@ function PracticeInner() {
               >
                 <BookmarkCheck className="size-3.5" />
                 <span className="hidden sm:inline">Mark for Review &amp; Next</span>
-                <span className="sm:hidden">Review</span>
+                <span className="sr-only sm:hidden">Mark for review</span>
                 <span className="text-[11px] text-slate-400 font-mono hidden md:inline">M</span>
               </Button>
 
@@ -1006,7 +1007,8 @@ function PracticeInner() {
                 <span className="hidden md:inline">
                   {checkingAnswer ? 'Checking…' : currentChecked ? 'Explanation' : 'Check & Explain'}
                 </span>
-                <span className="md:hidden">{currentChecked ? 'Explain' : 'Check'}</span>
+                <span className="hidden min-[420px]:inline md:hidden">{currentChecked ? 'Explain' : 'Check'}</span>
+                <span className="sr-only min-[420px]:hidden">{currentChecked ? 'Explanation' : 'Check answer'}</span>
                 <span className="text-[11px] font-mono opacity-70 hidden lg:inline">E</span>
               </Button>
             </div>
@@ -1019,7 +1021,7 @@ function PracticeInner() {
                 onClick={() => setShowMobilePalette(true)}
                 className="text-xs"
               >
-                Palette ({totalAttemptedInSession}/{questions.length})
+                <span className="sr-only sm:not-sr-only">Palette</span> {totalAttemptedInSession}/{questions.length}
               </Button>
             </div>
 

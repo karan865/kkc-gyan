@@ -1,0 +1,318 @@
+{
+ "auditedOn": "2026-12-12",
+ "rules": "Docs/EXAMS - SUBJECTS/QUESTION_BANK_RULES.md section 8",
+ "summary": {
+  "S8_jharkhand_gk_md": {
+   "total": 1000,
+   "decision": "REMOVE from GS-I",
+   "reason": "Templated stems (\"Which of the following is correctly associated with ...\", \"In the context of Jharkhand history, which option best fits ...\"), joke distractors (naval warfare, only stainless steel), broken options (True, 32, FY 2023-24), mixed Hindi in English text and many near-duplicates. Source files are kept unchanged because they still feed the GS-II clones (data-src/jpsc/retag/jharkhand-gk-to-gs2.json) until GS-II is rebuilt."
+  },
+  "S4_paper1_legacy_jharkhand_specific": {
+   "total": 60,
+   "fix": 55,
+   "remove": 5
+  }
+ },
+ "S4_items": [
+  {
+   "stem": "The ancient region of modern Jharkhand is mentioned in the Aitareya Brahmana (c. 8th-7th century BCE) under which name?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "In the Allahabad Pillar Inscription of Samudragupta (Prayag Prashasti), what name was assigned to the forest kingdom region of Jharkhand?",
+   "decision": "REMOVE",
+   "reason": "Name for the region not confirmable from a standard source; odd option"
+  },
+  {
+   "stem": "During the Mughal period (under Akbar and Jahangir), the Jharkhand territory was officially designated in imperial chronicles like Ain-i-Akbari as:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Who was the founder of the ancient Nagvanshi dynasty of Chota Nagpur in 64 CE (1st century CE)?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Which Nagvanshi king was imprisoned by Mughal Emperor Jahangir for 12 years in Gwalior Fort for failing to pay revenue, and later released due to his uncanny expertise in testing diamonds?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Which Chero ruler of Palamu built the famous \"New Fort\" (Naya Qila) of Palamu during the reign of Aurangzeb?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Who was the first tribal freedom fighter of Jharkhand who led the rebellion against British rule in Rajmahal and killed the British magistrate Augustus Cleveland with a poisoned arrow in 1784?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The historic \"Kol Uprising\" (Kol Mutiny) of 1831–1832 in Chota Nagpur was spearheaded by which hero of Silagai?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The historic \"Santhal Hul\" (Santhal Rebellion) was proclaimed on June 30, 1855, at which sacred assembly ground in Santhal Parganas?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Bhagwan Birsa Munda proclaimed his divine leadership and launched the great \"Munda Ulgulan\" (The Great Tumult) in which year?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "On which tragic date did Bhagwan Birsa Munda achieve martyrdom while imprisoned in Ranchi Jail?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The \"Tana Bhagat Movement\" began in April 1914 in Gumla under the spiritual and political leadership of:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Who founded the \"Adivasi Mahasabha\" in 1938 and later transformed it into the \"Jharkhand Party\" in 1950, campaigning for a separate Jharkhand state?",
+   "decision": "REMOVE",
+   "reason": "Factually inaccurate stem: Jaipal Singh led, but did not found, the Adivasi Mahasabha"
+  },
+  {
+   "stem": "Under whose leadership did the Indian field hockey team win its historic first Olympic Gold Medal at the 1928 Amsterdam Olympic Games?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The \"Sarhul\" festival, the most important spring festival celebrated across Jharkhand by tribes like Oraon, Munda, and Ho, is centered around the worship of which tree?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The traditional \"Karma\" festival of Jharkhand celebrated on Bhadra Shukla Ekadashi is celebrated primarily for:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Which traditional mural and scroll painting art style of Hazaribagh was granted the prestigious Geographical Indication (GI) tag in 2020?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "\"Paitkar\" painting, regarded as one of the oldest folk scroll painting traditions in India practiced by the Chitrakar community, belongs to which district of Jharkhand?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The world-famous \"Seraikella Chhau\" dance of Jharkhand, which received UNESCO Intangible Cultural Heritage recognition in 2010, is distinctively known for:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "What is \"Dhumkuria\" in traditional Oraon tribal society?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "In Munda tribal custom, what is \"Sasandiri\"?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Who invented the \"Ol Chiki\" script for writing the Santhali language in 1925?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "In which year was the Santhali language included in the Eighth Schedule of the Constitution of India via the 92nd Constitutional Amendment Act?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Who authored the authoritative ethnographic study \"The Mundas and Their Country\" published in 1912?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The encyclopedic monumental work \"Encyclopaedia Mundarica\" running into 16 volumes was compiled by which Jesuit scholar?",
+   "decision": "REMOVE",
+   "reason": "Volume count (16) not confirmed; standard figure is 15"
+  },
+  {
+   "stem": "What is the total geographical area of the State of Jharkhand?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Which is the highest mountain peak in Jharkhand, with an elevation of 1,365 meters (4,478 ft)?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The flat-topped bauxite-bearing plateaus of Netarhat and Latehar in western Jharkhand are locally called:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Which river in Jharkhand originates from the Nagri village near Ranchi and flows independently into the Bay of Bengal without joining any other major river?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The Hundru Falls (98 meters high), one of the most picturesque waterfalls in Jharkhand, is formed by which river?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Which is the highest waterfall in Jharkhand, having a drop of 143 meters (469 ft)?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The Damodar Valley Corporation (DVC), India’s first multipurpose river valley project modeled on the Tennessee Valley Authority (TVA), was established in which year?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The Maithon Dam and Tilaiya Dam of the DVC were constructed across which river?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Which is the only National Park in the State of Jharkhand?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Where in the world was the first systematic tiger census using pugmark tracking technology conducted in 1932?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The Dalma Wildlife Sanctuary, located near Jamshedpur, is famous primarily as a protected habitat for:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "According to the India State of Forest Report (ISFR) 2021, forest cover in Jharkhand accounts for what percentage of the state’s total geographical area?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Which district in Jharkhand has the highest percentage of forest cover according to ISFR 2021?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Which district in Jharkhand has the lowest forest cover percentage as per ISFR 2021?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The Saranda Forest in West Singhbhum, celebrated as the largest contiguous Sal (Shorea robusta) forest in Asia, is famously known as the:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "What type of soil is most widely distributed across the state of Jharkhand, covering more than 90% of its total geographical area?",
+   "decision": "REMOVE",
+   "reason": "Unconfirmed figure (red soil over 90%)"
+  },
+  {
+   "stem": "Black soil (Regur soil) in Jharkhand is specifically found in which geographical zone?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Udhwa Lake Bird Sanctuary, the only designated bird sanctuary in Jharkhand where migratory birds from Siberia flock in winter, is situated in:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Netarhat, known as the \"Queen of Chota Nagpur\", famous for its sunrise and sunset viewpoints, is located in which district?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The only district in Jharkhand that touches the River Ganga along its border is:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "On which auspicious date was the State of Jharkhand officially carved out of Bihar as the 28th State of the Indian Union?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Who was sworn in as the first Governor of the newly formed State of Jharkhand on November 15, 2000?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Who took oath as the first Chief Minister of the State of Jharkhand in November 2000?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "What is the total number of elective seats in the unicameral Jharkhand State Legislative Assembly (Jharkhand Vidhan Sabha)?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "How many parliamentary constituencies (Lok Sabha seats) are allocated to the State of Jharkhand in the Parliament of India?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "What is the State Animal of Jharkhand?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "What is the official State Flower of Jharkhand?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "What is the official State Tree of Jharkhand?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The High Court of Jharkhand at Ranchi, inaugurated on November 15, 2000, is which numbered High Court of India?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The Tata Iron and Steel Company (TISCO, now Tata Steel) was established in 1907 by Jamsetji Tata at Sakchi (Jamshedpur) along the confluence of which two rivers?",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Heavy Engineering Corporation (HEC) established in 1958 at Hatia, Ranchi, with Czechoslovakian and Soviet technical assistance, is known as:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The \"Birsa Harit Gram Yojana\" launched by the Government of Jharkhand in 2020 aims to:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The \"Marang Gomke Jaipal Singh Munda Overseas Scholarship Scheme\" launched by Jharkhand in 2020 provides:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "The \"Poto Ho Khel Vikas Yojana\" in Jharkhand was launched to promote:",
+   "decision": "FIX",
+   "reason": "English-only; fact rewritten bilingually with same-category options into Docs/EXAMS - SUBJECTS/JPSC SUBJECTS/QUESTIONS/Jharkhand General Awareness/History, Society, Culture & Heritage.md"
+  },
+  {
+   "stem": "Under the Jharkhand Industrial and Investment Promotion Policy (JIIPP) 2021, which priority thrust sectors are incentivized with capital investment subsidies?",
+   "decision": "REMOVE",
+   "reason": "Weak distractors (Timber cutting, Coal brick making); policy detail belongs to GS-II State Policies"
+  }
+ ]
+}

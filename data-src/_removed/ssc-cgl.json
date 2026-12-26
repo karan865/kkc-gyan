@@ -1,0 +1,1048 @@
+{
+ "auditedOn": "2026-12-13",
+ "rules": "Docs/EXAMS - SUBJECTS/QUESTION_BANK_RULES.md section 8",
+ "exam": "ssc-cgl",
+ "note": "Legacy SSC CGL items (no Hindi, short explanations). Items listed in removedIds are hidden by scripts/build-data.mjs. All other legacy items were KEPT (correct, SSC-level) but are flagged FIX: Hindi translation and fuller explanations still pending.",
+ "removedIds": {
+  "q_0c1e091e45d6": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Organization of agriculture and animal husbandry'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_0fe3e0be6203": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Definition of Money Bills'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_16c5e4f93be5": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Power of Parliament to amend the Constitution and procedure therefor'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_176000455a2d": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Equality of opportunity in matters of public employment'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_229065fffc4f": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Advocate-General for the State'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_2436d328ea28": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Temporary provisions with respect to Jammu and Kashmir (abrogated in 2019)'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_26d73cd3c22d": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Consolidated Fund of India and public accounts'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_27d0d9a491bd": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Right of minorities to establish and administer educational institutions'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_2ee6c0e90d56": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Elections to the House of the People and to the Legislative Assemblies to be on the basis of adult suffrage'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_37be119ac42d": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Power of President to grant pardons'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_39817e1db3bb": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Public Service Commissions for the Union and States (UPSC & SPSC)'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_3a79dc16c7b1": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Council of Ministers to aid and advise the President'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_404666b3967e": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Promotion of international peace and security'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_45815d5cf1d4": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'The President of India'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_4a6d4db9155f": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Official language of the Union (Hindi in Devanagari script)'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_4bd672dcbf73": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Certain principles of policy to be followed by the State including equal pay for equal work'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_4bee5d0651b8": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'All-India Services creation by Rajya Sabha resolution'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_4d43f7f62ac0": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Prohibition of discrimination on grounds of religion, race, caste, sex or place of birth'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_51e09061f9f1": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Contingency Fund of India'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_5e6cf5aab05f": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Suits and proceedings (Right to property moved to 300A)'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_65cae51dd873": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Prohibition of employment of children in factories and hazardous work'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_68acc4b391bd": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Establishment and constitution of the Supreme Court'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_6e45669c2add": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Prohibition of traffic in human beings and forced labour'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_77b89d0d1e08": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Freedom of conscience and free profession, practice and propagation of religion'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_7e8018c456f6": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'High Courts for States'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_84af9eddf8a0": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Protection of life and personal liberty'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_89fb7708eed2": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Protection of interests of minorities'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_8af3b03b8771": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Election of President by electoral college'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_92503c5c5d2a": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Election of Vice-President'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_938ad18ea7a8": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Protection of six freedoms including speech and expression'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_94717db7a2ee": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Power of President to consult Supreme Court (Advisory Jurisdiction)'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_9fda2596be90": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Prime Minister appointed by President and Ministers on PM's advice'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_a017ed13a320": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Council of Ministers to aid and advise the Governor'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_aa00c9ab87e6": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Special provisions as to Financial Bills'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_b4e14bbd053d": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Assent to Bills passed by Parliament'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_c3a3a52b867d": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Governors of States'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_c4e633e228c2": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'The Vice-President of India'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_c9e23726c1d2": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Power of President to promulgate Ordinances during recess of Parliament'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_cb851ee0e193": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Power of Governor to promulgate Ordinances'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_d416fc9554d3": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Panchayats and Municipalities definitions'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_dae6a1921691": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Provisions in case of failure of constitutional machinery in States (President's Rule)'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_ed0d8e14248b": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Organization of Village Panchayats'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_f4b5461a522d": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Powers, privileges, etc., of the Houses of Parliament and members'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_fc36fc3d7a99": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Comptroller and Auditor-General of India'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_fcd2319a2641": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "Under the Constitution of India, which Article provides for 'Procedure for impeachment of the President'?",
+   "reason": "Templated stem (45 near-identical items) with a templated one-line explanation (\"deals directly with\"); replaced by bilingual polity sets."
+  },
+  "q_1f9ca0e9fdd9": {
+   "subject": "quantitative-aptitude",
+   "topic": "mensuration",
+   "questionText": "A solid metallic cone of height 18 cm and base radius 6 cm is melted to form a solid sphere. What is the radius of the sphere?",
+   "reason": "Wrong answer: cone r=6, h=18 melts into a sphere of radius 3∛6 cm (R³=162), not 3∛2 cm; the explanation also uses h=24."
+  },
+  "q_05d3972148ff": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 14th from the left end and 25th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_065bca706965": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 18th from the left end and 17th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_0812b714f938": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 10 m East, turns left and walks 16 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_0a72f7c4dbbc": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 25 m East, turns left and walks 24 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_0d2c74af4031": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 12th from the left end and 23rd from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_0d92eadd0ee5": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 13th from the left end and 21st from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_0f59eb95b8c7": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 20th from the left end and 25th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_12ff9f88c829": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 20th from the left end and 16th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_1559dcf82b98": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 11th from the left end and 19th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_16ea93c3879e": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 25 m East, turns left and walks 20 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_1a1d128babff": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 10 m East, turns left and walks 20 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_2f4a12c94a8b": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 20 m East, turns left and walks 24 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_2f93af05eeaa": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 17th from the left end and 16th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_35f7717d3e5e": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 12th from the left end and 20th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_37bbbb166b6d": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 25 m East, turns left and walks 12 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_393d23958dd3": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 15 m East, turns left and walks 20 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_44bdd9cd924b": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 20 m East, turns left and walks 20 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_49078ba8ab09": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 16th from the left end and 15th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_4ac82a4a2d23": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 16th from the left end and 24th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_4b5168dedfae": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 15th from the left end and 23rd from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_4e8c72762723": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 19th from the left end and 24th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_4f65373dfb35": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 18th from the left end and 26th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_4f9b25d0832e": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 24th from the left end and 17th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_5290288b1cdd": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 15 m East, turns left and walks 16 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_5553351952da": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 15 m East, turns left and walks 12 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_566fbb2b1a7c": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 13th from the left end and 24th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_594c9631a124": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 21st from the left end and 20th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_67abec39b56f": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 19th from the left end and 15th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_6c0dfa7b5714": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 30 m East, turns left and walks 12 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_80e976d73978": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 25 m East, turns left and walks 16 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_855950728f7e": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 10th from the left end and 24th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_8ba8a81dc088": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 24th from the left end and 23rd from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_92aa2cf53e85": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 10th from the left end and 21st from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_9aa623edc915": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 22nd from the left end and 15th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_9b2756c2c4a0": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 23rd from the left end and 19th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_a40ca8a0de57": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 23rd from the left end and 16th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_a6fea4c6d074": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 10 m East, turns left and walks 24 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_a7d93038785f": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 15th from the left end and 26th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_aa51ca273229": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 16th from the left end and 21st from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_aa5fac09917a": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 15th from the left end and 20th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_ad91011fefa9": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 20 m East, turns left and walks 12 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_ade9ecc16d44": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 22nd from the left end and 18th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_b5e2b5571022": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 14th from the left end and 19th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_b8d30b151d96": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 30 m East, turns left and walks 24 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_ba81e5385568": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 19th from the left end and 18th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_be12a7c30497": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 17th from the left end and 22nd from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_be4c3e356821": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 15 m East, turns left and walks 24 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_c1f5a313b354": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 24th from the left end and 20th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_c7c7f30f7dfb": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 10 m East, turns left and walks 12 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_c8d054966dcb": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 30 m East, turns left and walks 16 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_d1db2ea98e98": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 20th from the left end and 19th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_d55cfbcda68e": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 10th from the left end and 18th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_d77253f0ac5b": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 11th from the left end and 16th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_dc07c6bb8fba": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 30 m East, turns left and walks 20 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_e3496306a812": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 21st from the left end and 26th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_e3e834a648d4": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 12th from the left end and 17th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_e7c57b5d4c3a": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 14th from the left end and 22nd from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_e871ce726f47": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 21st from the left end and 17th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_e8ad1f65b0dc": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 23rd from the left end and 22nd from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_eaf5880044d8": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 18th from the left end and 23rd from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_eb55c012f10e": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 13th from the left end and 18th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_eb9589db0a8b": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 17th from the left end and 25th from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_ebe0bd129b70": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 22nd from the left end and 21st from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_f3b78233d7f9": {
+   "subject": "reasoning",
+   "topic": "direction_sense",
+   "questionText": "A traveler moves 20 m East, turns left and walks 16 m. In which direction and distance (approx) is the traveler from the initial spot?",
+   "reason": "Templated stem repeated ~20 times; asks \"direction and distance\" but options give only a direction, so the question is defective."
+  },
+  "q_fd805c676e88": {
+   "subject": "reasoning",
+   "topic": "ranking",
+   "questionText": "In a row of students, Ravi is 11th from the left end and 22nd from the right end. How many students are there in total in the row?",
+   "reason": "Templated stem repeated ~40 times with only the numbers changed (Ravi left/right rank); trivial single-formula item below Tier 1 level."
+  },
+  "q_2fcb9fb24397": {
+   "subject": "general-awareness",
+   "topic": "polity",
+   "questionText": "The concept of 'Directive Principles of State Policy' (DPSP) in the Indian Constitution was borrowed from the Constitution of which country?",
+   "reason": "Near-duplicate of q_02d99204c5e4 (same question, different wording/symbols; sim 0.88)"
+  },
+  "q_2d819d0828a1": {
+   "subject": "general-awareness",
+   "topic": "history",
+   "questionText": "Who was the founder of the Maurya Empire in ancient India?",
+   "reason": "Near-duplicate of q_2443890d3552 (same question, different wording/symbols; sim 0.82)"
+  },
+  "q_f6b179a0ad1a": {
+   "subject": "general-awareness",
+   "topic": "history",
+   "questionText": "Battle of Buxar was fought in which year?",
+   "reason": "Near-duplicate of q_4eede485385d (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_7815fda01de4": {
+   "subject": "general-awareness",
+   "topic": "history",
+   "questionText": "In which year was the First Battle of Panipat fought?",
+   "reason": "Near-duplicate of q_b8c6148a13fb (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_bbebb950ea33": {
+   "subject": "general-awareness",
+   "topic": "geography",
+   "questionText": "Which river is known as the 'Dakshin Ganga' (Ganga of the South)?",
+   "reason": "Near-duplicate of q_971597cbb64c (same question, different wording/symbols; sim 0.91)"
+  },
+  "q_5cc82cd4738a": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "If P is the mother of Amit, Amit is the sister of Q, and Q is the father of R, how is P related to R?",
+   "reason": "Templated copy (10 name variants of one item). Kept q_3430f368378d."
+  },
+  "q_71930fbac8e2": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "If P is the mother of Anjali, Anjali is the sister of Q, and Q is the father of R, how is P related to R?",
+   "reason": "Templated copy (10 name variants of one item). Kept q_3430f368378d."
+  },
+  "q_9269c3658498": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "If P is the mother of Manish, Manish is the sister of Q, and Q is the father of R, how is P related to R?",
+   "reason": "Templated copy (10 name variants of one item). Kept q_3430f368378d."
+  },
+  "q_9326c25ef20f": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "If P is the mother of Karan, Karan is the sister of Q, and Q is the father of R, how is P related to R?",
+   "reason": "Templated copy (10 name variants of one item). Kept q_3430f368378d."
+  },
+  "q_ae7a562f99d2": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "If P is the mother of Neha, Neha is the sister of Q, and Q is the father of R, how is P related to R?",
+   "reason": "Templated copy (10 name variants of one item). Kept q_3430f368378d."
+  },
+  "q_c79d1d65c0fe": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "If P is the mother of Rohit, Rohit is the sister of Q, and Q is the father of R, how is P related to R?",
+   "reason": "Templated copy (10 name variants of one item). Kept q_3430f368378d."
+  },
+  "q_d9b23c253ee9": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "If P is the mother of Suresh, Suresh is the sister of Q, and Q is the father of R, how is P related to R?",
+   "reason": "Templated copy (10 name variants of one item). Kept q_3430f368378d."
+  },
+  "q_e7682ea20f8b": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "If P is the mother of Priya, Priya is the sister of Q, and Q is the father of R, how is P related to R?",
+   "reason": "Templated copy (10 name variants of one item). Kept q_3430f368378d."
+  },
+  "q_20aa1cc2b397": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "Amit introduces a boy saying, 'He is the son of the only brother of my father.' How is the boy related to Amit?",
+   "reason": "Near-duplicate of q_0dcf83cf8375 (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_3d25b2abc857": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "Pooja introduces a boy saying, 'He is the son of the only brother of my father.' How is the boy related to Pooja?",
+   "reason": "Near-duplicate of q_0dcf83cf8375 (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_3e0d60f8b9de": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "Rohit introduces a boy saying, 'He is the son of the only brother of my father.' How is the boy related to Rohit?",
+   "reason": "Near-duplicate of q_0dcf83cf8375 (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_5b2c2838bb8e": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "Karan introduces a boy saying, 'He is the son of the only brother of my father.' How is the boy related to Karan?",
+   "reason": "Near-duplicate of q_0dcf83cf8375 (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_6eda30526939": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "Manish introduces a boy saying, 'He is the son of the only brother of my father.' How is the boy related to Manish?",
+   "reason": "Near-duplicate of q_0dcf83cf8375 (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_7330a7ce9b45": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "Neha introduces a boy saying, 'He is the son of the only brother of my father.' How is the boy related to Neha?",
+   "reason": "Near-duplicate of q_0dcf83cf8375 (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_a8ee90f8ad95": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "Vikram introduces a boy saying, 'He is the son of the only brother of my father.' How is the boy related to Vikram?",
+   "reason": "Near-duplicate of q_0dcf83cf8375 (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_d5bb9f038269": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "Anjali introduces a boy saying, 'He is the son of the only brother of my father.' How is the boy related to Anjali?",
+   "reason": "Near-duplicate of q_0dcf83cf8375 (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_fd39dd2aeadf": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "Priya introduces a boy saying, 'He is the son of the only brother of my father.' How is the boy related to Priya?",
+   "reason": "Near-duplicate of q_0dcf83cf8375 (same question, different wording/symbols; sim 0.89)"
+  },
+  "q_9941bc9bcade": {
+   "subject": "reasoning",
+   "topic": "analogy",
+   "questionText": "Select the related number from the alternatives:\n8 : 28 :: 27 : ?",
+   "reason": "Near-duplicate of q_1b45d291edc7 (same question, different wording/symbols; sim 0.82)"
+  },
+  "q_33ad9e80f704": {
+   "subject": "reasoning",
+   "topic": "analogy",
+   "questionText": "Select the related word/number from the given alternatives: 12 : 144 :: 15 : ?",
+   "reason": "Near-duplicate of q_286ce2667968 (same question, different wording/symbols; sim 0.91)"
+  },
+  "q_0b51b0317637": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In △ABC, D and E are points on AB and AC respectively such that DE ∥ BC. If AD:DB = 3:5 and the area of △ADE is 45 cm², find the area of △ABC.",
+   "reason": "Near-duplicate of q_00b7bb2dafbc (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_0f158c3bc6af": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "ABCD is a cyclic quadrilateral. The angle bisectors of ∠A and ∠C intersect the circle at P and Q. What is the length of chord PQ if the radius of the circle is R?",
+   "reason": "Near-duplicate of q_2a827b64547d (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_af9c7e166611": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "ABCD is a cyclic quadrilateral such that AB is the diameter of the circle circumscribing it and ∠ADC = 142°. Find ∠BAC.",
+   "reason": "Near-duplicate of q_163e94071c75 (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_2dc0ed22ce00": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In △ABC, DE ∥ BC. If the area of △ADE is equal to the area of the trapezium DECB, find the ratio of AD:AB.",
+   "reason": "Near-duplicate of q_198700659c47 (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_1a3b92fd33ac": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In a circle with center O, chords AB and CD intersect internally at P. If ∠APC = 110° and ∠BOD = 60°, find ∠AOC.",
+   "reason": "Near-duplicate of q_a32d0a830dae (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_c413fa6fc3fd": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "ABCD is a trapezium with AB ∥ CD and AB = 2CD. Its diagonals intersect at O. What is the ratio of the areas of △AOB and △COD?",
+   "reason": "Near-duplicate of q_1c0825617ec3 (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_2600cf43d4c6": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In △ABC, the bisectors of ∠B and ∠C meet at O inside the triangle. If ∠BOC = 122°, find the measure of ∠A.",
+   "reason": "Near-duplicate of q_2c33c69fe54b (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_2c86aef7f6bb": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In a parallelogram ABCD, ∠A = 2x + 15° and ∠B = 3x - 25°. Find the value of x.",
+   "reason": "Near-duplicate of q_933e8fc215e3 (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_3cb8dfb3c9ff": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In △ABC, the length of median AD is 9 cm. If G is the centroid, find the length of AG.",
+   "reason": "Near-duplicate of q_f2ea15305b2f (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_4295a0bd19f8": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "G is the centroid of △ABC. If the area of △ABC is 60 cm², what is the area of △GBC?",
+   "reason": "Near-duplicate of q_c7aafa1fdb7f (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_45bfc98e68d1": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In triangle ABC, D and E are points on AB and AC respectively such that DE || BC. If AD:DB = 3:4 and the area of trapezium DBCE is 165 cm², find the area of triangle ADE.",
+   "reason": "Near-duplicate of q_89ac83ddef40 (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_466f87ec46fe": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "AB is a diameter of a circle with center O. C is a point on the circle such that ∠BOC = 60°. Find ∠BAC.",
+   "reason": "Near-duplicate of q_fd90f92431fa (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_519b78e3230b": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In △PQR, the internal bisectors of ∠Q and ∠R meet at I. If ∠QIR = 110°, then what is the value of ∠P?",
+   "reason": "Near-duplicate of q_db2f0599dbce (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_52ba363cda52": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "G is the centroid of △ABC. The medians AD and BE intersect at right angles. If AD = 9 cm and BE = 12 cm, find the length of AB.",
+   "reason": "Near-duplicate of q_f9cb806c421f (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_e3ee6d3371d3": {
+   "subject": "quantitative-aptitude",
+   "topic": "trigonometry",
+   "questionText": "If tan θ = 1, find the value of (8 sin θ + 5 cos θ) / (sin³ θ - 2 cos³ θ + 7 cos θ).",
+   "reason": "Near-duplicate of q_584aa452b0ee (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_fbb310be9456": {
+   "subject": "quantitative-aptitude",
+   "topic": "algebra",
+   "questionText": "If a + b + c = 9, and ab + bc + ca = 26, find the value of a³ + b³ + c³ - 3abc.",
+   "reason": "Near-duplicate of q_5f290b86f7ac (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_7a095acc35ac": {
+   "subject": "quantitative-aptitude",
+   "topic": "trigonometry",
+   "questionText": "If tan θ = 4/3, find the value of (3 sin θ + 2 cos θ) / (3 sin θ - 2 cos θ).",
+   "reason": "Near-duplicate of q_696000f0d46b (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_9a511ce275c9": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In △ABC, ∠B = 90° and BD ⊥ AC. If AD = 4 cm and CD = 9 cm, what is the length of BD?",
+   "reason": "Near-duplicate of q_71f2be50a54b (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_71f2be50a54b": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In triangle ABC, angle B = 90° and BD is perpendicular to AC. If AD = 4 cm and CD = 9 cm, what is the length of BD?",
+   "reason": "Near-duplicate of q_bb748c082933 (same question, different wording/symbols; sim 0.91)"
+  },
+  "q_8b1198cd6b76": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "PA and PB are tangents to a circle from an external point P. If ∠APB = 50°, what is the measure of ∠OAB?",
+   "reason": "Near-duplicate of q_c29206b6af61 (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_db595a6b65d5": {
+   "subject": "quantitative-aptitude",
+   "topic": "trigonometry",
+   "questionText": "If sin A - cos A = 0, find the value of sin⁴ A + cos⁴ A.",
+   "reason": "Near-duplicate of q_8fe15ad3d563 (same question, different wording/symbols; sim 0.83)"
+  },
+  "q_e7155640f79b": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In △ABC, D is a point on BC such that ∠ADC = ∠BAC. If CA = 12 cm and CB = 16 cm, find the length of CD.",
+   "reason": "Near-duplicate of q_a2ae2eed0341 (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_f717f21152fc": {
+   "subject": "quantitative-aptitude",
+   "topic": "geometry",
+   "questionText": "In △PQR, the internal bisector of ∠Q and external bisector of ∠R meet at point O. If ∠QPR = 74°, find the measure of ∠QOR.",
+   "reason": "Near-duplicate of q_da34a55de870 (same question, different wording/symbols; sim 1.00)"
+  },
+  "q_05b831467c10": {
+   "subject": "reasoning",
+   "topic": "blood_relations",
+   "questionText": "If P is the mother of Vikram, Vikram is the sister of Q, and Q is the father of R, how is P related to R?",
+   "reason": "Templated copy (10 name variants of one item). Kept q_3430f368378d."
+  },
+  "q_01f744a943cb": {
+   "subject": "english",
+   "topic": "idioms_phrases",
+   "questionText": "Select the most appropriate meaning of the idiom: 'Spill the beans'",
+   "reason": "Repeat of the same idiom/word with a reworded stem. Kept q_69c0a48aa30f."
+  },
+  "q_bd9778860975": {
+   "subject": "english",
+   "topic": "idioms_phrases",
+   "questionText": "Select the meaning of idiom: \"Spill the beans\"",
+   "reason": "Repeat of the same idiom/word with a reworded stem. Kept q_69c0a48aa30f."
+  },
+  "q_fb68c5412094": {
+   "subject": "english",
+   "topic": "synonyms_antonyms",
+   "questionText": "Select the most appropriate synonym of \"CANDID\":",
+   "reason": "Repeat of the same idiom/word with a reworded stem. Kept q_0786221606a2."
+  },
+  "q_349bfdbb2e7a": {
+   "subject": "english",
+   "topic": "idioms_phrases",
+   "questionText": "Select the most appropriate meaning of the idiom: 'Once in a blue moon'",
+   "reason": "Repeat of the same idiom/word with a reworded stem. Kept q_5f0b5ddedfe7."
+  },
+  "q_41021d55d58e": {
+   "subject": "english",
+   "topic": "idioms_phrases",
+   "questionText": "Select the most appropriate meaning of the idiom: 'Burn the midnight oil'",
+   "reason": "Repeat of the same idiom/word with a reworded stem. Kept q_3edc2dbd2f48."
+  },
+  "q_a02972402dae": {
+   "subject": "english",
+   "topic": "idioms_phrases",
+   "questionText": "Select the most appropriate meaning of the idiom: 'Bite the bullet'",
+   "reason": "Repeat of the same idiom/word with a reworded stem. Kept q_44d387c35ce8."
+  },
+  "q_ec7d2c331ccc": {
+   "subject": "english",
+   "topic": "synonyms_antonyms",
+   "questionText": "Select the synonym of \"ABUNDANT\":",
+   "reason": "Repeat of the same idiom/word with a reworded stem. Kept q_6c40b3b71fed."
+  },
+  "q_d4e9e204e177": {
+   "subject": "english",
+   "topic": "idioms_phrases",
+   "questionText": "Choose the correct meaning of the idiom: 'At the eleventh hour'",
+   "reason": "Repeat of the same idiom/word with a reworded stem. Kept q_e0d53931a048."
+  },
+  "q_e372b5a88235": {
+   "subject": "english",
+   "topic": "one_word_substitution",
+   "questionText": "Select the one-word substitute for: 'One who looks on the bright side of things'",
+   "reason": "Repeat of the same idiom/word with a reworded stem. Kept q_f2d44ee03b3a."
+  }
+ },
+ "summary": {
+  "general-awareness": {
+   "total": 170,
+   "removed": 50,
+   "kept": 120
+  },
+  "english": {
+   "total": 125,
+   "removed": 9,
+   "kept": 116
+  },
+  "quantitative-aptitude": {
+   "total": 421,
+   "removed": 24,
+   "kept": 397
+  },
+  "reasoning": {
+   "total": 291,
+   "removed": 85,
+   "kept": 206
+  },
+  "ssc-t2-maths": {
+   "total": 265,
+   "removed": 0,
+   "kept": 265
+  }
+ },
+ "nearDuplicatePass": {
+  "ranOn": "2026-12-13",
+  "added": 57,
+  "rule": "Same topic, same correct answer, stem token similarity >= 0.8 after normalising symbols (△/triangle, θ/theta, ∠/angle, ∥/parallel, superscripts). The copy with the shorter explanation is hidden; pairs that differ in the math (exponents, swapped functions) were checked by hand and kept."
+ }
+}

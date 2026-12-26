@@ -45,10 +45,12 @@ export function RichText({ text, content, className = '', lang, inline = false }
 
   const hasMath = raw.includes('$');
   const Comp = inline ? 'span' : 'div';
+  // Statement, match and sequence questions put each item on its own line; keep those line breaks.
+  const cls = `whitespace-pre-line ${className}`.trim();
 
   if (!hasMath) {
     return (
-      <Comp className={className} lang={lang}>
+      <Comp className={cls} lang={lang}>
         {raw}
       </Comp>
     );
@@ -57,7 +59,7 @@ export function RichText({ text, content, className = '', lang, inline = false }
   const tokens = tokenizeMath(raw);
 
   return (
-    <Comp className={className} lang={lang}>
+    <Comp className={cls} lang={lang}>
       {tokens.map((tok, idx) => {
         if (tok.kind === 'text') {
           return <span key={idx}>{tok.value}</span>;

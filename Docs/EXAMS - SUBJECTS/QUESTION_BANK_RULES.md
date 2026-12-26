@@ -6,7 +6,9 @@
 
 **Goal:** a student should be able to prepare for the full exam using only this website.
 They should never run out of questions, and no question should feel cheap or not worth their time.
-Every question must be at the level of the real exam or above. Filler questions added just to raise the count are not allowed.
+Every question must read like the real paper: same length, same pattern, same difficulty. Not easier, and **not harder or longer**. Filler questions added just to raise the count are not allowed.
+
+> **Changed 2026-12-26.** A candidate who sat the JPSC exam reported that our questions were too long and too hard. The real JPSC Prelims papers of 2021, 2023 and April 2026 confirm it: most questions are one- or two-line direct questions. For JPSC, the limits below replace the old multi-statement mix, and the build (`tools/exam-fit.mjs`) keeps longer JPSC questions out of the app.
 
 ---
 
@@ -32,34 +34,35 @@ Priority order: **A first, then B, then C.** For every chapter, collect all avai
 1. **Test understanding or precise knowledge**: not something a person could answer from general common sense.
 2. **Have exactly one correct answer** that holds against standard references (NCERT old and new, Spectrum, R.S. Sharma, Satish Chandra, Bipan Chandra, Laxmikanth, the official Jharkhand government publications).
 3. **Have 4 plausible options.** Every wrong option must be from the **same category and period** as the correct one (a Mauryan question gets Mauryan-era or close distractors, not "Mughal Empire").
-4. **Have an explanation of 2–5 sentences** that says (a) why the correct option is right and (b) why the wrong ones are wrong, or adds a related high-yield fact.
+4. **Have an explanation of 1–3 short sentences** that says (a) why the correct option is right and (b) why the wrong ones are wrong, or adds a related high-yield fact.
 5. **Be bilingual**, with proper English and proper Hindi (§6).
 6. **Be tagged** to `chapter` and `subtopic` exactly as named in the syllabus file of that exam.
 
-### 2.2 Question formats and the required mix in each set of 25
+### 2.2 Question formats and length (JPSC)
 
-| Format | Example stem | Minimum per set |
+| Format | Share in each set of 25 | Limit |
 |---|---|---|
-| Multi-statement ("Consider the following statements… Which is/are correct?") | 2–4 numbered statements, options like "1 and 2 only" | **7** |
-| Match the following / correctly matched pairs | List-I / List-II, or "Which of the pairs is/are correctly matched?" | **4** |
-| Assertion (A) and Reason (R) | Standard 4 A/R options | **2** |
-| Chronology / correct sequence | "Arrange in chronological order" | **2** |
-| Negative ("Which is NOT correct / NOT correctly matched") | | **2** |
-| Direct single-answer (fact, person, place, text, site, act, year) | Must be precise, not trivial (see §2.3) | rest (≤ 8) |
+| Direct question (fact, person, place, article, year, term, "which is NOT…") | **21 or more** | Aim for 8-20 words, never over 32 |
+| Match, sequence or short "which statements are correct" | **at most 4** | 50 words in total, 3-4 very short items, each on its own line |
+| Assertion-Reason | **0** | Not seen in the real papers checked |
 
-For subjects where the real exam is mostly direct one-liners (for example Jharkhand GS-II, Current Affairs), the direct share can rise to 15 per set, **but the fact asked must still be a specific, exam-tested fact**, not a basic one.
+Options: usually 1-6 words, never over 14.
+
+Real examples: "The habitat of Birhor tribe is called" · "Which Section of S.P.T. Act talks about exchange of Raiyati land?" · "The Prayaga Prashasti (Allahabad Pillar Inscription) was composed by".
+
+SSC CGL sets keep their own pattern (25-question sectionals); check them against real Tier 1 shifts before changing them.
 
 ### 2.3 Difficulty mix in each set of 25
 
 | Difficulty | Count | Meaning |
 |---|---|---|
-| Easy | **5** | Core fact every serious aspirant must know, asked precisely |
-| Medium | **13** | Needs a clear concept or two linked facts; typical PYQ level |
-| Hard | **7** | Close distractors, multi-statement with subtle errors, lesser-known but exam-tested facts |
+| Easy | **about 9** | Core fact every serious aspirant knows |
+| Medium | **about 12** | Needs a precise fact or a clear concept; typical PYQ level |
+| Hard | **about 4** | A less common but exam-tested fact. Hard never means a longer question |
 
 ### 2.4 Automatic rejection: these are NOT allowed
 
-- ❌ Trivial or school-level stems: "Who was the founder of the Maurya dynasty?" in its bare form. *(Allowed only when made harder, e.g. statements about Chandragupta's sources and administration.)*
+- ❌ Stems over the length limits in §2.2, or a simple fact dressed up as a long statement question.
 - ❌ Joke or filler distractors: "None of these" used lazily, obviously absurd options, options from a different era or category.
 - ❌ "All of the above" as the answer in more than 1 question per set.
 - ❌ Two questions in the same set testing the same fact. Across the whole bank, no near-duplicates (same fact, same angle).
@@ -188,7 +191,7 @@ Inside each unit file:
 2. Then each set, in order, as:
    ```
    ## Set 01 — <Chapter name>
-   PYQ: x | Modelled: y | Original: z | Easy 5 · Medium 13 · Hard 7
+   PYQ: x | Modelled: y | Original: z | Easy 9 · Medium 12 · Hard 4
 
    ```json
    [ ...exactly 25 question objects in the §5.2 format... ]
@@ -250,8 +253,8 @@ Rules for the fields:
 ```
 ## Set 07 — Ancient India — Mauryan Empire
 PYQ: 6 | Modelled: 9 | Original: 10
-Easy 5 · Medium 13 · Hard 7
-Formats: Statements 8 · Match 4 · A/R 2 · Chronology 2 · Negative 2 · Direct 7
+Easy 9 · Medium 12 · Hard 4
+Formats: Direct 22 · Match/sequence/statements 3
 ```
 
 ---
@@ -296,7 +299,7 @@ Questions already in `data-src/` stay **only if they pass this standard.** Proce
 1. Open the exam's syllabus file in `Docs/EXAMS - SUBJECTS/<EXAM>/` and list units, chapters and subtopics.
 2. Set the target count and the set-to-chapter split (§3). Add the table to this file if it is a new exam.
 3. Collect PYQs per chapter (§4). Write modelled (B) and original (C) questions up to the target.
-4. Build each set to the format and difficulty mix (§2.2, §2.3).
+4. Build each set to the format, length and difficulty limits (§2.2, §2.3).
 5. Run the fact-check list (§7) on every question.
 6. Save as JSON (§5). Run the build and check the report.
 7. Audit the old questions of that subject (§8).
@@ -331,24 +334,25 @@ SOURCES AND PRIORITY:
   Verify every fact against standard references (NCERT, R.S. Sharma, Upinder Singh, Satish Chandra,
   Spectrum/Bipan Chandra, Laxmikanth, official Jharkhand government sources).
 
-MANDATORY MIX FOR THE 25 QUESTIONS:
-  Formats: at least 7 multi-statement, 4 match/pairs, 2 assertion-reason, 2 chronology,
-  2 negative ("NOT correct"); the rest (max 8) precise direct questions.
-  Difficulty: 5 Easy, 13 Medium, 7 Hard.
+MANDATORY PATTERN FOR THE 25 QUESTIONS (copy the real JPSC paper):
+  At least 21 direct questions of 8-20 words (never over 32), with four short options (1-6 words).
+  At most 4 short match / sequence / statement questions, each under 50 words in total.
+  No Assertion-Reason. No "Consider the following statements" unless it is one of those 4.
+  Difficulty: about 9 Easy, 12 Medium, 4 Hard.
   Spread correct answers evenly across A/B/C/D.
 
 QUALITY RULES (reject and rewrite any question that breaks one):
-  - No trivial or school-level questions; every question must be at the real exam's level or harder.
+  - Same level and length as the real paper: not trivial, and not harder or longer than the real exam.
   - All 4 options plausible and from the same era or category; no joke distractors; options must not name a letter.
   - Exactly one defensible correct answer; no disputed facts stated as settled.
   - No two questions testing the same fact.
-  - Explanation of 2–5 sentences: why the answer is right, why the others are wrong, or an extra high-yield fact.
+  - Explanation of 1–3 short sentences: why the answer is right, why the others are wrong, or an extra high-yield fact.
   - Full Hindi version of the stem, all options and the explanation, in standard exam Hindi
     (उपर्युक्त, निम्नलिखित, सुमेलित, कथन). Never mix Hindi and English in one sentence.
 
 OUTPUT:
   First a header line:
-    Set <NN> — <Unit> — <Chapter> | PYQ: x | Modelled: y | Original: z | Easy 5 · Medium 13 · Hard 7
+    Set <NN> — <Unit> — <Chapter> | PYQ: x | Modelled: y | Original: z | Easy 9 · Medium 12 · Hard 4
   Then ONE valid JSON array of 25 objects, no comments, using exactly these keys:
     id, set, chapter, subtopic, questionText, questionText_hi, optionA, optionB, optionC, optionD,
     optionA_hi, optionB_hi, optionC_hi, optionD_hi, correctAnswer, explanation, explanation_hi,
