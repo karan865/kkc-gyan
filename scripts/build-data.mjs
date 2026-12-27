@@ -1055,60 +1055,39 @@ const DOCS_SET_FILES = [
     topicSlug: 'prelims-gs1-misc-un',
     mode: 'md',
   },
-  {
-    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/Indian Polity.md',
-    subjectSlug: 'general-awareness',
-    topicSlug: 'polity',
-    mode: 'md',
-  },
-  {
-    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/History.md',
-    subjectSlug: 'general-awareness',
-    topicSlug: 'history',
-    mode: 'md',
-  },
-  {
-    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/Geography.md',
-    subjectSlug: 'general-awareness',
-    topicSlug: 'geography',
-    mode: 'md',
-  },
-  {
-    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/Economics.md',
-    subjectSlug: 'general-awareness',
-    topicSlug: 'economics',
-    mode: 'md',
-  },
-  {
-    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/General Science.md',
-    subjectSlug: 'general-awareness',
-    topicSlug: 'general_science',
-    mode: 'md',
-  },
-  {
-    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Awareness/Static GK.md',
-    subjectSlug: 'general-awareness',
-    topicSlug: 'static_gk',
-    mode: 'md',
-  },
-  {
-    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/Quantitative Aptitude/Sectional Sets.md',
-    subjectSlug: 'quantitative-aptitude',
-    topicSlug: 'number_system',
-    mode: 'md',
-  },
-  {
-    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/General Intelligence & Reasoning/Sectional Sets.md',
-    subjectSlug: 'reasoning',
-    topicSlug: 'analogy',
-    mode: 'md',
-  },
-  {
-    relPath: 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/English Comprehension/Sectional Sets.md',
-    subjectSlug: 'english',
-    topicSlug: 'fill_blanks',
-    mode: 'md',
-  },
+  // Auto-discover all SSC CGL curated topic-wise set files (excluding legacy single mixed Sectional Sets.md so topic setNumbers stay exact 25-Q sets).
+  ...(() => {
+    const sscBase = path.join(ROOT, 'Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS');
+    const folderSubjectMap = {
+      'General Awareness': 'general-awareness',
+      'Quantitative Aptitude': 'quantitative-aptitude',
+      'General Intelligence & Reasoning': 'reasoning',
+      'English Comprehension': 'english',
+      'Tier 2 Mathematics': 'ssc-t2-maths',
+    };
+    const fallbackTopicMap = {
+      'Indian Polity.md': 'polity',
+      'History.md': 'history',
+      'Geography.md': 'geography',
+      'Economics.md': 'economics',
+      'General Science.md': 'general_science',
+      'Static GK.md': 'static_gk',
+    };
+    const specs = [];
+    for (const [folder, subjectSlug] of Object.entries(folderSubjectMap)) {
+      const dir = path.join(sscBase, folder);
+      if (!fs.existsSync(dir)) continue;
+      for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.md') && f !== 'Sectional Sets.md').sort()) {
+        specs.push({
+          relPath: `Docs/EXAMS - SUBJECTS/SSC CGL SUBJECTS/QUESTIONS/${folder}/${file}`,
+          subjectSlug,
+          topicSlug: fallbackTopicMap[file],
+          mode: 'md',
+        });
+      }
+    }
+    return specs;
+  })(),
   // Files that cover several topics: every question names its own topicSlug and the subject follows from it.
   ...[
     'JPSC SUBJECTS/QUESTIONS/GS Paper II (Jharkhand)/Land Laws.md',
@@ -1149,6 +1128,7 @@ function parseS9(hierarchy) {
           passageId: q.passageId,
           passageText: q.passageText,
           derivedFrom: cleanOptionalString(q.derivedFrom),
+          itemKey: cleanOptionalString(q.itemKey),
           realPaper: spec.realPapers === true,
           pyqVerified: spec.realPapers === true && q.pyqVerified === true,
           setNumber: setNumber > 0 ? setNumber : undefined,
@@ -1304,7 +1284,11 @@ function main() {
     const normStem = normaliseText(questionText);
     const dedupSeed = passageId ? `${sub.slug}|${passageId}|${normStem}` : `${sub.slug}|${normStem}`;
     // Short versions may share a stem ("Which of the following came first?"), so their options are part of the key.
-    const dedupKey = raw.derivedFrom ? `${dedupSeed}|${raw.derivedFrom}|${normaliseText(optionA)}` : dedupSeed;
+    // Exam stems such as "Select the correctly spelt word." are the same for many questions, so those source
+    // rows carry an itemKey that keeps each one separate.
+    const dedupKey = raw.derivedFrom
+      ? `${dedupSeed}|${raw.derivedFrom}|${normaliseText(optionA)}`
+      : raw.itemKey ? `${dedupSeed}|${raw.itemKey}` : dedupSeed;
     const _id = 'q_' + sha1Hex(dedupKey).slice(0, 12);
     // Source files prefix some stems with internal tags like "[Q12]" or "[OWS-3]". Strip them for display
     // AFTER computing _id/dedupKey, so question IDs (and users' saved progress) stay unchanged.
@@ -1506,12 +1490,12 @@ function main() {
     }
   }
 
-  // Exam-fit guard: JPSC papers ask short, mostly direct questions. Anything longer than the
-  // limits in exam-fit.mjs (measured on real papers) is kept out of the app, whatever its source.
+  // Exam-fit guard: keep both JPSC and SSC CGL questions within real-paper length limits
+  // measured in exam-fit.mjs. Legacy SSC CGL items are also retired below in favour of curated S9 sets.
   const notExamFit = [];
   for (const [key, entry] of [...dedupMap]) {
     const r = entry.record;
-    if (entry.realPaper || r.examId !== 'jpsc') continue;
+    if (entry.realPaper || (r.examId !== 'jpsc' && r.examId !== 'ssc-cgl')) continue;
     const problem = examFitProblem(r);
     if (!problem) continue;
     notExamFit.push(`${r._id} ${r.subjectId}/${r.topicId}: ${problem} — ${r.questionText.slice(0, 90).replace(/\s+/g, ' ')}`);
@@ -1527,7 +1511,10 @@ function main() {
   for (const [id, fix] of Object.entries(corrections)) {
     if (id.startsWith('_')) continue;
     const r = recordsById.get(id);
-    if (!r) throw new Error(`corrections.json: question ${id} not found`);
+    if (!r) {
+      if (notExamFit.some((line) => line.startsWith(id + ' '))) continue;
+      throw new Error(`corrections.json: question ${id} not found`);
+    }
     if (fix.questionText) r.questionText = fix.questionText;
     if (fix.explanation) r.explanation = fix.explanation;
     if (fix.correctOptionText) {
@@ -1537,6 +1524,20 @@ function main() {
     }
     correctionsApplied++;
   }
+
+  // Legacy SSC CGL banks (S1, S2, S3: English-only, untagged, many 1-line explanations & skewed difficulty)
+  // are retired in favour of the curated bilingual chapter/topic-wise S9 set files (exam-fit questions).
+  // Source files remain intact under data-src/ssc/.
+  let sscLegacyRetiredCount = 0;
+  for (const [key, entry] of [...dedupMap]) {
+    const r = entry.record;
+    if (r.examId === 'ssc-cgl' && (entry.source === 'S1' || entry.source === 'S2' || entry.source === 'S3')) {
+      dedupMap.delete(key);
+      sourceStats[entry.source].valid--;
+      sscLegacyRetiredCount++;
+    }
+  }
+  if (sscLegacyRetiredCount) console.log(`[build-data] Retired ${sscLegacyRetiredCount} legacy SSC CGL items (replaced by curated S9 sets).`);
 
   // Source files store most correct answers as option A (about two thirds of the bank), so "always pick A" would
   // score well. Fix the displayed order once, deterministically (seeded by the question ID, so every build gives the

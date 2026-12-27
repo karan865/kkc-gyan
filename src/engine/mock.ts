@@ -9,7 +9,7 @@ import {
 import { getMarkedMap, getMockSessions, setMockSessions } from './storage';
 import { newId } from './ids';
 import { shuffle } from './random';
-import { sliceFixedSetQuestions } from './mockSets';
+import { pickMockSet, sliceFixedSetQuestions } from './mockSets';
 import { resolveMockBlueprint } from './mockBlueprints';
 import { recordMockTestAttempts } from './performance';
 import type { MockSectionStored, MockSession, WebQuestion } from './types';
@@ -133,9 +133,7 @@ export async function startMockTest(
       remaining = sliced.remaining;
     } else {
       const shuffled = shuffle(questions);
-      const takeCount = Math.min(slot.quota, shuffled.length);
-      picked = shuffled.slice(0, takeCount);
-      remaining = shuffled.slice(takeCount);
+      ({ picked, remaining } = pickMockSet(shuffled, 1, slot.quota));
     }
     poolsBySlot.push({
       slot,

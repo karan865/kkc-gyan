@@ -70,7 +70,7 @@ const reportHref = BRAND.contactEmail
   <div class="space-y-1.5">
     {q.passageText && showPassage ? (
       <div class="rounded-xl border border-[var(--border)] bg-[var(--surface-2)] p-3.5 mb-2 space-y-1">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--brand)]">Passage</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-[var(--brand)]">{q.passageText.startsWith('![') ? 'Figure' : 'Passage'}</p>
         <div class="text-xs sm:text-sm text-[var(--text-2)] leading-relaxed whitespace-pre-line" set:html={renderMath(q.passageText)} />
       </div>
     ) : passageNote ? (

@@ -1,33 +1,33 @@
 # Data Build Report
 
-- **Built at:** 2026-12-26T20:14:34.720Z
-- **Content version hash:** `6cada2130915`
-- **Total valid unique questions:** **8883**
-- **Bilingual (Hindi) coverage:** 6751 / 8883 (76.0%)
-- **Difficulty distribution:** Easy 3175 · Medium 4457 · Hard 826
-- **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 1600 stems not in S1 (ignored as they lack answers).
+- **Built at:** 2026-12-27T04:47:31.382Z
+- **Content version hash:** `0029b5962c16`
+- **Total valid unique questions:** **10479**
+- **Bilingual (Hindi) coverage:** 9451 / 10479 (90.2%)
+- **Difficulty distribution:** Easy 3655 · Medium 5328 · Hard 1071
+- **Unanswered legacy export check:** Scanned 4 legacy question_papers/*.md files (2387 detected stems); 2374 stems not in S1 (ignored as they lack answers).
 - **Re-tag clones:** 425
 - **Repeated copies removed (same displayed question and options, behind different source tags):** 652
-- **Unique questions shown on the site (clones excluded):** 8458
-- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 2251
+- **Unique questions shown on the site (clones excluded):** 10054
+- **PYQ labels removed (no verified official source; see VERIFIED_PYQ_SETS in build-data.mjs):** 2243
 - **PYQ labels removed (templated filler options, see list below):** 0
 - **Low-quality items removed (see list below):** 205; generated fill-in stems rewritten: 261; ordinal fixes: 19; checked corrections applied (data-src/corrections.json): 2
-- **Longer than the real paper, kept out (see list below):** 3458
-- **Displayed option order:** 9030 shuffled (seeded by ID), 18 aligned to the stem's (A)/(B) labels, 523 kept as stored (explanation or options name a letter)
+- **Longer than the real paper, kept out (see list below):** 3460
+- **Displayed option order:** 10750 shuffled (seeded by ID), 0 aligned to the stem's (A)/(B) labels, 249 kept as stored (explanation or options name a letter)
 
 ## Per-Source Summary
 
 | Source | Parsed | Valid (kept) | Invalid | Duplicates removed |
 |---|---:|---:|---:|---:|
-| S1 | 1693 | 924 | 97 | 672 |
-| S2 | 85 | 83 | 0 | 2 |
-| S3 | 265 | 265 | 0 | 0 |
+| S1 | 1693 | 0 | 99 | 680 |
+| S2 | 85 | 0 | 0 | 2 |
+| S3 | 265 | 0 | 0 | 0 |
 | S4 | 600 | 558 | 41 | 1 |
 | S5 | 102 | 102 | 0 | 0 |
 | S6 | 100 | 75 | 25 | 0 |
 | S7 | 800 | 718 | 78 | 4 |
 | S8 | 1000 | 888 | 110 | 2 |
-| S9 | 9275 | 5958 | 3314 | 3 |
+| S9 | 11975 | 8658 | 3314 | 3 |
 
 ## Per-Subject Counts
 
@@ -83,11 +83,11 @@
 | jpsc | mains-paper-6 | `mains-p6-sci-group-c` | GROUP C — AGRICULTURE SCIENCE | 0 |
 | jpsc | mains-paper-6 | `mains-p6-sci-group-d` | GROUP D — ENVIRONMENTAL SCIENCE | 0 |
 | jpsc | mains-paper-6 | `mains-p6-sci-group-e` | GROUP E — SCIENCE & TECHNOLOGY DEVELOPMENT | 0 |
-| ssc-cgl | tier-1 | `quantitative-aptitude` | Quantitative Aptitude | 422 |
-| ssc-cgl | tier-1 | `reasoning` | General Intelligence & Reasoning | 231 |
-| ssc-cgl | tier-1 | `english` | English Comprehension | 141 |
-| ssc-cgl | tier-1 | `general-awareness` | General Awareness | 295 |
-| ssc-cgl | tier-2-paper-1 | `ssc-t2-maths` | Mathematical Abilities (Tier 2) | 265 |
+| ssc-cgl | tier-1 | `quantitative-aptitude` | Quantitative Aptitude | 800 |
+| ssc-cgl | tier-1 | `reasoning` | General Intelligence & Reasoning | 600 |
+| ssc-cgl | tier-1 | `english` | English Comprehension | 600 |
+| ssc-cgl | tier-1 | `general-awareness` | General Awareness | 600 |
+| ssc-cgl | tier-2-paper-1 | `ssc-t2-maths` | Mathematical Abilities (Tier 2) | 350 |
 | ssc-cgl | tier-2-paper-1 | `ssc-t2-reasoning` | Reasoning & Intelligence (Tier 2) | 0 |
 | ssc-cgl | tier-2-paper-1 | `ssc-t2-english` | English Language & Comprehension (Tier 2) | 0 |
 | ssc-cgl | tier-2-paper-1 | `ssc-t2-ga` | General Awareness (Tier 2) | 0 |
@@ -97,54 +97,58 @@
 
 | Subject | Topic Slug | Topic Name | Total | Easy | Medium | Hard |
 |---|---|---|---:|---:|---:|---:|
-| `quantitative-aptitude` | `percentage` | Percentage | 14 | 4 | 5 | 5 |
-| `quantitative-aptitude` | `profit_loss` | Profit & Loss | 75 | 12 | 14 | 49 |
-| `quantitative-aptitude` | `ratio_proportion` | Ratio & Proportion | 7 | 3 | 3 | 1 |
-| `quantitative-aptitude` | `average` | Average | 1 | 1 | 0 | 0 |
-| `quantitative-aptitude` | `number_system` | Number System | 42 | 1 | 1 | 40 |
-| `quantitative-aptitude` | `time_work` | Time & Work | 1 | 0 | 1 | 0 |
-| `quantitative-aptitude` | `time_speed_distance` | Time, Speed & Distance | 42 | 1 | 1 | 40 |
-| `quantitative-aptitude` | `simple_interest` | Simple Interest | 1 | 0 | 1 | 0 |
-| `quantitative-aptitude` | `compound_interest` | Compound Interest | 2 | 0 | 0 | 2 |
-| `quantitative-aptitude` | `algebra` | Algebra | 63 | 14 | 3 | 46 |
-| `quantitative-aptitude` | `geometry` | Geometry | 76 | 21 | 9 | 46 |
-| `quantitative-aptitude` | `mensuration` | Mensuration (2D & 3D) | 33 | 15 | 9 | 9 |
-| `quantitative-aptitude` | `trigonometry` | Trigonometry | 63 | 17 | 9 | 37 |
-| `quantitative-aptitude` | `data_interpretation` | Data Interpretation | 2 | 0 | 2 | 0 |
-| `reasoning` | `analogy` | Analogy | 72 | 48 | 17 | 7 |
-| `reasoning` | `classification` | Classification (Odd One Out) | 4 | 3 | 1 | 0 |
-| `reasoning` | `coding_decoding` | Coding-Decoding | 54 | 34 | 16 | 4 |
-| `reasoning` | `series` | Number & Letter Series | 54 | 25 | 24 | 5 |
-| `reasoning` | `blood_relations` | Blood Relations | 29 | 17 | 10 | 2 |
-| `reasoning` | `direction_sense` | Direction Sense | 12 | 3 | 8 | 1 |
-| `reasoning` | `syllogism` | Syllogism | 2 | 0 | 1 | 1 |
-| `reasoning` | `venn_diagram` | Venn Diagram | 2 | 0 | 1 | 1 |
-| `reasoning` | `ranking` | Ranking & Order | 2 | 0 | 1 | 1 |
-| `english` | `error_spotting` | Spotting Errors | 21 | 10 | 8 | 3 |
-| `english` | `idioms_phrases` | Idioms & Phrases | 14 | 9 | 3 | 2 |
-| `english` | `one_word_substitution` | One Word Substitution | 14 | 10 | 3 | 1 |
-| `english` | `synonyms_antonyms` | Synonyms & Antonyms | 15 | 9 | 4 | 2 |
-| `english` | `sentence_improvement` | Sentence Improvement | 10 | 2 | 6 | 2 |
-| `english` | `active_passive` | Active & Passive Voice | 7 | 5 | 2 | 0 |
-| `english` | `direct_indirect` | Direct & Indirect Speech | 2 | 0 | 1 | 1 |
-| `english` | `fill_blanks` | Fill in the Blanks | 4 | 3 | 0 | 1 |
-| `english` | `cloze_test` | Cloze Test | 25 | 10 | 12 | 3 |
-| `english` | `reading_comprehension` | Reading Comprehension | 25 | 14 | 10 | 1 |
-| `english` | `spelling` | Spelling Correction | 2 | 0 | 2 | 0 |
-| `english` | `sentence_rearrangement` | Sentence Rearrangement | 2 | 0 | 1 | 1 |
-| `general-awareness` | `polity` | Indian Polity & Constitution | 66 | 39 | 18 | 9 |
-| `general-awareness` | `history` | Indian History & Culture | 75 | 31 | 29 | 15 |
-| `general-awareness` | `geography` | Geography (India & World) | 42 | 20 | 14 | 8 |
-| `general-awareness` | `economics` | Indian Economy & Budget | 40 | 17 | 16 | 7 |
-| `general-awareness` | `general_science` | General Science (Phy, Chem, Bio) | 45 | 24 | 14 | 7 |
-| `general-awareness` | `static_gk` | Static GK & Culture | 27 | 6 | 13 | 8 |
-| `ssc-t2-maths` | `t2-algebra` | Algebra | 50 | 0 | 50 | 0 |
-| `ssc-t2-maths` | `t2-geometry-mensuration` | Geometry & Mensuration | 50 | 0 | 50 | 0 |
-| `ssc-t2-maths` | `t2-arithmetic` | Arithmetic | 5 | 0 | 5 | 0 |
-| `ssc-t2-maths` | `t2-trigonometry` | Trigonometry & Heights and Distances | 40 | 0 | 40 | 0 |
-| `ssc-t2-maths` | `t2-number-system` | Number System & Simplification | 40 | 0 | 40 | 0 |
-| `ssc-t2-maths` | `t2-profit-loss` | Profit, Loss & Discount | 40 | 0 | 40 | 0 |
-| `ssc-t2-maths` | `t2-time-speed-distance` | Time, Speed & Distance | 40 | 0 | 40 | 0 |
+| `quantitative-aptitude` | `percentage` | Percentage | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `profit_loss` | Profit & Loss | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `ratio_proportion` | Ratio & Proportion | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `average` | Average | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `number_system` | Number System | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `time_work` | Time & Work | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `time_speed_distance` | Time, Speed & Distance | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `simple_interest` | Simple Interest | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `compound_interest` | Compound Interest | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `algebra` | Algebra | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `geometry` | Geometry | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `mensuration` | Mensuration (2D & 3D) | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `trigonometry` | Trigonometry | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `data_interpretation` | Data Interpretation | 50 | 16 | 24 | 10 |
+| `quantitative-aptitude` | `quant_mixed` | Mixed Maths (Exam Length) | 100 | 29 | 53 | 18 |
+| `reasoning` | `analogy` | Analogy | 50 | 16 | 24 | 10 |
+| `reasoning` | `classification` | Classification (Odd One Out) | 50 | 16 | 24 | 10 |
+| `reasoning` | `coding_decoding` | Coding-Decoding | 50 | 16 | 24 | 10 |
+| `reasoning` | `series` | Number & Letter Series | 50 | 16 | 24 | 10 |
+| `reasoning` | `blood_relations` | Blood Relations | 50 | 16 | 24 | 10 |
+| `reasoning` | `direction_sense` | Direction Sense | 50 | 16 | 24 | 10 |
+| `reasoning` | `syllogism` | Syllogism | 50 | 16 | 24 | 10 |
+| `reasoning` | `venn_diagram` | Venn Diagram | 50 | 16 | 24 | 10 |
+| `reasoning` | `ranking` | Ranking & Order | 50 | 16 | 24 | 10 |
+| `reasoning` | `missing_number` | Missing Number | 50 | 16 | 25 | 9 |
+| `reasoning` | `non_verbal` | Non-Verbal Reasoning (Figures) | 50 | 15 | 23 | 12 |
+| `reasoning` | `reasoning_mixed` | Mixed Reasoning (Exam Format) | 50 | 13 | 30 | 7 |
+| `english` | `error_spotting` | Spotting Errors | 50 | 16 | 24 | 10 |
+| `english` | `idioms_phrases` | Idioms & Phrases | 50 | 16 | 24 | 10 |
+| `english` | `one_word_substitution` | One Word Substitution | 50 | 16 | 24 | 10 |
+| `english` | `synonyms_antonyms` | Synonyms & Antonyms | 50 | 16 | 24 | 10 |
+| `english` | `sentence_improvement` | Sentence Improvement | 50 | 16 | 24 | 10 |
+| `english` | `active_passive` | Active & Passive Voice | 50 | 16 | 24 | 10 |
+| `english` | `direct_indirect` | Direct & Indirect Speech | 50 | 16 | 24 | 10 |
+| `english` | `fill_blanks` | Fill in the Blanks | 50 | 16 | 24 | 10 |
+| `english` | `cloze_test` | Cloze Test | 50 | 16 | 24 | 10 |
+| `english` | `reading_comprehension` | Reading Comprehension | 50 | 18 | 22 | 10 |
+| `english` | `spelling` | Spelling Correction | 50 | 16 | 24 | 10 |
+| `english` | `sentence_rearrangement` | Sentence Rearrangement | 50 | 16 | 24 | 10 |
+| `general-awareness` | `polity` | Indian Polity & Constitution | 100 | 32 | 48 | 20 |
+| `general-awareness` | `history` | Indian History & Culture | 125 | 40 | 60 | 25 |
+| `general-awareness` | `geography` | Geography (India & World) | 100 | 32 | 48 | 20 |
+| `general-awareness` | `economics` | Indian Economy & Budget | 75 | 24 | 36 | 15 |
+| `general-awareness` | `general_science` | General Science (Phy, Chem, Bio) | 100 | 32 | 48 | 20 |
+| `general-awareness` | `static_gk` | Static GK & Culture | 100 | 33 | 48 | 19 |
+| `ssc-t2-maths` | `t2-algebra` | Algebra | 50 | 12 | 24 | 14 |
+| `ssc-t2-maths` | `t2-geometry-mensuration` | Geometry & Mensuration | 50 | 10 | 26 | 14 |
+| `ssc-t2-maths` | `t2-arithmetic` | Arithmetic | 50 | 11 | 25 | 14 |
+| `ssc-t2-maths` | `t2-trigonometry` | Trigonometry & Heights and Distances | 50 | 12 | 24 | 14 |
+| `ssc-t2-maths` | `t2-number-system` | Number System & Simplification | 50 | 12 | 24 | 14 |
+| `ssc-t2-maths` | `t2-profit-loss` | Profit, Loss & Discount | 50 | 11 | 25 | 14 |
+| `ssc-t2-maths` | `t2-time-speed-distance` | Time, Speed & Distance | 50 | 12 | 24 | 14 |
 | `prelims-gs1-history` | `prelims-gs1-hist-ancient` | Ancient India | 850 | 313 | 444 | 93 |
 | `prelims-gs1-history` | `prelims-gs1-hist-medieval` | Medieval India | 750 | 305 | 387 | 58 |
 | `prelims-gs1-history` | `prelims-gs1-hist-modern` | Modern India | 850 | 309 | 488 | 53 |
@@ -189,10 +193,10 @@
 
 | Blueprint Slot | Available | Quota | Status |
 |---|---:|---:|---|
-| SSC Tier-1: reasoning | 231 | 25 | ✅ OK |
-| SSC Tier-1: general-awareness | 295 | 25 | ✅ OK |
-| SSC Tier-1: quantitative-aptitude | 422 | 25 | ✅ OK |
-| SSC Tier-1: english | 141 | 25 | ✅ OK |
+| SSC Tier-1: reasoning | 600 | 25 | ✅ OK |
+| SSC Tier-1: general-awareness | 600 | 25 | ✅ OK |
+| SSC Tier-1: quantitative-aptitude | 800 | 25 | ✅ OK |
+| SSC Tier-1: english | 600 | 25 | ✅ OK |
 | JPSC P1: prelims-gs1-history | 2450 | 15 | ✅ OK |
 | JPSC P1: prelims-gs1-geography | 1175 | 10 | ✅ OK |
 | JPSC P1: prelims-gs1-polity | 1175 | 10 | ✅ OK |

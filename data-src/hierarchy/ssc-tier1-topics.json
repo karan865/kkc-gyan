@@ -13,6 +13,7 @@
   { "subjectSlug": "quantitative-aptitude", "slug": "mensuration", "aliases": ["2D & 3D", "2d_3d"], "name": "Mensuration (2D & 3D)", "order": 12, "isActive": true },
   { "subjectSlug": "quantitative-aptitude", "slug": "trigonometry", "name": "Trigonometry", "order": 13, "isActive": true },
   { "subjectSlug": "quantitative-aptitude", "slug": "data_interpretation", "name": "Data Interpretation", "order": 14, "isActive": true },
+  { "subjectSlug": "quantitative-aptitude", "slug": "quant_mixed", "name": "Mixed Maths (Exam Length)", "order": 15, "isActive": true },
 
   { "subjectSlug": "reasoning", "slug": "analogy", "name": "Analogy", "order": 1, "isActive": true },
   { "subjectSlug": "reasoning", "slug": "classification", "name": "Classification (Odd One Out)", "order": 2, "isActive": true },
@@ -24,6 +25,8 @@
   { "subjectSlug": "reasoning", "slug": "venn_diagram", "name": "Venn Diagram", "order": 8, "isActive": true },
   { "subjectSlug": "reasoning", "slug": "ranking", "name": "Ranking & Order", "order": 9, "isActive": true },
   { "subjectSlug": "reasoning", "slug": "missing_number", "name": "Missing Number", "order": 10, "isActive": true },
+  { "subjectSlug": "reasoning", "slug": "non_verbal", "name": "Non-Verbal Reasoning (Figures)", "order": 11, "isActive": true },
+  { "subjectSlug": "reasoning", "slug": "reasoning_mixed", "name": "Mixed Reasoning (Exam Format)", "order": 12, "isActive": true },
 
   { "subjectSlug": "english", "slug": "error_spotting", "name": "Spotting Errors", "order": 1, "isActive": true },
   { "subjectSlug": "english", "slug": "idioms_phrases", "name": "Idioms & Phrases", "order": 2, "isActive": true },

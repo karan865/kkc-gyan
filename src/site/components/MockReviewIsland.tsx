@@ -468,7 +468,7 @@ function MockReviewInner() {
                               <RichText text={optTextEn} />
                             </div>
                           )}
-                          {(isHindi || isBoth) && optTextHi && (
+                          {(isBoth ? optTextHi && optTextHi !== optTextEn : isHindi && optTextHi) && (
                             <div className="text-xs text-[var(--text-2)] font-hindi">
                               <RichText text={optTextHi} />
                             </div>

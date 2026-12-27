@@ -1,3 +1,4 @@
+import { keepPassagesTogether } from './passages';
 import { getPracticeSetMap, setPracticeSetMap } from './storage';
 import type { PracticeSetRecord, WebQuestion } from './types';
 
@@ -265,7 +266,9 @@ export function buildPracticeSetsFromPool(
   let nextSetNumber = 1;
 
   for (const rawNum of sortedCuratedNums) {
-    const qs = [...(curatedByNum.get(rawNum) ?? [])].sort((a, b) => a._id.localeCompare(b._id));
+    const qs = keepPassagesTogether(
+      [...(curatedByNum.get(rawNum) ?? [])].sort((a, b) => a._id.localeCompare(b._id)),
+    );
     if (qs.length === 0) continue;
     sets.push({
       setNumber: nextSetNumber++,

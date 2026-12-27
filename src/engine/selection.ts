@@ -6,6 +6,7 @@ import type {
 import { getSubjectBySlug, getTopicBySlug, loadHierarchy, loadQuestionsForExam, loadSubjectQuestions } from './data';
 import { todayKey } from './dates';
 import { ApiError } from './errors';
+import { keepPassagesTogether, toUnits } from './passages';
 import { sample, shuffle } from './random';
 import { getAttempts, getPlans, getSelectedExamPref } from './storage';
 import { buildPracticeSetsFromPool } from './practiceSets';
@@ -170,6 +171,22 @@ export async function selectPracticeQuestions(
     else unseenCount += picked.length;
   };
 
+  // A topic made of passages or charts (cloze, comprehension, data interpretation): take whole passages, the ones
+  // with the most unseen questions first, then those closest to the chosen difficulty.
+  const units = shuffle(toUnits(pool));
+  const isPassageTopic = !isMiniMock && units.every((u) => u.length > 1);
+  if (isPassageTopic) {
+    const unseen = (u: WebQuestion[]) => u.filter((q) => !attemptedSet.has(q._id)).length;
+    const fitting = (u: WebQuestion[]) => u.filter((q) => q.difficulty === difficulty).length;
+    units.sort((a, b) => unseen(b) - unseen(a) || fitting(b) - fitting(a));
+    for (const q of units.flat().slice(0, targetCount)) {
+      selected.push(q);
+      selectedIds.add(q._id);
+      if (attemptedSet.has(q._id)) reviewCount += 1;
+      else unseenCount += 1;
+    }
+  }
+
   // a. same difficulty, unseen
   pickFrom(
     eligibleInDifficulty.filter((q) => !attemptedSet.has(q._id)),
@@ -195,7 +212,7 @@ export async function selectPracticeQuestions(
     );
   }
 
-  const shuffled = shuffle(selected).map(sanitizeQuestion);
+  const shuffled = (isPassageTopic ? selected : keepPassagesTogether(shuffle(selected))).map(sanitizeQuestion);
 
   return {
     totalQuestions: shuffled.length,

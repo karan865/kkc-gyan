@@ -78,7 +78,16 @@ function PracticeInner() {
   const [submittingTest, setSubmittingTest] = React.useState(false);
 
   // Chrome & Modals
-  const [themeDark, setThemeDark] = React.useState(false);
+  // null = follow the site theme; the exam button changes it for this page only
+  const [examTheme, setExamTheme] = React.useState<'light' | 'dark' | null>(null);
+  const [siteDark, setSiteDark] = React.useState(false);
+  React.useEffect(() => setSiteDark(document.documentElement.dataset.theme === 'dark'), []);
+  const themeDark = examTheme ? examTheme === 'dark' : siteDark;
+  React.useEffect(() => {
+    if (!examTheme) return;
+    document.documentElement.dataset.theme = examTheme;
+    document.documentElement.style.colorScheme = examTheme;
+  }, [examTheme]);
   const [isFullscreen, setIsFullscreen] = React.useState(false);
   const [showExplanationModal, setShowExplanationModal] = React.useState(false);
   const [showSubmitModal, setShowSubmitModal] = React.useState(false);
@@ -712,7 +721,7 @@ function PracticeInner() {
           </button>
           <button
             type="button"
-            onClick={() => setThemeDark((prev) => !prev)}
+            onClick={() => setExamTheme(themeDark ? 'light' : 'dark')}
             className="grid size-8 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
             title="Toggle Exam Theme"
           >
@@ -861,7 +870,7 @@ function PracticeInner() {
           </div>
 
           {/* Question Prompt & Options (compact vertical rhythm so all fit on 1 screen) */}
-          <div className="grow overflow-y-auto px-4 py-3.5 sm:px-7 sm:py-4">
+          <div key={currentQ?._id} className="grow overflow-y-auto px-4 py-3.5 sm:px-7 sm:py-4">
             <div className="max-w-4xl space-y-3">
               <PassageBox passageText={currentQ.passageText} />
 
@@ -949,7 +958,7 @@ function PracticeInner() {
                             <RichText text={optTextEn} />
                           </div>
                         )}
-                        {(isHindi || isBoth) && optTextHi && (
+                        {(isBoth ? optTextHi && optTextHi !== optTextEn : isHindi && optTextHi) && (
                           <div className="text-xs text-[var(--text-2)] font-hindi leading-snug">
                             <RichText text={optTextHi} />
                           </div>
@@ -1138,7 +1147,7 @@ function PracticeInner() {
 
       {/* MODAL 1: Explanation Popup (zero inline page scroll) */}
       {showExplanationModal && currentChecked && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-3">
               <div className="flex items-center gap-2">
@@ -1214,7 +1223,7 @@ function PracticeInner() {
 
       {/* MODAL 2: Final Submit Confirmation */}
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4">
             <h3 className="font-display text-lg font-bold text-[var(--text)]">
               Submit Practice Test?
@@ -1273,7 +1282,7 @@ function PracticeInner() {
 
       {/* MODAL 3: Leave Practice Session */}
       {showLeaveModal && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4">
             <h3 className="font-display text-lg font-bold text-[var(--text)]">
               Exit Practice Session?
@@ -1300,7 +1309,7 @@ function PracticeInner() {
 
       {/* MODAL 4: Keyboard Shortcuts */}
       {showShortcutsModal && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-5 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[var(--border)] pb-2.5">
               <h3 className="font-display text-base font-bold text-[var(--text)]">

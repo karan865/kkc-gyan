@@ -28,7 +28,6 @@ export const KEYWORD_TARGETED_PATHS: ReadonlySet<string> = new Set([
   '/current-affairs/',
   '/mobile-app/',
   '/questions/',
-  '/questions/average/',
   '/questions/general-awareness/',
   '/questions/maths/',
 

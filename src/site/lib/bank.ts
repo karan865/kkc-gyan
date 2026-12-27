@@ -276,5 +276,9 @@ export function renderMath(text: string): string {
   return text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+    .replace(/>/g, '&gt;')
+    .replace(
+      /!\[([^\]"]*)\]\((\/figures\/[\w./-]+\.svg)\)/g,
+      '<img src="$2" alt="$1" loading="lazy" class="inline-block max-w-full h-auto rounded-lg border border-slate-300 bg-white" />',
+    );
 }
