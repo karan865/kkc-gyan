@@ -97,7 +97,16 @@ function CbtExamInner() {
   const [nowMs, setNowMs] = React.useState<number>(Date.now());
   const [isFullscreen, setIsFullscreen] = React.useState(false);
   const [hasLeftFullscreen, setHasLeftFullscreen] = React.useState(false);
-  const [themeDark, setThemeDark] = React.useState(false);
+  // null = follow the site theme; the exam button changes it for this page only
+  const [examTheme, setExamTheme] = React.useState<'light' | 'dark' | null>(null);
+  const [siteDark, setSiteDark] = React.useState(false);
+  React.useEffect(() => setSiteDark(document.documentElement.dataset.theme === 'dark'), []);
+  const themeDark = examTheme ? examTheme === 'dark' : siteDark;
+  React.useEffect(() => {
+    if (!examTheme) return;
+    document.documentElement.dataset.theme = examTheme;
+    document.documentElement.style.colorScheme = examTheme;
+  }, [examTheme]);
 
   // Dialogs
   const [showSubmitModal, setShowSubmitModal] = React.useState(false);
@@ -132,6 +141,7 @@ function CbtExamInner() {
   const [timerAnnouncement, setTimerAnnouncement] = React.useState('');
   const { prefs } = useSitePrefs();
   const paletteRef = React.useRef<HTMLDivElement | null>(null);
+  const sectionTabsRef = React.useRef<HTMLDivElement | null>(null);
 
   const sessionId = React.useMemo(() => {
     if (typeof window === 'undefined') return '';
@@ -335,6 +345,14 @@ function CbtExamInner() {
   const currentSecIndex = session?.currentSectionIndex ?? 0;
   const currentSection = session?.sections[currentSecIndex];
   const isContinuous = session?.isContinuous ?? false;
+
+  // Phones show about one section tab at a time: bring the open one into view
+  const openTab = isContinuous ? currentQ?.sectionIndex : currentSecIndex;
+  React.useEffect(() => {
+    const box = sectionTabsRef.current;
+    const tab = box?.children[openTab ?? 0] as HTMLElement | undefined;
+    if (box && tab) box.scrollLeft = tab.offsetLeft - box.offsetLeft;
+  }, [openTab, loading]);
 
   // Calculate Section Questions
   const sectionQuestions = React.useMemo(() => {
@@ -790,7 +808,7 @@ function CbtExamInner() {
   };
 
   return (
-    <div className={`min-h-screen lg:h-dvh lg:overflow-hidden flex flex-col select-none ${themeDark ? 'dark bg-slate-950 text-slate-100' : 'bg-[#f3f5f9] text-slate-900'}`}>
+    <div className={`h-dvh overflow-hidden flex flex-col select-none ${themeDark ? 'dark bg-slate-950 text-slate-100' : 'bg-[#f3f5f9] text-slate-900'}`}>
       {/* Fullscreen reminder bar */}
       {hasLeftFullscreen && (
         <div className="bg-amber-500 text-slate-950 px-4 py-1.5 text-xs font-semibold flex items-center justify-between shadow-xs">
@@ -802,21 +820,21 @@ function CbtExamInner() {
       )}
 
       {/* 1. Exam Top Bar (Navy, 60px) */}
-      <header className="h-[60px] px-6 bg-[#0b1329] text-white flex items-center justify-between shrink-0 shadow-md">
-        <div className="flex items-center gap-3">
+      <header className="h-[60px] px-3 sm:px-6 bg-[#0b1329] text-white flex items-center justify-between shrink-0 shadow-md gap-2 sm:gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <LogoMark size={34} />
-          <div>
+          <div className="min-w-0">
             <div className="font-display text-sm font-bold tracking-tight text-white line-clamp-1">
               {session.examTitle || 'SSC CGL Tier-I Simulation'}
             </div>
-            <div className="text-xs text-slate-400">
+            <div className="text-xs text-slate-400 truncate">
               Computer Based Test · {mockLabel}
             </div>
           </div>
         </div>
 
         {/* Negative marking pill */}
-        <div className="hidden md:flex items-center">
+        <div className="hidden md:flex items-center shrink-0">
           {scoringConfig.wrongMarks > 0 ? (
             <span className="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">
               −{fmtMarks(scoringConfig.wrongMarks)} negative marking
@@ -830,7 +848,7 @@ function CbtExamInner() {
 
         {/* Timer Box */}
         <div
-          className={`flex items-center gap-3 px-3.5 py-1.5 rounded-xl border transition-colors ${
+          className={`flex items-center gap-3 px-2.5 sm:px-3.5 py-1.5 rounded-xl border transition-colors shrink-0 ${
             isCritical
               ? 'bg-rose-950/80 border-rose-600 text-rose-200 animate-pulse'
               : isWarning
@@ -838,7 +856,7 @@ function CbtExamInner() {
               : 'bg-slate-900 border-slate-700 text-slate-100'
           }`}
         >
-          <div className="text-right">
+          <div className="hidden sm:block text-right">
             <div className="text-xs uppercase font-bold tracking-wider text-slate-400">
               {isContinuous ? 'Time left' : `Section ${currentSecIndex + 1} time left`}
             </div>
@@ -853,18 +871,18 @@ function CbtExamInner() {
         </div>
 
         {/* Right utility buttons */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={toggleFullscreen}
-            className="grid size-8 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+            className="hidden sm:grid size-8 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
             title="Toggle Fullscreen (F)"
           >
             {isFullscreen ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}
           </button>
           <button
             type="button"
-            onClick={() => setThemeDark(!themeDark)}
+            onClick={() => setExamTheme(themeDark ? 'light' : 'dark')}
             className="grid size-8 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
             title="Toggle Exam Theme"
           >
@@ -873,7 +891,7 @@ function CbtExamInner() {
           <button
             type="button"
             onClick={() => setShowShortcutsModal(true)}
-            className="grid size-8 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
+            className="hidden sm:grid size-8 place-items-center rounded-lg border border-slate-700 bg-slate-900 text-slate-300 hover:text-white hover:bg-slate-800 transition-colors"
             title="Keyboard Shortcuts (?)"
           >
             <Keyboard className="size-4" />
@@ -889,8 +907,8 @@ function CbtExamInner() {
       </header>
 
       {/* 2. Section Navigation Tabs (White, 46px) */}
-      <nav className="h-[46px] px-6 bg-white dark:bg-slate-900 border-b border-[var(--border)] flex items-center justify-between shrink-0 overflow-x-auto gap-4">
-        <div className="flex items-center gap-2">
+      <nav className="h-[46px] px-3 sm:px-6 bg-white dark:bg-slate-900 border-b border-[var(--border)] flex items-center justify-between shrink-0 gap-3 sm:gap-4">
+        <div ref={sectionTabsRef} className="flex items-center gap-2 min-w-0 overflow-x-auto">
           {session.sections.map((sec, idx) => {
             const isCurrent = sec.sectionIndex === activeTabIndex;
             const isSubmitted = sec.isLocked && idx < currentSecIndex;
@@ -955,7 +973,8 @@ function CbtExamInner() {
                 language === 'en' ? 'bg-white dark:bg-slate-800 text-[var(--text)] shadow-xs' : 'text-[var(--text-3)]'
               }`}
             >
-              English
+              <span className="sm:hidden" aria-hidden="true">EN</span>
+              <span className="sr-only sm:not-sr-only">English</span>
             </button>
             <button
               onClick={() => setLanguage('hi')}
@@ -978,16 +997,16 @@ function CbtExamInner() {
       </nav>
 
       {/* 3. Main Exam Body: Question Pane (Flex) + Side Panel (340px) */}
-      <div className="grow grid grid-cols-1 lg:grid-cols-12 min-h-0">
+      <div className="grow grid grid-cols-1 grid-rows-[minmax(0,1fr)] lg:grid-cols-12 min-h-0">
         {/* Left Column (8 or 9 cols): Question & Actions Pane */}
         <section className="lg:col-span-8 xl:col-span-9 flex flex-col justify-between min-h-0 bg-white dark:bg-slate-900 border-r border-[var(--border)] overflow-hidden">
           {/* Question Meta Bar */}
-          <div className="h-12 px-6 border-b border-[var(--border)] bg-[var(--surface-2)]/40 flex items-center justify-between text-xs font-semibold text-[var(--text-2)] shrink-0">
-            <div className="flex items-center gap-3">
-              <span className="font-mono text-sm font-bold text-[var(--brand)]">
+          <div className="h-12 px-4 sm:px-6 border-b border-[var(--border)] bg-[var(--surface-2)]/40 flex items-center justify-between text-xs font-semibold text-[var(--text-2)] shrink-0 gap-2">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <span className="font-mono text-sm font-bold text-[var(--brand)] whitespace-nowrap">
                 Question {currentQuestionIndex + 1}
               </span>
-              <span className="text-[var(--text-3)]">
+              <span className="hidden sm:inline whitespace-nowrap text-[var(--text-3)]">
                 · {subjectQuestions.findIndex((q) => q._id === currentQ._id) + 1} of {subjectQuestions.length} in {isContinuous ? 'subject' : 'section'}
               </span>
               {topicName && (
@@ -1029,7 +1048,7 @@ function CbtExamInner() {
           </div>
 
           {/* Question Text & Options Scrollable View */}
-          <div className="grow overflow-y-auto p-6 sm:p-10 space-y-6 max-w-4xl">
+          <div key={currentQ._id} className="grow overflow-y-auto p-4 sm:p-10 space-y-5 sm:space-y-6 max-w-4xl">
             <PassageBox passageText={currentQ.passageText} />
             {/* Question Text */}
             <div className="space-y-4">
@@ -1079,7 +1098,7 @@ function CbtExamInner() {
                           <RichText text={optTextEn} />
                         </div>
                       )}
-                      {(isHindi || isBoth) && optTextHi && (
+                      {(isBoth ? optTextHi && optTextHi !== optTextEn : isHindi && optTextHi) && (
                         <div className="text-xs text-[var(--text-2)] font-hindi">
                           <RichText text={optTextHi} />
                         </div>
@@ -1104,16 +1123,16 @@ function CbtExamInner() {
           </div>
 
           {/* Action Bar (Fixed bottom of Question Pane) */}
-          <div className="h-16 px-6 bg-[var(--surface)] border-t border-[var(--border)] flex items-center justify-between shrink-0 gap-3">
-            <div className="flex items-center gap-2">
+          <div className="h-16 px-3 sm:px-6 bg-[var(--surface)] border-t border-[var(--border)] flex items-center justify-between shrink-0 gap-2 sm:gap-3">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <Button
                 variant="outline"
                 onClick={handleMarkForReviewAndNext}
                 className="text-xs text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800 hover:bg-purple-50 gap-1.5"
               >
                 <BookmarkCheck className="size-4" />
-                <span>Mark for Review & Next</span>
-                <span className="text-xs text-slate-400 font-mono hidden sm:inline">M</span>
+                <span className="sr-only md:not-sr-only">Mark for Review & Next</span>
+                <span className="text-xs text-slate-400 font-mono hidden lg:inline">M</span>
               </Button>
 
               <Button
@@ -1122,8 +1141,8 @@ function CbtExamInner() {
                 className="text-xs text-slate-600 dark:text-slate-400 hover:bg-slate-100 gap-1.5"
               >
                 <Eraser className="size-4" />
-                <span>Clear Response</span>
-                <span className="text-xs text-slate-400 font-mono hidden sm:inline">C</span>
+                <span className="sr-only md:not-sr-only">Clear Response</span>
+                <span className="text-xs text-slate-400 font-mono hidden lg:inline">C</span>
               </Button>
             </div>
 
@@ -1135,7 +1154,7 @@ function CbtExamInner() {
                 onClick={() => setShowMobilePalette(true)}
                 className="text-xs gap-1"
               >
-                Palette ({currentSectionCounts.answered}/{sectionQuestions.length})
+                <span className="sr-only sm:not-sr-only">Palette</span> {currentSectionCounts.answered}/{sectionQuestions.length}
               </Button>
             </div>
 
@@ -1146,7 +1165,7 @@ function CbtExamInner() {
                 className="text-xs gap-1"
               >
                 <ChevronLeft className="size-4" />
-                <span>Previous</span>
+                <span className="sr-only md:not-sr-only">Previous</span>
               </Button>
 
               <Button
@@ -1155,7 +1174,7 @@ function CbtExamInner() {
               >
                 <span>Save & Next</span>
                 <ChevronRight className="size-4" />
-                <span className="text-xs text-emerald-200 font-mono hidden sm:inline">Enter</span>
+                <span className="text-xs text-emerald-200 font-mono hidden lg:inline">Enter</span>
               </Button>
             </div>
           </div>
@@ -1322,23 +1341,23 @@ function CbtExamInner() {
       </div>
 
       {/* 4. Exam Footer (Navy, 34px) */}
-      <footer className="h-[34px] px-6 bg-[#0b1329] text-slate-400 text-xs flex items-center justify-between border-t border-slate-800 shrink-0">
+      <footer className="h-[34px] px-3 sm:px-6 bg-[#0b1329] text-slate-400 text-xs flex items-center justify-between border-t border-slate-800 shrink-0">
         <div className="flex items-center gap-2">
           <ShieldCheck className="size-3.5 text-emerald-400" />
           <span>Responses auto-saved locally on this device</span>
         </div>
-        <div>
+        <div className="hidden lg:block">
           Accidental reload or navigation is strictly guarded
         </div>
-        <div className="text-xs text-slate-500">
+        <div className="hidden md:block text-xs text-slate-500">
           Practice simulation — not affiliated with SSC or JPSC
         </div>
       </footer>
 
       {/* MODAL 1: Section Submit Confirmation Modal (SSC sections 1-3) */}
       {showSectionSubmitModal && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-2xl space-y-4">
             <h3 className="font-display text-lg font-bold text-[var(--text)]">
               Submit {currentSection?.name}?
             </h3>
@@ -1347,23 +1366,23 @@ function CbtExamInner() {
             </p>
 
             <div className="rounded-xl border border-[var(--border)] overflow-hidden">
-              <table className="w-full text-left text-xs font-medium">
+              <table className="w-full text-left text-[11px] sm:text-xs font-medium">
                 <thead>
-                  <tr className="bg-[var(--surface-2)] text-[var(--text-3)] font-semibold uppercase">
-                    <th className="py-2.5 px-3">Section</th>
-                    <th className="py-2.5 px-3 text-center text-emerald-600">Answered</th>
-                    <th className="py-2.5 px-3 text-center text-rose-600">Not Answered</th>
-                    <th className="py-2.5 px-3 text-center text-purple-600">Marked</th>
-                    <th className="py-2.5 px-3 text-center text-slate-500">Not Visited</th>
+                  <tr className="bg-[var(--surface-2)] text-[var(--text-3)] font-semibold uppercase max-sm:normal-case text-[10px] sm:text-xs">
+                    <th className="py-2.5 px-1 sm:px-3">Section</th>
+                    <th className="py-2.5 px-1 sm:px-3 text-center text-emerald-600">Answered</th>
+                    <th className="py-2.5 px-1 sm:px-3 text-center text-rose-600">Not Answered</th>
+                    <th className="py-2.5 px-1 sm:px-3 text-center text-purple-600">Marked</th>
+                    <th className="py-2.5 px-1 sm:px-3 text-center text-slate-500">Not Visited</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
-                    <td className="py-3 px-3 font-bold text-[var(--text)]">{currentSection?.name}</td>
-                    <td className="py-3 px-3 text-center font-bold text-emerald-600">{currentSectionCounts.answered}</td>
-                    <td className="py-3 px-3 text-center font-bold text-rose-600">{currentSectionCounts.notAnswered}</td>
-                    <td className="py-3 px-3 text-center font-bold text-purple-600">{currentSectionCounts.marked + currentSectionCounts.answeredMarked}</td>
-                    <td className="py-3 px-3 text-center font-bold text-slate-500">{currentSectionCounts.notVisited}</td>
+                    <td className="py-3 px-1 sm:px-3 font-bold text-[var(--text)]">{currentSection?.name}</td>
+                    <td className="py-3 px-1 sm:px-3 text-center font-bold text-emerald-600">{currentSectionCounts.answered}</td>
+                    <td className="py-3 px-1 sm:px-3 text-center font-bold text-rose-600">{currentSectionCounts.notAnswered}</td>
+                    <td className="py-3 px-1 sm:px-3 text-center font-bold text-purple-600">{currentSectionCounts.marked + currentSectionCounts.answeredMarked}</td>
+                    <td className="py-3 px-1 sm:px-3 text-center font-bold text-slate-500">{currentSectionCounts.notVisited}</td>
                   </tr>
                 </tbody>
               </table>
@@ -1387,8 +1406,8 @@ function CbtExamInner() {
 
       {/* MODAL 2: Full Test Submit Confirmation Modal */}
       {showSubmitModal && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
-          <div className="w-full max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
+          <div className="w-full max-w-xl rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 sm:p-6 max-h-[calc(100dvh-2rem)] overflow-y-auto shadow-2xl space-y-4">
             <h3 className="font-display text-lg font-bold text-[var(--text)]">
               Submit Examination?
             </h3>
@@ -1397,14 +1416,14 @@ function CbtExamInner() {
             </p>
 
             <div className="rounded-xl border border-[var(--border)] overflow-hidden">
-              <table className="w-full text-left text-xs font-medium">
+              <table className="w-full text-left text-[11px] sm:text-xs font-medium">
                 <thead>
-                  <tr className="bg-[var(--surface-2)] text-[var(--text-3)] font-semibold uppercase">
-                    <th className="py-2.5 px-3">Section</th>
-                    <th className="py-2.5 px-3 text-center text-emerald-600">Answered</th>
-                    <th className="py-2.5 px-3 text-center text-rose-600">Not Answered</th>
-                    <th className="py-2.5 px-3 text-center text-purple-600">Marked</th>
-                    <th className="py-2.5 px-3 text-center text-slate-500">Not Visited</th>
+                  <tr className="bg-[var(--surface-2)] text-[var(--text-3)] font-semibold uppercase max-sm:normal-case text-[10px] sm:text-xs">
+                    <th className="py-2.5 px-1 sm:px-3">Section</th>
+                    <th className="py-2.5 px-1 sm:px-3 text-center text-emerald-600">Answered</th>
+                    <th className="py-2.5 px-1 sm:px-3 text-center text-rose-600">Not Answered</th>
+                    <th className="py-2.5 px-1 sm:px-3 text-center text-purple-600">Marked</th>
+                    <th className="py-2.5 px-1 sm:px-3 text-center text-slate-500">Not Visited</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--border)]">
@@ -1414,20 +1433,20 @@ function CbtExamInner() {
 
                     return (
                       <tr key={sec.sectionIndex}>
-                        <td className="py-2.5 px-3 font-semibold text-[var(--text)]">{sec.name}</td>
-                        <td className="py-2.5 px-3 text-center font-bold text-emerald-600">{counts.answered}</td>
-                        <td className="py-2.5 px-3 text-center font-bold text-rose-600">{counts.notAnswered}</td>
-                        <td className="py-2.5 px-3 text-center font-bold text-purple-600">{counts.marked + counts.answeredMarked}</td>
-                        <td className="py-2.5 px-3 text-center font-bold text-slate-500">{counts.notVisited}</td>
+                        <td className="py-2.5 px-1 sm:px-3 font-semibold text-[var(--text)]">{sec.name}</td>
+                        <td className="py-2.5 px-1 sm:px-3 text-center font-bold text-emerald-600">{counts.answered}</td>
+                        <td className="py-2.5 px-1 sm:px-3 text-center font-bold text-rose-600">{counts.notAnswered}</td>
+                        <td className="py-2.5 px-1 sm:px-3 text-center font-bold text-purple-600">{counts.marked + counts.answeredMarked}</td>
+                        <td className="py-2.5 px-1 sm:px-3 text-center font-bold text-slate-500">{counts.notVisited}</td>
                       </tr>
                     );
                   })}
                   <tr className="bg-[var(--surface-2)] font-bold">
-                    <td className="py-2.5 px-3 text-[var(--text)]">Total Paper</td>
-                    <td className="py-2.5 px-3 text-center text-emerald-600">{totalPaperCounts.answered}</td>
-                    <td className="py-2.5 px-3 text-center text-rose-600">{totalPaperCounts.notAnswered}</td>
-                    <td className="py-2.5 px-3 text-center text-purple-600">{totalPaperCounts.marked + totalPaperCounts.answeredMarked}</td>
-                    <td className="py-2.5 px-3 text-center text-slate-500">{totalPaperCounts.notVisited}</td>
+                    <td className="py-2.5 px-1 sm:px-3 text-[var(--text)]">Total Paper</td>
+                    <td className="py-2.5 px-1 sm:px-3 text-center text-emerald-600">{totalPaperCounts.answered}</td>
+                    <td className="py-2.5 px-1 sm:px-3 text-center text-rose-600">{totalPaperCounts.notAnswered}</td>
+                    <td className="py-2.5 px-1 sm:px-3 text-center text-purple-600">{totalPaperCounts.marked + totalPaperCounts.answeredMarked}</td>
+                    <td className="py-2.5 px-1 sm:px-3 text-center text-slate-500">{totalPaperCounts.notVisited}</td>
                   </tr>
                 </tbody>
               </table>
@@ -1451,7 +1470,7 @@ function CbtExamInner() {
 
       {/* MODAL 3: Question Paper Modal (List of all questions in section) */}
       {showQuestionPaperModal && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-2xl max-h-[80vh] flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl overflow-hidden">
             <div className="p-4 border-b border-[var(--border)] flex items-center justify-between">
               <h3 className="font-display text-base font-bold text-[var(--text)]">
@@ -1504,7 +1523,7 @@ function CbtExamInner() {
 
       {/* MODAL 4: Keyboard Shortcuts Modal */}
       {showShortcutsModal && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-base font-bold text-[var(--text)]">
@@ -1561,7 +1580,7 @@ function CbtExamInner() {
 
       {/* MODAL 5: Leave Confirmation Modal */}
       {showLeaveModal && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4">
             <h3 className="font-display text-lg font-bold text-[var(--text)]">
               Leave Examination?
@@ -1588,7 +1607,7 @@ function CbtExamInner() {
 
       {/* MODAL 6: Report Question Modal */}
       {reportModalQ && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4">
           <div className="w-full max-w-md rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 shadow-2xl space-y-4">
             <h3 className="font-display text-base font-bold text-[var(--text)]">Report Question</h3>
             <p className="text-sm text-[var(--text-2)]">
@@ -1618,7 +1637,7 @@ function CbtExamInner() {
 
       {/* MODAL 7: Instructions (Step 2 content, read-only) */}
       {showInstructionsModal && (
-        <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="cbt-instr-title">
+        <div className="fixed inset-0 z-50 grid grid-cols-[minmax(0,1fr)] place-items-center bg-black/60 backdrop-blur-xs p-4" role="dialog" aria-modal="true" aria-labelledby="cbt-instr-title">
           <div className="w-full max-w-2xl max-h-[85vh] flex flex-col rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl overflow-hidden">
             <div className="p-4 border-b border-[var(--border)] flex items-center justify-between">
               <h3 id="cbt-instr-title" className="font-display text-base font-bold text-[var(--text)]">
@@ -1738,7 +1757,7 @@ function CbtExamInner() {
           <div className="rounded-t-3xl bg-[var(--surface)] p-6 space-y-4 max-h-[70vh] flex flex-col shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="font-display text-base font-bold text-[var(--text)]">Question Palette</h3>
-              <button onClick={() => setShowMobilePalette(false)} className="text-slate-400">
+              <button onClick={() => setShowMobilePalette(false)} aria-label="Close palette" className="text-slate-400">
                 <X className="size-5" />
               </button>
             </div>
@@ -1763,6 +1782,49 @@ function CbtExamInner() {
                   />
                 );
               })}
+            </div>
+
+            {/* The side panel is hidden on phones, so its buttons are repeated here. */}
+            <div className="shrink-0 space-y-2 border-t border-[var(--border)] pt-4">
+              <div className="grid grid-cols-2 gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setShowMobilePalette(false);
+                    setShowQuestionPaperModal(true);
+                  }}
+                  className="gap-1 text-xs"
+                >
+                  <FileText className="size-3.5" />
+                  Question Paper
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setShowMobilePalette(false);
+                    setShowInstructionsModal(true);
+                  }}
+                  className="gap-1 text-xs"
+                >
+                  <HelpCircle className="size-3.5" />
+                  Instructions
+                </Button>
+              </div>
+              <Button
+                onClick={() => {
+                  setShowMobilePalette(false);
+                  if (!isContinuous && currentSecIndex < session.sections.length - 1) setShowSectionSubmitModal(true);
+                  else setShowSubmitModal(true);
+                }}
+                className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold gap-1.5 shadow-sm"
+              >
+                <Send className="size-4" />
+                {!isContinuous && currentSecIndex < session.sections.length - 1
+                  ? `Submit Section ${currentSecIndex + 1}`
+                  : 'Submit Test'}
+              </Button>
             </div>
           </div>
         </div>

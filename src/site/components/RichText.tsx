@@ -39,6 +39,9 @@ function tokenizeMath(input: string): Token[] {
   return tokens;
 }
 
+/** Question figures are written in the text as ![alt](/figures/....svg). */
+const FIGURE = /!\[([^\]]*)\]\((\/figures\/[\w./-]+\.svg)\)/;
+
 export function RichText({ text, content, className = '', lang, inline = false }: RichTextProps) {
   const raw = text ?? content ?? '';
   if (!raw) return null;
@@ -47,6 +50,23 @@ export function RichText({ text, content, className = '', lang, inline = false }
   const Comp = inline ? 'span' : 'div';
   // Statement, match and sequence questions put each item on its own line; keep those line breaks.
   const cls = `whitespace-pre-line ${className}`.trim();
+
+  const figure = FIGURE.exec(raw);
+  if (figure) {
+    const before = raw.slice(0, figure.index).trim();
+    const after = raw.slice(figure.index + figure[0].length).trim();
+    return (
+      <Comp className={cls} lang={lang}>
+        {before && <RichText text={before} inline={inline} />}
+        <img
+          src={figure[2]}
+          alt={figure[1]}
+          className="block max-w-full h-auto rounded-lg border border-slate-300 bg-white"
+        />
+        {after && <RichText text={after} inline={inline} />}
+      </Comp>
+    );
+  }
 
   if (!hasMath) {
     return (

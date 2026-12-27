@@ -48,6 +48,8 @@ export default defineConfig({
       },
       generateSW: {
         globPatterns: ['**/*.{js,css,ico,png,svg,woff2,woff}'],
+        // Question figures are cached when a student opens them, not all at install.
+        globIgnores: ['figures/**'],
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
@@ -63,6 +65,17 @@ export default defineConfig({
               expiration: {
                 maxEntries: 50,
                 maxAgeSeconds: 60 * 60 * 24 * 7,
+              },
+            },
+          },
+          {
+            urlPattern: /\/figures\/.*\.svg$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'question-figures-v1',
+              expiration: {
+                maxEntries: 400,
+                maxAgeSeconds: 60 * 60 * 24 * 30,
               },
             },
           },

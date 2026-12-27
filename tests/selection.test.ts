@@ -2,6 +2,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { setupTestEnv } from './helpers/fixture';
 import { selectPracticeQuestions } from '../src/engine/selection';
 import { evaluateAnswer } from '../src/engine/practice';
+import { loadHierarchy, loadSubjectQuestions, setTestData } from '../src/engine/data';
 
 describe('selection engine', () => {
   beforeEach(async () => {
@@ -91,5 +92,26 @@ describe('selection engine', () => {
     });
     expect(res.totalQuestions).toBe(10);
     expect(res.questions.every((q) => q.subjectId === 'quantitative-aptitude')).toBe(true);
+  });
+
+  it('serves whole passages with the blanks in order for a passage topic', async () => {
+    const hierarchy = await loadHierarchy();
+    const base = (await loadSubjectQuestions('english'))[0]!;
+    const cloze = ['p1', 'p2', 'p3', 'p4'].flatMap((p) =>
+      [3, 1, 5, 2, 4].map((n) => ({
+        ...base,
+        _id: `${p}-${n}`,
+        passageId: p,
+        passageText: `Passage ${p}`,
+        questionText: `Select the most appropriate option to fill in blank number (${n}).`,
+        difficulty: n % 2 ? ('Easy' as const) : ('Medium' as const),
+      }))
+    );
+    setTestData(hierarchy, { english: cloze });
+    const res = await selectPracticeQuestions({ subjectId: 'english', topicId: base.topicId, difficulty: 'Medium', count: 10 });
+    const ids = res.questions.map((q) => q._id);
+    const [a, b] = [ids[0]!.slice(0, 2), ids[5]!.slice(0, 2)];
+    expect(a).not.toBe(b);
+    expect(ids).toEqual([a, b].flatMap((p) => [1, 2, 3, 4, 5].map((n) => `${p}-${n}`)));
   });
 });

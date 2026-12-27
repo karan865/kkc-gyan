@@ -1,9 +1,9 @@
 # SEO guard report
 
-- Date: 2026-12-26
-- Commit: 5c1a17d
+- Date: 2026-12-27
+- Commit: 45f6f3a
 - Launch phase: 1
-- Built HTML pages: 325
+- Built HTML pages: 334
 - Sitemap URLs: 22
 - Indexable URLs: 22
 - Near-duplicate pairs: 0
@@ -35,13 +35,13 @@
 - exams: 1 URLs; max 0.000; mean 0.000
 - home: 1 URLs; max 0.000; mean 0.000
 - exam-hub: 2 URLs; max 0.208; mean 0.205
-- practice-hub: 2 URLs; max 0.110; mean 0.087
+- practice-hub: 2 URLs; max 0.127; mean 0.097
 - common-mock-hub: 1 URLs; max 0.000; mean 0.000
 - questions-hub: 1 URLs; max 0.000; mean 0.000
 - daily-quiz: 1 URLs; max 0.000; mean 0.000
-- exam-sectional: 4 URLs; max 0.170; mean 0.129
+- exam-sectional: 4 URLs; max 0.176; mean 0.149
 - exam-mock: 1 URLs; max 0.000; mean 0.000
-- subject-practice: 3 URLs; max 0.046; mean 0.037
+- subject-practice: 3 URLs; max 0.049; mean 0.041
 - tool-hub: 1 URLs; max 0.000; mean 0.000
 
 ## Near-duplicate pairs

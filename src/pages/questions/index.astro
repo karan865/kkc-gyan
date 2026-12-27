@@ -67,7 +67,7 @@ const itemListJsonLd = {
             return (
               <a href={routes.questionTopic(topic.slug)} class="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4 hover:border-[var(--brand)] space-y-1">
                 <span class="block font-display font-bold text-[var(--text)]">{topic.name}</span>
-                <span class="block text-xs text-[var(--text-3)]">{c?.total ?? 0} questions · {c?.explained ?? 0} explained</span>
+                <span class="block text-xs text-[var(--text-3)]">{c?.total ?? 0} questions</span>
                 {headings.length > 0 && <span class="block text-xs text-[var(--text-2)]">Note covers: {headings.join(', ')}</span>}
               </a>
             );
@@ -79,7 +79,7 @@ const itemListJsonLd = {
     {/* SSC CGL topics first */}
     <section class="space-y-4">
       <h2 class="font-display text-xl font-bold text-[var(--text)]">SSC CGL topics by subject</h2>
-      <p class="text-sm text-[var(--text-2)]">Every topic below opens a 10-question practice set in the app (or its topic note page where available).</p>
+      <p class="text-sm text-[var(--text-2)]">Every topic below opens a 10-question practice set in the app (or its topic note page where available). The number beside each topic is how many questions it has.</p>
       {sscGroups.map((group) => (
         <section class="space-y-2">
           <h3 class="font-semibold text-[var(--text)]">{group.name}</h3>
@@ -88,7 +88,7 @@ const itemListJsonLd = {
               const c = topicCounts.get(topic.slug);
               return (
                 <a href={publishedSlugs.has(topic.slug) ? routes.questionTopic(topic.slug) : routes.app.practice({ topicId: topic.sources[0], count: 10 })} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">
-                  {topic.name} · <span class="text-[var(--text-3)]">{c?.total ?? 0} questions · {c?.explained ?? 0} explained</span>
+                  {topic.name} · <span class="text-[var(--text-3)]">{c?.total ?? 0}</span>
                 </a>
               );
             })}
@@ -119,7 +119,7 @@ const itemListJsonLd = {
                 const c = topicCounts.get(topic.slug);
                 return (
                   <a href={publishedSlugs.has(topic.slug) ? routes.questionTopic(topic.slug) : routes.app.practice({ topicId: topic.sources[0], count: 10 })} class="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-sm text-[var(--text-2)] hover:border-[var(--brand)]">
-                    {topic.name} · <span class="text-[var(--text-3)]">{c?.total ?? 0} questions · {c?.explained ?? 0} explained</span>
+                    {topic.name} · <span class="text-[var(--text-3)]">{c?.total ?? 0}</span>
                   </a>
                 );
               })}
